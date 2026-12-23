@@ -33,7 +33,7 @@ CACERT_SHA256=7430e90ee0cdca2d0f02b1ece46fbf255d5d0408111f009638e3b892d6ca089c
 CACERT_SOURCE=https://raw.githubusercontent.com/mozilla-firefox/firefox/62c6987ec499f95e2bfe3c1e42648126aca406de/security/nss/lib/ckfw/builtins/certdata.txt
 CACERT_SOURCE_SHA256=579f336ace2e5717b8ecc06002ce0cce96f70623d188e1999c34b0f77696d3e9
 BUILD=4
-MAKER_FOLDER=/Users/runner/
+MAKER_FOLDER=/Users/runner/work/ruby/
 
 . "$(dirname "$0")/../common.sh"
 
