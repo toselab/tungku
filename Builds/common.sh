@@ -12,6 +12,7 @@ if [ "${CLEAN_ENV:-}" != 1 ]; then
     SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-1767225600}" UPSTREAM_TESTS="${UPSTREAM_TESTS:-}" \
     /bin/sh "$0" "$@"
 fi
+mkdir -p "$WORK/stage"
 JOBS=$(sysctl -n hw.ncpu)
 SDK=$(xcrun --show-sdk-path)
 
