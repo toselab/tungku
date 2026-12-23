@@ -95,6 +95,7 @@ extension() {
   ext=$1 ext_version=$2 ext_url=$3 ext_sha256=$4
   shift 4
   [ -n "$ext_version" ] || return 0
+  case $MINOR in 7.*) set -- "$@" CFLAGS="-g -O2 -std=gnu17" ;; esac
   extensions="$extensions\"$ext\": \"$ext_version\", "
   extension_archive=$(fetch "$ext_url" "$ext-$ext_version.tgz" "$ext_sha256")
   mkdir "$src/$ext"
