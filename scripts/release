@@ -1,0 +1,34 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+setting() { sed -n "s|^$1 = ||p" Config/Product.xcconfig | sed 's|/\$()/|//|'; }
+[ -n "$(setting UPDATE_KEY)" ] || {
+  echo "UPDATE_KEY is empty in Config/Product.xcconfig: the updates' key comes first"
+  exit 1
+}
+app=$(scripts/build-app Release)
+name=$(basename "$app" .app)
+version=$(setting MARKETING_VERSION)
+out=.work/release
+log=.work/build/release.log
+rm -rf "$out"
+mkdir -p "$out"
+ditto -c -k --sequesterRsrc --keepParent "$app" "$out/$name.zip"
+sparkle=.work/build/DerivedData/SourcePackages/artifacts/sparkle/Sparkle/bin
+"$sparkle/generate_appcast" \
+  --download-url-prefix "$(setting SOURCE_ADDRESS)/releases/download/v$version/" \
+  --link "$(setting SOURCE_ADDRESS)" ${ED_KEY_FILE:+--ed-key-file "$ED_KEY_FILE"} "$out" \
+  >"$log" 2>&1 || {
+  tail -5 "$log"
+  echo "release failed, log: $log"
+  exit 1
+}
+scripts/make-list "$out/programs.json" ${PROGRAMS_FROM:+"$PROGRAMS_FROM"}
+"$sparkle/sign_update" -p ${ED_KEY_FILE:+--ed-key-file "$ED_KEY_FILE"} "$out/programs.json" \
+  >"$out/programs.json.sig" 2>>"$log" || {
+  tail -5 "$log"
+  echo "the list was not signed, log: $log"
+  exit 1
+}
+scripts/make-image "$app" "$out" >/dev/null
+echo "release $version in $out: $name.zip, $name.dmg, appcast.xml, programs.json, programs.json.sig"

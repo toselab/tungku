@@ -1,0 +1,1926 @@
+<div id="words" hidden data-title="Panduan {name}" data-copy="Salin" data-copied="Disalin" data-previous="Sebelumnya" data-next="Berikutnya" data-pager="Topik sebelumnya dan berikutnya" data-nothing="Tidak ada hasil untuk “{query}”."></div>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="#intro"><img src="icon.png" alt="">{name}<span class="version">{version}</span></a>
+<nav aria-label="Bagian panduan">
+<a href="#intro" data-group="start">Memulai</a>
+<a href="#kinds" data-group="sites">Situs</a>
+<a href="#start" data-group="use">Menjalankan dan Menggunakan</a>
+<a href="#terminal" data-group="cli">Baris Perintah</a>
+<a href="#agents" data-group="mcp">Agen AI</a>
+<a href="#trouble" data-group="help">Bantuan</a>
+</nav>
+<select id="lang" aria-label="Bahasa">{languages}</select>
+<a class="cta" href="#folder">Tambahkan situs pertama Anda <span class="flip">→</span></a>
+</div>
+</header>
+
+<div class="wrap">
+<div class="shell">
+<aside>
+<div class="search" role="search">
+<svg aria-hidden="true"><use href="#g-search"/></svg>
+<input id="q" type="search" placeholder="Cari" aria-label="Cari di panduan" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">⌘K</kbd>
+</div>
+<div id="found" aria-live="polite" hidden></div>
+<nav id="nav" aria-label="Isi">
+<details open><summary>Memulai</summary><ul>
+<li><a href="#intro">Apa yang dilakukan {name}</a></li>
+<li><a href="#first">Langkah pertama</a></li>
+<li><a href="#window">Jendela</a></li>
+</ul></details>
+<details><summary>Situs</summary><ul>
+<li><a href="#kinds">Jenis mana untuk proyek mana</a></li>
+<li><a href="#folder">Folder di Mac ini</a></li>
+<li><a href="#php">Situs PHP</a></li>
+<li><a href="#static">File statis</a></li>
+<li><a href="#app">Node.js, Python, Ruby, Go, dan app lainnya</a></li>
+<li><a href="#template">Proyek baru</a></li>
+<li><a href="#git">Proyek dari Git</a></li>
+<li><a href="#auto">Folder baru sebagai situs</a></li>
+<li><a href="#branches">Satu situs untuk setiap cabang</a></li>
+</ul></details>
+<details><summary>Menjalankan dan Menggunakan</summary><ul>
+<li><a href="#start">Mulai, hentikan, dan buka</a></li>
+<li><a href="#commands">Worker dan perintah lain</a></li>
+<li><a href="#databases">Database</a></li>
+<li><a href="#env">Hubungkan situs ke layanannya</a></li>
+<li><a href="#services">Email, cache, pencarian, dan penyimpanan</a></li>
+<li><a href="#languages">Bahasa dan versi</a></li>
+<li><a href="#share">Ponsel atau komputer lain</a></li>
+<li><a href="#device">Sertifikat di perangkat</a></li>
+<li><a href="#public">Tautan publik</a></li>
+<li><a href="#logs">Log dan permintaan lambat</a></li>
+<li><a href="#updates">Pembaruan</a></li>
+<li><a href="#storage">Data, cadangan, dan penghapusan</a></li>
+<li><a href="#maintenance">Pemeliharaan</a></li>
+</ul></details>
+<details><summary>Baris Perintah</summary><ul>
+<li><a href="#terminal">Alat Anda di Terminal</a></li>
+<li><a href="#command">Perintah {command}</a></li>
+<li><a href="#recipes">Resep untuk Terminal</a></li>
+<li><a href="#reference">Semua perintah</a></li>
+</ul></details>
+<details><summary>Agen AI</summary><ul>
+<li><a href="#agents">Menghubungkan agen</a></li>
+<li><a href="#mcp-tools">Yang dapat dilakukan agen</a></li>
+<li><a href="#mcp-session">Sesi, langkah demi langkah</a></li>
+<li><a href="#mcp-hand">Penyiapan manual</a></li>
+</ul></details>
+<details><summary>Bantuan</summary><ul>
+<li><a href="#trouble">Saat sesuatu tidak berfungsi</a></li>
+<li><a href="#permissions">Izin dan notifikasi</a></li>
+<li><a href="#privacy">Privasi</a></li>
+</ul></details>
+</nav>
+</aside>
+
+<main>
+
+<article id="intro" data-group="start">
+<h1>Apa yang dilakukan {name}</h1>
+<p class="lede">{name} menjalankan server yang dibutuhkan proyek web, di Mac ini, untuk pekerjaan Anda sendiri: server web, versi bahasa, database, cache, dan beberapa alat.</p>
+<ul class="cards">
+<li><a href="#php"><i class="tile big t-php"><svg><use href="#m-php"/></svg></i><span><b>Sajikan proyek PHP</b><span>Sebuah folder, versi PHP, sebuah alamat</span></span></a></li>
+<li><a href="#template"><i class="tile big t-laravel"><svg><use href="#m-laravel"/></svg></i><span><b>Mulai proyek baru</b><span>Laravel, Next.js, Vite, Django, Phoenix, Go, Rust, dan lainnya</span></span></a></li>
+<li><a href="#app"><i class="tile big t-node"><svg><use href="#m-node"/></svg></i><span><b>Jalankan app dengan servernya sendiri</b><span>Node.js, Python, Ruby, Go, Rust, dan lainnya</span></span></a></li>
+<li><a href="#git"><i class="tile big t-sites"><svg><use href="#g-folder"/></svg></i><span><b>Kloning proyek</b><span>Dari alamat Git, lalu siapkan</span></span></a></li>
+<li><a href="#databases"><i class="tile big t-mysql"><svg><use href="#g-db"/></svg></i><span><b>Buat database</b><span>Buat, buka, impor, cadangkan</span></span></a></li>
+<li><a href="#share"><i class="tile big t-home"><svg><use href="#g-phone"/></svg></i><span><b>Buka situs di ponsel</b><span>Bagikan di jaringan lokal</span></span></a></li>
+<li><a href="#terminal"><i class="tile big t-term"><svg><use href="#g-term"/></svg></i><span><b>Bekerja di Terminal</b><span>php, composer, dan perintah {command}</span></span></a></li>
+<li><a href="#agents"><i class="tile big t-agent"><svg><use href="#g-spark"/></svg></i><span><b>Hubungkan agen AI</b><span>Melalui Model Context Protocol</span></span></a></li>
+</ul>
+
+<section id="three-things">
+<h2>Situs, layanan, dan bahasa</h2>
+<p>{name} memiliki tiga jenis hal.</p>
+<ul>
+<li><b>Situs</b> adalah proyek Anda. Masing-masing adalah folder yang dapat diakses di alamatnya sendiri, misalnya <code>https://shop.local</code>, melalui HTTPS.</li>
+<li><b>Layanan</b> berjalan di latar belakang: server web (Apache, dan nginx untuk situs yang memilihnya), database (MySQL, MariaDB, PostgreSQL, MongoDB), cache (Valkey, Redis®, Memcached), pencarian (Meilisearch, Typesense), dan penyimpanan file (RustFS).</li>
+<li><b>Bahasa</b> adalah tempat kode Anda berjalan: PHP dalam beberapa versi berdampingan, Composer, Node.js, Python, Ruby, Go, Rust, Bun, Deno, pnpm, uv, Java, .NET, Erlang, Elixir, dan Laravel CLI.</li>
+</ul>
+<p>Ada juga <b>Alat</b>, halaman di browser untuk melihat ke dalam pekerjaan Anda: Adminer, phpMyAdmin, dan pgweb untuk database, Mailpit untuk email, phpCacheAdmin untuk cache, serta <a href="#logs">Log</a> dan <a href="#maintenance">Pemeliharaan</a> di jendela.</p>
+<figure>
+<div class="mock" role="img" aria-label="Jendela {name}: bar samping dengan Beranda, Situs, Layanan, Bahasa, dan Alat, serta halaman Beranda dengan jumlah situs dan server yang berjalan dan situs yang berjalan, masing-masing dengan Hentikan dan Buka.">
+<div class="cols" aria-hidden="true">
+<div class="side">
+<div class="bar"><span class="lights"><i></i><i></i><i></i></span></div>
+<div class="sr on"><i class="tile t-home"><svg><use href="#g-home"/></svg></i><span class="l">Beranda</span></div>
+<div class="sr"><i class="tile t-sites"><svg><use href="#g-globe"/></svg></i><span class="l">Situs</span></div>
+<div class="sr sub"><i class="tile t-laravel"><svg><use href="#m-laravel"/></svg></i><span class="l">shop</span><i class="st on"></i></div>
+<div class="sr sub"><i class="tile t-wordpress"><svg><use href="#m-wordpress"/></svg></i><span class="l">blog</span><i class="st"></i></div>
+<div class="sr sub"><i class="tile t-go"><svg><use href="#m-go"/></svg></i><span class="l">api</span><i class="st on"></i></div>
+<div class="sr"><i class="tile t-services"><svg><use href="#g-rack"/></svg></i><span class="l">Layanan</span></div>
+<div class="sr sub"><i class="tile t-httpd"><svg><use href="#g-globe"/></svg></i><span class="l">Apache 2.4.72</span><i class="st on"></i></div>
+<div class="sr sub"><i class="tile t-mysql"><svg><use href="#g-db"/></svg></i><span class="l">MySQL 8.4.13</span><i class="st on"></i></div>
+<div class="sr sub"><i class="tile t-valkey"><svg><use href="#g-bolt"/></svg></i><span class="l">Valkey 9.2.2</span><i class="st on"></i></div>
+<div class="sr"><i class="tile t-languages"><svg><use href="#g-braces"/></svg></i><span class="l">Bahasa</span></div>
+<div class="sr sub"><i class="tile t-php"><svg><use href="#m-php"/></svg></i><span class="l">PHP 8.5.1</span></div>
+<div class="sr sub"><i class="tile t-node"><svg><use href="#m-node"/></svg></i><span class="l">Node.js 26.15.0</span></div>
+<div class="sr"><i class="tile t-tools"><svg><use href="#g-wrench"/></svg></i><span class="l">Alat</span></div>
+</div>
+<div class="pane">
+<div class="bar"><span class="grow"></span><span class="btn pill"><svg><use href="#g-play"/></svg>Mulai Semua</span><span class="btn pill"><svg><use href="#g-stop"/></svg>Hentikan Semua</span></div>
+<div class="hd"><i class="tile huge t-home"><svg><use href="#g-home"/></svg></i><b>{name}</b><span>Tidak ada masalah</span></div>
+<div class="card counts"><div><b>2</b> <span>dari 3</span><span>situs berjalan</span></div><div><b>3</b><span>server berjalan</span></div></div>
+<div class="sect">Situs</div>
+<div class="card">
+<div class="r"><i class="tile t-laravel"><svg><use href="#m-laravel"/></svg></i><span class="l">shop<small>shop.local · PHP 8.5 di Apache</small></span><i class="st on"></i><span class="btn">Hentikan</span><span class="btn">Buka</span><span class="go">›</span></div>
+<div class="r"><i class="tile t-go"><svg><use href="#m-go"/></svg></i><span class="l">api<small>api.local · App di port 4100</small></span><i class="st on"></i><span class="btn">Hentikan</span><span class="btn">Buka</span><span class="go">›</span></div>
+<div class="r"><span class="l val">1 lainnya berhenti</span><span class="btn">Semua Situs</span></div>
+</div>
+</div>
+</div>
+</div>
+<figcaption>Jendela. Bar samping mencantumkan semuanya; Beranda menampilkan apa yang berjalan.</figcaption>
+</figure>
+<p class="note">Tidak ada yang meminta kata sandi untuk menginstal. Setiap program tetap berada di dalam folder milik {name} sendiri, dan setiap server hanya dapat diakses dari Mac ini sampai Anda membagikan sebuah situs.</p>
+</section>
+</article>
+
+<article id="first" data-group="start">
+<h1>Langkah pertama</h1>
+<p class="lede">Empat hal, cukup sekali: instal program awal Anda, percayai sertifikat, izinkan akses Jaringan Lokal, tambahkan situs.</p>
+<section id="first-install">
+<h2>Instal program awal Anda</h2>
+<p>Jendela pertama, <b>Selamat Datang di {name}</b>, dimulai dengan <b>Bahasa</b>: pilih bahasa selain bahasa Mac ini dan {name} terbuka kembali dalam bahasa itu. Di bawahnya, jendela ini mencantumkan satu set awal di bawah <b>Mulai Dengan</b>. Matikan yang tidak Anda inginkan lalu klik <b>Instal</b>. PostgreSQL, nginx, phpMyAdmin, uv, dan Python ada di daftar dalam keadaan mati: nyalakan juga yang Anda inginkan. Anda dapat menambah atau menghapus yang mana pun nanti.</p>
+<figure>
+<div class="mock mid" role="img" aria-label="Halaman Selamat Datang: bahasa, lalu daftar bernama Mulai Dengan dengan satu sakelar untuk setiap program, delapan dinyalakan dan lima dimatikan, serta tombol Instal.">
+<div class="pane top" aria-hidden="true">
+<div class="hd"><i class="tile huge t-home"><svg><use href="#g-home"/></svg></i><b>Selamat Datang di {name}</b><span>Situs, server, dan bahasa untuk pekerjaan di Mac ini</span><span>Belum ada yang terinstal</span></div>
+<div class="card"><div class="r"><span class="l">Bahasa</span><span class="pop">Bahasa Sistem</span></div></div>
+<div class="sect">Mulai Dengan</div>
+<div class="card">
+<div class="r"><span class="l">Apache 2.4<small>Server web yang melayani setiap situs, melalui HTTPS</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">MySQL 8.4<small>Server database untuk situs di Mac ini</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Valkey 9<small>Penyimpanan dalam memori untuk cache dan sesi</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Mailpit 1<small>Menangkap setiap pesan yang dikirim situs Anda; tidak ada yang keluar dari Mac ini</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">PHP 8.5<small>Menjalankan situs yang menggunakan versi ini, dan php di Terminal</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Adminer 6<small>Database MySQL, MariaDB, PostgreSQL, dan SQLite di browser</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Composer 2<small>Pengelola paket untuk proyek PHP</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Node.js 26<small>Untuk build front end di folder situs</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">PostgreSQL 19<small>Server database untuk situs di Mac ini</small></span><i class="sw"></i></div>
+<div class="r"><span class="l">nginx 1.30<small>Server web untuk situs yang memilihnya; Apache meneruskan permintaannya</small></span><i class="sw"></i></div>
+<div class="r"><span class="l">phpMyAdmin 5<small>Database MySQL dan MariaDB di browser</small></span><i class="sw"></i></div>
+<div class="r"><span class="l">uv 0.13<small>Pengelola paket dan proyek Python</small></span><i class="sw"></i></div>
+<div class="r"><span class="l">Python 3.15<small>Bahasa Python dengan pip, untuk app yang menjalankan servernya sendiri</small></span><i class="sw"></i></div>
+</div>
+<div class="foot">180.6 MB untuk diunduh. Anda dapat menambah atau menghapus yang mana pun nanti.</div>
+<div class="card"><div class="r"><span class="l">Instal yang dinyalakan</span><span class="btn pri">Instal</span></div></div>
+</div>
+</div>
+<figcaption>Daftar di Selamat Datang: delapan program dinyalakan dan lima dimatikan. Versinya adalah yang terbaru saat Anda menginstal.</figcaption>
+</figure>
+</section>
+<section id="first-trust">
+<h2>Percayai sertifikat</h2>
+<p>{name} membuat sertifikat HTTPS di Mac ini. Di <b>Beranda</b>, pemeriksaan bernama <b>Sertifikat HTTPS</b> menampilkan <b>Percayai</b>: klik, lalu konfirmasi sekali dengan Touch ID atau kata sandi Anda. Setelah itu browser membuka setiap situs tanpa peringatan.</p>
+</section>
+<section id="first-network">
+<h2>Izinkan akses Jaringan Lokal</h2>
+<p>Alamat setiap situs berakhiran <code>.local</code>. macOS bertanya sekali apakah {name} boleh menggunakan jaringan lokal: izinkan, agar nama-nama situs diumumkan. Chrome, Brave, dan Firefox meminta izin yang sama untuk dirinya sendiri; Safari tidak memerlukannya. Hal lain yang mungkin ditanyakan macOS ada di <a href="#permissions">Izin dan notifikasi</a>.</p>
+</section>
+<section id="first-check">
+<h2>Periksa penyiapan</h2>
+<p>Apa yang masih dibutuhkan Mac ini selalu tercantum di <b>{name} &gt; Periksa Penyiapan</b>. Pemeriksaan yang sama berjalan di Terminal dengan <code>{command} check</code>.</p>
+<figure>
+<div class="mock mid" role="img" aria-label="Periksa Penyiapan: Tidak ada masalah, 1 opsional belum disiapkan, dengan tombol Periksa Lagi. Port 80 dan 443, Sertifikat HTTPS, dan Nama situs lolos; Perintah di Terminal belum disiapkan; Notifikasi diizinkan.">
+<div class="pane top" aria-hidden="true">
+<div class="sect"><span class="grow">Tidak ada masalah; 1 item opsional belum disiapkan</span><span class="btn">Periksa Lagi</span></div>
+<div class="card">
+<div class="r"><i class="st on"></i><span class="l">Port 80 dan 443</span><span class="val">Digunakan oleh {name}</span></div>
+<div class="r"><i class="st on"></i><span class="l">Sertifikat HTTPS</span><span class="val">Dipercaya</span></div>
+<div class="r"><i class="st on"></i><span class="l">Nama situs</span><span class="val">Diumumkan</span></div>
+<div class="r"><i class="st"></i><span class="l">Perintah di Terminal<small>Nyalakan “Gunakan alat {name} di Terminal” di Pengaturan, lalu buka jendela Terminal baru.</small></span><span class="val">Belum disiapkan</span></div>
+<div class="r"><i class="st on"></i><span class="l">Notifikasi</span><span class="val">Diizinkan</span></div>
+</div>
+</div>
+</div>
+<figcaption>Periksa Penyiapan, di Pengaturan dan di menu {name}.</figcaption>
+</figure>
+<p>Lalu tambahkan situs pertama Anda: <a href="#folder">Folder di Mac ini</a>.</p>
+</section>
+</article>
+
+<article id="window" data-group="start">
+<h1>Jendela</h1>
+<p class="lede">Di mana letak segala sesuatu, dan apa arti tanda-tandanya.</p>
+<section id="window-parts">
+<h2>Bar samping, Beranda, dan Pengaturan</h2>
+<ul>
+<li><b>Bar samping</b> mencantumkan <b>Beranda</b>, lalu <b>Situs</b>, <b>Layanan</b>, <b>Bahasa</b>, dan <b>Alat</b>. Layanan dan bahasa disebut dengan versi lengkapnya, misalnya PHP 8.5.1, sehingga Anda langsung melihat apakah sebuah perbaikan sudah terinstal.</li>
+<li><b>Beranda</b> menampilkan apa yang berjalan, apa yang bermasalah, dan apa yang terbuka untuk orang lain: situs dan server yang berjalan, masing-masing dengan <b>Hentikan</b>, situs juga dengan <b>Buka</b>; situs yang dibagikan di jaringan atau dengan tautan publik; kesalahan sehari terakhir; versi yang lebih baru dan cadangan. Panah di ujung baris membuka halamannya. Situs dan server yang berhenti ada di halaman <b>Situs</b> dan <b>Layanan</b>; dengan sepuluh situs atau lebih, filter di Beranda menemukan yang mana pun.</li>
+<li><b>Tombol plus</b> di bar alat, dan menu <b>File</b>, berisi <b>Situs Baru</b> (<kbd>⌘N</kbd>), <b>Tambah Layanan</b>, dan <b>Tambah Bahasa</b>.</li>
+<li><b>Pengaturan</b> (<kbd>⌘,</kbd>) memiliki enam tab: <b>Umum</b>, <b>Jaringan</b>, <b>Terminal &amp; Agen</b>, <b>Penyimpanan</b>, <b>Periksa Penyiapan</b>, dan <b>Tentang</b>. <b>Tentang</b> menampilkan versi {name} dan berisi <b>Lihat di GitHub</b>. <b>Umum</b> dimulai dengan <b>Bahasa</b>: {name} mengikuti bahasa Mac ini sampai Anda memilih yang lain, dan <b>Buka Ulang Sekarang</b> membuka {name} kembali dalam bahasa itu.</li>
+<li>Panduan ini dibuka dari <b>Bantuan &gt; Bantuan {name}</b> (<kbd>⌘?</kbd>).</li>
+</ul>
+</section>
+<section id="window-marks">
+<h2>Lima keadaan</h2>
+<table>
+<thead><tr><th>Tanda</th><th>Keadaan</th><th>Arti</th></tr></thead>
+<tbody>
+<tr><td><span class="mock swatch" role="img" aria-label="Lingkaran penuh"><i class="st on"></i></span></td><td>Berjalan</td><td>Situs atau layanan merespons.</td></tr>
+<tr><td><span class="mock swatch" role="img" aria-label="Lingkaran bertitik"><i class="st dots"></i></span></td><td>Memulai</td><td>Sedang dimulai. Sebentar lagi merespons.</td></tr>
+<tr><td><span class="mock swatch" role="img" aria-label="Lingkaran kosong"><i class="st"></i></span></td><td>Berhenti</td><td>Belum dimulai, atau dihentikan oleh Anda.</td></tr>
+<tr><td><span class="mock swatch" role="img" aria-label="Bulan"><i class="st moon"></i></span></td><td>Tidur</td><td>Situs dengan <b>Tidur saat tidak digunakan</b> yang tidak menerima permintaan selama beberapa waktu. Situs itu mulai sendiri pada permintaan berikutnya.</td></tr>
+<tr><td><span class="mock swatch" role="img" aria-label="Belah ketupat"><i class="st bad"></i></span></td><td>Perlu perhatian</td><td>Ada yang salah: port sudah dipakai, folder hilang, perintah berhenti secara tiba-tiba. Barisnya menyebutkan apa.</td></tr>
+</tbody>
+</table>
+</section>
+<section id="window-menubar">
+<h2>Ikon bar menu</h2>
+<p>Ikon di bar menu adalah tanda {name}. Apinya terisi selama ada layanan yang berjalan, dan menjadi garis tepi yang lebih samar selama tidak ada; ikon itu memuat tanda seru selama ada yang perlu perhatian. Baris pertamanya menyebutkan apa yang berjalan. Di bawahnya, <b>Perlu Perhatian</b> dan <b>Terbuka untuk Orang Lain</b> hanya muncul selama ada yang perlu dicantumkan: server, situs, atau pemeriksaan penyiapan yang perlu dilihat, dan setiap situs yang dibagikan atau memiliki tautan publik, dengan <b>Berhenti Berbagi</b>, <b>Salin Tautan</b>, dan <b>Tutup Tautan</b> di sampingnya. Lalu hingga lima situs yang berjalan, tidur, atau perlu perhatian, dan <b>Semua Situs</b> bila ada lebih banyak; <b>Layanan</b> dan <b>Alat</b>; <b>Hentikan Semua</b> (<b>Mulai Semua</b> bila tidak ada yang berjalan); <b>Buka {name}</b>, <b>Pengaturan</b>, dan <b>Keluar dan Hentikan Semuanya</b>. <b>Pengaturan &gt; Umum</b> menentukan apakah {name} tampil di bar menu, di Dock, atau keduanya.</p>
+<figure>
+<div class="mock small" role="img" aria-label="Menu ikon bar menu: 2 situs dan 3 layanan berjalan; di bawah Terbuka untuk Orang Lain, shop dengan tautan publik, yang submenunya terbuka dengan Salin Tautan dan Tutup Tautan; situs shop.local dan api.local berjalan dan blog.local tidur; lalu Semua Situs, Layanan, Alat, Hentikan Semua, Buka {name}, Pengaturan, dan Keluar dan Hentikan Semuanya.">
+<div aria-hidden="true">
+<div class="menubar"><svg><use href="#g-wifi"/></svg><svg><use href="#g-mark"/></svg><span>Sel 9.41</span></div>
+<div class="desk">
+<div class="mock menu">
+<div class="mi sel">Salin Tautan</div>
+<div class="mi">Tutup Tautan</div>
+</div>
+<div class="mock menu">
+<div class="mi dim">2 situs dan 3 layanan berjalan</div>
+<div class="mh">Terbuka untuk Orang Lain</div>
+<div class="mi picked btn flat">shop: tautan publik<span class="grow"></span>›</div>
+<hr>
+<div class="mi"><i class="st on"></i>shop.local</div>
+<div class="mi"><i class="st on"></i>api.local</div>
+<div class="mi"><i class="st moon"></i>blog.local: Tidur</div>
+<div class="mi">Semua Situs<span class="grow"></span>›</div>
+<hr>
+<div class="mi">Layanan<span class="grow"></span>›</div>
+<div class="mi">Alat<span class="grow"></span>›</div>
+<hr>
+<div class="mi">Hentikan Semua</div>
+<hr>
+<div class="mi">Buka {name}</div>
+<div class="mi">Pengaturan…</div>
+<div class="mi">Keluar dan Hentikan Semuanya</div>
+</div>
+</div>
+</div>
+</div>
+<figcaption>Memilih situs di menu membukanya di browser, dan memulainya lebih dulu bila belum berjalan. Situs yang perlu perhatian membuka halamannya di jendela.</figcaption>
+</figure>
+</section>
+</article>
+
+<article id="kinds" data-group="sites">
+<h1>Jenis mana untuk proyek mana</h1>
+<p class="lede">Situs memiliki salah satu dari tiga jenis. Jenis itu menentukan siapa yang merespons browser.</p>
+<section id="kinds-table">
+<h2>Tiga jenis</h2>
+<table>
+<thead><tr><th>Proyek Anda</th><th>Jenis</th><th>Yang dilakukan {name}</th></tr></thead>
+<tbody>
+<tr><td>Laravel, Symfony, WordPress, Drupal, Craft, CodeIgniter, CakePHP, Statamic, Joomla, atau PHP biasa
+<div class="kinds" aria-hidden="true"><i class="tile t-php"><svg><use href="#m-php"/></svg></i><i class="tile t-laravel"><svg><use href="#m-laravel"/></svg></i><i class="tile t-wordpress"><svg><use href="#m-wordpress"/></svg></i><i class="tile t-drupal"><svg><use href="#m-drupal"/></svg></i><i class="tile t-craftcms"><svg><use href="#m-craftcms"/></svg></i><i class="tile t-statamic"><svg><use href="#m-statamic"/></svg></i></div></td><td><a href="#php">PHP</a></td><td>Server web menjalankan halaman Anda dengan versi PHP yang Anda pilih.</td></tr>
+<tr><td>File HTML, CSS, dan JavaScript, atau hasil build sebuah front end
+<div class="kinds" aria-hidden="true"><i class="tile t-html5"><svg><use href="#m-html5"/></svg></i></div></td><td><a href="#static">File statis</a></td><td>Server web mengirim file apa adanya.</td></tr>
+<tr><td>Next.js, Express, Django, Flask, Rails, Sinatra, Phoenix, atau server Go, Rust, Java, .NET, Bun, atau Deno
+<div class="kinds" aria-hidden="true"><i class="tile t-node"><svg><use href="#m-node"/></svg></i><i class="tile t-nextdotjs"><svg><use href="#m-nextdotjs"/></svg></i><i class="tile t-python"><svg><use href="#m-python"/></svg></i><i class="tile t-django"><svg><use href="#m-django"/></svg></i><i class="tile t-ruby"><svg><use href="#m-ruby"/></svg></i><i class="tile t-rails"><svg><use href="#m-rails"/></svg></i><i class="tile t-go"><svg><use href="#m-go"/></svg></i><i class="tile t-rust"><svg><use href="#m-rust"/></svg></i><i class="tile t-elixir"><svg><use href="#m-elixir"/></svg></i><i class="tile t-java"><svg><use href="#m-java"/></svg></i><i class="tile t-dotnet"><svg><use href="#m-dotnet"/></svg></i><i class="tile t-bun"><svg><use href="#m-bun"/></svg></i><i class="tile t-deno"><svg><use href="#m-deno"/></svg></i></div></td><td><a href="#app">App dengan servernya sendiri</a></td><td>App Anda mendengarkan di sebuah port. {name} memulainya, memberinya alamat dan HTTPS, lalu meneruskan permintaan kepadanya.</td></tr>
+</tbody>
+</table>
+<p>Setiap jenis mendapat hal yang sama di sekitarnya: alamat yang berakhiran <code>.local</code>, HTTPS, database jika Anda menginginkannya, perintah yang berjalan di sampingnya, dan log.</p>
+</section>
+<section id="kinds-ways">
+<h2>Tiga cara untuk memulai</h2>
+<table>
+<thead><tr><th>Di bagian atas Tambah Situs Baru</th><th>Kapan</th><th>Panduan</th></tr></thead>
+<tbody>
+<tr><td><b>Proyek yang Ada</b></td><td>Proyek sudah ada di Mac Anda. {name} menyajikannya dari tempatnya berada.</td><td><a href="#folder">Folder di Mac ini</a></td></tr>
+<tr><td><b>Proyek Baru</b></td><td>Anda memulai proyek baru. {name} membuat proyek Laravel, Symfony, WordPress, PHP kosong, HTML statis, Next.js, Vite, Django, Phoenix, ASP.NET Core, Deno, Go, dan Rust, dan menginstal bahasanya lebih dulu jika Mac ini belum memilikinya.</td><td><a href="#template">Proyek baru</a></td></tr>
+<tr><td><b>Dari Git</b></td><td>Proyek ada di sebuah repositori.</td><td><a href="#git">Proyek dari Git</a></td></tr>
+</tbody>
+</table>
+</section>
+</article>
+
+<article id="folder" data-group="sites">
+<h1>Folder di Mac ini</h1>
+<p class="lede">Cara yang biasa: proyek sudah ada di Mac Anda, dan Anda memberinya alamat.</p>
+<section id="folder-steps">
+<h2>Tambahkan situs</h2>
+<ol>
+<li>Pilih <b>File &gt; Situs Baru</b> (<kbd>⌘N</kbd>).</li>
+<li>Biarkan <b>Proyek yang Ada</b> terpilih di bagian atas, lalu klik <b>Pilih</b> di samping <b>Folder</b>.</li>
+<li>{name} membaca folder dan mengisi sisanya: jenis, folder publik, versi PHP dari file <code>.php-version</code>, atau perintah mulai untuk app. Framework yang dikenalinya disebut di samping <b>Ditemukan</b>. Ubah yang tidak sesuai.</li>
+<li>Periksa <b>Nama</b>. Nama itu menjadi alamat: nama <code>shop</code> dapat diakses di <code>https://shop.local</code>. Nama terdiri dari huruf kecil, angka, dan tanda hubung.</li>
+<li>Jika Anda menginginkannya, pilih <b>Database baru di …</b> di bawah <b>Database</b>. Bila folder memiliki file <code>.env</code>, <b>Tulis koneksi ke .env</b> memasukkan baris database, email, dan cache ke dalamnya, dan file aslinya disimpan di sampingnya.</li>
+<li>Klik <b>Tambah Situs</b>. Situs langsung dimulai, dan <b>Buka di Browser</b> membukanya.</li>
+</ol>
+<p><b>Situs Baru</b> memerlukan server web, jadi menunggu sampai Apache terinstal. <b>Server web untuk situs baru</b> dan <b>Database untuk situs baru</b>, di <b>Pengaturan &gt; Umum</b>, menentukan nilai awal lembar itu.</p>
+<figure>
+<div class="mock small" role="img" aria-label="Lembar Tambah Situs Baru dengan Proyek yang Ada terpilih: folder shop, nama shop dengan alamat shop.local, Laravel ditemukan, jenis PHP, folder publik public, PHP 8.5, server web Apache, database baru di MySQL 8.4, serta tombol Batalkan dan Tambah Situs.">
+<div class="sheet" aria-hidden="true">
+<b>Tambah Situs Baru</b>
+<span class="seg"><span class="on">Proyek yang Ada</span><span>Proyek Baru</span><span>Dari Git</span></span>
+<div class="card">
+<div class="r"><span class="l">Folder</span><span class="val">~/Sites/shop</span><span class="btn">Pilih…</span></div>
+<div class="r"><span class="l">Nama</span><span class="fld">shop</span></div>
+<div class="r"><span class="l">Alamat</span><span class="val">shop.local</span></div>
+<div class="r"><span class="l">Ditemukan</span><i class="tile tiny t-laravel"><svg><use href="#m-laravel"/></svg></i><span class="val">Laravel</span></div>
+</div>
+<div class="card">
+<div class="r"><span class="l">Jenis</span><span class="pop">PHP</span></div>
+<div class="r"><span class="l">Folder publik</span><span class="fld">public</span></div>
+<div class="r"><span class="l">PHP</span><span class="pop">8.5.1</span></div>
+<div class="r"><span class="l">Server web</span><span class="pop">Apache</span></div>
+</div>
+<div class="card"><div class="r"><span class="l">Database</span><span class="pop">Database baru di MySQL 8.4</span></div></div>
+<div class="foot">Bernama shop. Server akan dimulai jika tidak sedang berjalan.</div>
+<div class="acts"><span class="btn">Batalkan</span><span class="btn pri">Tambah Situs</span></div>
+</div>
+</div>
+<figcaption>Tambah Situs Baru, diisi dari folder proyek Laravel.</figcaption>
+</figure>
+<p class="note">Nama <code>adminer</code>, <code>mailpit</code>, <code>pgweb</code>, <code>phpcacheadmin</code>, <code>phpmyadmin</code>, dan <code>{command}</code> dicadangkan untuk alat dan untuk panduan ini.</p>
+</section>
+<section id="folder-later">
+<h2>Mengubahnya nanti</h2>
+<p>Semua yang Anda pilih ada di halaman situs: nama yang tampil di bar samping, alamat, folder dan folder publik, versi PHP, server web, dan database. <b>Ubah</b> di samping <b>Alamat</b> memberi situs alamat baru; <b>Alamat lainnya</b> menambahkan nama yang membuka situs yang sama.</p>
+<p><b>Duplikatkan</b>, di akhir halaman, membuat salinan situs dengan nama lain, dan <b>Hapus Situs</b> berhenti menyajikannya. Folder situs, file-filenya, dan databasenya tidak diubah; <a href="#maintenance">Pemeliharaan</a> mencantumkan apa yang ditinggalkan situs.</p>
+</section>
+</article>
+
+<article id="php" data-group="sites">
+<h1>Situs PHP</h1>
+<p class="lede">Laravel, Symfony, WordPress, dan setiap proyek PHP lainnya, masing-masing dengan versi PHP yang dibutuhkannya.</p>
+<section id="php-steps">
+<h2>Tambahkan</h2>
+<ol>
+<li>Di <b>Tambah Situs Baru</b>, pilih folder dan atur <b>Jenis</b> ke <b>PHP</b>.</li>
+<li><b>Folder publik</b> adalah folder di dalam proyek yang dilihat browser. Laravel dan Symfony menggunakan <code>public</code>; WordPress menggunakan seluruh folder, jadi biarkan kolomnya kosong.</li>
+<li>Pilih versi di bawah <b>PHP</b>. Setiap situs memiliki versinya sendiri, dan beberapa versi berjalan berdampingan.</li>
+<li>Jika nginx terinstal, <b>Server web</b> menawarkan <b>Apache</b> atau <b>nginx</b>.</li>
+</ol>
+<p>Versi PHP yang belum terinstal didapat dari <b>File &gt; Tambah Bahasa</b>.</p>
+</section>
+<section id="php-server">
+<h2>Versi PHP dan server web</h2>
+<p>Di halaman situs, di bawah <b>Bahasa dan Server Web</b>, Anda dapat mengubah versi PHP atau server web kapan saja.</p>
+<figure>
+<div class="mock mid" role="img" aria-label="Bagian Bahasa dan Server Web di halaman situs: PHP 8.5, Nilai PHP untuk situs ini dengan tombol Edit .user.ini, dan server web Apache.">
+<div class="pane part" aria-hidden="true">
+<div class="sect">Bahasa dan Server Web</div>
+<div class="card">
+<div class="r"><span class="l">PHP</span><span class="pop">8.5.1</span></div>
+<div class="r"><span class="l">Nilai PHP untuk situs ini</span><span class="btn">Edit .user.ini…</span></div>
+<div class="r"><span class="l">Server web</span><span class="pop">Apache</span></div>
+</div>
+</div>
+</div>
+</figure>
+<ul>
+<li><b>Edit .user.ini</b> mengatur nilai PHP hanya untuk situs ini, misalnya batas memori.</li>
+<li>Apache membaca file <code>.htaccess</code>. nginx tidak, dan sebagai gantinya memiliki <b>Aturan rewrite</b> di halaman situs.</li>
+<li>Ekstensi dan pengaturan untuk semua situs ada di halaman versi PHP: <a href="#languages">Bahasa dan versi</a>.</li>
+</ul>
+</section>
+</article>
+
+<article id="static" data-group="sites">
+<h1>File statis</h1>
+<p class="lede">HTML, CSS, dan JavaScript, dikirim apa adanya.</p>
+<section id="static-steps">
+<h2>Tambahkan</h2>
+<ol>
+<li>Di <b>Tambah Situs Baru</b>, pilih folder dan atur <b>Jenis</b> ke <b>File statis</b>.</li>
+<li>Jika halaman-halamannya ada di folder di dalam proyek, misalnya <code>dist</code> atau <code>public</code>, sebutkan folder itu di bawah <b>Folder publik</b>.</li>
+</ol>
+<p>Untuk memulai yang baru, pilih <b>Proyek Baru</b> lalu ubin <b>HTML Statis</b>: <a href="#template">Proyek baru</a>.</p>
+</section>
+<section id="static-build">
+<h2>Front end yang perlu di-build</h2>
+<p>Build dengan Node.js yang diinstal {name}: tambahkan Node.js di bawah <b>Tambah Bahasa</b>, lalu di folder proyek:</p>
+<pre><code>npm install
+npm run build</code></pre>
+<p>Arahkan <b>Folder publik</b> ke hasilnya. Untuk mem-build ulang selagi Anda bekerja, tambahkan build sebagai perintah situs: <a href="#commands">Worker dan perintah lain</a>.</p>
+</section>
+</article>
+
+<article id="app" data-group="sites">
+<h1>Node.js, Python, Ruby, Go, dan app lainnya</h1>
+<p class="lede">App yang membawa servernya sendiri berjalan di sebuah port. {name} memulainya dan menempatkan alamat serta HTTPS di depannya.</p>
+<section id="app-steps">
+<h2>Tambahkan</h2>
+<ol>
+<li>Instal bahasanya di bawah <b>File &gt; Tambah Bahasa</b>.</li>
+<li>Di <b>Tambah Situs Baru</b>, pilih folder. Untuk proyek yang dikenali {name}, <b>Jenis</b> sudah berisi <b>App dengan servernya sendiri</b>; jika tidak, atur sendiri.</li>
+<li><b>Port app</b> diisi dengan port yang bebas. Pertahankan, atau ketik port tempat app Anda mendengarkan.</li>
+<li>Periksa <b>Perintah mulai</b>, atau ketik satu. Perintah itu berjalan di folder proyek dengan <code>PORT</code> diatur ke port tersebut, setiap kali situs dimulai. Biarkan kosong jika Anda memulai app sendiri.</li>
+<li>Klik <b>Tambah Situs</b>.</li>
+</ol>
+<figure>
+<div class="mock small" role="img" aria-label="Lembar Tambah Situs Baru untuk app, dengan Proyek yang Ada terpilih dan Node.js ditemukan: jenis App dengan servernya sendiri, port app 4100, dan perintah mulai npm run dev dengan port.">
+<div class="sheet" aria-hidden="true">
+<b>Tambah Situs Baru</b>
+<span class="seg"><span class="on">Proyek yang Ada</span><span>Proyek Baru</span><span>Dari Git</span></span>
+<div class="card">
+<div class="r"><span class="l">Folder</span><span class="val">~/Sites/dashboard</span><span class="btn">Pilih…</span></div>
+<div class="r"><span class="l">Nama</span><span class="fld">dashboard</span></div>
+<div class="r"><span class="l">Alamat</span><span class="val">dashboard.local</span></div>
+<div class="r"><span class="l">Ditemukan</span><i class="tile tiny t-node"><svg><use href="#m-node"/></svg></i><span class="val">Node.js</span></div>
+</div>
+<div class="card">
+<div class="r"><span class="l">Jenis</span><span class="pop">App dengan servernya sendiri</span></div>
+<div class="r"><span class="l">Port app</span><span class="fld short mono">4100</span></div>
+<div class="r"><span class="l">Perintah mulai</span><span class="fld long mono">npm run dev -- --port $PORT</span></div>
+</div>
+<div class="acts"><span class="btn">Batalkan</span><span class="btn pri">Tambah Situs</span></div>
+</div>
+</div>
+<figcaption>Proyek Node.js. Perintah mulai diisi dari package.json-nya.</figcaption>
+</figure>
+</section>
+<section id="app-commands">
+<h2>Perintah mulai</h2>
+<p>Untuk folder yang berisi salah satu file ini, perintah mulai diisi untuk Anda:</p>
+<table>
+<thead><tr><th>File di folder</th><th>Untuk</th><th>Perintah mulai</th></tr></thead>
+<tbody>
+<tr><td><code>next.config.ts</code>, <code>.mjs</code> atau <code>.js</code></td><td>Next.js</td><td><code>npm run dev -- --hostname 127.0.0.1 --port $PORT</code></td></tr>
+<tr><td><code>vite.config.ts</code>, <code>.mjs</code> atau <code>.js</code></td><td>Vite</td><td><code>npm run dev -- --host 127.0.0.1 --port $PORT</code></td></tr>
+<tr><td><code>package.json</code></td><td>Node.js: Express dan lainnya</td><td><code>npm run dev -- --port $PORT</code></td></tr>
+<tr><td><code>manage.py</code></td><td>Python: Django</td><td><code>python3 manage.py runserver 127.0.0.1:$PORT</code>, dengan <code>.venv/bin/python</code> bila folder memilikinya</td></tr>
+<tr><td><code>bin/rails</code></td><td>Ruby: Rails</td><td><code>bin/rails server -b 127.0.0.1 -p $PORT</code></td></tr>
+<tr><td><code>config.ru</code></td><td>Ruby: Sinatra dan app Rack lainnya</td><td><code>bundle exec rackup --port $PORT</code></td></tr>
+<tr><td><code>go.mod</code> yang menyebut <code>go.laravel.com</code></td><td>Laravel Go</td><td rowspan="2"><code>env SERVER_PORT=$PORT npm run dev:server</code>, dengan perintah <b>Queue</b> dan <b>Assets</b> di sampingnya</td></tr>
+<tr><td><code>Cargo.toml</code> yang menyebut <code>laravel-rust</code></td><td>Laravel Rust</td></tr>
+<tr><td><code>go.mod</code></td><td>Go</td><td><code>go run .</code></td></tr>
+<tr><td><code>Cargo.toml</code></td><td>Rust</td><td><code>cargo run</code></td></tr>
+<tr><td><code>mix.exs</code> yang menyebut Phoenix</td><td>Elixir: Phoenix</td><td><code>mix phx.server</code></td></tr>
+<tr><td><code>mix.exs</code></td><td>Elixir</td><td><code>mix run --no-halt</code></td></tr>
+<tr><td>File <code>.csproj</code> atau <code>.fsproj</code></td><td>.NET: ASP.NET Core</td><td><code>dotnet run --urls http://127.0.0.1:$PORT</code></td></tr>
+<tr><td><code>deno.json</code> atau <code>deno.jsonc</code></td><td>Deno</td><td><code>deno serve --watch -R --host 127.0.0.1 --port $PORT main.ts</code></td></tr>
+</tbody>
+</table>
+<p>Untuk yang lain, ketik perintah yang akan Anda ketik di Terminal, misalnya <code>.venv/bin/flask run --port $PORT</code>, <code>bun run dev</code>, atau <code>java -jar app.jar</code>.</p>
+<p class="note">App Anda harus mendengarkan di port yang ada di <code>PORT</code>, pada alamat Mac ini sendiri, 127.0.0.1. Perintah mulai adalah entri pertama di bawah <b>Perintah</b> di halaman situs, bernama <b>Server</b>, dan apa yang dicetaknya ada di <b>Log</b>. Jika browser menampilkan kesalahan, lihat di sana lebih dulu.</p>
+</section>
+<section id="app-address">
+<h2>Yang dibutuhkan framework untuk alamatnya</h2>
+<p>Beberapa framework hanya merespons di nama yang dikenalnya, dan <code>shop.local</code> awalnya bukan salah satunya. {name} memberi situs nilai yang menyelesaikannya bila sebuah nilai sudah cukup; bila framework membaca file miliknya sendiri, Anda yang menambahkan barisnya, dan halaman situs menyebutkannya di bawah <b>Server App</b> sampai file itu memuatnya.</p>
+<table class="long">
+<thead><tr><th>Framework</th><th>Yang diatur {name} untuk situs</th><th>Yang Anda tambahkan</th></tr></thead>
+<tbody>
+<tr><td>Rails</td><td><code>RAILS_DEVELOPMENT_HOSTS=.local</code></td><td>Tidak ada</td></tr>
+<tr><td>Vite, dan yang dibangun di atasnya</td><td><code>__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS=.local</code></td><td>Tidak ada</td></tr>
+<tr><td>Next.js</td><td><code>NEXT_TELEMETRY_DISABLED=1</code>, agar tidak ada laporan penggunaan yang dikirim</td><td><code>allowedDevOrigins: ["shop.local"]</code> di <code>next.config.ts</code></td></tr>
+<tr><td>Django</td><td>Tidak ada</td><td>Di <code>settings.py</code>: <code>ALLOWED_HOSTS = [".local", "localhost", "127.0.0.1"]</code> dan <code>SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")</code></td></tr>
+</tbody>
+</table>
+<p>Proyek yang dibuat lewat <b>Proyek Baru</b> sudah memiliki baris-baris ini.</p>
+</section>
+</article>
+
+<article id="template" data-group="sites">
+<h1>Proyek baru</h1>
+<p class="lede">Laravel dalam PHP, Go, atau Rust, Symfony, WordPress, Next.js, Vite, Django, Phoenix, ASP.NET Core, Deno, Go, atau Rust: dibuat, diberi alamat, dan dimulai dalam satu langkah.</p>
+<section id="template-steps">
+<h2>Buat situs</h2>
+<ol>
+<li>Pilih <b>File &gt; Situs Baru</b> lalu klik <b>Proyek Baru</b>.</li>
+<li>Di bawah <b>Buat di</b>, pilih folder yang akan menampung proyek baru. Awalnya berisi folder proyek dari <b>Pengaturan &gt; Umum</b>, jika Anda memilihnya di sana.</li>
+<li>Ketik <b>Nama</b>. Proyek dibuat di folder baru dengan nama itu.</li>
+<li>Klik sebuah <b>Framework</b>. Baris di bawah ubin menjelaskan cara membuatnya.</li>
+<li>Bahasa yang dibutuhkan framework dan belum ada di Mac ini dicantumkan beserta ukurannya, dan tombolnya bertuliskan <b>Instal dan Buat</b>: bahasa itu diinstal lebih dulu.</li>
+<li>Untuk Laravel, pilih <b>Bahasa</b>-nya: PHP, Go, atau Rust.</li>
+<li>Untuk Laravel dan Symfony, pilih versinya, atau biarkan <b>Terbaru</b>. Untuk setiap framework PHP, pilih versi <b>PHP</b>, <b>Server web</b> jika nginx terinstal, dan <b>Database</b> jika proyek membutuhkannya. Untuk HTML Statis, hanya <b>Server web</b> yang dipilih.</li>
+<li>Untuk Vite, pilih templatnya: React, Vue, Svelte, atau yang lain.</li>
+<li>Klik <b>Buat Situs</b>.</li>
+</ol>
+<p>Di Terminal, hal yang sama cukup satu baris, <code>{command} site new static shop</code>: proyek dibuat di folder proyek dari <b>Pengaturan &gt; Umum</b> dengan versi terbaru, dan alamatnya dicetak. <code>{command} site new</code> saja mencetak nama-nama framework; <code>--nginx</code> atau <code>--apache</code> memilih server web, dan <code>--database</code> memilih server database.</p>
+<figure>
+<div class="mock small" role="img" aria-label="Lembar Tambah Situs Baru dengan Proyek Baru terpilih: dibuat di folder Sites, nama shop, empat belas ubin di bawah Framework dengan Rust terpilih, perintah mulai cargo run, Rust 1.100 tidak terinstal dan diinstal terlebih dahulu, serta tombol Instal dan Buat.">
+<div class="sheet" aria-hidden="true">
+<b>Tambah Situs Baru</b>
+<span class="seg"><span>Proyek yang Ada</span><span class="on">Proyek Baru</span><span>Dari Git</span></span>
+<div class="card">
+<div class="r"><span class="l">Buat di</span><span class="val">~/Sites</span><span class="btn">Pilih…</span></div>
+<div class="r"><span class="l">Nama</span><span class="fld">shop</span></div>
+<div class="r"><span class="l">Alamat</span><span class="val">shop.local</span></div>
+</div>
+<div class="sect">Framework</div>
+<div class="card"><div class="pick">
+<span><i class="tile big t-laravel"><svg><use href="#m-laravel"/></svg></i>Laravel</span>
+<span><i class="tile big t-symfony"><svg><use href="#g-globe"/></svg></i>Symfony</span>
+<span><i class="tile big t-wordpress"><svg><use href="#m-wordpress"/></svg></i>WordPress</span>
+<span><i class="tile big t-php"><svg><use href="#m-php"/></svg></i>PHP Kosong</span>
+<span><i class="tile big t-html5"><svg><use href="#m-html5"/></svg></i>HTML Statis</span>
+<span><i class="tile big t-nextdotjs"><svg><use href="#m-nextdotjs"/></svg></i>Next.js</span>
+<span><i class="tile big t-vite"><svg><use href="#m-vite"/></svg></i>Vite</span>
+<span><i class="tile big t-django"><svg><use href="#m-django"/></svg></i>Django</span>
+<span><i class="tile big t-phoenix"><svg><use href="#m-phoenix"/></svg></i>Phoenix</span>
+<span><i class="tile big t-dotnet"><svg><use href="#m-dotnet"/></svg></i>ASP.NET Core</span>
+<span><i class="tile big t-deno"><svg><use href="#m-deno"/></svg></i>Deno</span>
+<span><i class="tile big t-go"><svg><use href="#m-go"/></svg></i>Go</span>
+<span class="on"><i class="tile big t-rust"><svg><use href="#m-rust"/></svg></i>Rust</span>
+<span><i class="tile big"><svg><use href="#g-term"/></svg></i>Lainnya</span>
+</div></div>
+<div class="foot">Rust. Proyek Cargo yang merespons melalui Axum; proyek dikompilasi saat pertama kali dimulai.</div>
+<div class="card">
+<div class="r"><span class="l">Perintah mulai</span><span class="val mono">cargo run</span></div>
+<div class="r"><span class="l">Rust 1.100</span><span class="val">Tidak terinstal: 156.1 MB, diinstal terlebih dahulu</span></div>
+</div>
+<div class="acts"><span class="btn">Batalkan</span><span class="btn pri">Instal dan Buat</span></div>
+</div>
+</div>
+<figcaption>Proyek Rust baru di Mac yang belum memiliki Rust.</figcaption>
+</figure>
+</section>
+<section id="template-what">
+<h2>Yang Anda dapatkan</h2>
+<table>
+<thead><tr><th>Framework</th><th>Cara pembuatannya</th><th>Membutuhkan</th></tr></thead>
+<tbody>
+<tr><td>Laravel</td><td>Oleh Composer, dari proyek awal milik Laravel sendiri</td><td>PHP dan Composer</td></tr>
+<tr><td>Laravel, dengan Go sebagai bahasanya</td><td>Oleh Laravel CLI (<code>laravel new --go</code>), dengan halaman React yang di-build oleh Vite. Masih beta di pembuatnya</td><td>Go, Node.js, dan Laravel CLI</td></tr>
+<tr><td>Laravel, dengan Rust sebagai bahasanya</td><td>Oleh Laravel CLI (<code>laravel new --rust</code>), dengan halaman yang sama. Masih beta; kompilasinya butuh satu atau dua menit dan foldernya memakan 1.7 GB</td><td>Rust, Node.js, Laravel CLI, dan Command Line Tools dari Apple untuk menautkannya</td></tr>
+<tr><td>Symfony</td><td>Oleh Composer, dari skeleton Symfony</td><td>PHP dan Composer</td></tr>
+<tr><td>WordPress</td><td>Diunduh dari wordpress.org dan diperiksa</td><td>PHP</td></tr>
+<tr><td>PHP Kosong</td><td>Sebuah <code>public/index.php</code> yang menyatakan bahwa ia berfungsi</td><td>PHP</td></tr>
+<tr><td>HTML Statis</td><td>Sebuah <code>index.html</code> yang dikirim server web apa adanya</td><td>Tanpa bahasa</td></tr>
+<tr><td>Next.js</td><td>Oleh <code>create-next-app</code> dengan pilihan bawaannya: TypeScript, Tailwind CSS, dan App Router</td><td>Node.js</td></tr>
+<tr><td>Vite</td><td>Oleh <code>create-vite</code> dari templat yang Anda pilih: React, Vue, Svelte, Solid, Preact, Lit, Qwik, atau Vanilla, masing-masing dalam TypeScript</td><td>Node.js</td></tr>
+<tr><td>Django</td><td>Django di <code>.venv</code> milik folder itu sendiri, dengan proyek bernama <code>config</code>. Datanya ada di PostgreSQL jika Anda memilih server di bawah <b>Database</b>, dan jika tidak, di SQLite di dalam folder</td><td>Python</td></tr>
+<tr><td>Phoenix</td><td>Oleh <code>mix phx.new</code> dengan pilihan bawaannya. Datanya ada di PostgreSQL jika Anda memilih server di bawah <b>Database</b>, dan jika tidak, di SQLite di dalam folder</td><td>Erlang dan Elixir, serta, dengan SQLite, Command Line Tools dari Apple untuk driver database</td></tr>
+<tr><td>ASP.NET Core</td><td>Oleh <code>dotnet new web</code>: satu <code>Program.cs</code> yang merespons dengan "Hello World!"</td><td>.NET</td></tr>
+<tr><td>Deno</td><td>Oleh <code>deno init --serve</code>: satu <code>main.ts</code> yang dijalankan oleh <code>deno serve</code></td><td>Deno</td></tr>
+<tr><td>Go</td><td>Satu file, <code>main.go</code>, yang merespons dengan <code>net/http</code> milik Go sendiri tanpa paket</td><td>Go</td></tr>
+<tr><td>Rust</td><td>Proyek Cargo yang merespons melalui Axum; mulai pertamanya mengompilasinya</td><td>Rust, dan Command Line Tools dari Apple untuk menautkannya</td></tr>
+</tbody>
+</table>
+<p>Keempat framework PHP berjalan di server web dengan versi PHP yang Anda pilih. Bila database dipilih, koneksinya ditulis ke file <code>.env</code> proyek, atau ke <code>wp-config.php</code> untuk WordPress, sehingga situs baru langsung siap dibuka.</p>
+<p>HTML Statis berjalan di server web saja, Apache atau nginx, tanpa PHP dan tanpa bahasa lain: sebuah situs <a href="#static">file statis</a>.</p>
+<p>Delapan lainnya, serta Laravel dalam Go atau Rust, adalah <a href="#app">app dengan servernya sendiri</a>: {name} memberi masing-masing port yang bebas dan perintah mulainya, dan proyek sudah memuat apa yang dibutuhkan frameworknya untuk merespons di alamat situs. Paket-paketnya berasal dari sumber milik framework itu sendiri: npm, PyPI, hex.pm, jsr.io, crates.io, dan proxy modul Go.</p>
+</section>
+<section id="template-laravel">
+<h2>Laravel dalam Go atau Rust</h2>
+<p>Laravel Go dan Laravel Rust adalah framework milik Laravel sendiri untuk kedua bahasa itu. Pembuatnya menyebut keduanya beta. {name} menginstal Laravel CLI, program yang membuatnya, bersama bahasanya dan Node.js, dan mencantumkannya di antara bahasa.</p>
+<ul>
+<li>Situs mendapat tiga entri di bawah <b>Perintah</b>: <b>Server</b> adalah app-nya, dikompilasi ulang saat sebuah file berubah; <b>Queue</b> mengerjakan job-jobnya; <b>Assets</b> mem-build ulang halaman saat salah satunya berubah. Muat ulang browser untuk melihat perubahan.</li>
+<li>Keduanya menyimpan sesi, cache, dan antrean di PostgreSQL. Pilih server PostgreSQL di bawah <b>Database</b>, maka database dibuat, alamatnya ditulis ke <code>.env</code> sebagai <code>DATABASE_URL</code>, dan tabel-tabelnya dibuat oleh <code>laravel migrate</code>.</li>
+<li>Dengan <b>Tidak ada</b>, situs terbuka tanpa database: <code>.env</code> mendapat <code>SESSION_DRIVER=cookie</code>, <code>CACHE_STORE=memory</code>, dan <code>QUEUE_CONNECTION=sync</code>. Apa pun yang menyimpan baris data membutuhkan database: buat satu, tulis alamatnya ke <code>DATABASE_URL</code>, kembalikan ketiga nilai itu ke <code>database</code>, lalu jalankan <code>laravel migrate</code> di folder.</li>
+<li><code>APP_URL</code> di <code>.env</code> adalah alamat situs. Ubah bila Anda mengubah nama situs.</li>
+</ul>
+<p class="note">Server pengembangan milik Vite sendiri, <code>npm run dev:vite</code>, tidak dimulai: server itu mengirim skripnya dari <code>localhost:5173</code>, yang tidak dimuat Safari ke halaman yang datang melalui HTTPS. Halaman yang sudah di-build datang dari alamat situs itu sendiri.</p>
+</section>
+<section id="template-other">
+<h2>Framework lain</h2>
+<p>Framework yang tidak ada di antara ubin dibuat di Terminal dengan perintah dari pembuatnya sendiri. Klik <b>Lainnya</b>, dan lembar itu menampilkan langkah-langkahnya:</p>
+<ol>
+<li><b>Buka Terminal</b> membukanya di folder di bawah <b>Buat di</b>.</li>
+<li>Jalankan perintah framework di sana: perintah yang diberikan pembuatnya untuk proyek baru. Biarkan perintah itu membuat foldernya sendiri.</li>
+<li><b>Pilih Folder</b> menambahkan folder yang dibuat perintah itu, sebagai proyek yang sudah ada.</li>
+</ol>
+<p class="note">Dengan <b>Gunakan alat {name} di Terminal</b> dinyalakan, <code>npm</code>, <code>mix</code>, <code>dotnet</code>, dan yang lainnya di Terminal adalah yang diinstal {name}. Buka jendela Terminal baru setelah menyalakannya.</p>
+<p class="note">Rails tidak memiliki ubin, dan <code>rails new</code> tidak selesai dengan Ruby milik {name}: generator Rails gagal bila folder Ruby memiliki spasi di path-nya, seperti milik {name}. Proyek Rails yang sudah ada dapat berjalan: tambahkan foldernya di bawah <b>Proyek yang Ada</b>.</p>
+</section>
+</article>
+
+<article id="git" data-group="sites">
+<h1>Proyek dari Git</h1>
+<p class="lede">Kloning, tambahkan, dan siapkan proyek yang dimulai orang lain.</p>
+<section id="git-steps">
+<h2>Kloning dan tambahkan</h2>
+<ol>
+<li>Pilih <b>File &gt; Situs Baru</b> lalu klik <b>Dari Git</b>.</li>
+<li>Tempel alamatnya di bawah <b>Alamat Git</b>, misalnya <code>https://github.com/example/shop.git</code>.</li>
+<li>Pilih folder di bawah <b>Buat di</b>, ketik <b>Nama</b>, dan pilih <b>Database</b> jika proyek membutuhkannya. Jenis, versi PHP, dan perintah mulai dibaca dari folder hasil kloning, sama seperti folder yang sudah ada di Mac ini; ubah di halaman situs.</li>
+<li>Klik <b>Kloning dan Tambah</b>. Proyek dikloning dengan git yang ada di Mac ini.</li>
+</ol>
+</section>
+<section id="git-setup">
+<h2>Siapkan</h2>
+<p>Hasil kloning yang baru tidak memiliki paket, <code>.env</code>, maupun build. Di halaman situs, di bawah <b>Perintah</b>, klik <b>Siapkan</b>. Lembar itu mencantumkan apa yang masih dibutuhkan proyek, setiap langkah dengan sakelar. Klik <b>Jalankan</b>.</p>
+<figure>
+<div class="mock small" role="img" aria-label="Lembar Siapkan untuk situs shop: sakelar untuk Salin .env.example ke .env, Instal paket PHP, Buat kunci app, Jalankan migrasi database, Instal paket Node, dan Build front end, dengan tombol Batalkan dan Jalankan.">
+<div class="sheet" aria-hidden="true">
+<b>Siapkan shop</b>
+<div class="card">
+<div class="r"><span class="l">Salin .env.example ke .env<small class="mono">cp .env.example .env</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Instal paket PHP<small class="mono">composer install</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Buat kunci app<small class="mono">php artisan key:generate</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Jalankan migrasi database<small class="mono">php artisan migrate --no-interaction</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Instal paket Node<small class="mono">npm install</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Build front end<small class="mono">npm run build</small></span><i class="sw on"></i></div>
+</div>
+<div class="acts"><span class="btn">Batalkan</span><span class="btn pri">Jalankan</span></div>
+</div>
+</div>
+<figcaption>Setiap langkah menyebutkan perintah yang dijalankannya. Langkah yang ditawarkan bergantung pada isi folder: gem Ruby, lingkungan Python, paket Elixir, dan modul Go juga memiliki langkah. Migrasi dinyalakan bila situs memiliki database.</figcaption>
+</figure>
+<p>Hal yang sama dari Terminal: <code>{command} site setup shop</code>.</p>
+</section>
+<section id="git-save">
+<h2>Simpan penyiapan bersama proyek</h2>
+<p>Klik <b>Simpan Penyiapan</b> di akhir halaman situs. Tombol itu menulis file kecil, <code>.{command}.json</code>, ke dalam folder. Siapa pun yang menambahkan folder itu ke {name} mendapat jenis, versi PHP, server web, folder publik, aturan rewrite, perintah, dan layanan yang sama, serta nama-nama nilai lingkungannya tanpa isinya.</p>
+</section>
+</article>
+
+<article id="auto" data-group="sites">
+<h1>Folder baru sebagai situs</h1>
+<p class="lede">Jika Anda menyimpan proyek di satu folder, {name} dapat menambahkan setiap proyek baru dengan sendirinya.</p>
+<section id="auto-steps">
+<h2>Nyalakan</h2>
+<ol>
+<li>Buka <b>Pengaturan &gt; Umum</b>. Di bawah <b>Proyek</b>, klik <b>Pilih</b> di samping <b>Folder proyek</b>.</li>
+<li>Nyalakan <b>Tambahkan folder baru sebagai situs</b>.</li>
+</ol>
+<figure>
+<div class="mock mid" role="img" aria-label="Pengaturan, Umum, bagian Proyek: folder proyek Sites dan sakelar Tambahkan folder baru sebagai situs, dinyalakan.">
+<div class="pane part" aria-hidden="true">
+<div class="sect">Proyek</div>
+<div class="card">
+<div class="r"><span class="l">Folder proyek</span><span class="val">~/Sites</span><span class="btn">Pilih…</span></div>
+<div class="r"><span class="l">Tambahkan folder baru sebagai situs</span><i class="sw on"></i></div>
+</div>
+</div>
+</div>
+</figure>
+<p>Sejak itu, proyek yang muncul di folder tersebut (PHP, app dengan servernya sendiri, atau folder dengan <code>index.html</code>) disajikan dengan nama foldernya: <code>my_shop</code> dapat diakses di <code>https://my-shop.local</code>. Folder yang sudah ada sebelumnya dibiarkan, dan situs yang Anda hapus tidak kembali.</p>
+<p class="note">App dengan servernya sendiri ditambahkan tetapi tidak dimulai: klik <b>Mulai</b> padanya saat Anda menginginkannya.</p>
+</section>
+</article>
+
+<article id="branches" data-group="sites">
+<h1>Satu situs untuk setiap cabang</h1>
+<p class="lede">Kerjakan beberapa cabang sekaligus, masing-masing di alamatnya sendiri.</p>
+<section id="branches-how">
+<h2>Git worktree dapat diakses dengan sendirinya</h2>
+<p>Setiap git worktree dari folder situs dapat diakses di nama cabangnya selama situs dimulai: cabang <code>checkout</code> dari situs <code>shop</code> ada di <code>https://checkout.shop.local</code>. Tidak ada yang perlu dinyalakan. Halaman situs mencantumkannya di bawah <b>Cabang</b>.</p>
+<pre><code>cd ~/Sites/shop
+git worktree add -b checkout ../shop-checkout</code></pre>
+<p class="note">Ini berlaku untuk situs PHP dan file statis. App dengan servernya sendiri memiliki satu port, jadi satu alamat.</p>
+</section>
+</article>
+
+<article id="start" data-group="use">
+<h1>Mulai, hentikan, dan buka</h1>
+<p class="lede">Situs dimulai bersama apa yang digunakannya, dan berhenti tanpa menghentikan yang lain.</p>
+<section id="start-how">
+<h2>Mulai dan hentikan</h2>
+<ul>
+<li><b>Mulai</b> pada situs memulai server web, layanan yang digunakan situs, dan perintah situs, tidak lebih. <b>Hentikan</b> menghentikan perintah situs dan layanan yang hanya dimulai olehnya.</li>
+<li><b>Buka di Browser</b> (<kbd>⌘O</kbd>) memulai situs jika belum berjalan, lalu membukanya.</li>
+<li>Situs yang belum dimulai ditandai <b>Berhenti</b> dan merespons dengan halaman yang menyatakan hal itu.</li>
+<li><b>Mulai Semua</b> dan <b>Hentikan Semua</b> di Beranda memulai dan menghentikan setiap situs dan layanan. <b>Hentikan Semua</b> juga menutup setiap tautan publik.</li>
+<li>Keluar dari {name} menghentikan setiap situs dan layanan, dan {name} bertanya dahulu selama <b>Tanya sebelum keluar</b> menyala. <b>Pengaturan &gt; Umum</b> memiliki sakelar itu dan <b>Buka {name} saat masuk</b>.</li>
+</ul>
+<figure>
+<div class="mock" role="img" aria-label="Halaman situs: bar alat dengan Buka Di, Hentikan, dan Buka di Browser, kepala halaman untuk situs shop, disajikan oleh server web, dan bagian Menggunakan dengan MySQL 8.4, database situs, dan Valkey 9, masing-masing dengan Hentikan, serta sakelar Mulai saat {name} dibuka dan Tidur saat tidak digunakan.">
+<div class="pane" aria-hidden="true">
+<div class="bar"><span class="lights"><i></i><i></i><i></i></span><span class="grow"></span><span class="btn pill"><svg><use href="#g-out"/></svg>Buka Di ⌄</span><span class="btn pill"><svg><use href="#g-stop"/></svg>Hentikan</span><span class="btn pill"><svg><use href="#g-compass"/></svg>Buka di Browser</span></div>
+<div class="hd"><i class="tile huge t-laravel"><svg><use href="#m-laravel"/></svg></i><b>shop</b><span>Situs PHP 8.5 di ~/Sites/shop</span><span class="now"><i class="st on"></i>Disajikan oleh server web</span></div>
+<div class="sect">Menggunakan</div>
+<div class="card">
+<div class="r"><i class="tile t-mysql"><svg><use href="#g-db"/></svg></i><span class="l">MySQL 8.4<small>Database situs</small></span><i class="st on"></i><span class="btn">Hentikan</span></div>
+<div class="r"><i class="tile t-valkey"><svg><use href="#g-bolt"/></svg></i><span class="l">Valkey 9<small>File .env atau nilai situs mencantumkan port 6379</small></span><i class="st on"></i><span class="btn">Hentikan</span><span class="btn">Hapus</span></div>
+<div class="r"><span class="l">Layanan lain</span><span class="btn">Tambah ⌄</span></div>
+<div class="r"><span class="l">Mulai saat {name} dibuka</span><i class="sw"></i></div>
+<div class="r"><span class="l">Tidur saat tidak digunakan<small>Setelah 30 menit tanpa permintaan, situs ini dihentikan, beserta perintahnya dan layanan yang hanya dimulai olehnya. Permintaan berikutnya memulainya lagi dan direspons sesaat kemudian.</small></span><i class="sw on"></i></div>
+</div>
+</div>
+</div>
+<figcaption>Halaman situs. Mulai dan Hentikan ada di bar alat, di menu Situs, dan di halaman Situs.</figcaption>
+</figure>
+</section>
+<section id="uses">
+<h2>Apa yang digunakan situs</h2>
+<p>Bagian <b>Menggunakan</b> mencantumkan layanan yang dimulai bersama situs. {name} menemukannya sendiri: database situs, serta setiap cache, database, penyimpanan, atau server email yang port-nya disebut oleh file <code>.env</code> situs atau nilai <b>Lingkungan</b>-nya. Setiap baris memiliki <b>Hentikan</b> atau <b>Mulai</b>; layanan yang belum terinstal memiliki <b>Instal</b> dengan namanya. <b>Tambah</b> di samping <b>Layanan lain</b> menambahkan satu secara manual.</p>
+<ul>
+<li><b>Mulai saat {name} dibuka</b> memulai situs ini setiap kali Anda membuka {name}.</li>
+<li><b>Tidur saat tidak digunakan</b> menghentikan situs setelah 30 menit tanpa permintaan dan memulainya lagi pada permintaan berikutnya. Perintahnya ikut berhenti, termasuk queue worker atau scheduler, jadi biarkan mati untuk situs yang bekerja tanpa permintaan. Halaman pertama setelah tidur butuh waktu sedikit lebih lama. Situs yang sedang tidur ditandai dengan bulan.</li>
+</ul>
+</section>
+<section id="open-in">
+<h2>Buka proyek di tempat lain</h2>
+<p>Menu <b>Buka Di</b> di halaman situs membuka folder di editor Anda, di Terminal, atau di Finder, serta membuka database situs dan email yang ditangkapnya. Editor, terminal, dan browser dipilih di <b>Pengaturan &gt; Umum</b>.</p>
+</section>
+</article>
+
+<article id="commands" data-group="use">
+<h1>Worker dan perintah lain</h1>
+<p class="lede">Perintah berjalan di folder situs selama situs dimulai: queue worker, scheduler, build yang memantau perubahan.</p>
+<section id="commands-add">
+<h2>Tambahkan perintah</h2>
+<ol>
+<li>Di halaman situs, di bawah <b>Perintah</b>, buka <b>Tambah Perintah</b> di samping <b>Perintah lain</b>.</li>
+<li>Pilih saran, misalnya <b>Queue worker</b>, <b>Scheduler</b>, <b>Horizon</b>, <b>Messenger worker</b>, atau <b>Front-end build</b>, atau <b>Lainnya</b> untuk mengetik perintah Anda sendiri.</li>
+</ol>
+<p>Setiap perintah memiliki <b>Mulai</b>, <b>Hentikan</b>, dan <b>Hapus</b>. Perintah yang berakhir dengan kesalahan dimulai lagi beberapa kali sebelum ditandai <b>Berhenti secara tiba-tiba</b>. Apa yang dicetaknya ada di <b>Log</b>.</p>
+</section>
+<section id="commands-env">
+<h2>Nilai untuk situs</h2>
+<p>Nilai yang harus dilihat oleh perintah dan halaman situs diatur di bawah <b>Lingkungan</b> dengan <b>Tambah Nilai</b>. Nilai di sana mengalahkan file <code>.env</code>. Dari Terminal:</p>
+<pre><code>{command} site env shop APP_DEBUG=true
+{command} site env shop</code></pre>
+</section>
+</article>
+
+<article id="databases" data-group="use">
+<h1>Database</h1>
+<p class="lede">Buat, lihat isinya, muat dan simpan dump, cadangkan dan pulihkan.</p>
+<section id="databases-install">
+<h2>Instal server</h2>
+<p>Pilih <b>File &gt; Tambah Layanan</b>, lalu <b>Dapatkan</b> di samping MySQL, MariaDB, PostgreSQL, atau MongoDB. Beberapa server, dan beberapa versi MySQL, berjalan berdampingan, masing-masing di port-nya sendiri.</p>
+</section>
+<section id="databases-tasks">
+<h2>Tugas sehari-hari</h2>
+<figure>
+<div class="mock mid" role="img" aria-label="Bagian Database di halaman MySQL 8.4: tombol Buka di Adminer dan Database Baru, database shop dan blog, serta menu database shop dengan Buka di Adminer, Impor Dump, Cadangan, Ekspor Dump, dan Tambah Pengguna.">
+<div class="pane part under" aria-hidden="true">
+<div class="sect">Database<span class="grow"></span><span class="btn">Buka di Adminer</span><span class="btn">Database Baru…</span></div>
+<div class="card">
+<div class="r"><span class="l">shop</span><svg width="18" height="18"><use href="#g-more"/></svg></div>
+<div class="r"><span class="l">blog</span><svg width="18" height="18"><use href="#g-more"/></svg></div>
+</div>
+<div class="mock menu">
+<div class="mi">Buka di Adminer</div>
+<div class="mi sel">Impor Dump…</div>
+<div class="mi">Cadangan…</div>
+<div class="mi">Ekspor Dump…</div>
+<div class="mi">Tambah Pengguna…</div>
+</div>
+</div>
+</div>
+<figcaption>Setiap database memiliki menu dengan tugas-tugasnya.</figcaption>
+</figure>
+<table>
+<thead><tr><th>Untuk</th><th>Lakukan ini di halaman server, di bawah Database</th></tr></thead>
+<tbody>
+<tr><td>Membuat database</td><td><b>Database Baru</b>. Atau pilih <b>Database baru di …</b> saat Anda menambahkan situs.</td></tr>
+<tr><td>Melihat isinya</td><td><b>Buka di Adminer</b>, <b>phpMyAdmin</b>, atau <b>pgweb</b>. Tidak diminta masuk. Jika Adminer dan phpMyAdmin sama-sama terinstal, <b>Buka database MySQL dan MariaDB di phpMyAdmin</b> di halaman phpMyAdmin memilih di antara keduanya.</td></tr>
+<tr><td>Memuat dump</td><td>Menu database, <b>Impor Dump</b></td></tr>
+<tr><td>Menyimpan dump</td><td>Menu database, <b>Ekspor Dump</b></td></tr>
+<tr><td>Mencadangkan dan memulihkan</td><td>Menu database, <b>Cadangan</b>, lalu <b>Cadangkan Sekarang</b> atau <b>Pulihkan</b>. Pemulihan terlebih dahulu menyimpan isi yang ada sekarang sebagai cadangan. Setiap cadangan juga memiliki <b>Tampilkan di Finder</b> dan <b>Hapus</b>.</td></tr>
+<tr><td>Menambahkan pengguna dengan kata sandi</td><td>Menu database, <b>Tambah Pengguna</b></td></tr>
+</tbody>
+</table>
+</section>
+<section id="databases-signin">
+<h2>Cara kode Anda masuk</h2>
+<p>Sebagai pengguna server itu sendiri tanpa kata sandi: <code>root</code> untuk MySQL dan MariaDB, <code>postgres</code> untuk PostgreSQL, di <code>127.0.0.1</code> dan port yang tertera di halaman server. Bagian <b>Koneksi</b> di sana menampilkan host, port, pengguna, dan URL koneksi untuk disalin.</p>
+<p><b>Cadangkan setiap database sekali sehari</b>, di <b>Pengaturan &gt; Umum</b>, menyimpan 7 cadangan harian terbaru dari setiap database.</p>
+</section>
+</article>
+
+<article id="env" data-group="use">
+<h1>Hubungkan situs ke layanannya</h1>
+<p class="lede">{name} tidak mengubah cara kode Anda terhubung: pengaturan situs itu sendiri yang menentukannya. Aplikasi ini memberi Anda nilai yang tepat.</p>
+<section id="env-write">
+<h2>Tulis nilai ke .env</h2>
+<ol>
+<li>Di halaman situs, di bawah <b>Database dan Koneksi</b>, pilih <b>Database</b> situs. Jika file <code>.env</code> proyek sudah menyebut satu database, baris <b>Tercantum di file .env situs</b> menawarkan <b>Gunakan Ini</b>, atau <b>Buat</b> jika database itu belum dibuat.</li>
+<li>Klik <b>Tulis ke .env</b>, yang ada jika proyek memiliki file <code>.env</code>. Lembar ini menampilkan baris untuk database, cache, email, dan layanan lain yang terinstal, satu sakelar per kelompok. Penyimpanan pencarian, dokumen, atau file awalnya dimatikan, karena barisnya dapat menggantikan kunci akun sungguhan.</li>
+<li>Klik <b>Tulis</b>. File sebagaimana adanya sebelumnya disimpan di sampingnya sebagai <code>.env.before-{command}</code>.</li>
+</ol>
+<figure>
+<div class="mock small" role="img" aria-label="Lembar Tulis ke shop/.env: sakelar untuk database shop di MySQL 8.4, sakelar untuk Mailpit, dan sakelar untuk Valkey 9, masing-masing dengan kunci yang diubah atau ditambahkannya, serta tombol Batalkan dan Tulis.">
+<div class="sheet" aria-hidden="true">
+<div class="sect">Tulis ke shop/.env</div>
+<div class="card">
+<div class="r"><span class="l">shop di MySQL 8.4<small>Mengubah DB_DATABASE dan DB_USERNAME. Menambahkan DATABASE_URL.</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Mailpit<small>Mengubah MAIL_MAILER, MAIL_HOST dan MAIL_PORT. Menambahkan MAILER_DSN.</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Valkey 9<small>File sudah memiliki nilai-nilai ini.</small></span><i class="sw on"></i></div>
+</div>
+<div class="foot">Baris yang menyebut salah satu kunci ini, termasuk sebagai komentar, mendapat nilai baru; kunci lainnya ditaruh di akhir. Tidak ada hal lain dalam file yang berubah.</div>
+<div class="acts"><span class="btn">Batalkan</span><span class="btn pri">Tulis</span></div>
+</div>
+</div>
+</figure>
+<p><b>Salin</b> menaruh baris yang sama di papan klip, untuk proyek yang menyimpan pengaturannya di tempat lain. Situs WordPress memiliki <b>Tulis ke wp-config.php</b> di bagian yang sama.</p>
+</section>
+</article>
+
+<article id="services" data-group="use">
+<h1>Email, cache, pencarian, dan penyimpanan</h1>
+<p class="lede">Layanan di samping server web dan database.</p>
+<section id="services-which">
+<h2>Apa yang diinstal untuk apa</h2>
+<table>
+<thead><tr><th>Untuk</th><th>Instal</th><th>Perlu diketahui</th></tr></thead>
+<tbody>
+<tr><td>Email yang dikirim situs Anda</td><td>Mailpit, di bawah Alat</td><td>Menangkap setiap email, sehingga tidak ada yang keluar dari Mac ini. Baca di <a href="https://mailpit.local{port}">mailpit.local</a>, atau dengan <b>Buka Email di Browser</b> di halaman Mailpit. <code>mail()</code> milik PHP tertangkap dengan sendirinya; kode lain mengirim ke <code>127.0.0.1</code> di port yang tertera di halaman Mailpit, 1025 kecuali Anda mengubahnya.</td></tr>
+<tr><td>Cache, sesi, antrean</td><td>Valkey, Redis®, atau Memcached</td><td>Lihat isinya dengan phpCacheAdmin di <a href="https://phpcacheadmin.local{port}">phpcacheadmin.local</a>.</td></tr>
+<tr><td>Pencarian</td><td>Meilisearch atau Typesense</td><td>Halaman Typesense menampilkan kunci API-nya; Meilisearch tidak memintanya.</td></tr>
+<tr><td>Dokumen</td><td>MongoDB</td><td>Cadangan bekerja seperti pada database lain.</td></tr>
+<tr><td>File, seperti di S3</td><td>RustFS</td><td>Halaman server menampilkan kunci aksesnya.</td></tr>
+</tbody>
+</table>
+</section>
+<section id="services-page">
+<h2>Halaman layanan</h2>
+<p>Setiap layanan memiliki halaman dengan <b>Koneksi</b>-nya dan, di bawah <b>Versi dan Saat Mulai</b>, <b>Log</b>-nya serta sakelar <b>Mulai saat {name} dibuka</b>. Database, cache, dan Mailpit juga memiliki beberapa <b>Pengaturan</b>, misalnya batas memori, dan <b>Penyimpanan</b> menunjukkan tempat data dan cadangan layanan berada. Ketik angka lain di bawah <b>Host dan port</b> dan tekan Return untuk memindahkan layanan ke port lain.</p>
+<figure>
+<div class="mock mid" role="img" aria-label="Bagian Koneksi di halaman MySQL 8.4: host dan port 127.0.0.1 dan 3306, pengguna root tanpa kata sandi, hanya dapat dijangkau dari Mac ini, dan URL koneksi.">
+<div class="pane part" aria-hidden="true">
+<div class="sect">Koneksi</div>
+<div class="card">
+<div class="r"><span class="l">Host dan port</span><span class="val mono">127.0.0.1:</span><span class="fld short mono">3306</span></div>
+<div class="r"><span class="l">Pengguna</span><span class="val">root, tanpa kata sandi</span></div>
+<div class="r"><span class="l">Dapat diakses dari</span><span class="val">Hanya Mac ini</span></div>
+<div class="r"><span class="l">URL koneksi</span><span class="val mono">mysql://root@127.0.0.1:3306</span></div>
+</div>
+</div>
+</div>
+</figure>
+<p>Alat dibuka dari bar samping, dari Beranda, dan di alamatnya sendiri: <a href="https://adminer.local{port}">adminer.local</a>, <a href="https://phpmyadmin.local{port}">phpmyadmin.local</a>, <a href="https://pgweb.local{port}">pgweb.local</a>, <a href="https://mailpit.local{port}">mailpit.local</a>, dan <a href="https://phpcacheadmin.local{port}">phpcacheadmin.local</a>, masing-masing setelah terinstal.</p>
+</section>
+</article>
+
+<article id="languages" data-group="use">
+<h1>Bahasa dan versi</h1>
+<p class="lede">Beberapa versi berdampingan, masing-masing dengan halamannya sendiri.</p>
+<section id="languages-add">
+<h2>Tambah dan hapus</h2>
+<ul>
+<li><b>File &gt; Tambah Bahasa</b> mencantumkan apa yang dapat diinstal. Klik <b>Dapatkan</b>; baris itu menunjukkan berapa banyak yang sudah diunduh. Elixir membawa Erlang bersamanya.</li>
+<li>Halaman setiap versi memiliki tombol <b>Hapus</b> untuk versi itu.</li>
+<li>Situs memilih satu lini, misalnya PHP 8.5, dan berjalan pada versi lini itu yang terinstal; bar samping dan pilihan itu menunjukkan versi mana, misalnya 8.5.1. <a href="#updates">Pembaruan</a> tetap berada di dalam lini.</li>
+<li><b>Python</b> dan <b>Ruby</b> mengikuti file <code>.python-version</code> atau <code>.ruby-version</code> proyek. Simpan paket proyek Python di lingkungannya sendiri: <code>python3 -m venv .venv</code>.</li>
+</ul>
+</section>
+<section id="languages-php">
+<h2>Ekstensi dan pengaturan PHP</h2>
+<figure>
+<div class="mock mid" role="img" aria-label="Halaman PHP 8.5: sakelar untuk ekstensi OPcache, APCu, Imagick, dan Redis, serta tombol Edit php.ini.">
+<div class="pane top" aria-hidden="true">
+<div class="hd"><i class="tile huge t-php"><svg><use href="#m-php"/></svg></i><b>PHP 8.5</b><span>Menjalankan situs yang menggunakan versi ini, dan php di Terminal</span></div>
+<div class="sect">Ekstensi dan Pengaturan PHP 8.5</div>
+<div class="card">
+<div class="r"><span class="l">OPcache</span><i class="sw on"></i></div>
+<div class="r"><span class="l">APCu</span><i class="sw"></i></div>
+<div class="r"><span class="l">Imagick</span><i class="sw on"></i></div>
+<div class="r"><span class="l">Redis</span><i class="sw on"></i></div>
+<div class="r"><span class="l">Pengaturan Anda sendiri</span><span class="btn">Edit php.ini…</span></div>
+</div>
+</div>
+</div>
+<figcaption>Empat dari lima sakelar ekstensi. Memcached adalah yang kelima.</figcaption>
+</figure>
+<ul>
+<li><b>Ekstensi dan Pengaturan</b> menyalakan dan mematikan OPcache, APCu, Imagick, Redis, dan Memcached untuk versi itu, dan <b>Edit php.ini</b> membuka file untuk baris Anda sendiri.</li>
+<li><b>Pengaturan</b> di bawahnya berlaku untuk setiap versi PHP: <b>Batas unggahan</b>, <b>Batas memori</b>, <b>Permintaan terlama</b>, <b>Tampilkan kesalahan di browser</b>, dan <b>Xdebug</b>. Xdebug terhubung ke editor yang mendengarkan di port 9003.</li>
+</ul>
+</section>
+</article>
+
+<article id="share" data-group="use">
+<h1>Ponsel atau komputer lain</h1>
+<p class="lede">Situs hanya dapat diakses dari Mac ini sampai Anda membagikannya.</p>
+<section id="share-steps">
+<h2>Bagikan di jaringan lokal</h2>
+<ol>
+<li>Di halaman situs, di bawah <b>Alamat</b>, nyalakan <b>Bagikan di jaringan lokal</b>.</li>
+<li>Di perangkat pada jaringan yang sama, buka alamat situs, atau arahkan kamera ponsel ke kode di bawah <b>Buka di ponsel</b>.</li>
+</ol>
+<figure>
+<div class="mock mid" role="img" aria-label="Bagian Alamat di halaman situs: alamat https://shop.local dengan Salin dan Ubah, sakelar Bagikan di jaringan lokal yang menyala, dan kode di bawah Buka di ponsel.">
+<div class="pane part" aria-hidden="true">
+<div class="sect">Alamat</div>
+<div class="card">
+<div class="r"><span class="l">Alamat</span><span class="val mono link">https://shop.local</span><span class="btn">Salin</span><span class="btn">Ubah…</span></div>
+<div class="r"><span class="l">Bagikan di jaringan lokal<small>Perangkat lain di jaringan yang sama dapat membuka https://shop.local.</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Buka di ponsel</span><i class="qr"></i></div>
+</div>
+</div>
+</div>
+</figure>
+</section>
+<section id="share-certificate">
+<h2>Akhiri peringatan sertifikat di perangkat</h2>
+<p>Perangkat memperingatkan tentang sertifikat pada kali pertama, karena belum mengenal sertifikat {name}. Untuk mengakhiri peringatan di perangkat itu bagi setiap situs yang dibagikan, kirim sertifikat dari <b>Pengaturan &gt; Jaringan</b> ke perangkat itu dan buat perangkat memercayainya. Ini dilakukan sekali untuk setiap perangkat, dan <a href="#device">Sertifikat di perangkat</a> menunjukkan setiap langkah dengan gambar.</p>
+<p>Bagian <b>Dibagikan di Jaringan Lokal</b> di halaman <b>Situs</b> mencantumkan apa yang dibagikan, dengan sakelar untuk setiap situs. Di Mac dengan lebih dari satu jaringan, <b>Bagikan di</b> di <b>Pengaturan &gt; Jaringan</b> memilih jaringan yang mana.</p>
+</section>
+</article>
+
+<article id="device" data-group="use">
+<h1>Sertifikat di perangkat</h1>
+<p class="lede">Dilakukan sekali di setiap ponsel atau komputer. Setelah itu setiap situs yang Anda bagikan terbuka di sana melalui HTTPS tanpa peringatan, termasuk situs yang Anda bagikan nanti.</p>
+<p>Langkah-langkah untuk <a href="#device-iphone">iPhone dan iPad</a>, <a href="#device-android">Android</a>, <a href="#device-windows">Windows</a>, <a href="#device-linux">Linux</a>, <a href="#device-mac">Mac lain</a>, dan <a href="#device-firefox">Firefox</a>.</p>
+<section id="device-send">
+<h2>Kirim sertifikat</h2>
+<p>{name} menandatangani setiap situs dengan satu sertifikat miliknya sendiri, bernama <strong>{name} Local Authority</strong>. Perangkat yang memercayainya memercayai setiap situs dari Mac ini. Kedua cara untuk memindahkannya ke perangkat ada di <b>Pengaturan &gt; Jaringan</b>, di bawah <b>Di perangkat lain</b>:</p>
+<ul>
+<li>Arahkan kamera perangkat ke kode. Kode ditampilkan selama ada situs yang dibagikan berjalan, dan perangkat mengunduh sertifikat dari situs itu.</li>
+<li>Klik <b>Kirim Sertifikat</b> dan pilih AirDrop, Mail, atau cara lain apa pun untuk memberikan file.</li>
+</ul>
+<p class="note">File ini tidak berisi rahasia: kunci privat sertifikat tidak pernah meninggalkan Mac ini, dan sertifikat hanya dapat menjamin alamat yang berakhiran <code>.local</code>, tidak pernah situs di internet. Setiap perangkat tetap memperingatkan di tengah jalan, dengan kata-kata yang sama yang digunakannya untuk sertifikat apa pun yang ditambahkan secara manual.</p>
+</section>
+<section id="device-iphone">
+<h2>iPhone dan iPad</h2>
+<p>Dua bagian, di dua tempat di Pengaturan: instal profil, lalu nyalakan sertifikat untuk situs web. Sampai bagian kedua selesai, browser terus menampilkan "Not Secure".</p>
+<ol>
+<li>Pindai kode dengan kamera dan ketuk <strong>Allow</strong>, lalu <strong>Close</strong>. Dengan AirDrop, terima file-nya saja.</li>
+<li>Buka Pengaturan dan ketuk <strong>Profil Diunduh</strong>, di dekat bagian atas.</li>
+<li>Ketuk <strong>Instal</strong> dan masukkan kode sandi jika diminta. Di halaman <strong>Warning</strong> ketuk <strong>Instal</strong> lagi, dan sekali lagi di pertanyaan di bawahnya.</li>
+<li>Buka Pengaturan &gt; Umum &gt; Mengenai, gulir ke akhir, dan ketuk <strong>Pengaturan Kepercayaan Sertifikat</strong>.</li>
+<li>Di bawah <strong>Aktifkan kepercayaan penuh untuk sertifikat dasar</strong>, nyalakan <strong>{name} Local Authority</strong> dan ketuk <strong>Continue</strong>.</li>
+<li>Muat ulang situs.</li>
+</ol>
+<div class="shots">
+<figure>
+<div class="mock phone dim" role="img" aria-label="Safari di iPhone pada shop.local bertanya: This website is trying to download a configuration profile. Do you want to allow this? Dengan tombol Ignore dan Allow.">
+<div aria-hidden="true">
+<div class="nb"><span class="rnd">✕</span><span class="grow">shop.local</span><span class="rnd none"></span></div>
+<div class="ask">This website is trying to download a configuration profile. Do you want to allow this?<div class="acts"><span class="go plain">Ignore</span><span class="go">Allow</span></div></div>
+</div>
+</div>
+<figcaption>1. Kode membuka browser, yang bertanya sebelum mengunduh.</figcaption>
+</figure>
+<figure>
+<div class="mock phone dim" role="img" aria-label="iPhone menampilkan: Profil Diunduh. Review the profile in the Settings app if you want to install it. Dengan tombol Close.">
+<div aria-hidden="true">
+<div class="nb"><span class="rnd">✕</span><span class="grow">shop.local</span><span class="rnd none"></span></div>
+<div class="ask"><strong>Profil Diunduh</strong><span>Review the profile in the Settings app if you want to install it.</span><div class="acts"><span class="btn pri pill fill">Close</span></div></div>
+</div>
+</div>
+<figcaption>2. Belum ada yang terinstal.</figcaption>
+</figure>
+<figure>
+<div class="mock phone" role="img" aria-label="Pengaturan iPhone dengan baris baru di dekat bagian atas, Profil Diunduh, di atas Mode Pesawat, Wi-Fi, dan Bluetooth.">
+<div aria-hidden="true">
+<div class="big">Pengaturan</div>
+<div class="card"><div class="r"><span class="rnd"></span><span class="l">Akun Apple<small>iCloud, and more</small></span><span class="chev">›</span></div></div>
+<div class="card"><div class="r"><span class="l">Profil Diunduh</span><span class="chev">›</span></div></div>
+<div class="card">
+<div class="r"><span class="l">Mode Pesawat</span><i class="sw"></i></div>
+<div class="r"><span class="l">Wi-Fi</span><span class="chev">›</span></div>
+<div class="r"><span class="l">Bluetooth</span><span class="val">Nyala</span><span class="chev">›</span></div>
+</div>
+</div>
+</div>
+<figcaption>3. Pengaturan menampilkan profil yang diunduh di dekat bagian atas.</figcaption>
+</figure>
+<figure>
+<div class="mock phone" role="img" aria-label="Halaman Install Profile: {name} Local Authority, signed by {name} Local Authority, Not Verified, contains Certificate, More Details, dan Remove Downloaded Profile; tombol Instal di bagian atas.">
+<div aria-hidden="true">
+<div class="nb"><span class="rnd">✕</span><span class="grow">Install Profile</span><span class="btn pri pill">Instal</span></div>
+<div class="card">
+<div class="r"><span class="l">{name} Local Authority</span></div>
+<div class="r"><span class="val">Signed by</span><span class="l">{name} Local Authority<small class="red">Not Verified</small></span></div>
+<div class="r"><span class="val">Contains</span><span class="l">Certificate</span></div>
+<div class="r"><span class="l">More Details</span><span class="chev">›</span></div>
+</div>
+<div class="card"><div class="r"><span class="l mid red">Remove Downloaded Profile</span></div></div>
+</div>
+</div>
+<figcaption>4. "Not Verified" ditampilkan untuk setiap profil yang tidak ditandatangani oleh otoritas yang dikenal. Profil ini dibuat di Mac Anda.</figcaption>
+</figure>
+<figure>
+<div class="mock phone dim" role="img" aria-label="Halaman Warning. Unmanaged Root Certificate: Installing the certificate {name} Local Authority will add it to the list of trusted certificates on your iPhone. This certificate will not be trusted for websites until you enable it in Certificate Trust Settings. Unverified Profile: The authenticity of {name} Local Authority cannot be verified. Lalu pertanyaan Instal Profil: Installing this profile will change settings on your iPhone, dengan Batal dan Instal.">
+<div aria-hidden="true">
+<div class="nb"><span class="rnd">✕</span><span class="grow">Warning</span><span class="btn pri pill">Instal</span></div>
+<div class="cap">Unmanaged Root Certificate</div>
+<div class="card"><div class="r"><span class="l">Installing the certificate “{name} Local Authority” will add it to the list of trusted certificates on your iPhone. This certificate will not be trusted for websites until you enable it in Certificate Trust Settings.</span></div></div>
+<div class="cap">Unverified Profile</div>
+<div class="card"><div class="r"><span class="l">The authenticity of “{name} Local Authority” cannot be verified.</span></div></div>
+<div class="ask"><strong>Install Profile</strong><span>Installing this profile will change settings on your iPhone.</span><div class="acts"><span class="btn pill">Cancel</span><span class="btn pill red">Instal</span></div></div>
+</div>
+</div>
+<figcaption>5. Peringatan ini menyebut bagian kedua: sertifikat belum dipercaya untuk situs web.</figcaption>
+</figure>
+<figure>
+<div class="mock phone" role="img" aria-label="Pengaturan, Umum, Mengenai, digulir ke akhir: baris terakhir adalah Pengaturan Kepercayaan Sertifikat.">
+<div aria-hidden="true">
+<div class="nb"><span class="rnd">‹</span><span class="grow">Mengenai</span><span class="rnd none"></span></div>
+<div class="card">
+<div class="r"><span class="l">Jaringan</span></div>
+<div class="r"><span class="l">Operator</span></div>
+<div class="r"><span class="l">IMEI</span></div>
+<div class="r"><span class="l">ICCID</span></div>
+</div>
+<div class="card"><div class="r"><span class="l">Pengaturan Kepercayaan Sertifikat</span><span class="chev">›</span></div></div>
+</div>
+</div>
+<figcaption>6. Sakelarnya ada di bagian lain Pengaturan: Umum, Mengenai, baris terakhir.</figcaption>
+</figure>
+<figure>
+<div class="mock phone dim" role="img" aria-label="Pengaturan Kepercayaan Sertifikat: di bawah Aktifkan kepercayaan penuh untuk sertifikat dasar, {name} Local Authority dinyalakan, dan iPhone bertanya dengan judul Root Certificate: Warning: enabling this certificate for websites will allow third parties to view any private data sent to websites. Dengan Batal dan Lanjutkan.">
+<div aria-hidden="true">
+<div class="nb"><span class="rnd">‹</span><span class="grow">Pengaturan Kepercayaan Sertifikat</span><span class="rnd none"></span></div>
+<div class="cap">Aktifkan kepercayaan penuh untuk sertifikat dasar</div>
+<div class="card"><div class="r"><span class="l">{name} Local Authority</span><i class="sw on"></i></div></div>
+<div class="ask"><strong>Root Certificate</strong><span>Warning: enabling this certificate for websites will allow third parties to view any private data sent to websites.</span><div class="acts"><span class="btn pill">Cancel</span><span class="btn pill">Continue</span></div></div>
+</div>
+</div>
+<figcaption>7. iOS mengatakan ini untuk setiap sertifikat. Sertifikat ini hanya dapat menjamin alamat <code>.local</code>.</figcaption>
+</figure>
+</div>
+<ul>
+<li>Profil yang diunduh tetapi tidak diinstal dalam 8 menit akan dihapus oleh iOS: pindai kode lagi.</li>
+<li>Jika Perlindungan Perangkat Curian menyala, iOS hanya menginstal profil di tempat yang dikenal seperti rumah, atau setelah Anda mematikan perlindungan itu.</li>
+<li>Brave dan beberapa browser lain meminta izin untuk menemukan perangkat di jaringan lokal pada kali pertama. Tanpa <strong>Allow</strong> browser itu tidak dapat membuka alamat <code>.local</code>; Safari tidak bertanya.</li>
+<li>Untuk melepas sertifikat lagi: Pengaturan &gt; Umum &gt; VPN &amp; Manajemen Perangkat, profil <strong>{name} Local Authority</strong>, <strong>Remove Profile</strong>.</li>
+</ul>
+</section>
+<section id="device-android">
+<h2>Android</h2>
+<p>Android hanya menginstal sertifikat jenis ini dari Setelan, bukan dengan mengetuk file-nya. Nama di bawah ini adalah nama di Android 14 hingga 17 pada Pixel. Pembuat lain menamai entrinya secara berbeda: mencari "CA certificate" atau "sertifikat CA" di Setelan akan menemukan tempatnya.</p>
+<ol>
+<li>Pindai kode dengan kamera. Browser mengunduh file <code>local-authority.crt</code>.</li>
+<li>Buka Setelan &gt; <strong>Keamanan &amp; privasi</strong> &gt; <strong>Keamanan &amp; privasi lain</strong> &gt; <strong>Enkripsi &amp; kredensial</strong>.</li>
+<li>Ketuk <strong>Instal sertifikat</strong>, lalu <strong>Sertifikat CA</strong>.</li>
+<li>Di halaman <strong>Data Anda tidak akan bersifat pribadi</strong>, ketuk <strong>Tetap instal</strong> dan buka kunci ponsel dengan PIN, pola, atau sandinya.</li>
+<li>Pilih file yang diunduh. Android menampilkan <strong>Sertifikat CA diinstal</strong>.</li>
+<li>Muat ulang situs.</li>
+</ol>
+<div class="shots">
+<figure>
+<div class="mock phone droid dim" role="img" aria-label="Android menampilkan: Instal Sertifikat CA di Setelan. This certificate from Chrome must be installed in Settings. Only install CA certificates from organizations you trust. Dengan tombol Tutup.">
+<div aria-hidden="true">
+<div class="ask"><strong>Instal Sertifikat CA di Setelan</strong><span>This certificate from Chrome must be installed in Settings. Only install CA certificates from organizations you trust.</span><div class="acts"><span class="go">Tutup</span></div></div>
+</div>
+</div>
+<figcaption>1. Mengetuk file yang diunduh mungkin hanya memberi tahu ke mana harus pergi.</figcaption>
+</figure>
+<figure>
+<div class="mock phone droid" role="img" aria-label="Setelan Android, Enkripsi &amp; kredensial: Kredensial tepercaya, Kredensial pengguna, Instal sertifikat, dan Hapus kredensial.">
+<div aria-hidden="true">
+<div class="nb"><span class="flip">←</span></div>
+<div class="big">Enkripsi &amp; kredensial</div>
+<div class="r"><span class="l">Kredensial tepercaya<small>Tampilkan sertifikat CA tepercaya</small></span></div>
+<div class="r"><span class="l">Kredensial pengguna</span></div>
+<div class="r"><span class="l">Instal sertifikat</span></div>
+<div class="r"><span class="l">Hapus kredensial</span></div>
+</div>
+</div>
+<figcaption>2. Setelan, Keamanan &amp; privasi, Keamanan &amp; privasi lain, Enkripsi &amp; kredensial.</figcaption>
+</figure>
+<figure>
+<div class="mock phone droid" role="img" aria-label="Instal sertifikat, dengan tiga jenis: Sertifikat CA, Sertifikat pengguna aplikasi &amp; VPN, dan Wi-Fi certificate.">
+<div aria-hidden="true">
+<div class="nb"><span class="flip">←</span></div>
+<div class="big">Instal sertifikat</div>
+<div class="r"><span class="l">Sertifikat CA</span></div>
+<div class="r"><span class="l">Sertifikat pengguna aplikasi &amp; VPN</span></div>
+<div class="r"><span class="l">Wi‑Fi certificate</span></div>
+</div>
+</div>
+<figcaption>3. Jenis pertama adalah yang tepat.</figcaption>
+</figure>
+<figure>
+<div class="mock phone droid" role="img" aria-label="Peringatan Data Anda tidak akan bersifat pribadi: CA certificates are used by websites, apps, and VPNs for encryption. Only install CA certificates from organizations you trust. If you install a CA certificate, the certificate owner could access your data, such as passwords or credit card details, from websites you visit or apps you use, even if your data is encrypted. Dengan tombol Jangan instal dan Tetap instal.">
+<div aria-hidden="true">
+<div class="big">Data Anda tidak akan bersifat pribadi</div>
+<div class="r"><span class="l">CA certificates are used by websites, apps, and VPNs for encryption. Only install CA certificates from organizations you trust.</span></div>
+<div class="r"><span class="l">If you install a CA certificate, the certificate owner could access your data, such as passwords or credit card details, from websites you visit or apps you use – even if your data is encrypted.</span></div>
+<div class="acts last"><span class="btn pill">Jangan instal</span><span class="btn pill">Tetap instal</span></div>
+</div>
+</div>
+<figcaption>4. Android mengatakan ini untuk setiap sertifikat. Sertifikat ini hanya dapat menjamin alamat <code>.local</code>.</figcaption>
+</figure>
+</div>
+<ul>
+<li>Setelah itu Chrome memercayai sertifikat ini. Firefox untuk Android tidak membaca sertifikat yang Anda tambahkan kecuali setelan tersembunyinya <strong>Use third party CA certificates</strong> dinyalakan, dan app lain hanya memercayai apa yang dipilihnya sendiri.</li>
+<li>Alamat <code>.local</code> terbuka melalui Wi-Fi, tidak melalui VPN atau data seluler.</li>
+<li>Untuk melepasnya lagi: <strong>Enkripsi &amp; kredensial</strong> &gt; <strong>Kredensial tepercaya</strong> &gt; <strong>Pengguna</strong>, sertifikatnya, <strong>Uninstal</strong>.</li>
+</ul>
+</section>
+<section id="device-windows">
+<h2>Windows</h2>
+<p>Windows 10 dan 11 membuka alamat <code>.local</code> dengan sendirinya. Pindahkan file ke PC: buka <code>http://shop.local/.well-known/local-authority.crt</code> di sana, dengan nama situs yang Anda bagikan sebagai pengganti <code>shop</code>, atau teruskan file dari <b>Kirim Sertifikat</b>.</p>
+<ol>
+<li>Buka file dan klik <strong>Install Certificate…</strong> untuk memulai <strong>Certificate Import Wizard</strong>.</li>
+<li>Biarkan <strong>Current User</strong> terpilih di bawah <strong>Store Location</strong> dan klik <strong>Next</strong>. <strong>Local Machine</strong> melakukan hal yang sama untuk setiap pengguna PC dan memerlukan administrator.</li>
+<li>Pilih <strong>Place all certificates in the following store</strong>, klik <strong>Browse</strong>, pilih <strong>Trusted Root Certification Authorities</strong> dan klik <strong>OK</strong>, lalu <strong>Next</strong> dan <strong>Finish</strong>.</li>
+<li>Windows menampilkan <strong>Security Warning</strong> yang menyebut sertifikat itu. Klik <strong>Yes</strong>.</li>
+<li>Tutup browser dan buka situs lagi.</li>
+</ol>
+<div class="shots wide">
+<figure>
+<div class="mock small win" role="img" aria-label="Certificate Import Wizard di Windows: di bawah Store Location, Current User terpilih dan Local Machine tidak; tombol Next.">
+<div aria-hidden="true">
+<div class="bar"><span class="grow">Certificate Import Wizard</span><span>✕</span></div>
+<div class="sheet">
+<strong>Store Location</strong>
+<div class="card">
+<div class="r"><i class="radio on"></i><span class="l">Current User</span></div>
+<div class="r"><i class="radio"></i><span class="l">Local Machine</span></div>
+</div>
+<div class="acts"><span class="btn pri">Next</span><span class="btn">Cancel</span></div>
+</div>
+</div>
+</div>
+<figcaption>1. Untuk Anda sendiri, atau untuk setiap pengguna PC.</figcaption>
+</figure>
+<figure>
+<div class="mock small win" role="img" aria-label="Halaman Certificate Store pada wizard: Place all certificates in the following store terpilih, penyimpanannya Trusted Root Certification Authorities, dengan tombol Browse; tombol Next.">
+<div aria-hidden="true">
+<div class="bar"><span class="grow">Certificate Import Wizard</span><span>✕</span></div>
+<div class="sheet">
+<strong>Certificate Store</strong>
+<div class="card">
+<div class="r"><i class="radio on"></i><span class="l">Place all certificates in the following store</span></div>
+<div class="r"><span class="l val">Trusted Root Certification Authorities</span><span class="btn">Browse…</span></div>
+</div>
+<div class="acts"><span class="btn pri">Next</span><span class="btn">Cancel</span></div>
+</div>
+</div>
+</div>
+<figcaption>2. Penyimpanan menentukan apa yang boleh dilakukan sertifikat: yang ini membuat Windows memercayai situs yang ditandatanganinya.</figcaption>
+</figure>
+<figure>
+<div class="mock small win" role="img" aria-label="Security Warning dari Windows: You are about to install a certificate from a certification authority (CA) claiming to represent {name} Local Authority. Warning: If you install this root certificate, Windows will automatically trust any certificate issued by this CA. Dengan tombol Yes dan No.">
+<div aria-hidden="true">
+<div class="bar"><span class="grow">Security Warning</span><span>✕</span></div>
+<div class="sheet">
+<p>You are about to install a certificate from a certification authority (CA) claiming to represent:</p>
+<p>{name} Local Authority</p>
+<p>Warning: If you install this root certificate, Windows will automatically trust any certificate issued by this CA.</p>
+<div class="acts"><span class="btn">Yes</span><span class="btn">No</span></div>
+</div>
+</div>
+</div>
+<figcaption>3. Windows juga menampilkan thumbprint sertifikat di sini. Sertifikat ini hanya dapat menjamin alamat <code>.local</code>.</figcaption>
+</figure>
+</div>
+<p>Hal yang sama dari command prompt, untuk pengguna saat ini:</p>
+<pre><code>certutil -user -addstore Root local-authority.crt</code></pre>
+<ul>
+<li>Edge, Chrome, dan Firefox semuanya memercayainya setelah itu.</li>
+<li>Untuk melepasnya lagi: jalankan <code>certmgr.msc</code> dan lihat di bawah <strong>Trusted Root Certification Authorities</strong> &gt; <strong>Certificates</strong>.</li>
+</ul>
+</section>
+<section id="device-linux">
+<h2>Linux</h2>
+<p>Dua tempat membutuhkan sertifikat: sistem, untuk <code>curl</code> dan program lain, dan browser, yang umumnya menyimpan daftarnya sendiri. Unduh file terlebih dahulu, dengan nama situs yang Anda bagikan sebagai pengganti <code>shop</code>:</p>
+<pre><code>curl -O http://shop.local/.well-known/local-authority.crt</code></pre>
+<h3>Sistem</h3>
+<p>Debian dan Ubuntu menerima salinan teks dari file, jadi file dikonversi terlebih dahulu:</p>
+<pre><code>openssl x509 -inform der -in local-authority.crt -out {command}-local-authority.crt
+sudo cp {command}-local-authority.crt /usr/local/share/ca-certificates/
+sudo update-ca-certificates</code></pre>
+<p>Fedora dan Arch menerima file apa adanya:</p>
+<pre><code>sudo trust anchor local-authority.crt</code></pre>
+<h3>Browser</h3>
+<ul>
+<li>Chrome dan Chromium: buka <code>chrome://certificate-manager</code>, lalu <strong>Sertifikat lokal</strong> &gt; <strong>Diinstal oleh Anda</strong>, dan klik <strong>Impor</strong> di samping <strong>Sertifikat Tepercaya</strong>.</li>
+<li>Firefox: di Fedora, Firefox mengikuti sistem. Di Ubuntu dan Debian, impor secara manual seperti pada <a href="#device-firefox">Firefox</a>.</li>
+</ul>
+<figure>
+<div class="mock mid" role="img" aria-label="Pengelola Sertifikat Chrome di Linux: Sertifikat lokal terpilih di antara Sertifikat lokal, Sertifikat Anda, dan Chrome Root Store; di bawah Diinstal oleh Anda, daftar Sertifikat Tepercaya memiliki tombol Impor dan berisi {name} Local Authority.">
+<div aria-hidden="true">
+<div class="bar"><span class="lights"><i></i><i></i><i></i></span><span class="title">Pengelola Sertifikat</span></div>
+<div class="cols">
+<div class="side"><div class="sr on">Sertifikat lokal</div><div class="sr">Sertifikat Anda</div><div class="sr">Chrome Root Store</div></div>
+<div class="pane top">
+<div class="sect">Diinstal oleh Anda</div>
+<div class="card">
+<div class="r"><span class="l">Sertifikat Tepercaya</span><span class="btn">Impor</span></div>
+<div class="r"><span class="l val">{name} Local Authority</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<figcaption>Chrome 134 dan yang lebih baru. Chrome menyimpan daftarnya sendiri di Linux.</figcaption>
+</figure>
+<p class="note">Alamat <code>.local</code> memerlukan Avahi dengan <code>nss-mdns</code>. Desktop Ubuntu memiliki keduanya; di sistem lain, instal keduanya jika alamat tidak terbuka.</p>
+</section>
+<section id="device-mac">
+<h2>Mac lain</h2>
+<ol>
+<li>Kirim sertifikat dengan AirDrop dan buka file-nya, atau seret ke Akses Rantai Kunci. Tambahkan ke rantai kunci <strong>masuk</strong>.</li>
+<li>Di Akses Rantai Kunci, klik dua kali <strong>{name} Local Authority</strong> dan buka <strong>Kepercayaan</strong>.</li>
+<li>Atur <strong>Saat menggunakan sertifikat ini:</strong> ke <strong>Selalu Percaya</strong>, tutup jendela, dan konfirmasi dengan kata sandi Anda.</li>
+</ol>
+<figure>
+<div class="mock small" role="img" aria-label="Akses Rantai Kunci di Mac lain, sertifikat {name} Local Authority: di bawah Kepercayaan, Saat menggunakan sertifikat ini diatur ke Selalu Percaya.">
+<div aria-hidden="true">
+<div class="bar"><span class="lights"><i></i><i></i><i></i></span><span class="title">{name} Local Authority</span></div>
+<div class="pane">
+<div class="sect">Kepercayaan</div>
+<div class="card">
+<div class="r"><span class="l">Saat menggunakan sertifikat ini:</span><span class="pop">Selalu Percaya</span></div>
+</div>
+</div>
+</div>
+</div>
+<figcaption>Akses Rantai Kunci dapat ditemukan dengan Spotlight. Safari, Chrome, Edge, dan Firefox di Mac itu mengikuti pengaturan ini.</figcaption>
+</figure>
+</section>
+<section id="device-firefox">
+<h2>Firefox</h2>
+<p>Di Windows dan di Mac, Firefox memercayai apa yang dipercaya sistem, jadi langkah-langkah di atas sudah cukup. Jika tidak, seperti di Ubuntu, impor sertifikat di Firefox sendiri:</p>
+<ol>
+<li>Buka Pengaturan &gt; <strong>Privasi &amp; Keamanan</strong>, dan di bawah <strong>Certificates</strong> klik <strong>Manage certificates</strong> (<strong>View Certificates…</strong> sebelum Firefox 149).</li>
+<li>Di tab <strong>Otoritas</strong>, klik <strong>Impor…</strong> dan pilih file-nya.</li>
+<li>Centang <strong>Percayai CA ini untuk mengidentifikasi situs web.</strong> dan konfirmasi.</li>
+</ol>
+<figure>
+<div class="mock small win" role="img" aria-label="Pertanyaan Firefox Mengunduh Sertifikat: You have been asked to trust a new Certificate Authority (CA). Do you want to trust {name} Local Authority for the following purposes? Percayai CA ini untuk mengidentifikasi situs web dicentang, Percayai CA ini untuk mengidentifikasi pengguna email tidak.">
+<div aria-hidden="true">
+<div class="bar"><span class="grow">Mengunduh Sertifikat</span></div>
+<div class="sheet">
+<p>You have been asked to trust a new Certificate Authority (CA).</p>
+<p>Do you want to trust “{name} Local Authority” for the following purposes?</p>
+<div class="card">
+<div class="r"><i class="radio box on"></i><span class="l">Percayai CA ini untuk mengidentifikasi situs web.</span></div>
+<div class="r"><i class="radio box"></i><span class="l">Percayai CA ini untuk mengidentifikasi pengguna email.</span></div>
+</div>
+<div class="acts"><span class="btn">View</span><span class="grow"></span><span class="btn">Cancel</span><span class="btn pri">OK</span></div>
+</div>
+</div>
+</div>
+<figcaption>Hanya kotak pertama yang diperlukan.</figcaption>
+</figure>
+</section>
+<section id="device-again">
+<h2>Kapan dilakukan lagi</h2>
+<ul>
+<li>Setiap Mac memiliki sertifikatnya sendiri. Perangkat yang membuka situs dari dua Mac menerima keduanya.</li>
+<li>Setelah <b>Hapus Semuanya</b>, {name} membuat sertifikat baru, dan perangkat menerima yang baru itu.</li>
+<li>Sertifikat berlaku sepuluh tahun.</li>
+</ul>
+</section>
+</article>
+
+<article id="public" data-group="use">
+<h1>Tautan publik</h1>
+<p class="lede">Alamat di internet untuk sementara waktu, agar klien dapat melihat atau agar layanan yang harus memanggil balik situs Anda dapat melakukannya.</p>
+<section id="public-steps">
+<h2>Buka tautan</h2>
+<p>Tautan publik menggunakan <code>cloudflared</code> dari Cloudflare, yang Anda instal sendiri, misalnya:</p>
+<pre><code>brew install cloudflared</code></pre>
+<ol>
+<li>Di halaman situs, di bawah <b>Alamat</b>, nyalakan <b>Tautan publik</b>.</li>
+<li>Salin <b>Alamat publik</b>. Alamat ini baru setiap kali tautan dinyalakan.</li>
+</ol>
+<p class="note care"><b>Hati-hati.</b> Siapa pun yang memiliki alamat itu dapat menjangkau situs sampai Anda mematikan tautan, menghentikan situs, atau keluar dari {name}. {name} tidak pernah membuka tautan publik dengan sendirinya.</p>
+</section>
+</article>
+
+<article id="logs" data-group="use">
+<h1>Log dan permintaan lambat</h1>
+<p class="lede">Apa yang ditulis server, situs, dan perintah, dan ke mana waktunya habis.</p>
+<section id="logs-page">
+<h2>Halaman Log</h2>
+<p><b>Log</b>, di bawah Alat di bar samping, menampilkan apa yang ditulis server, situs, dan perintah. Pilih satu log atau <b>Semua Log</b>, ketik di <b>Filter</b>, dan persempit ke <b>Peringatan dan Kesalahan</b> atau <b>Kesalahan</b>.</p>
+<figure>
+<div class="mock" role="img" aria-label="Halaman Log: pemilih log pada Semua Log, kolom filter, pilihan Semua Baris, Peringatan dan Kesalahan, dan Kesalahan, satu baris hitungan, dan lima baris log, salah satunya kesalahan.">
+<div class="pane top" aria-hidden="true">
+<div class="bar" style="padding: 0"><span class="pop">Semua Log</span><span class="grow"></span><span class="fld ph">Filter</span><span class="btn">Tampilkan di Finder</span></div>
+<div class="bar" style="padding: 0; height: 30px; gap: 2px; margin-bottom: 8px"><span class="btn picked">Semua Baris</span><span class="btn flat">Peringatan dan Kesalahan</span><span class="btn flat">Kesalahan</span><span class="grow"></span><span class="val">5 dari 5 baris · 1 kesalahan · 0 peringatan · 48 KB</span></div>
+<div class="card logs">
+<div class="logline"><u>site-shop-access.log</u> 127.0.0.1 "GET /products HTTP/2.0" 200 18422</div>
+<div class="logline"><u>shop-worker.log</u> Processing: App\Jobs\SendReceipt</div>
+<div class="logline"><u>site-shop-error.log</u> <i>[proxy_fcgi:error] PHP Fatal error: Uncaught PDOException: SQLSTATE[HY000] [2002]</i></div>
+<div class="logline"><u>mysql-8.4.log</u> [System] ready for connections. port: 3306</div>
+<div class="logline"><u>site-shop-access.log</u> 127.0.0.1 "GET /cart HTTP/2.0" 200 9120</div>
+</div>
+</div>
+</div>
+</figure>
+<p>Bagian <b>Log</b> di akhir halaman situs membuka setiap file log situs itu. Dari Terminal: <code>{command} logs shop -f</code> mengikuti log situs.</p>
+</section>
+<section id="logs-slow">
+<h2>Permintaan, kueri, dan panggilan yang lambat</h2>
+<ul>
+<li><b>Permintaan Paling Lambat</b> di halaman situs mencantumkan permintaan yang paling lama, dibaca dari log akses situs.</li>
+<li><b>Rekam kueri dan panggilan</b>, di bawah <b>Kueri dan Panggilan</b> pada situs PHP yang disajikan Apache dan PHP-nya memiliki Xdebug, menyimpan 20 permintaan terakhir beserta kueri database dan panggilannya ke server lain. Ini membuat situs beberapa kali lebih lambat, jadi matikan setelah Anda mendapat yang Anda perlukan; ini juga mati saat {name} keluar.</li>
+</ul>
+</section>
+</article>
+
+<article id="updates" data-group="use">
+<h1>Pembaruan</h1>
+<p class="lede">Untuk {name} sendiri, dan untuk apa yang diinstalnya.</p>
+<section id="updates-how">
+<h2>App dan programnya</h2>
+<ul>
+<li><b>{name} &gt; Periksa Pembaruan</b> mencari versi baru {name}. Panduan ini hanya berubah bersama versi baru.</li>
+<li>Versi atau build yang lebih baru dari bahasa atau layanan muncul di halamannya di bawah <b>Versi</b>, dengan tombol <b>Perbarui ke</b> dan versinya, atau <b>Instal Build yang Lebih Baru</b>. <b>Perbarui Semua</b> di Beranda menginstal semuanya. Pembaruan mempertahankan data; layanan yang sedang berjalan dimulai ulang.</li>
+<li><b>Instal pembaruan bahasa dan layanan secara otomatis</b>, di <b>Pengaturan &gt; Umum</b>, melakukan ini untuk Anda di dalam satu lini versi. Database tidak pernah pindah ke versi mayor baru dengan sendirinya.</li>
+<li>Dari Terminal: <code>{command} update</code> untuk semuanya, <code>{command} update php</code> untuk satu program.</li>
+</ul>
+</section>
+</article>
+
+<article id="storage" data-group="use">
+<h1>Data, cadangan, dan penghapusan</h1>
+<p class="lede">Di mana {name} menyimpan sesuatu, dan apa yang terjadi saat menghapus.</p>
+<section id="storage-where">
+<h2>Letak semuanya</h2>
+<ul>
+<li><b>Pengaturan &gt; Penyimpanan</b> menampilkan berapa banyak ruang yang digunakan {name} dan di mana ia menyimpan sesuatu: satu folder untuk semua yang diinstalnya, database dan cadangan Anda, dan satu untuk log. Time Machine melewatkan program, karena program dapat diinstal lagi.</li>
+<li>Proyek Anda tetap di tempatnya. {name} tidak pernah memindahkan atau menghapus folder situs dengan sendirinya: <b>Hapus Situs</b> hanya berhenti menyajikannya, dan <a href="#maintenance">Pemeliharaan</a> mencantumkan apa yang ditinggalkan situs yang dihapus.</li>
+</ul>
+</section>
+<section id="storage-remove">
+<h2>Menghapus</h2>
+<ul>
+<li>Menghapus server database terlebih dahulu menyimpan salinan setiap database di cadangannya, dan datanya tetap ada, siap untuk saat Anda menginstalnya lagi.</li>
+<li><b>Hapus Semuanya</b>, di <b>Pengaturan &gt; Penyimpanan</b>, menghapus program, data, dan pengaturan {name} dari Mac ini, setelah menawarkan untuk mengekspor database. Folder proyek tidak diubah.</li>
+</ul>
+</section>
+</article>
+
+<article id="maintenance" data-group="use">
+<h1>Pemeliharaan</h1>
+<p class="lede">Apa yang ditinggalkan build, bahasa, dan situs yang dihapus di Mac ini, dan cara membersihkannya.</p>
+<section id="maintenance-page">
+<h2>Halaman Pemeliharaan</h2>
+<p><b>Pemeliharaan</b>, di bawah Alat di bar samping, mengukur tiga hal dan menampilkan masing-masing dengan ukurannya. Tidak ada yang dibersihkan sampai Anda mengklik, dan <b>Ukur Lagi</b> membaca ukurannya lagi.</p>
+<table>
+<tr><th>Bagian</th><th>Yang dicantumkan</th><th>Akibat membersihkan</th></tr>
+<tr><td><b>File Build Situs Anda</b></td><td>Folder yang ditulis build ke dalam folder situs: <code>node_modules</code>, <code>vendor</code>, <code>vendor/bundle</code>, <code>.venv</code>, <code>target</code>, <code>_build</code>, <code>deps</code>, dan <code>.next</code>.</td><td>Baris itu menyebutkan apa yang mengembalikan folder tersebut. <code>target</code> situs Rust bisa lebih dari 1 GB dan dibuat lagi pada mulai berikutnya.</td></tr>
+<tr><td><b>Cache Bahasa</b></td><td>Apa yang disimpan Go, Cargo, npm, pnpm, Bun, Deno, pip, uv, Composer, Hex, dan NuGet di folder rumah Anda.</td><td>Cache ini melayani setiap proyek di Mac ini, juga yang tidak disajikan {name}. Proyek akan mengunduh atau membuat lagi apa yang diperlukannya.</td></tr>
+<tr><td><b>Situs yang Dihapus</b></td><td>Setiap situs yang Anda hapus: kapan, di mana foldernya, seberapa besar, dan databasenya jika ada.</td><td>Lihat bagian berikutnya.</td></tr>
+</table>
+<p class="note"><b>Bersihkan</b> bertanya terlebih dahulu dan menyebutkan folder serta ukurannya. Lalu folder langsung dihapus, tidak ke Tong Sampah, sehingga tidak dapat dikembalikan dari sana; situs yang sedang berjalan dihentikan terlebih dahulu. Kode Anda sendiri tidak diubah: folder build hanya dicantumkan jika berada di samping file dari alat yang membuatnya, seperti <code>package.json</code> di samping <code>node_modules</code>.</p>
+<p class="note">Setelah cache dibersihkan, build berikutnya dari setiap proyek yang menggunakannya akan mengunduh lagi, yang memerlukan internet dan memakan waktu lebih lama dari biasanya. Jangan membersihkan cache saat build sedang berjalan.</p>
+</section>
+<section id="maintenance-removed">
+<h2>Yang ditinggalkan situs yang dihapus</h2>
+<p><b>Hapus Situs</b> hanya berhenti menyajikan situs. Foldernya, file build-nya, dan databasenya tetap ada, dan situs itu dicantumkan di bawah <b>Situs yang Dihapus</b>.</p>
+<ul>
+<li><b>Pindahkan ke Tong Sampah</b> memindahkan seluruh folder proyek ke Tong Sampah, termasuk kode Anda. Anda dapat mengembalikannya dari sana sampai Anda mengosongkan Tong Sampah.</li>
+<li><b>Bersihkan</b> pada folder build mengosongkan ruangnya dan mempertahankan kode Anda.</li>
+<li><b>Hapus</b> pada database menyimpan cadangan terlebih dahulu, lalu menghapus database beserta semua tabel dan datanya; servernya harus berjalan, dan jika pencadangan gagal tidak ada yang dihapus. Untuk mengembalikan database, buat database dengan nama yang sama di server itu dan pulihkan cadangannya. Apa pun yang masih menggunakan database itu berhenti berfungsi.</li>
+<li><b>Lupakan</b> mengeluarkan situs dari daftar dan tidak menghapus apa pun.</li>
+</ul>
+<p>Situs yang Anda tambahkan lagi dari folder yang sama keluar dari daftar dengan sendirinya. Daftar menyimpan 30 situs terakhir.</p>
+</section>
+</article>
+
+<article id="terminal" data-group="cli">
+<h1>Alat Anda di Terminal</h1>
+<p class="lede">Program yang diinstal {name} juga berfungsi di Terminal, dalam versi yang sama dengan yang digunakan situs Anda.</p>
+<section id="terminal-on">
+<h2>Nyalakan</h2>
+<ol>
+<li>Buka <b>Pengaturan &gt; Terminal &amp; Agen</b>.</li>
+<li>Nyalakan <b>Gunakan alat {name} di Terminal</b>. Ini menambahkan satu baris ke <code>~/.zshrc</code>, dengan komentar di atasnya yang menyebut {name}, dan mengeluarkan keduanya lagi saat Anda mematikannya. <b>Juga di bash</b> melakukan hal yang sama untuk bash, dan <b>Juga di fish</b>, yang muncul jika fish disiapkan di Mac ini, untuk fish.</li>
+<li>Buka jendela Terminal baru.</li>
+</ol>
+<figure>
+<div class="mock mid" role="img" aria-label="Pengaturan, Terminal dan Agen: tombol Gunakan alat {name} di Terminal dinyalakan, tombol Juga di bash dan Juga di fish, daftar perintah, dan perintah milik {name} sendiri.">
+<div class="pane top" aria-hidden="true">
+<div class="card">
+<div class="r"><span class="l">Gunakan alat {name} di Terminal<small>Menambahkan dua baris ke ~/.zshrc, atau mengeluarkannya lagi. Setelah itu, buka jendela Terminal baru.</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Juga di bash</span><i class="sw"></i></div>
+<div class="r"><span class="l">Juga di fish</span><i class="sw"></i></div>
+</div>
+<div class="sect">Perintah</div>
+<div class="card">
+<div class="r"><span class="l val">composer, composer8.5, mysql, mysql8.4, mysqladmin, mysqldump, node, npm, npx, php, php8.5, {command}, valkey-cli dan valkey-cli9</span></div>
+<div class="r"><span class="l">Perintah milik {name} sendiri<small>status, start, stop, site add, db create, logs, dan lainnya, selama {name} terbuka.</small></span><span class="val mono">{command} help</span></div>
+<div class="r"><span class="l">Folder</span><span class="btn">Tampilkan di Finder</span></div>
+</div>
+</div>
+</div>
+</figure>
+</section>
+<section id="terminal-what">
+<h2>Yang dapat Anda ketik</h2>
+<p>Sekarang <code>php</code>, <code>composer</code>, <code>node</code>, <code>npm</code>, <code>python3</code>, <code>ruby</code>, <code>mysql</code>, <code>psql</code>, dan yang lain adalah yang diinstal {name}.</p>
+<figure>
+<div class="mock term" role="img" aria-label="Jendela Terminal: php -v menampilkan PHP 8.5, php8.4 -v menampilkan PHP 8.4, composer menginstal paket proyek, dan mysql membuka database shop.">
+<div class="bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="title">shop — zsh</span></div>
+<pre aria-hidden="true"><span class="p">shop %</span> <span class="c">php -v</span>
+PHP 8.5.1 (cli)
+<span class="p">shop %</span> <span class="c">php8.4 -v</span>
+PHP 8.4.16 (cli)
+<span class="p">shop %</span> <span class="c">composer install</span>
+Installing dependencies from lock file
+<span class="p">shop %</span> <span class="c">mysql shop</span>
+mysql&gt; </pre>
+</div>
+<figcaption>Tidak ada kata sandi yang diminta: perintah database masuk sebagai pengguna milik server itu sendiri.</figcaption>
+</figure>
+<table>
+<thead><tr><th>Anda ketik</th><th>Anda dapat</th></tr></thead>
+<tbody>
+<tr><td><code>php</code>, <code>composer</code></td><td>PHP dari situs yang foldernya sedang Anda buka, jika tidak versi di file <code>.php-version</code>, jika tidak yang terbaru</td></tr>
+<tr><td><code>php8.4</code>, <code>composer8.4</code></td><td>Versi itu secara langsung</td></tr>
+<tr><td><code>mysql</code>, <code>mysqldump</code>, <code>psql</code>, <code>pg_dump</code></td><td>Klien dari server yang terinstal, sudah diarahkan ke port-nya</td></tr>
+<tr><td><code>mysql8.0</code>, <code>mariadb</code></td><td>Satu server di antara beberapa</td></tr>
+<tr><td><code>node</code>, <code>npm</code>, <code>npx</code></td><td>Versi yang disebut <code>.nvmrc</code> atau <code>.node-version</code> proyek, jika tidak yang terbaru; <code>node26</code> dan sejenisnya untuk satu versi secara langsung</td></tr>
+<tr><td><code>python3</code>, <code>pip</code>, <code>ruby</code>, <code>gem</code>, <code>bundle</code></td><td>Versi yang disebut <code>.python-version</code> atau <code>.ruby-version</code> proyek</td></tr>
+<tr><td><code>valkey-cli</code>, <code>redis-cli</code>, <code>mongosh</code></td><td>Klien dari cache dan dari MongoDB</td></tr>
+<tr><td><code>go</code>, <code>cargo</code>, <code>rustc</code>, <code>bun</code>, <code>deno</code>, <code>pnpm</code>, <code>uv</code>, <code>java</code>, <code>dotnet</code>, <code>elixir</code>, <code>mix</code>, <code>laravel</code></td><td>Bahasa lain yang Anda instal, masing-masing dengan perintah yang menyertainya</td></tr>
+<tr><td><code>tsc</code>, <code>vite</code>, <code>rails</code> dan sejenisnya</td><td>Apa yang Anda instal dengan <code>npm install -g</code> atau <code>gem install</code></td></tr>
+<tr><td><code>{command}</code></td><td>Perintah milik {name} sendiri: <a href="#command">Perintah {command}</a></td></tr>
+</tbody>
+</table>
+</section>
+</article>
+
+<article id="command" data-group="cli">
+<h1>Perintah {command}</h1>
+<p class="lede">{name} memiliki perintahnya sendiri, untuk orang yang tetap di Terminal dan untuk skrip.</p>
+<section id="command-first">
+<h2>Melihat-lihat</h2>
+<figure>
+<div class="mock term" role="img" aria-label="Jendela Terminal: {command} status mencantumkan dua situs dan tiga layanan dengan alamatnya dan apakah sedang berjalan.">
+<div class="bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="title">~ — zsh</span></div>
+<pre aria-hidden="true"><span class="p">~ %</span> <span class="c">{command} status</span>
+site     shop   https://shop.local   /Users/you/Sites/shop   PHP 8.5   <span class="ok">Running</span>
+site     blog   https://blog.local   /Users/you/Sites/blog   PHP 8.4   Stopped
+service  httpd-2.4   Apache 2.4   127.0.0.1:80     <span class="ok">Running on port 80</span>
+service  mysql-8.4   MySQL 8.4    127.0.0.1:3306   <span class="ok">Running on port 3306</span>
+service  valkey-9    Valkey 9     127.0.0.1:6379   Stopped</pre>
+</div>
+<figcaption>Kolom-kolomnya dipisahkan oleh tab, sehingga <code>cut</code> dan <code>awk</code> dapat membacanya. Nama di kolom kedua adalah nama yang diterima perintah lain.</figcaption>
+</figure>
+<p>Sebagian besar perintah ditangani oleh app yang sedang berjalan. <code>{command} check</code>, <code>{command} list</code>, dan <code>{command} help</code> berfungsi saat app tertutup; yang lain meminta Anda membuka {name}, lalu mencoba lagi.</p>
+</section>
+<section id="command-daily">
+<h2>Yang paling sering digunakan</h2>
+<table>
+<thead><tr><th>Perintah</th><th>Fungsinya</th></tr></thead>
+<tbody>
+<tr><td><code>{command} site add . shop</code></td><td>Menyajikan folder ini di <code>https://shop.local</code></td></tr>
+<tr><td><code>{command} start shop</code></td><td>Memulai situs beserta yang digunakannya; juga layanan, seperti <code>mysql-8.4</code>, atau <code>all</code></td></tr>
+<tr><td><code>{command} stop shop</code></td><td>Menghentikan situs dan layanan yang hanya dimulai olehnya</td></tr>
+<tr><td><code>{command} open shop</code></td><td>Membuka situs di browser, dimulai terlebih dahulu jika tidak sedang berjalan</td></tr>
+<tr><td><code>{command} use php 8.4</code></td><td>Mengatur versi PHP folder ini dan situsnya</td></tr>
+<tr><td><code>{command} db create shop</code></td><td>Membuat database kosong</td></tr>
+<tr><td><code>{command} logs shop -f</code></td><td>50 baris terakhir log; <code>-f</code> terus mengikutinya, <code>--lines 200</code> menampilkan lebih banyak</td></tr>
+<tr><td><code>{command} check</code></td><td>Memeriksa penyiapan Mac ini</td></tr>
+</tbody>
+</table>
+<p>Semuanya: <a href="#reference">Semua perintah</a>.</p>
+</section>
+<section id="command-check">
+<h2>Memeriksa penyiapan</h2>
+<figure>
+<div class="mock term" role="img" aria-label="Jendela Terminal: {command} check mencetak ok untuk Port 80 dan 443, Sertifikat HTTPS, dan Nama situs, dan off untuk Perintah di Terminal, lalu ok untuk Notifikasi, masing-masing dengan satu baris penjelasan.">
+<div class="bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="title">~ — zsh</span></div>
+<pre aria-hidden="true"><span class="p">~ %</span> <span class="c">{command} check</span>
+<span class="ok">ok</span>   Ports 80 and 443: Used by {name}
+     {name}'s web server is running on them.
+<span class="ok">ok</span>   HTTPS certificate: Trusted
+     Made on this Mac and kept in your login keychain.
+<span class="ok">ok</span>   Site names: Announced
+     Every site name answers on this Mac.
+<span class="off">off</span>  Commands in Terminal: Not set up
+     Switch on "Use {name}'s tools in Terminal" in Settings, then open a
+     new Terminal window. By hand: add this line to ~/.zshrc: export PATH=…
+<span class="ok">ok</span>   Notifications: Allowed
+     {name} tells you when a server, a site's command or a public link
+     stops by itself, and when a daily backup fails.</pre>
+</div>
+<figcaption>Pemeriksaan yang perlu perhatian ditandai <code>FAIL</code>, pemeriksaan opsional yang belum disiapkan ditandai <code>off</code>. Jika Rust, Ruby, atau Python terinstal, ada satu baris lagi, Developer tools, untuk Command Line Tools dari Apple. Salinan {name} yang berjalan dari image disk atau dari Unduhan mendapat baris Folder Aplikasi, yang meminta Anda memindahkannya.</figcaption>
+</figure>
+</section>
+</article>
+
+<article id="recipes" data-group="cli">
+<h1>Resep untuk Terminal</h1>
+<p class="lede">Tugas utuh tanpa jendela. Setiap blok dapat ditempel apa adanya; <code>shop</code> mewakili nama situs Anda.</p>
+<section id="recipe-new">
+<h2>Proyek menjadi situs</h2>
+<pre><code>cd ~/Sites/shop
+{command} site add . shop
+{command} db create shop
+{command} site setup shop
+{command} open shop</code></pre>
+<figure>
+<div class="mock term" role="img" aria-label="Jendela Terminal: {command} site add menampilkan alamat https://shop.local, db create menampilkan shop on MySQL 8.4, site setup menampilkan ok untuk setiap langkah yang dijalankannya, dan open menampilkan shop.local.">
+<div class="bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="title">shop — zsh</span></div>
+<pre aria-hidden="true"><span class="p">shop %</span> <span class="c">{command} site add . shop</span>
+https://shop.local
+<span class="p">shop %</span> <span class="c">{command} db create shop</span>
+shop on MySQL 8.4
+<span class="p">shop %</span> <span class="c">{command} site setup shop</span>
+<span class="ok">ok</span>	cp .env.example .env
+<span class="ok">ok</span>	composer install
+<span class="ok">ok</span>	php artisan key:generate
+<span class="ok">ok</span>	php artisan migrate
+<span class="p">shop %</span> <span class="c">{command} open shop</span>
+shop.local</pre>
+</div>
+<figcaption>Jawaban dari perintah-perintah itu.</figcaption>
+</figure>
+</section>
+<section id="recipe-php">
+<h2>Versi PHP atau server web lain untuk sebuah proyek</h2>
+<pre><code>cd ~/Sites/shop
+{command} install php 8.4
+{command} use php 8.4
+{command} install nginx
+{command} use nginx</code></pre>
+<p><code>use php</code> juga menulis file <code>.php-version</code> di folder itu, sehingga <code>php</code> di folder itu adalah versi yang sama sejak saat itu.</p>
+</section>
+<section id="recipe-day">
+<h2>Memulai dan mengakhiri hari</h2>
+<pre><code>{command} start shop
+{command} logs shop -f</code></pre>
+<pre><code>{command} stop all
+{command} quit</code></pre>
+</section>
+<section id="recipe-backup">
+<h2>Mencadangkan database sebelum perubahan berisiko</h2>
+<pre><code>{command} db backup shop
+{command} db list</code></pre>
+<p><code>db backup</code> mencetak file yang disimpannya. Jika ada beberapa server yang menyimpan database dengan nama itu, sebutkan yang mana: <code>{command} db backup shop mysql-8.4</code>.</p>
+</section>
+<section id="recipe-script">
+<h2>Di dalam skrip</h2>
+<p>Setiap perintah berakhir dengan status 0 jika berhasil dan angka lain jika tidak, dan <code>status</code> mencetak baris yang dipisahkan tab:</p>
+<pre><code>{command} start shop || exit 1
+{command} status | awk -F'\t' '$1 == "site" { print $2, $NF }'</code></pre>
+</section>
+</article>
+
+<article id="reference" data-group="cli">
+<h1>Semua perintah</h1>
+<p class="lede">Daftar lengkapnya, seperti yang dicetak <code>{command} help</code>.</p>
+<section id="ref-look">
+<h2>Melihat</h2>
+<table>
+<thead><tr><th>Perintah</th><th>Fungsinya</th></tr></thead>
+<tbody>
+<tr><td><code>{command} check</code></td><td>Memeriksa penyiapan Mac ini</td></tr>
+<tr><td><code>{command} list</code></td><td>Situs, layanan, versi PHP, dan bahasa, dibaca dari file; baris layanan, versi PHP, atau bahasa diakhiri dengan versi lengkapnya</td></tr>
+<tr><td><code>{command} status</code></td><td>Situs dan layanan, dipisahkan tab, dengan apa yang sedang berjalan</td></tr>
+<tr><td><code>{command} logs &lt;site|service&gt; [-f]</code></td><td>50 baris terakhir log; <code>-f</code> terus mengikutinya, <code>--lines 200</code> menampilkan lebih banyak</td></tr>
+<tr><td><code>{command} mail</code></td><td>Membuka email yang tertangkap</td></tr>
+</tbody>
+</table>
+</section>
+<section id="ref-run">
+<h2>Memulai dan menghentikan</h2>
+<table>
+<thead><tr><th>Perintah</th><th>Fungsinya</th></tr></thead>
+<tbody>
+<tr><td><code>{command} start &lt;service|site|all&gt;</code></td><td>Memulai layanan, seperti <code>mysql-8.4</code>, atau situs beserta yang digunakannya</td></tr>
+<tr><td><code>{command} stop &lt;service|site|all&gt;</code></td><td>Menghentikan layanan, atau situs dan layanan yang hanya dimulai olehnya</td></tr>
+<tr><td><code>{command} restart &lt;service&gt;</code></td><td>Menghentikan dan memulai layanan</td></tr>
+<tr><td><code>{command} open &lt;site&gt;</code></td><td>Membuka situs di browser, dimulai terlebih dahulu jika tidak sedang berjalan</td></tr>
+<tr><td><code>{command} quit</code></td><td>Menghentikan setiap layanan dan keluar</td></tr>
+</tbody>
+</table>
+</section>
+<section id="ref-sites">
+<h2>Situs</h2>
+<table>
+<thead><tr><th>Perintah</th><th>Fungsinya</th></tr></thead>
+<tbody>
+<tr><td><code>{command} site add &lt;folder&gt; [name]</code></td><td>Menyajikan folder di <code>https://name.local</code></td></tr>
+<tr><td><code>{command} site new &lt;framework&gt; &lt;name&gt;</code></td><td>Membuat proyek baru dan menyajikannya; tanpa kata lain, mencetak nama framework dan opsinya</td></tr>
+<tr><td><code>{command} site remove &lt;name&gt;</code></td><td>Berhenti menyajikan situs; foldernya tetap ada</td></tr>
+<tr><td><code>{command} site setup &lt;site&gt;</code></td><td>Menginstal paket dan membuat apa yang masih diperlukan proyek hasil kloning</td></tr>
+<tr><td><code>{command} site uses &lt;name&gt; [add|remove &lt;service&gt;]</code></td><td>Apa yang dimulai oleh Mulai pada situs, atau mengubahnya</td></tr>
+<tr><td><code>{command} site at-open &lt;name&gt; on|off</code></td><td>Memulai situs saat {name} dibuka</td></tr>
+<tr><td><code>{command} site sleeps &lt;name&gt; on|off</code></td><td>Menghentikan situs saat tidak digunakan, memulainya saat ada permintaan</td></tr>
+<tr><td><code>{command} site name &lt;site&gt; [words]</code></td><td>Nama yang ditampilkan di bar samping; tanpa kata-kata, nama itu dicetak</td></tr>
+<tr><td><code>{command} site port &lt;site&gt; &lt;port|none&gt;</code></td><td>Port server milik situs itu sendiri, atau none untuk file dan PHP</td></tr>
+<tr><td><code>{command} site env &lt;site&gt; [KEY=VALUE…]</code></td><td>Nilai milik situs itu sendiri; <code>KEY=</code> menghapus satu nilai, tanpa argumen mencetak semuanya</td></tr>
+<tr><td><code>{command} use php &lt;line&gt;</code></td><td>Mengatur versi PHP folder ini dan situsnya</td></tr>
+<tr><td><code>{command} use &lt;apache|nginx&gt; [site]</code></td><td>Mengatur server web situs, atau situs dari folder ini</td></tr>
+</tbody>
+</table>
+</section>
+<section id="ref-db">
+<h2>Database</h2>
+<table>
+<thead><tr><th>Perintah</th><th>Fungsinya</th></tr></thead>
+<tbody>
+<tr><td><code>{command} db list</code></td><td>Database dari server database yang sedang berjalan</td></tr>
+<tr><td><code>{command} db create &lt;name&gt; [server]</code></td><td>Membuat database kosong</td></tr>
+<tr><td><code>{command} db backup &lt;name&gt; [server]</code></td><td>Menyimpan cadangan dan mencetak file-nya</td></tr>
+</tbody>
+</table>
+</section>
+<section id="ref-programs">
+<h2>Program</h2>
+<table>
+<thead><tr><th>Perintah</th><th>Fungsinya</th></tr></thead>
+<tbody>
+<tr><td><code>{command} install &lt;name&gt; [line]</code></td><td>Menginstal dari daftar, seperti <code>php 8.4</code></td></tr>
+<tr><td><code>{command} update [name]</code></td><td>Menginstal versi dan build lebih baru yang ada di daftar, untuk semua yang terinstal atau untuk satu</td></tr>
+<tr><td><code>{command} remove &lt;name&gt; [line]</code></td><td>Menghapus program yang terinstal, seperti <code>php 8.3</code>; datanya tetap ada</td></tr>
+<tr><td><code>{command} mcp</code></td><td>Melayani agen AI melalui input dan output standar: <a href="#mcp-hand">Penyiapan manual</a></td></tr>
+</tbody>
+</table>
+</section>
+</article>
+
+<article id="agents" data-group="mcp">
+<h1>Menghubungkan agen</h1>
+<p class="lede">Agen pemrograman dapat menanyakan kepada {name} apa yang sedang berjalan, membaca log, memulai dan menghentikan layanan, serta membuat situs dan database, melalui Model Context Protocol (MCP).</p>
+<section id="agents-steps">
+<h2>Tiga langkah</h2>
+<ol>
+<li>Buka <b>Pengaturan &gt; Terminal &amp; Agen</b> dan nyalakan <b>Izinkan agen AI menggunakan {name}</b>. Awalnya ini mati.</li>
+<li>Klik <b>Hubungkan Agen</b> lalu <b>Hubungkan</b> di samping agennya. Agen yang ditemukan di Mac ini dicantumkan.</li>
+<li>Mulai ulang agen. Sekarang agen memiliki server bernama <code>{command}</code> di daftar server MCP-nya.</li>
+</ol>
+<figure>
+<div class="mock small" role="img" aria-label="Lembar Hubungkan Agen: Claude Code, ditemukan di Mac ini, dengan tombol Hubungkan; Cursor, terhubung, dengan tombol Putuskan; bagian Skill untuk Agen dengan tombol Tampilkan di Finder; dan bagian Secara Manual dengan satu baris untuk dijalankan di Terminal dan tombol Salin.">
+<div class="sheet" aria-hidden="true">
+<div class="sect">Hubungkan Agen</div>
+<div class="card">
+<div class="r"><span class="l">Claude Code<small>Ditemukan di Mac ini</small></span><span class="btn">Hubungkan</span></div>
+<div class="r"><span class="l">Cursor<small>Terhubung</small></span><span class="btn">Putuskan</span></div>
+</div>
+<div class="foot">Hubungkan menulis satu entri bernama {command} ke daftar server MCP milik agen itu sendiri dan, untuk Claude Code, tautan ke skill di bawah ini ke folder skill-nya; Putuskan mengeluarkan keduanya. Setelah itu, mulai ulang agennya.</div>
+<div class="sect">Skill untuk Agen</div>
+<div class="card">
+<div class="r"><span class="l">Yang perlu diketahui agen tentang {name} {version}<small>Satu folder untuk setiap bahasa {name}, ditulis ulang setiap kali app dibuka. Salin salah satunya untuk agen yang tidak terhubung di sini.</small></span><span class="btn">Tampilkan di Finder</span></div>
+</div>
+<div class="sect">Secara Manual</div>
+<div class="card">
+<div class="r"><span class="l">Claude Code<small>Jalankan ini sekali di Terminal.</small><small class="mono">claude mcp add --scope user {command} -- "…/bin/{command}" mcp</small></span><span class="btn">Salin</span></div>
+</div>
+<div class="acts"><span class="btn pri">Selesai</span></div>
+</div>
+</div>
+<figcaption>Hubungkan Agen mencantumkan Claude Code, Cursor, app desktop Claude, Codex, Gemini CLI, dan GitHub Copilot jika ada di Mac ini.</figcaption>
+</figure>
+<p class="note">Hubungkan menulis satu entri ke daftar server MCP milik agen itu sendiri dan, untuk Claude Code, tautan ke skill {name} ke folder skill-nya. <b>Putuskan</b> mengeluarkan keduanya lagi.</p>
+</section>
+<section id="agents-skill">
+<h2>Skill untuk agen</h2>
+<p>{name} menulis skill untuk agen AI: file yang memberi tahu agen apa itu {name}, aturan yang harus dipatuhinya, dan setiap perintah versi ini. Agen yang memilikinya membacanya saat permintaan Anda berkaitan dengan situs lokal, server, atau database.</p>
+<ul>
+<li>Ada satu folder untuk setiap bahasa {name}, dinamai menurut bahasa dan versinya, misalnya <code>{command}-bn-v1-0</code> untuk bahasa Bangla dan versi 1.0. Perintah di dalamnya tetap dalam bahasa Inggris.</li>
+<li><b>Hubungkan</b> menautkan folder dalam bahasa {name} untuk Claude Code. Setelah pembaruan, atau setelah Anda mengubah bahasa, tautan itu mengarah ke folder yang baru.</li>
+<li>Untuk agen lain, buka <b>Pengaturan &gt; Terminal &amp; Agen &gt; Hubungkan Agen</b> dan klik <b>Tampilkan di Finder</b> di bawah <b>Skill untuk Agen</b>, lalu salin folder itu ke tempat agen tersebut menyimpan skill-nya.</li>
+<li>{name} menulis ulang file-file itu setiap kali dibuka. Untuk mengubah skill, ubah salinannya dengan nama lain.</li>
+<li>Agen yang terhubung melalui MCP juga mendapatkan aturan utamanya secara singkat, tanpa file apa pun.</li>
+</ul>
+</section>
+<section id="agents-ask">
+<h2>Apa yang bisa ditanyakan</h2>
+<p>Setelah terhubung, bertanyalah dengan kata-kata Anda sendiri. Agen yang memilih alatnya.</p>
+<ul>
+<li>"Apa yang sedang berjalan di Mac ini, dan di alamat mana?"</li>
+<li>"shop.local menampilkan 500. Baca log-nya dan beri tahu saya penyebabnya."</li>
+<li>"Sajikan folder ini sebagai situs dan buatkan database untuknya."</li>
+<li>"Mulai apa yang diperlukan proyek ini, jalankan tes, lalu hentikan lagi."</li>
+</ul>
+</section>
+</article>
+
+<article id="mcp-tools" data-group="mcp">
+<h1>Yang dapat dilakukan agen</h1>
+<p class="lede">Sembilan alat, dan empat pengaturan yang menentukan alat mana yang berfungsi.</p>
+<section id="mcp-list">
+<h2>Alat-alatnya</h2>
+<table>
+<thead><tr><th>Alat</th><th>Fungsinya</th><th>Menerima</th></tr></thead>
+<tbody>
+<tr><td><code>status</code></td><td>Mencantumkan situs dengan alamat dan foldernya, serta layanan dengan port-nya dan apakah masing-masing sedang berjalan</td><td>Tidak ada</td></tr>
+<tr><td><code>logs</code></td><td>100 baris terakhir log situs atau layanan</td><td><code>name</code></td></tr>
+<tr><td><code>databases</code></td><td>Mencantumkan database dari setiap server database yang sedang berjalan</td><td>Tidak ada</td></tr>
+<tr><td><code>start</code></td><td>Memulai layanan, situs beserta layanan yang digunakannya, atau semuanya dengan nama <code>all</code></td><td><code>name</code></td></tr>
+<tr><td><code>stop</code></td><td>Menghentikan layanan, situs dan layanan yang hanya dimulai olehnya, atau semuanya dengan nama <code>all</code></td><td><code>name</code></td></tr>
+<tr><td><code>site_add</code></td><td>Menyajikan folder di Mac ini sebagai situs di <code>https://name.local</code></td><td><code>folder</code>, dan <code>name</code> jika berbeda dari nama folder</td></tr>
+<tr><td><code>site_new</code></td><td>Membuat proyek baru di folder proyek dan menyajikannya di <code>https://name.local</code>. Bahasa yang dibutuhkannya dan belum ada di Mac ini diinstal lebih dulu, jika <code>install</code> diizinkan, dengan pertanyaan yang sama.</td><td><code>framework</code> dan <code>name</code>; <code>web_server</code> dan <code>database</code> jika berbeda dari pengaturan Anda untuk situs baru</td></tr>
+<tr><td><code>database_create</code></td><td>Membuat database kosong</td><td><code>name</code>, dan <code>server</code> jika ada beberapa</td></tr>
+<tr><td><code>install</code></td><td>Menginstal program dari daftar {name}, seperti <code>php 8.4</code> atau <code>mysql</code>. Anda ditanya setiap kali dan boleh menolak.</td><td><code>name</code>, dan <code>line</code> untuk sebuah versi</td></tr>
+</tbody>
+</table>
+</section>
+<section id="mcp-allow">
+<h2>Yang boleh dilakukan agen</h2>
+<figure>
+<div class="mock mid" role="img" aria-label="Pengaturan, Terminal dan Agen, pengaturan untuk agen AI: Izinkan agen AI menggunakan {name} dinyalakan, Agen boleh memulai dan menghentikan layanan dinyalakan, Agen boleh membuat situs dan database dinyalakan, Agen boleh menginstal program diatur ke Tanya saya setiap kali, Menghapus apa pun diatur ke Tidak pernah, dan tombol Hubungkan Agen.">
+<div class="pane top" aria-hidden="true">
+<div class="card">
+<div class="r"><span class="l">Izinkan agen AI menggunakan {name}<small>Agen yang Anda hubungkan dapat melihat situs, layanan, dan log-nya.</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Agen boleh memulai dan menghentikan layanan</span><i class="sw on"></i></div>
+<div class="r"><span class="l">Agen boleh membuat situs dan database</span><i class="sw on"></i></div>
+<div class="r"><span class="l">Agen boleh menginstal program<small>Hanya dari daftar {name}; {name} akan bertanya kepada Anda setiap kali.</small></span><span class="pop">Tanya saya setiap kali</span></div>
+<div class="r"><span class="l">Menghapus apa pun</span><span class="val">Tidak pernah: hanya Anda, di jendela</span></div>
+<div class="r"><span class="l">Model Context Protocol<small>Agen memulai {command} mcp secara otomatis setelah disiapkan.</small></span><span class="btn">Hubungkan Agen…</span></div>
+</div>
+</div>
+</div>
+</figure>
+<table>
+<thead><tr><th>Pengaturan</th><th>Awalnya</th><th>Alat yang ditentukannya</th></tr></thead>
+<tbody>
+<tr><td><b>Izinkan agen AI menggunakan {name}</b></td><td>Mati</td><td>Semuanya. Jika nyala, agen boleh menggunakan <code>status</code>, <code>logs</code>, dan <code>databases</code>.</td></tr>
+<tr><td><b>Agen boleh memulai dan menghentikan layanan</b></td><td>Nyala</td><td><code>start</code>, <code>stop</code></td></tr>
+<tr><td><b>Agen boleh membuat situs dan database</b></td><td>Nyala</td><td><code>site_add</code>, <code>site_new</code>, <code>database_create</code></td></tr>
+<tr><td><b>Agen boleh menginstal program</b></td><td>Tidak pernah</td><td><code>install</code>. Dengan <b>Tanya saya setiap kali</b>, {name} menampilkan pertanyaan untuk setiap instalasi.</td></tr>
+</tbody>
+</table>
+<p class="note care"><b>Agen tidak pernah dapat menghapus apa pun.</b> Tidak ada situs, database, program, atau pengaturan: hanya Anda yang bisa, di jendela. Alat yang dimatikan merespons agen dengan alasannya, sehingga agen dapat memberi tahu Anda.</p>
+</section>
+</article>
+
+<article id="mcp-session" data-group="mcp">
+<h1>Sesi, langkah demi langkah</h1>
+<p class="lede">Apa yang terjadi antara pertanyaan Anda dan jawabannya.</p>
+<section id="mcp-example">
+<h2>Contoh</h2>
+<figure>
+<div class="mock mid" role="img" aria-label="Sesi agen, digambar sebagai contoh. Anda bertanya mengapa shop.local menampilkan 500. Agen memanggil alat status dan logs dari {command}, lalu merespons bahwa MySQL 8.4 berhenti, dan setelah Anda setuju agen memanggil start dan melaporkan bahwa situs dapat diakses lagi.">
+<div aria-hidden="true">
+<div class="bar"><span class="lights"><i></i><i></i><i></i></span><span class="title">Agen, di ~/Sites/shop</span></div>
+<div class="chat">
+<div class="say">shop.local menampilkan 500. Kenapa?</div>
+<div class="call"><i class="tile tiny t-home"><svg><use href="#g-rack"/></svg></i><b>{command}</b> · status</div>
+<div class="call"><i class="tile tiny t-home"><svg><use href="#g-rack"/></svg></i><b>{command}</b> · logs <span>name: "shop"</span></div>
+<div class="reply">Log situs diakhiri dengan <span class="mono">SQLSTATE[HY000] [2002] Connection refused</span>, dan status mencantumkan <b>MySQL 8.4</b> sebagai berhenti. Database situs ada di server itu. Haruskah saya memulai situs beserta yang digunakannya?</div>
+<div class="say">Ya.</div>
+<div class="call"><i class="tile tiny t-home"><svg><use href="#g-rack"/></svg></i><b>{command}</b> · start <span>name: "shop"</span></div>
+<div class="reply">Dimulai: <span class="mono">shop.local: Running</span>, <span class="mono">MySQL 8.4: Running on port 3306</span>. Halamannya dapat diakses lagi.</div>
+</div>
+</div>
+</div>
+<figcaption>Sebuah contoh, bukan gambar dari satu agen tertentu. Setiap agen menampilkan panggilan alatnya dengan caranya sendiri.</figcaption>
+</figure>
+</section>
+<section id="mcp-how">
+<h2>Cara kerjanya</h2>
+<ol>
+<li>Agen memulai <code>{command} mcp</code> dengan sendirinya. Program kecil itu berbicara MCP melalui input dan output standar dan meneruskan setiap panggilan alat ke app yang sedang berjalan.</li>
+<li>{name} memeriksa panggilan itu terhadap <a href="#mcp-allow">Yang boleh dilakukan agen</a>, menjalankannya, dan merespons dalam teks biasa: baris yang sama yang dicetak <a href="#command">perintah {command}</a>.</li>
+<li>Tidak ada yang keluar dari Mac ini melalui {name}. Apa yang dilakukan agen dengan jawabannya adalah urusan agen itu sendiri: log yang dibacanya dikirim ke pembuatnya seperti bagian lain percakapan Anda.</li>
+</ol>
+<p class="note">{name} harus terbuka agar alat-alatnya merespons. Jika tertutup, agen diberi tahu untuk membuka {name}, lalu mencoba lagi.</p>
+</section>
+</article>
+
+<article id="mcp-hand" data-group="mcp">
+<h1>Penyiapan manual</h1>
+<p class="lede">Untuk agen yang tidak dicantumkan oleh <b>Hubungkan Agen</b>. Agen apa pun yang berbicara MCP melalui input dan output standar dapat digunakan.</p>
+<section id="mcp-hand-claude">
+<h2>Claude Code</h2>
+<p>Jalankan ini sekali di Terminal:</p>
+<pre><code>claude mcp add --scope user {command} -- "{bin}" mcp</code></pre>
+</section>
+<section id="mcp-hand-codex">
+<h2>Codex</h2>
+<p>Jalankan ini sekali di Terminal:</p>
+<pre><code>codex mcp add {command} -- "{bin}" mcp</code></pre>
+</section>
+<section id="mcp-hand-json">
+<h2>Cursor dan agen lain</h2>
+<p>Tambahkan ini ke daftar server MCP agen, sebuah file JSON yang letaknya disebutkan di panduan agen itu sendiri:</p>
+<pre><code>{"mcpServers": {"{command}": {"command": "{bin}", "args": ["mcp"]}}}</code></pre>
+<p>Ketiga baris itu juga ada di <b>Pengaturan &gt; Terminal &amp; Agen &gt; Hubungkan Agen</b>, di bawah <b>Secara Manual</b>, masing-masing dengan tombol <b>Salin</b>.</p>
+</section>
+<section id="mcp-hand-test">
+<h2>Mencoba tanpa agen</h2>
+<p>Perintah yang sama merespons di Terminal, yang menunjukkan apakah sudah disiapkan:</p>
+<pre><code>echo '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | "{bin}" mcp</code></pre>
+<p>Perintah ini mencetak satu baris JSON yang menyebutkan sembilan alat. Jangan lupa menyalakan <b>Izinkan agen AI menggunakan {name}</b>: sampai saat itu setiap alat merespons bahwa agen dimatikan.</p>
+</section>
+</article>
+
+<article id="trouble" data-group="help">
+<h1>Saat sesuatu tidak berfungsi</h1>
+<p class="lede">Mulailah dengan <b>{name} &gt; Periksa Penyiapan</b>, atau <code>{command} check</code> di Terminal. Ini memeriksa port, sertifikat, nama situs, perintah Terminal, dan notifikasi, dan, jika Rust, Ruby, atau Python terinstal, alat pengembang Apple; untuk masing-masing disebutkan apa yang harus dilakukan.</p>
+<section id="trouble-table">
+<h2>Yang Anda lihat, dan yang harus dilakukan</h2>
+<table>
+<thead><tr><th>Yang Anda lihat</th><th>Kemungkinan penyebab dan yang harus dilakukan</th></tr></thead>
+<tbody>
+<tr><td>"Port 80 digunakan oleh app lain"</td><td>Server web lain berjalan di Mac ini. Keluarkan app itu, atau klik <b>Gunakan Port …</b> di halaman layanan untuk memindahkan {name} ke port yang kosong. {name} tidak pernah menghentikan app yang tidak dimulainya.</td></tr>
+<tr><td>Browser memperingatkan tentang sertifikat</td><td>Sertifikat belum dipercaya: klik <b>Percayai</b> di Beranda atau di <b>Pengaturan &gt; Jaringan</b>. Di perangkat lain, lihat <a href="#share">Ponsel atau komputer lain</a>.</td></tr>
+<tr><td>Alamat sama sekali tidak terbuka</td><td>Nama belum diumumkan. Izinkan <b>Jaringan Lokal</b> untuk {name}, dan untuk Chrome, Brave, atau Firefox, di Pengaturan Sistem di bawah Privasi &amp; Keamanan.</td></tr>
+<tr><td>Situs yang foldernya ada di Desktop, Dokumen, atau Unduhan tidak menampilkan halamannya</td><td>macOS menutup folder-folder itu bagi app sampai Anda mengizinkannya. Nyalakan folder itu untuk {name} di Pengaturan Sistem di bawah Privasi &amp; Keamanan &gt; <b>File &amp; Folder</b>, atau simpan situs di folder lain. Lihat <a href="#permissions">Izin dan notifikasi</a>.</td></tr>
+<tr><td>Tidak ada notifikasi saat server berhenti</td><td>Notifikasi dimatikan untuk {name}, atau Anda belum mengizinkannya: <b>Periksa Penyiapan</b> menyebutkan yang mana, dan <a href="#notifications">Menyalakan notifikasi</a> berisi langkah-langkahnya.</td></tr>
+<tr><td>Halaman yang menyatakan situs berhenti</td><td>Klik <b>Mulai</b> pada situs, atau <b>Buka di Browser</b>.</td></tr>
+<tr><td>"Situs ini tidak disajikan"</td><td>Folder situs dipindahkan atau diganti namanya. Klik <b>Pilih Folder</b> di halaman situs.</td></tr>
+<tr><td>"Menggunakan …, yang tidak terinstal"</td><td>Situs menggunakan layanan yang tidak ada di Mac ini: server database-nya, layanan yang ditambahkan di bawah <b>Menggunakan</b>, atau layanan yang disebut penyiapan tersimpannya. Klik <b>Instal …</b> di sampingnya di bawah <b>Menggunakan</b> di halaman situs.</td></tr>
+<tr><td>Situs app menampilkan kesalahan dari server web</td><td>App tidak mendengarkan di port-nya. Baca keluaran perintah <b>Server</b> di <b>Log</b>, dan periksa bahwa app menggunakan port di <code>PORT</code>.</td></tr>
+<tr><td>Rewrite berhenti berfungsi setelah pindah ke nginx</td><td>nginx tidak membaca <code>.htaccess</code>. Letakkan aturannya di bawah <b>Aturan rewrite</b> di halaman situs, atau kembali ke Apache.</td></tr>
+<tr><td><code>php</code> di Terminal bukan milik {name}</td><td>Nyalakan <b>Gunakan alat {name} di Terminal</b> dan buka jendela Terminal baru.</td></tr>
+<tr><td>"{name} is not running. Open it, then try again."</td><td>Perintah <code>{command}</code> dan alat-alat agen direspons oleh app. Buka {name}.</td></tr>
+<tr><td>Agen mengatakan bahwa agen dimatikan</td><td>Nyalakan <b>Izinkan agen AI menggunakan {name}</b> di <b>Pengaturan &gt; Terminal &amp; Agen</b>.</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+
+<article id="permissions" data-group="help">
+<h1>Izin dan notifikasi</h1>
+<p class="lede">Apa yang ditanyakan macOS atas nama {name}, untuk apa setiap jawaban, dan di mana mengubahnya nanti. Dua yang pertama diperlukan; sisanya hanya untuk apa yang disebutkannya.</p>
+<section id="permissions-table">
+<h2>Apa yang ditanyakan macOS, dan kapan</h2>
+<table>
+<thead><tr><th>macOS menanyakan</th><th>Kapan</th><th>Untuk apa</th><th>Mengubahnya nanti</th></tr></thead>
+<tbody>
+<tr><td>Touch ID atau kata sandi Anda</td><td>Saat Anda mengklik <b>Percayai</b> pada sertifikat HTTPS</td><td>Browser membuka setiap situs melalui HTTPS tanpa peringatan. Diperlukan sekali.</td><td><b>Pengaturan &gt; Jaringan</b> di {name} menunjukkan apakah sertifikat dipercaya</td></tr>
+<tr><td><b>Jaringan Lokal</b>: bolehkah {name} menemukan perangkat di jaringan lokal</td><td>Pertama kali {name} mengumumkan nama situs</td><td>Alamat yang berakhiran <code>.local</code> dapat terbuka. Chrome, Brave, dan Firefox menanyakan hal yang sama untuk dirinya sendiri; Safari tidak.</td><td>Pengaturan Sistem &gt; Privasi &amp; Keamanan &gt; <b>Jaringan Lokal</b></td></tr>
+<tr><td><b>Notifikasi</b></td><td>Saat Anda mengklik <b>Izinkan</b> di <b>Pengaturan &gt; Umum</b> atau di <b>Periksa Penyiapan</b>, atau jika tidak, pertama kali {name} memiliki sesuatu untuk diberitahukan: lihat <a href="#notifications">di bawah</a></td><td>Anda mendengar tentang server, perintah, atau tautan publik yang berhenti, dan tentang pencadangan harian yang gagal, saat jendela tertutup. Opsional.</td><td>Pengaturan Sistem &gt; Notifikasi &gt; <b>{name}</b></td></tr>
+<tr><td><b>File &amp; Folder</b>: bolehkah {name} menjangkau file di Desktop, Dokumen, atau Unduhan, atau di disk lain</td><td>Saat folder situs, atau folder cadangan, ada di salah satunya</td><td>Server web membaca file situs. Situs di folder Anda yang lain, seperti <code>~/Sites</code>, tidak pernah bertanya.</td><td>Pengaturan Sistem &gt; Privasi &amp; Keamanan &gt; <b>File &amp; Folder</b> &gt; {name}</td></tr>
+<tr><td>Notifikasi bahwa item masuk telah ditambahkan</td><td>Saat Anda menyalakan <b>Buka {name} saat masuk</b> di <b>Pengaturan &gt; Umum</b></td><td>{name} dan situs yang dimulai bersamanya sudah ada setelah Mac dinyalakan ulang. Opsional.</td><td>Pengaturan Sistem &gt; Umum &gt; <b>Item Masuk &amp; Ekstensi</b></td></tr>
+<tr><td>Firewall: bolehkah server web menerima koneksi masuk</td><td>Hanya jika firewall Mac ini menyala dan Anda <a href="#share">membagikan situs</a>; macOS juga mungkin tidak bertanya sama sekali</td><td>Ponsel atau komputer lain di jaringan Anda membuka situs yang dibagikan.</td><td>Pengaturan Sistem &gt; Jaringan &gt; <b>Firewall</b> &gt; Pilihan</td></tr>
+</tbody>
+</table>
+<p class="note">{name} tidak memerlukan kata sandi administrator untuk port-nya, dan tidak pernah meminta Akses Disk Penuh, Aksesibilitas, Otomatisasi, atau Perekaman Layar. Jika macOS menampilkan permintaan seperti itu atas nama {name}, aman untuk menolaknya.</p>
+</section>
+<section id="notifications">
+<h2>Menyalakan notifikasi</h2>
+<p>{name} mengirim notifikasi dalam empat kasus, tanpa suara. Mengkliknya membuka {name} di halaman dari apa yang berhenti. Notifikasi untuk server atau perintah memiliki dua tombol, <b>Mulai Lagi</b> dan <b>Tampilkan Log</b>.</p>
+<table>
+<thead><tr><th>Notifikasi</th><th>Kapan</th></tr></thead>
+<tbody>
+<tr><td><b>MySQL 8.4 berhenti secara tiba-tiba</b><br>{name} tidak memulainya lagi. Terakhir di log-nya: <i>baris terakhir log</i></td><td>Server, atau <a href="#commands">perintah</a> situs, yang telah berjalan lima detik atau lebih berhenti dengan sendirinya dan masih berhenti setelah {name} mencoba memulainya lagi</td></tr>
+<tr><td><b>Worker dari shop gagal dimulai</b><br>Terakhir di log-nya: <i>baris terakhir log</i></td><td>Server atau perintah berakhir dalam lima detik setelah dimulai. Jika log tidak berisi apa pun, teksnya: Log-nya kosong.</td></tr>
+<tr><td><b>Pencadangan harian MySQL 8.4 gagal</b><br><i>Alasannya.</i> {name} akan mencoba lagi dalam satu jam.</td><td><a href="#databases-signin">Pencadangan harian</a> tidak dapat dibuat. Sekali sehari untuk setiap server.</td></tr>
+<tr><td><b>Tautan publik shop berakhir</b><br>Tautan itu berakhir dengan sendirinya. Nyalakan lagi di halaman situs untuk mendapat alamat baru.</td><td><a href="#public">Tautan publik</a> situs berhenti tanpa Anda mematikannya</td></tr>
+</tbody>
+</table>
+<p>Beberapa yang berhenti dalam satu detik tiba sebagai satu: <b>3 berhenti secara tiba-tiba</b>, dengan nama-namanya dan "Semuanya tercantum di Beranda."</p>
+<figure>
+<div class="mock small" role="img" aria-label="Notifikasi dari {name}: Worker dari shop gagal dimulai, dengan baris terakhir log-nya. Di bawahnya, Pengaturan {name}, Umum: Beri tahu saya saat ada yang berhenti, Belum ditanyakan, dan tombol Izinkan. Di bawahnya lagi, halaman {name} di Pengaturan Sistem, Notifikasi: Izinkan notifikasi menyala, dan gaya peringatan adalah Tetap, di samping None dan Sementara.">
+<div aria-hidden="true">
+<div class="notice"><img src="icon.png" alt=""><div><b>Worker dari shop gagal dimulai</b>Terakhir di log-nya: Could not open input file: artisan</div></div>
+<div class="pane top">
+<div class="sect">Notifikasi</div>
+<div class="card">
+<div class="r"><span class="l">Beri tahu saya saat ada yang berhenti<small>Server, perintah situs, atau tautan publik yang berhenti dengan sendirinya, dan pencadangan harian yang gagal.</small></span><span class="val">Belum ditanyakan</span><span class="btn">Izinkan</span></div>
+</div>
+<div class="sect">Pengaturan Sistem &gt; Notifikasi &gt; {name}</div>
+<div class="card">
+<div class="r"><span class="l">Izinkan notifikasi</span><i class="sw on"></i></div>
+<div class="r"><span class="l">Gaya Peringatan</span><span class="seg"><span>None</span><span>Sementara</span><span class="on">Tetap</span></span></div>
+</div>
+</div>
+</div>
+</div>
+<figcaption>Izinkan di Pengaturan {name}; sisanya ada di Pengaturan Sistem. Gaya Tetap membuat notifikasi tetap di layar sampai Anda menutupnya, yang cocok untuk server yang berhenti saat Anda pergi.</figcaption>
+</figure>
+<ol>
+<li>Buka <b>Pengaturan &gt; Umum</b> dan klik <b>Izinkan</b> di samping <b>Beri tahu saya saat ada yang berhenti</b>; tombol yang sama ada di baris <b>Notifikasi</b> di <b>Periksa Penyiapan</b>. macOS menanyakan apakah {name} boleh mengirim notifikasi: pilih <b>Izinkan</b>. Jika Anda tidak pernah mengkliknya, macOS bertanya pertama kali ada sesuatu yang berhenti.</li>
+<li>Untuk menyalakannya setelah menolak, atau mematikannya: buka Pengaturan Sistem &gt; <b>Notifikasi</b>, pilih <b>{name}</b> di daftar app, dan ubah <b>Izinkan notifikasi</b>.</li>
+<li>Di bawah <b>Gaya Peringatan</b>, pilih <b>Sementara</b> (hilang dengan sendirinya) atau <b>Tetap</b> (tetap sampai Anda menutupnya).</li>
+</ol>
+<p class="note">{name} baru ada di daftar Pengaturan Sistem setelah macOS bertanya sekali. Jika notifikasi dimatikan, <a href="#window-menubar">ikon bar menu</a> menunjukkan hal yang sama: ikon itu memiliki tanda seru selama ada yang perlu perhatian. Notifikasi juga ditampilkan saat {name} berada di depan. Fokus seperti Jangan Ganggu menahannya; notifikasi itu menunggu di Pusat Notifikasi.</p>
+</section>
+</article>
+
+<article id="privacy" data-group="help">
+<h1>Privasi</h1>
+<p class="lede">Situs, data, dan log Anda tetap di Mac ini sampai Anda menentukan lain. Apa yang diambil {name} dari internet dicantumkan di sini.</p>
+<section id="privacy-list">
+<h2>Yang dilakukan dan tidak dilakukan {name}</h2>
+<ul>
+<li>{name} tidak memiliki akun dan tidak melacak apa pun.</li>
+<li>Setiap server hanya mendengarkan di Mac ini. Server web melayani perangkat lain hanya untuk situs yang Anda bagikan, dan situs menjangkau internet hanya selama <b>Tautan publik</b>-nya menyala.</li>
+<li>Sertifikat hanya menjamin alamat <code>.local</code>, dan kunci privatnya tidak pernah keluar dari Mac ini.</li>
+<li>Agen AI mati sampai Anda menyalakannya, dan tidak pernah dapat menghapus apa pun.</li>
+<li>Panduan ini adalah satu halaman di Mac ini. Panduan ini tidak memuat apa pun dari tempat lain, dan pencariannya berjalan di dalam halaman.</li>
+<li>{name} gratis dan open source. <b>Bantuan &gt; Lisensi</b> menampilkan lisensinya.</li>
+</ul>
+</section>
+<section id="privacy-internet">
+<h2>Yang menjangkau internet</h2>
+<p>Tidak satu pun dari ini membawa apa pun tentang Anda, situs Anda, atau Mac ini. Seperti setiap unduhan, pihak lain melihat alamat yang dimiliki Mac Anda di internet.</p>
+<table>
+<thead><tr><th>Apa</th><th>Kapan</th><th>Dari mana</th></tr></thead>
+<tbody>
+<tr><td>Daftar program yang dapat diinstal, beserta tanda tangannya</td><td>Selama {name} terbuka, setiap enam jam</td><td>Alamat pembaruan {name}</td></tr>
+<tr><td>Program yang Anda instal atau perbarui</td><td>Saat Anda mengklik; dengan sendirinya hanya jika <b>Instal pembaruan bahasa dan layanan secara otomatis</b> dinyalakan</td><td>Pembuat program, atau rilis {name} untuk apa yang dibuat {name}. Setiap file diperiksa terhadap daftar sebelum dibongkar.</td></tr>
+<tr><td>Versi baru {name}</td><td>Saat <b>Periksa Pembaruan</b>; dengan sendirinya hanya jika Anda menyetujuinya saat {name} bertanya</td><td>Alamat pembaruan {name}</td></tr>
+<tr><td>Versi Laravel dan Symfony</td><td>Saat Anda memilih salah satunya di <b>Proyek Baru</b></td><td>Packagist, daftar paket PHP</td></tr>
+<tr><td>Yang diunduh oleh proyek baru atau <b>Siapkan</b></td><td>Saat Anda membuat proyek atau menjalankan penyiapannya</td><td>Sumber milik alat-alat itu sendiri: Packagist, npm, PyPI, hex.pm, crates.io, dan lainnya. Ini adalah permintaan Composer, npm, dan alat lain, seperti di Terminal mana pun. Laravel CLI juga menanyakan versi terbarunya kepada pembuatnya.</td></tr>
+<tr><td>Halaman situs, melalui tautan publik</td><td>Hanya selama <b>Tautan publik</b> menyala</td><td>Cloudflare, melalui <code>cloudflared</code> yang Anda instal</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+
+</main>
+</div>
+
+<footer>
+<div class="fcols">
+<div><h4>Panduan</h4><ul>
+<li><a href="#intro">Memulai</a></li>
+<li><a href="#kinds">Situs</a></li>
+<li><a href="#start">Menjalankan dan menggunakan</a></li>
+<li><a href="#trouble">Bantuan</a></li>
+</ul></div>
+<div><h4>Terminal dan agen</h4><ul>
+<li><a href="#terminal">Alat Anda di Terminal</a></li>
+<li><a href="#reference">Semua perintah</a></li>
+<li><a href="#agents">Menghubungkan agen</a></li>
+<li><a href="#mcp-tools">Yang dapat dilakukan agen</a></li>
+</ul></div>
+<div><h4>Di dalam app</h4><ul>
+<li>Bantuan &gt; Bantuan {name}</li>
+<li>{name} &gt; Periksa Penyiapan</li>
+<li>{name} &gt; Periksa Pembaruan</li>
+<li>Bantuan &gt; Lisensi</li>
+</ul></div>
+<div><h4>Proyek</h4><ul>
+<li><a href="{source}">Kode sumber</a></li>
+<li>Gratis dan open source, GPL-3.0</li>
+<li><a href="#permissions">Izin</a></li>
+<li><a href="#privacy">Privasi</a></li>
+</ul></div>
+</div>
+<svg class="wordmark" viewBox="0 0 1000 224" role="img" aria-label="{name}">
+<image href="icon.png" x="0" y="8" width="200" height="200"/>
+<text x="228" y="176" font-size="206" textLength="772" lengthAdjust="spacingAndGlyphs">{name}</text>
+</svg>
+<div class="fine"><span>{name} {version}</span><span>Halaman ini ada di Mac ini, dan hanya Mac ini yang dapat membukanya.</span></div>
+</footer>
+</div>

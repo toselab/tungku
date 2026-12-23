@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}"
+set=App/Assets.xcassets/AppIcon.appiconset
+mkdir -p "$set" Brand .work/build
+swift scripts/make-icon.swift "$set" Brand 2> .work/build/icon.log || {
+  echo "icon failed, log: .work/build/icon.log"
+  exit 1
+}
+echo "icon written: $set and Brand"

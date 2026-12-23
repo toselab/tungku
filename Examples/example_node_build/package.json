@@ -1,0 +1,8 @@
+{
+  "name": "example-node-build",
+  "private": true,
+  "description": "example_node_build: npm runs a build with Node.js; Apache serves the result",
+  "scripts": {
+    "build": "node build.js"
+  }
+}

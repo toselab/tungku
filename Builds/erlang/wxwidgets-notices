@@ -1,0 +1,270 @@
+Notices inside wxWidgets 3.2.10 and the libraries it carries, as built into wxe_driver.so,
+that the other wxwidgets-* texts in this folder do not hold. Each is given as written in
+the named file, without the comment marks.
+
+------------------------------------------------------------------------------
+libtiff, tif_luv.c
+From: https://raw.githubusercontent.com/wxWidgets/libtiff/af035310bddac3e2f58ae0a330bc6ef168e180f1/libtiff/tif_luv.c
+
+Copyright (c) 1997 Greg Ward Larson
+Copyright (c) 1997 Silicon Graphics, Inc.
+
+Permission to use, copy, modify, distribute, and sell this software and
+its documentation for any purpose is hereby granted without fee, provided
+that (i) the above copyright notices and this permission notice appear in
+all copies of the software and related documentation, and (ii) the names of
+Sam Leffler, Greg Larson and Silicon Graphics may not be used in any
+advertising or publicity relating to the software without the specific,
+prior written permission of Sam Leffler, Greg Larson and Silicon Graphics.
+
+THE SOFTWARE IS PROVIDED "AS-IS" AND WITHOUT WARRANTY OF ANY KIND,
+EXPRESS, IMPLIED OR OTHERWISE, INCLUDING WITHOUT LIMITATION, ANY
+WARRANTY OF MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
+
+IN NO EVENT SHALL SAM LEFFLER, GREG LARSON OR SILICON GRAPHICS BE LIABLE
+FOR ANY SPECIAL, INCIDENTAL, INDIRECT OR CONSEQUENTIAL DAMAGES OF ANY KIND,
+OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
+WHETHER OR NOT ADVISED OF THE POSSIBILITY OF DAMAGE, AND ON ANY THEORY OF
+LIABILITY, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE
+OF THIS SOFTWARE.
+
+------------------------------------------------------------------------------
+libtiff, tif_pixarlog.c
+From: https://raw.githubusercontent.com/wxWidgets/libtiff/af035310bddac3e2f58ae0a330bc6ef168e180f1/libtiff/tif_pixarlog.c
+
+Copyright (c) 1996-1997 Sam Leffler
+Copyright (c) 1996 Pixar
+
+Permission to use, copy, modify, distribute, and sell this software and
+its documentation for any purpose is hereby granted without fee, provided
+that (i) the above copyright notices and this permission notice appear in
+all copies of the software and related documentation, and (ii) the names of
+Pixar, Sam Leffler and Silicon Graphics may not be used in any advertising or
+publicity relating to the software without the specific, prior written
+permission of Pixar, Sam Leffler and Silicon Graphics.
+
+THE SOFTWARE IS PROVIDED "AS-IS" AND WITHOUT WARRANTY OF ANY KIND,
+EXPRESS, IMPLIED OR OTHERWISE, INCLUDING WITHOUT LIMITATION, ANY
+WARRANTY OF MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
+
+IN NO EVENT SHALL PIXAR, SAM LEFFLER OR SILICON GRAPHICS BE LIABLE FOR
+ANY SPECIAL, INCIDENTAL, INDIRECT OR CONSEQUENTIAL DAMAGES OF ANY KIND,
+OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
+WHETHER OR NOT ADVISED OF THE POSSIBILITY OF DAMAGE, AND ON ANY THEORY OF
+LIABILITY, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE
+OF THIS SOFTWARE.
+
+------------------------------------------------------------------------------
+libtiff, tif_lzw.c
+From: https://raw.githubusercontent.com/wxWidgets/libtiff/af035310bddac3e2f58ae0a330bc6ef168e180f1/libtiff/tif_lzw.c
+
+Copyright (c) 1985, 1986 The Regents of the University of California.
+All rights reserved.
+
+This code is derived from software contributed to Berkeley by
+James A. Woods, derived from original work by Spencer Thomas
+and Joseph Orost.
+
+Redistribution and use in source and binary forms are permitted
+provided that the above copyright notice and this paragraph are
+duplicated in all such forms and that any documentation,
+advertising materials, and other materials related to such
+distribution and use acknowledge that the software was developed
+by the University of California, Berkeley.  The name of the
+University may not be used to endorse or promote products derived
+from this software without specific prior written permission.
+THIS SOFTWARE IS PROVIDED ``AS IS'' AND WITHOUT ANY EXPRESS OR
+IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
+
+------------------------------------------------------------------------------
+libtiff, tif_fax3.c
+From: https://raw.githubusercontent.com/wxWidgets/libtiff/af035310bddac3e2f58ae0a330bc6ef168e180f1/libtiff/tif_fax3.c
+
+Decoder support is derived, with permission, from the code
+in Frank Cringle's viewfax program;
+     Copyright (C) 1990, 1995  Frank D. Cringle.
+
+------------------------------------------------------------------------------
+nanosvg, nanosvg.h
+From: https://raw.githubusercontent.com/wxWidgets/nanosvg/ccdb1995134d340a93fb20e3a3d323ccb3838dd0/src/nanosvg.h
+
+The SVG parser is based on Anti-Grain Geometry 2.4 SVG example
+Copyright (C) 2002-2004 Maxim Shemanarev (McSeem) (http://www.antigrain.com/)
+
+Arc calculation code based on canvg (https://code.google.com/p/canvg/)
+
+Bounding box calculation based on http://blog.hackers-cafe.net/2009/06/how-to-calculate-bezier-curves-bounding.html
+
+------------------------------------------------------------------------------
+Scintilla, the copyright lines of other holders (file name, then the line as written)
+From: https://github.com/wxWidgets/wxWidgets/tree/v3.2.10/src/stc/scintilla
+
+LexA68k.cxx: Copyright 2010 Martial Demolins <mdemolins(a)gmail.com>
+LexAVS.cxx: Copyright 2012 by Bruno Barbieri <brunorex@gmail.com>
+LexAda.cxx: Copyright 2002 by Sergey Koshcheyev <sergey.k@seznam.cz>
+LexAsn1.cxx: Copyright 2004 by Herr Pfarrer rpfarrer <at> yahoo <dot> de
+LexBaan.cxx: Copyright 2001- by Vamsi Potluru <vamsi@who.net> & Praveen Ambekar <ambekarpraveen@yahoo.com>
+LexBibTeX.cxx: Copyright 2008-2010 Sergiu Dotenco. The License.txt file describes the
+LexCLW.cxx: Copyright 2003-2004 by Ron Schofield <ron@schofieldcomputer.com>
+LexCaml.cxx: Copyright 2005-2009 by Robert Roessler <robertr@rftp.com>
+LexCmake.cxx: Copyright 2007 by Cristian Adam <cristian [dot] adam [at] gmx [dot] net>
+LexD.cxx: Copyright (c) 2006 by Waldemar Augustyn <waldemar@wdmsys.com>
+LexDMIS.cxx: Copyright 2013-2014 by Andreas Tscharner <andy@vis.ethz.ch>
+LexEScript.cxx: Copyright 2003 by Patrizio Bekerle (patrizio@bekerle.com)
+LexFlagship.cxx: Copyright 2005 by Randy Butler
+LexFlagship.cxx: Copyright 2010 by Xavi <jarabal/at/gmail.com> (Harbour)
+LexGAP.cxx: Copyright 2007 by Istvan Szollosi ( szteven <at> gmail <dot> com )
+LexKVIrc.cxx: Copyright 2013 by OmegaPhil <OmegaPhil+scintilla@gmail.com>, based in
+LexKVIrc.cxx: and LexCmake Copyright 2007 by Cristian Adam <cristian [dot] adam [at] gmx [dot] net>
+LexKix.cxx: Copyright 2004 by Manfred Becker <manfred@becker-trdf.de>
+LexLout.cxx: Copyright 2003 by Kein-Hong Man <mkh@pl.jaring.my>
+LexMPT.cxx: Copyright 2003 by Marius Gheorghe <mgheorghe@cabletest.com>
+LexNsis.cxx: Copyright 2003 - 2005 by Angelo Mandato <angelo [at] spaceblue [dot] com>
+LexPLM.cxx: Copyright (c) 1990-2007, Scientific Toolworks, Inc.
+LexPO.cxx: Copyright 2012 by Colomban Wendling <ban@herbesfolles.org>
+LexPowerShell.cxx: Copyright 2008 by Tim Gerundt <tim@gerundt.de>
+LexProgress.cxx: Copyright 2006-2016 by Yuval Papish <Yuval@YuvCom.com>
+LexRebol.cxx: Copyright 2005 by Pascal Hurni <pascal_hurni@fastmail.fm>
+LexRuby.cxx: Copyright 2001- by Clemens Wyss <wys@helbling.ch>
+LexRust.cxx: Copyright (c) 2013 by SiegeLord <slabode@aim.com>
+LexSML.cxx: Copyright 2009 by James Moffatt and Yuzhou Xin
+LexSML.cxx: Modified from LexCaml.cxx by Robert Roessler <robertr@rftp.com> Copyright 2005
+LexSpice.cxx: Copyright 2006 by Fabien Proriol
+LexTCL.cxx: Copyright 1998-2001 by Andre Arpin <arpin@kingston.net>
+LexYAML.cxx: Copyright 2003- by Sean O'Dell <sean@celsoft.com>
+ExternalLexer.cxx: Copyright 2001 Simon Steele <ss@pnotepad.org>, portions copyright Neil Hodgson.
+
+------------------------------------------------------------------------------
+include/wx/scopedptr.h
+From: https://raw.githubusercontent.com/wxWidgets/wxWidgets/v3.2.10/include/wx/scopedptr.h
+
+This class closely follows the implementation of the boost
+library scoped_ptr and is an adaptation for c++ macro's in
+the wxWidgets project. The original authors of the boost
+scoped_ptr are given below with their respective copyrights.
+
+(C) Copyright Greg Colvin and Beman Dawes 1998, 1999.
+Copyright (c) 2001, 2002 Peter Dimov
+
+Permission to copy, use, modify, sell and distribute this software
+is granted provided this copyright notice appears in all copies.
+This software is provided "as is" without express or implied
+warranty, and with no claim as to its suitability for any purpose.
+
+------------------------------------------------------------------------------
+src/common/xpmdecod.cpp and src/common/imagxpm.cpp
+From: https://raw.githubusercontent.com/wxWidgets/wxWidgets/v3.2.10/src/common/xpmdecod.cpp
+
+Copyright (C) 2001 ImageMagick Studio, a non-profit organization dedicated
+to making software imaging solutions freely available.
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of this software and associated documentation files ("ImageMagick"),
+to deal in ImageMagick without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of ImageMagick, and to permit persons to whom the
+ImageMagick is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of ImageMagick.
+
+The software is provided "as is", without warranty of any kind, express or
+implied, including but not limited to the warranties of merchantability,
+fitness for a particular purpose and noninfringement.  In no event shall
+ImageMagick Studio be liable for any claim, damages or other liability,
+whether in an action of contract, tort or otherwise, arising from, out of
+or in connection with ImageMagick or the use or other dealings in
+ImageMagick.
+
+Except as contained in this notice, the name of the ImageMagick Studio
+shall not be used in advertising or otherwise to promote the sale, use or
+other dealings in ImageMagick without prior written authorization from the
+ImageMagick Studio.
+
+------------------------------------------------------------------------------
+src/common/xpmdecod.cpp
+
+Also contains some pieces from libxpm and its modification for win32 by
+HeDu <hedu@cul-ipn.uni-kiel.de>:
+
+Copyright (C) 1989-95 GROUPE BULL
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to
+deal in the Software without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
+sell copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+GROUPE BULL BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN
+AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Except as contained in this notice, the name of GROUPE BULL shall not be
+used in advertising or otherwise to promote the sale, use or other dealings
+in this Software without prior written authorization from GROUPE BULL.
+
+------------------------------------------------------------------------------
+src/common/extended.c
+From: https://raw.githubusercontent.com/wxWidgets/wxWidgets/v3.2.10/src/common/extended.c
+
+Copyright (C) 1989-1991 Ken Turkowski. <turk@computer.org>
+
+All rights reserved.
+
+Warranty Information
+ Even though I have reviewed this software, I make no warranty
+ or representation, either express or implied, with respect to this
+ software, its quality, accuracy, merchantability, or fitness for a
+ particular purpose.  As a result, this software is provided "as is,"
+ and you, its user, are assuming the entire risk as to its quality
+ and accuracy.
+
+This code may be used and freely distributed as long as it includes
+this copyright notice and the above warranty information.
+
+------------------------------------------------------------------------------
+src/osx/carbon/region.cpp
+From: https://raw.githubusercontent.com/wxWidgets/wxWidgets/v3.2.10/src/osx/carbon/region.cpp
+
+Copyright 1987, 1998  The Open Group
+
+Permission to use, copy, modify, distribute, and sell this software and its
+documentation for any purpose is hereby granted without fee, provided that
+the above copyright notice appear in all copies and that both that
+copyright notice and this permission notice appear in supporting
+documentation.
+
+The above copyright notice and this permission notice shall be included
+in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE OPEN GROUP BE LIABLE FOR ANY CLAIM, DAMAGES OR
+OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
+
+Except as contained in this notice, the name of The Open Group shall
+not be used in advertising or otherwise to promote the sale, use or
+other dealings in this Software without prior written authorization
+from The Open Group.
+
+------------------------------------------------------------------------------
+src/common/datetime.cpp
+From: https://raw.githubusercontent.com/wxWidgets/wxWidgets/v3.2.10/src/common/datetime.cpp
+
+parts of code taken from sndcal library by Scott E. Lee:
+
+Copyright 1993-1995, Scott E. Lee, all rights reserved.
+Permission granted to use, copy, modify, distribute and sell
+so long as the above copyright and this permission statement
+are retained in all copies.

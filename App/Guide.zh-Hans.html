@@ -1,0 +1,1926 @@
+<div id="words" hidden data-title="{name} 使用手册" data-copy="拷贝" data-copied="已拷贝" data-previous="上一页" data-next="下一页" data-pager="上一个和下一个主题" data-nothing="未找到与“{query}”相关的内容。"></div>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="#intro"><img src="icon.png" alt="">{name}<span class="version">{version}</span></a>
+<nav aria-label="使用手册的各部分">
+<a href="#intro" data-group="start">入门</a>
+<a href="#kinds" data-group="sites">站点</a>
+<a href="#start" data-group="use">运行与使用</a>
+<a href="#terminal" data-group="cli">命令行</a>
+<a href="#agents" data-group="mcp">AI 智能体</a>
+<a href="#trouble" data-group="help">帮助</a>
+</nav>
+<select id="lang" aria-label="语言">{languages}</select>
+<a class="cta" href="#folder">添加你的第一个站点 <span class="flip">→</span></a>
+</div>
+</header>
+
+<div class="wrap">
+<div class="shell">
+<aside>
+<div class="search" role="search">
+<svg aria-hidden="true"><use href="#g-search"/></svg>
+<input id="q" type="search" placeholder="搜索" aria-label="搜索使用手册" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">⌘K</kbd>
+</div>
+<div id="found" aria-live="polite" hidden></div>
+<nav id="nav" aria-label="目录">
+<details open><summary>入门</summary><ul>
+<li><a href="#intro">{name} 能做什么</a></li>
+<li><a href="#first">第一步</a></li>
+<li><a href="#window">窗口</a></li>
+</ul></details>
+<details><summary>站点</summary><ul>
+<li><a href="#kinds">哪类项目用哪种类型</a></li>
+<li><a href="#folder">这台 Mac 上的文件夹</a></li>
+<li><a href="#php">PHP 站点</a></li>
+<li><a href="#static">静态文件</a></li>
+<li><a href="#app">Node.js、Python、Ruby、Go 及其他应用</a></li>
+<li><a href="#template">新项目</a></li>
+<li><a href="#git">来自 Git 的项目</a></li>
+<li><a href="#auto">将新文件夹作为站点</a></li>
+<li><a href="#branches">每个分支一个站点</a></li>
+</ul></details>
+<details><summary>运行与使用</summary><ul>
+<li><a href="#start">启动、停止和打开</a></li>
+<li><a href="#commands">Worker 和其他命令</a></li>
+<li><a href="#databases">数据库</a></li>
+<li><a href="#env">将站点连接到其服务</a></li>
+<li><a href="#services">邮件、缓存、搜索和存储</a></li>
+<li><a href="#languages">语言和版本</a></li>
+<li><a href="#share">手机或其他电脑</a></li>
+<li><a href="#device">设备上的证书</a></li>
+<li><a href="#public">公开链接</a></li>
+<li><a href="#logs">日志与慢请求</a></li>
+<li><a href="#updates">更新</a></li>
+<li><a href="#storage">数据、备份与移除</a></li>
+<li><a href="#maintenance">维护</a></li>
+</ul></details>
+<details><summary>命令行</summary><ul>
+<li><a href="#terminal">在终端中使用你的工具</a></li>
+<li><a href="#command">{command} 命令</a></li>
+<li><a href="#recipes">终端用法示例</a></li>
+<li><a href="#reference">所有命令</a></li>
+</ul></details>
+<details><summary>AI 智能体</summary><ul>
+<li><a href="#agents">连接智能体</a></li>
+<li><a href="#mcp-tools">智能体能做什么</a></li>
+<li><a href="#mcp-session">一次会话的完整过程</a></li>
+<li><a href="#mcp-hand">手动配置</a></li>
+</ul></details>
+<details><summary>帮助</summary><ul>
+<li><a href="#trouble">遇到问题时</a></li>
+<li><a href="#permissions">权限与通知</a></li>
+<li><a href="#privacy">隐私</a></li>
+</ul></details>
+</nav>
+</aside>
+
+<main>
+
+<article id="intro" data-group="start">
+<h1>{name} 能做什么</h1>
+<p class="lede">{name} 在这台 Mac 上运行 Web 项目所需的服务器，供你自己开发使用：Web 服务器、各语言版本、数据库、缓存和一些工具。</p>
+<ul class="cards">
+<li><a href="#php"><i class="tile big t-php"><svg><use href="#m-php"/></svg></i><span><b>运行 PHP 项目</b><span>一个文件夹、一个 PHP 版本、一个地址</span></span></a></li>
+<li><a href="#template"><i class="tile big t-laravel"><svg><use href="#m-laravel"/></svg></i><span><b>开始新项目</b><span>Laravel、Next.js、Vite、Django、Phoenix、Go、Rust 等</span></span></a></li>
+<li><a href="#app"><i class="tile big t-node"><svg><use href="#m-node"/></svg></i><span><b>运行自带服务器的应用</b><span>Node.js、Python、Ruby、Go、Rust 等</span></span></a></li>
+<li><a href="#git"><i class="tile big t-sites"><svg><use href="#g-folder"/></svg></i><span><b>克隆项目</b><span>从 Git 地址克隆，然后初始化</span></span></a></li>
+<li><a href="#databases"><i class="tile big t-mysql"><svg><use href="#g-db"/></svg></i><span><b>创建数据库</b><span>创建、打开、导入、备份</span></span></a></li>
+<li><a href="#share"><i class="tile big t-home"><svg><use href="#g-phone"/></svg></i><span><b>在手机上打开站点</b><span>在本地网络上共享</span></span></a></li>
+<li><a href="#terminal"><i class="tile big t-term"><svg><use href="#g-term"/></svg></i><span><b>在终端中工作</b><span>php、composer 和 {command} 命令</span></span></a></li>
+<li><a href="#agents"><i class="tile big t-agent"><svg><use href="#g-spark"/></svg></i><span><b>连接 AI 智能体</b><span>通过 Model Context Protocol</span></span></a></li>
+</ul>
+
+<section id="three-things">
+<h2>站点、服务和语言</h2>
+<p>{name} 中有三类内容。</p>
+<ul>
+<li><b>站点</b>是你的项目。每个站点是一个文件夹，通过 HTTPS 在自己的地址上提供访问，例如 <code>https://shop.local</code>。</li>
+<li><b>服务</b>在后台运行：Web 服务器（Apache，以及供选用它的站点使用的 nginx）、数据库（MySQL、MariaDB、PostgreSQL、MongoDB）、缓存（Valkey、Redis®、Memcached）、搜索（Meilisearch、Typesense）和文件存储（RustFS）。</li>
+<li><b>语言</b>是你的代码运行所依赖的环境：可并存多个版本的 PHP、Composer、Node.js、Python、Ruby、Go、Rust、Bun、Deno、pnpm、uv、Java、.NET、Erlang、Elixir 和 Laravel CLI。</li>
+</ul>
+<p>此外还有<b>工具</b>，即在浏览器中查看你工作内容的页面：用于数据库的 Adminer、phpMyAdmin 和 pgweb，用于邮件的 Mailpit，用于缓存的 phpCacheAdmin，以及窗口中的<a href="#logs">日志</a>和<a href="#maintenance">维护</a>。</p>
+<figure>
+<div class="mock" role="img" aria-label="{name} 窗口：边栏中有主页、站点、服务、语言和工具，主页显示正在运行的站点和服务器数量以及正在运行的站点，每个站点都有“停止”和“打开”。">
+<div class="cols" aria-hidden="true">
+<div class="side">
+<div class="bar"><span class="lights"><i></i><i></i><i></i></span></div>
+<div class="sr on"><i class="tile t-home"><svg><use href="#g-home"/></svg></i><span class="l">主页</span></div>
+<div class="sr"><i class="tile t-sites"><svg><use href="#g-globe"/></svg></i><span class="l">站点</span></div>
+<div class="sr sub"><i class="tile t-laravel"><svg><use href="#m-laravel"/></svg></i><span class="l">shop</span><i class="st on"></i></div>
+<div class="sr sub"><i class="tile t-wordpress"><svg><use href="#m-wordpress"/></svg></i><span class="l">blog</span><i class="st"></i></div>
+<div class="sr sub"><i class="tile t-go"><svg><use href="#m-go"/></svg></i><span class="l">api</span><i class="st on"></i></div>
+<div class="sr"><i class="tile t-services"><svg><use href="#g-rack"/></svg></i><span class="l">服务</span></div>
+<div class="sr sub"><i class="tile t-httpd"><svg><use href="#g-globe"/></svg></i><span class="l">Apache 2.4.72</span><i class="st on"></i></div>
+<div class="sr sub"><i class="tile t-mysql"><svg><use href="#g-db"/></svg></i><span class="l">MySQL 8.4.13</span><i class="st on"></i></div>
+<div class="sr sub"><i class="tile t-valkey"><svg><use href="#g-bolt"/></svg></i><span class="l">Valkey 9.2.2</span><i class="st on"></i></div>
+<div class="sr"><i class="tile t-languages"><svg><use href="#g-braces"/></svg></i><span class="l">语言</span></div>
+<div class="sr sub"><i class="tile t-php"><svg><use href="#m-php"/></svg></i><span class="l">PHP 8.5.1</span></div>
+<div class="sr sub"><i class="tile t-node"><svg><use href="#m-node"/></svg></i><span class="l">Node.js 26.15.0</span></div>
+<div class="sr"><i class="tile t-tools"><svg><use href="#g-wrench"/></svg></i><span class="l">工具</span></div>
+</div>
+<div class="pane">
+<div class="bar"><span class="grow"></span><span class="btn pill"><svg><use href="#g-play"/></svg>全部启动</span><span class="btn pill"><svg><use href="#g-stop"/></svg>全部停止</span></div>
+<div class="hd"><i class="tile huge t-home"><svg><use href="#g-home"/></svg></i><b>{name}</b><span>一切正常</span></div>
+<div class="card counts"><div><b>2</b> <span>/ 3</span><span>运行中的站点</span></div><div><b>3</b><span>运行中的服务器</span></div></div>
+<div class="sect">站点</div>
+<div class="card">
+<div class="r"><i class="tile t-laravel"><svg><use href="#m-laravel"/></svg></i><span class="l">shop<small>shop.local · Apache 上的 PHP 8.5</small></span><i class="st on"></i><span class="btn">停止</span><span class="btn">打开</span><span class="go">›</span></div>
+<div class="r"><i class="tile t-go"><svg><use href="#m-go"/></svg></i><span class="l">api<small>api.local · 应用，端口 4100</small></span><i class="st on"></i><span class="btn">停止</span><span class="btn">打开</span><span class="go">›</span></div>
+<div class="r"><span class="l val">另有 1 个已停止</span><span class="btn">所有站点</span></div>
+</div>
+</div>
+</div>
+</div>
+<figcaption>窗口。边栏列出所有内容；主页显示正在运行的内容。</figcaption>
+</figure>
+<p class="note">安装任何内容都不需要密码。每个程序都保存在 {name} 自己的文件夹中；在你共享某个站点之前，每个服务器都只响应这台 Mac。</p>
+</section>
+</article>
+
+<article id="first" data-group="start">
+<h1>第一步</h1>
+<p class="lede">只需做一次的四件事：安装起步所需的程序、信任证书、允许“本地网络”权限、添加站点。</p>
+<section id="first-install">
+<h2>安装起步所需的程序</h2>
+<p>第一个窗口<b>欢迎使用 {name}</b>以<b>语言</b>开头：选取与这台 Mac 不同的语言，{name} 会用该语言重新打开。下方的<b>初始安装</b>列出一组起步程序。关闭你不需要的，然后点按<b>安装</b>。PostgreSQL、nginx、phpMyAdmin、uv 和 Python 也在列表中，但默认关闭：需要的话也一并打开。这些程序以后都可以随时添加或移除。</p>
+<figure>
+<div class="mock mid" role="img" aria-label="欢迎页面：先是语言，然后是名为“初始安装”的列表，每个程序一个开关，八个已打开、五个已关闭，以及一个“安装”按钮。">
+<div class="pane top" aria-hidden="true">
+<div class="hd"><i class="tile huge t-home"><svg><use href="#g-home"/></svg></i><b>欢迎使用 {name}</b><span>在这台 Mac 上开发所需的站点、服务器和语言</span><span>尚未安装任何内容</span></div>
+<div class="card"><div class="r"><span class="l">语言</span><span class="pop">跟随系统</span></div></div>
+<div class="sect">初始安装</div>
+<div class="card">
+<div class="r"><span class="l">Apache 2.4<small>通过 HTTPS 为所有站点提供服务的 Web 服务器</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">MySQL 8.4<small>供这台 Mac 上的站点使用的数据库服务器</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Valkey 9<small>用于缓存和会话的内存存储</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Mailpit 1<small>截获你的站点发出的每一封邮件；任何内容都不会离开这台 Mac</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">PHP 8.5<small>运行选用此版本的站点，以及终端中的 php</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Adminer 6<small>浏览器中的 MySQL、MariaDB、PostgreSQL 和 SQLite 数据库</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Composer 2<small>PHP 项目的包管理器</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Node.js 26<small>用于在站点的文件夹中构建前端</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">PostgreSQL 19<small>供这台 Mac 上的站点使用的数据库服务器</small></span><i class="sw"></i></div>
+<div class="r"><span class="l">nginx 1.30<small>供选用它的站点使用的 Web 服务器；Apache 会转发这些站点的请求</small></span><i class="sw"></i></div>
+<div class="r"><span class="l">phpMyAdmin 5<small>浏览器中的 MySQL 和 MariaDB 数据库</small></span><i class="sw"></i></div>
+<div class="r"><span class="l">uv 0.13<small>Python 包和项目管理器</small></span><i class="sw"></i></div>
+<div class="r"><span class="l">Python 3.15<small>Python 语言及 pip，用于自带服务器的应用</small></span><i class="sw"></i></div>
+</div>
+<div class="foot">需下载 180.6 MB。以后可随时添加或移除其中任何一项。</div>
+<div class="card"><div class="r"><span class="l">安装已打开的各项</span><span class="btn pri">安装</span></div></div>
+</div>
+</div>
+<figcaption>欢迎页面的列表：八个程序已打开，五个已关闭。安装时的版本为当时的最新版本。</figcaption>
+</figure>
+</section>
+<section id="first-trust">
+<h2>信任证书</h2>
+<p>{name} 会在这台 Mac 上生成一个 HTTPS 证书。在<b>主页</b>上，名为<b>HTTPS 证书</b>的检查项会显示<b>信任</b>：点按它，并用触控 ID 或密码确认一次。之后浏览器打开每个站点都不会再出现警告。</p>
+</section>
+<section id="first-network">
+<h2>允许“本地网络”权限</h2>
+<p>每个站点的地址都以 <code>.local</code> 结尾。macOS 会询问一次是否允许 {name} 使用本地网络：请允许，这样名称才能被广播。Chrome、Brave 和 Firefox 也会为自己请求同样的权限；Safari 不需要。macOS 可能询问的其他内容见<a href="#permissions">权限与通知</a>。</p>
+</section>
+<section id="first-check">
+<h2>检查环境</h2>
+<p>这台 Mac 还缺什么，始终列在<b>{name} &gt; 环境检查</b>中。在终端中用 <code>{command} check</code> 也会运行同样的检查。</p>
+<figure>
+<div class="mock mid" role="img" aria-label="环境检查：一切正常，1 个可选项未配置，以及“再次检查”按钮。端口 80 和 443、HTTPS 证书和站点名称均已通过；终端中的命令未配置；通知已允许。">
+<div class="pane top" aria-hidden="true">
+<div class="sect"><span class="grow">一切正常；1 个可选项未配置</span><span class="btn">再次检查</span></div>
+<div class="card">
+<div class="r"><i class="st on"></i><span class="l">端口 80 和 443</span><span class="val">{name} 占用</span></div>
+<div class="r"><i class="st on"></i><span class="l">HTTPS 证书</span><span class="val">已信任</span></div>
+<div class="r"><i class="st on"></i><span class="l">站点名称</span><span class="val">已广播</span></div>
+<div class="r"><i class="st"></i><span class="l">终端中的命令<small>在“设置”中打开“在终端中使用 {name} 的工具”，然后打开新的终端窗口。</small></span><span class="val">未配置</span></div>
+<div class="r"><i class="st on"></i><span class="l">通知</span><span class="val">已允许</span></div>
+</div>
+</div>
+</div>
+<figcaption>环境检查，位于“设置”和“{name}”菜单中。</figcaption>
+</figure>
+<p>然后添加你的第一个站点：<a href="#folder">这台 Mac 上的文件夹</a>。</p>
+</section>
+</article>
+
+<article id="window" data-group="start">
+<h1>窗口</h1>
+<p class="lede">各项内容的位置，以及各种标记的含义。</p>
+<section id="window-parts">
+<h2>边栏、主页和设置</h2>
+<ul>
+<li><b>边栏</b>列出<b>主页</b>，然后是<b>站点</b>、<b>服务</b>、<b>语言</b>和<b>工具</b>。服务和语言都以完整版本号命名，例如 PHP 8.5.1，让你一眼就能看出某个修复是否已安装。</li>
+<li><b>主页</b>显示正在运行的内容、出错的内容以及对他人开放的内容：正在运行的站点和服务器，每项都有<b>停止</b>，站点还有<b>打开</b>；在网络上共享或带有公开链接的站点；最近一天的错误；较新的版本和备份。行末的箭头会显示该项的页面。已停止的站点和服务器在<b>站点</b>和<b>服务</b>页面上；站点达到十个或更多时，主页上的过滤器可以找到其中任意一个。</li>
+<li>工具栏中的<b>加号按钮</b>和<b>文件</b>菜单包含<b>新建站点</b>（<kbd>⌘N</kbd>）、<b>添加服务</b>和<b>添加语言</b>。</li>
+<li><b>设置</b>（<kbd>⌘,</kbd>）有六个标签页：<b>通用</b>、<b>网络</b>、<b>终端与智能体</b>、<b>储存空间</b>、<b>环境检查</b>和<b>关于</b>。<b>关于</b>显示 {name} 的版本，并包含<b>在 GitHub 上查看</b>。<b>通用</b>以<b>语言</b>开头：{name} 会跟随这台 Mac 的语言，直到你选取另一种；<b>立即重新打开</b>会用该语言重新打开 {name}。</li>
+<li>本使用手册可从<b>帮助 &gt; {name} 帮助</b>（<kbd>⌘?</kbd>）打开。</li>
+</ul>
+</section>
+<section id="window-marks">
+<h2>五种状态</h2>
+<table>
+<thead><tr><th>标记</th><th>状态</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td><span class="mock swatch" role="img" aria-label="实心圆"><i class="st on"></i></span></td><td>正在运行</td><td>站点或服务正在响应。</td></tr>
+<tr><td><span class="mock swatch" role="img" aria-label="点状圆"><i class="st dots"></i></span></td><td>正在启动</td><td>正在启动中，稍后即可响应。</td></tr>
+<tr><td><span class="mock swatch" role="img" aria-label="空心圆"><i class="st"></i></span></td><td>已停止</td><td>未启动，或已被你停止。</td></tr>
+<tr><td><span class="mock swatch" role="img" aria-label="月亮"><i class="st moon"></i></span></td><td>休眠中</td><td>打开了<b>闲置时休眠</b>且一段时间内没有收到请求的站点。它会在下一个请求到来时自动启动。</td></tr>
+<tr><td><span class="mock swatch" role="img" aria-label="菱形"><i class="st bad"></i></span></td><td>需要注意</td><td>出了问题：端口被占用、文件夹缺失、命令意外停止。该行会说明具体问题。</td></tr>
+</tbody>
+</table>
+</section>
+<section id="window-menubar">
+<h2>菜单栏图标</h2>
+<p>菜单栏中的图标是 {name} 的标志。只要有服务在运行，它的火焰就是实心的；没有服务运行时则是较淡的轮廓；有内容需要注意时，它会带一个感叹号。菜单的第一行说明正在运行的内容。其下的<b>需要注意</b>和<b>对他人开放</b>只在有内容可列时出现：需要查看的服务器、站点或环境检查项，以及每个已共享或带有公开链接的站点，旁边有<b>停止共享</b>、<b>拷贝链接</b>和<b>关闭链接</b>。接着是最多五个正在运行、休眠中或需要注意的站点，站点更多时还有<b>所有站点</b>；然后是<b>服务</b>和<b>工具</b>；<b>全部停止</b>（没有内容运行时为<b>全部启动</b>）；<b>打开 {name}</b>、<b>设置</b>和<b>退出并全部停止</b>。<b>设置 &gt; 通用</b>用于选择 {name} 显示在菜单栏、程序坞还是两者中。</p>
+<figure>
+<div class="mock small" role="img" aria-label="菜单栏图标的菜单：2 个站点和 3 个服务正在运行；“对他人开放”下是带有公开链接的 shop，其子菜单已展开，含“拷贝链接”和“关闭链接”；站点 shop.local 和 api.local 正在运行，blog.local 休眠中；然后是“所有站点”“服务”“工具”“全部停止”“打开 {name}”“设置”和“退出并全部停止”。">
+<div aria-hidden="true">
+<div class="menubar"><svg><use href="#g-wifi"/></svg><svg><use href="#g-mark"/></svg><span>周二 9:41</span></div>
+<div class="desk">
+<div class="mock menu">
+<div class="mi sel">拷贝链接</div>
+<div class="mi">关闭链接</div>
+</div>
+<div class="mock menu">
+<div class="mi dim">2 个站点和 3 个服务正在运行</div>
+<div class="mh">对他人开放</div>
+<div class="mi picked btn flat">shop：公开链接<span class="grow"></span>›</div>
+<hr>
+<div class="mi"><i class="st on"></i>shop.local</div>
+<div class="mi"><i class="st on"></i>api.local</div>
+<div class="mi"><i class="st moon"></i>blog.local：休眠中</div>
+<div class="mi">所有站点<span class="grow"></span>›</div>
+<hr>
+<div class="mi">服务<span class="grow"></span>›</div>
+<div class="mi">工具<span class="grow"></span>›</div>
+<hr>
+<div class="mi">全部停止</div>
+<hr>
+<div class="mi">打开 {name}</div>
+<div class="mi">设置…</div>
+<div class="mi">退出并全部停止</div>
+</div>
+</div>
+</div>
+</div>
+<figcaption>在菜单中选择一个站点会在浏览器中打开它；如果它未在运行，会先将其启动。需要注意的站点会在窗口中打开它的页面。</figcaption>
+</figure>
+</section>
+</article>
+
+<article id="kinds" data-group="sites">
+<h1>哪类项目用哪种类型</h1>
+<p class="lede">站点有三种类型之一。类型决定由谁来响应浏览器。</p>
+<section id="kinds-table">
+<h2>三种类型</h2>
+<table>
+<thead><tr><th>你的项目</th><th>类型</th><th>{name} 做什么</th></tr></thead>
+<tbody>
+<tr><td>Laravel、Symfony、WordPress、Drupal、Craft、CodeIgniter、CakePHP、Statamic、Joomla 或纯 PHP
+<div class="kinds" aria-hidden="true"><i class="tile t-php"><svg><use href="#m-php"/></svg></i><i class="tile t-laravel"><svg><use href="#m-laravel"/></svg></i><i class="tile t-wordpress"><svg><use href="#m-wordpress"/></svg></i><i class="tile t-drupal"><svg><use href="#m-drupal"/></svg></i><i class="tile t-craftcms"><svg><use href="#m-craftcms"/></svg></i><i class="tile t-statamic"><svg><use href="#m-statamic"/></svg></i></div></td><td><a href="#php">PHP</a></td><td>Web 服务器用你选择的 PHP 版本运行你的页面。</td></tr>
+<tr><td>HTML、CSS 和 JavaScript 文件，或前端的构建产物
+<div class="kinds" aria-hidden="true"><i class="tile t-html5"><svg><use href="#m-html5"/></svg></i></div></td><td><a href="#static">静态文件</a></td><td>Web 服务器按原样发送这些文件。</td></tr>
+<tr><td>Next.js、Express、Django、Flask、Rails、Sinatra、Phoenix，或 Go、Rust、Java、.NET、Bun、Deno 服务器
+<div class="kinds" aria-hidden="true"><i class="tile t-node"><svg><use href="#m-node"/></svg></i><i class="tile t-nextdotjs"><svg><use href="#m-nextdotjs"/></svg></i><i class="tile t-python"><svg><use href="#m-python"/></svg></i><i class="tile t-django"><svg><use href="#m-django"/></svg></i><i class="tile t-ruby"><svg><use href="#m-ruby"/></svg></i><i class="tile t-rails"><svg><use href="#m-rails"/></svg></i><i class="tile t-go"><svg><use href="#m-go"/></svg></i><i class="tile t-rust"><svg><use href="#m-rust"/></svg></i><i class="tile t-elixir"><svg><use href="#m-elixir"/></svg></i><i class="tile t-java"><svg><use href="#m-java"/></svg></i><i class="tile t-dotnet"><svg><use href="#m-dotnet"/></svg></i><i class="tile t-bun"><svg><use href="#m-bun"/></svg></i><i class="tile t-deno"><svg><use href="#m-deno"/></svg></i></div></td><td><a href="#app">自带服务器的应用</a></td><td>你的应用监听一个端口。{name} 启动它，为它提供地址和 HTTPS，并转发请求。</td></tr>
+</tbody>
+</table>
+<p>每种类型都有同样的配套：以 <code>.local</code> 结尾的地址、HTTPS、需要时的数据库、在旁边运行的命令，以及日志。</p>
+</section>
+<section id="kinds-ways">
+<h2>三种开始方式</h2>
+<table>
+<thead><tr><th>“添加新站点”顶部</th><th>何时使用</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><b>现有项目</b></td><td>项目已经在你的 Mac 上。{name} 在原位置提供它。</td><td><a href="#folder">这台 Mac 上的文件夹</a></td></tr>
+<tr><td><b>新建项目</b></td><td>你要开始一个新项目。{name} 可以创建 Laravel、Symfony、WordPress、空白 PHP、静态 HTML、Next.js、Vite、Django、Phoenix、ASP.NET Core、Deno、Go 和 Rust 项目；如果这台 Mac 缺少所需语言，会先安装它。</td><td><a href="#template">新项目</a></td></tr>
+<tr><td><b>从 Git</b></td><td>项目在某个代码仓库中。</td><td><a href="#git">来自 Git 的项目</a></td></tr>
+</tbody>
+</table>
+</section>
+</article>
+
+<article id="folder" data-group="sites">
+<h1>这台 Mac 上的文件夹</h1>
+<p class="lede">常用方式：项目已经在你的 Mac 上，你为它指定一个地址。</p>
+<section id="folder-steps">
+<h2>添加站点</h2>
+<ol>
+<li>选取<b>文件 &gt; 新建站点</b>（<kbd>⌘N</kbd>）。</li>
+<li>保持顶部选中<b>现有项目</b>，然后点按<b>文件夹</b>旁边的<b>选取</b>。</li>
+<li>{name} 会读取该文件夹并填写其余内容：类型、公开文件夹、来自 <code>.php-version</code> 文件的 PHP 版本，或应用的启动命令。它识别出的框架会显示在<b>检测到</b>旁边。修改不合适的地方。</li>
+<li>检查<b>名称</b>。它会成为地址：名称 <code>shop</code> 可通过 <code>https://shop.local</code> 访问。名称由小写字母、数字和连字符组成。</li>
+<li>如果需要数据库，在<b>数据库</b>下选择<b>在 … 上新建数据库</b>。如果文件夹中有 <code>.env</code> 文件，<b>将连接信息写入 .env</b> 会把数据库、邮件和缓存的配置行写入其中，原文件会保留在旁边。</li>
+<li>点按<b>添加站点</b>。站点会立即启动，<b>在浏览器中打开</b>即可打开它。</li>
+</ol>
+<p><b>新建站点</b>需要 Web 服务器，因此要等 Apache 安装后才可用。<b>设置 &gt; 通用</b>中的<b>新站点的 Web 服务器</b>和<b>新站点的数据库</b>决定表单的初始选项。</p>
+<figure>
+<div class="mock small" role="img" aria-label="选中“现有项目”的“添加新站点”表单：文件夹 shop，名称 shop，地址 shop.local，检测到 Laravel，类型 PHP，公开文件夹 public，PHP 8.5，Web 服务器 Apache，在 MySQL 8.4 上新建数据库，以及“取消”和“添加站点”按钮。">
+<div class="sheet" aria-hidden="true">
+<b>添加新站点</b>
+<span class="seg"><span class="on">现有项目</span><span>新建项目</span><span>从 Git</span></span>
+<div class="card">
+<div class="r"><span class="l">文件夹</span><span class="val">~/Sites/shop</span><span class="btn">选取…</span></div>
+<div class="r"><span class="l">名称</span><span class="fld">shop</span></div>
+<div class="r"><span class="l">地址</span><span class="val">shop.local</span></div>
+<div class="r"><span class="l">检测到</span><i class="tile tiny t-laravel"><svg><use href="#m-laravel"/></svg></i><span class="val">Laravel</span></div>
+</div>
+<div class="card">
+<div class="r"><span class="l">类型</span><span class="pop">PHP</span></div>
+<div class="r"><span class="l">公开文件夹</span><span class="fld">public</span></div>
+<div class="r"><span class="l">PHP</span><span class="pop">8.5.1</span></div>
+<div class="r"><span class="l">Web 服务器</span><span class="pop">Apache</span></div>
+</div>
+<div class="card"><div class="r"><span class="l">数据库</span><span class="pop">在 MySQL 8.4 上新建数据库</span></div></div>
+<div class="foot">名为 shop。如果服务器未运行，会将其启动。</div>
+<div class="acts"><span class="btn">取消</span><span class="btn pri">添加站点</span></div>
+</div>
+</div>
+<figcaption>“添加新站点”，根据 Laravel 项目的文件夹自动填写。</figcaption>
+</figure>
+<p class="note">名称 <code>adminer</code>、<code>mailpit</code>、<code>pgweb</code>、<code>phpcacheadmin</code>、<code>phpmyadmin</code> 和 <code>{command}</code> 保留给工具和本使用手册。</p>
+</section>
+<section id="folder-later">
+<h2>以后更改</h2>
+<p>你选择的所有内容都在站点的页面上：边栏中显示的名称、地址、文件夹和公开文件夹、PHP 版本、Web 服务器以及数据库。<b>地址</b>旁边的<b>更改</b>为站点指定新地址；<b>更多地址</b>添加可打开同一站点的其他名称。</p>
+<p>页面末尾的<b>复制</b>会以另一个名称复制该站点，<b>移除站点</b>则停止提供该站点。站点的文件夹、文件和数据库都不会被改动；<a href="#maintenance">维护</a>会列出站点留下的内容。</p>
+</section>
+</article>
+
+<article id="php" data-group="sites">
+<h1>PHP 站点</h1>
+<p class="lede">Laravel、Symfony、WordPress 以及其他所有 PHP 项目，各自运行在所需的 PHP 版本上。</p>
+<section id="php-steps">
+<h2>添加</h2>
+<ol>
+<li>在<b>添加新站点</b>中，选取文件夹，并将<b>类型</b>设为<b>PHP</b>。</li>
+<li><b>公开文件夹</b>是项目中浏览器能看到的文件夹。Laravel 和 Symfony 使用 <code>public</code>；WordPress 使用整个文件夹，因此请将此栏留空。</li>
+<li>在<b>PHP</b>下选择版本。每个站点有自己的版本，多个版本可同时运行。</li>
+<li>如果已安装 nginx，<b>Web 服务器</b>会提供<b>Apache</b>或<b>nginx</b>两个选项。</li>
+</ol>
+<p>尚未安装的 PHP 版本可通过<b>文件 &gt; 添加语言</b>获取。</p>
+</section>
+<section id="php-server">
+<h2>PHP 版本和 Web 服务器</h2>
+<p>在站点页面的<b>语言与 Web 服务器</b>下，你可以随时更改 PHP 版本或 Web 服务器。</p>
+<figure>
+<div class="mock mid" role="img" aria-label="站点页面的“语言与 Web 服务器”部分：PHP 8.5，此站点的 PHP 设置值及“编辑 .user.ini”按钮，Web 服务器 Apache。">
+<div class="pane part" aria-hidden="true">
+<div class="sect">语言与 Web 服务器</div>
+<div class="card">
+<div class="r"><span class="l">PHP</span><span class="pop">8.5.1</span></div>
+<div class="r"><span class="l">此站点的 PHP 设置值</span><span class="btn">编辑 .user.ini…</span></div>
+<div class="r"><span class="l">Web 服务器</span><span class="pop">Apache</span></div>
+</div>
+</div>
+</div>
+</figure>
+<ul>
+<li><b>编辑 .user.ini</b>只为此站点设置 PHP 值，例如内存限制。</li>
+<li>Apache 会读取 <code>.htaccess</code> 文件。nginx 不读取，因此站点页面上用<b>重写规则</b>代替。</li>
+<li>扩展和适用于所有站点的设置在该 PHP 版本的页面上：<a href="#languages">语言和版本</a>。</li>
+</ul>
+</section>
+</article>
+
+<article id="static" data-group="sites">
+<h1>静态文件</h1>
+<p class="lede">HTML、CSS 和 JavaScript，按原样发送。</p>
+<section id="static-steps">
+<h2>添加</h2>
+<ol>
+<li>在<b>添加新站点</b>中，选取文件夹，并将<b>类型</b>设为<b>静态文件</b>。</li>
+<li>如果页面位于项目中的某个文件夹，例如 <code>dist</code> 或 <code>public</code>，请在<b>公开文件夹</b>中填写它。</li>
+</ol>
+<p>要新建一个，选择<b>新建项目</b>，再点按<b>静态 HTML</b>图块：<a href="#template">新项目</a>。</p>
+</section>
+<section id="static-build">
+<h2>需要构建的前端</h2>
+<p>用 {name} 安装的 Node.js 来构建：在<b>添加语言</b>下添加 Node.js，然后在项目文件夹中运行：</p>
+<pre><code>npm install
+npm run build</code></pre>
+<p>将<b>公开文件夹</b>指向构建输出。若要在工作时自动重新构建，请将构建添加为站点的命令：<a href="#commands">Worker 和其他命令</a>。</p>
+</section>
+</article>
+
+<article id="app" data-group="sites">
+<h1>Node.js、Python、Ruby、Go 及其他应用</h1>
+<p class="lede">自带服务器的应用在某个端口上运行。{name} 启动它，并在它前面提供地址和 HTTPS。</p>
+<section id="app-steps">
+<h2>添加</h2>
+<ol>
+<li>在<b>文件 &gt; 添加语言</b>下安装该语言。</li>
+<li>在<b>添加新站点</b>中选取文件夹。对于 {name} 能识别的项目，<b>类型</b>已经是<b>自带服务器的应用</b>；否则请自行设置。</li>
+<li><b>应用的端口</b>已填入一个空闲端口。保留它，或输入你的应用监听的端口。</li>
+<li>检查<b>启动命令</b>，或输入一个。每次启动站点时，它都会在项目文件夹中运行，并将 <code>PORT</code> 设为该端口。如果你自己启动应用，请将其留空。</li>
+<li>点按<b>添加站点</b>。</li>
+</ol>
+<figure>
+<div class="mock small" role="img" aria-label="应用的“添加新站点”表单，选中“现有项目”并检测到 Node.js：类型为自带服务器的应用，应用的端口 4100，启动命令为带端口的 npm run dev。">
+<div class="sheet" aria-hidden="true">
+<b>添加新站点</b>
+<span class="seg"><span class="on">现有项目</span><span>新建项目</span><span>从 Git</span></span>
+<div class="card">
+<div class="r"><span class="l">文件夹</span><span class="val">~/Sites/dashboard</span><span class="btn">选取…</span></div>
+<div class="r"><span class="l">名称</span><span class="fld">dashboard</span></div>
+<div class="r"><span class="l">地址</span><span class="val">dashboard.local</span></div>
+<div class="r"><span class="l">检测到</span><i class="tile tiny t-node"><svg><use href="#m-node"/></svg></i><span class="val">Node.js</span></div>
+</div>
+<div class="card">
+<div class="r"><span class="l">类型</span><span class="pop">自带服务器的应用</span></div>
+<div class="r"><span class="l">应用的端口</span><span class="fld short mono">4100</span></div>
+<div class="r"><span class="l">启动命令</span><span class="fld long mono">npm run dev -- --port $PORT</span></div>
+</div>
+<div class="acts"><span class="btn">取消</span><span class="btn pri">添加站点</span></div>
+</div>
+</div>
+<figcaption>一个 Node.js 项目。启动命令根据它的 package.json 自动填写。</figcaption>
+</figure>
+</section>
+<section id="app-commands">
+<h2>启动命令</h2>
+<p>如果文件夹中有以下文件之一，启动命令会自动填写：</p>
+<table>
+<thead><tr><th>文件夹中的文件</th><th>适用于</th><th>启动命令</th></tr></thead>
+<tbody>
+<tr><td><code>next.config.ts</code>、<code>.mjs</code> 或 <code>.js</code></td><td>Next.js</td><td><code>npm run dev -- --hostname 127.0.0.1 --port $PORT</code></td></tr>
+<tr><td><code>vite.config.ts</code>、<code>.mjs</code> 或 <code>.js</code></td><td>Vite</td><td><code>npm run dev -- --host 127.0.0.1 --port $PORT</code></td></tr>
+<tr><td><code>package.json</code></td><td>Node.js：Express 等</td><td><code>npm run dev -- --port $PORT</code></td></tr>
+<tr><td><code>manage.py</code></td><td>Python：Django</td><td><code>python3 manage.py runserver 127.0.0.1:$PORT</code>；文件夹中有 <code>.venv/bin/python</code> 时使用它</td></tr>
+<tr><td><code>bin/rails</code></td><td>Ruby：Rails</td><td><code>bin/rails server -b 127.0.0.1 -p $PORT</code></td></tr>
+<tr><td><code>config.ru</code></td><td>Ruby：Sinatra 及其他 Rack 应用</td><td><code>bundle exec rackup --port $PORT</code></td></tr>
+<tr><td>提到 <code>go.laravel.com</code> 的 <code>go.mod</code></td><td>Laravel Go</td><td rowspan="2"><code>env SERVER_PORT=$PORT npm run dev:server</code>，旁边还有 <b>Queue</b> 和 <b>Assets</b> 两个命令</td></tr>
+<tr><td>提到 <code>laravel-rust</code> 的 <code>Cargo.toml</code></td><td>Laravel Rust</td></tr>
+<tr><td><code>go.mod</code></td><td>Go</td><td><code>go run .</code></td></tr>
+<tr><td><code>Cargo.toml</code></td><td>Rust</td><td><code>cargo run</code></td></tr>
+<tr><td>提到 Phoenix 的 <code>mix.exs</code></td><td>Elixir：Phoenix</td><td><code>mix phx.server</code></td></tr>
+<tr><td><code>mix.exs</code></td><td>Elixir</td><td><code>mix run --no-halt</code></td></tr>
+<tr><td><code>.csproj</code> 或 <code>.fsproj</code> 文件</td><td>.NET：ASP.NET Core</td><td><code>dotnet run --urls http://127.0.0.1:$PORT</code></td></tr>
+<tr><td><code>deno.json</code> 或 <code>deno.jsonc</code></td><td>Deno</td><td><code>deno serve --watch -R --host 127.0.0.1 --port $PORT main.ts</code></td></tr>
+</tbody>
+</table>
+<p>其他情况，请输入你在终端中会输入的命令，例如 <code>.venv/bin/flask run --port $PORT</code>、<code>bun run dev</code> 或 <code>java -jar app.jar</code>。</p>
+<p class="note">你的应用必须在 <code>PORT</code> 中的端口上、在这台 Mac 自己的地址 127.0.0.1 上监听。启动命令是站点页面上<b>命令</b>下的第一项，名为 <b>Server</b>，它的输出在<b>日志</b>中。如果浏览器显示错误，请先查看那里。</p>
+</section>
+<section id="app-address">
+<h2>框架对地址的要求</h2>
+<p>有些框架只响应它认识的名称，而 <code>shop.local</code> 起初并不在其中。只要一个值就能解决的，{name} 会为站点设好；框架要读取自己的文件的，则需要你添加那一行，在文件包含它之前，站点页面会在<b>应用服务器</b>下提示。</p>
+<table class="long">
+<thead><tr><th>框架</th><th>{name} 为站点设置</th><th>你需要添加</th></tr></thead>
+<tbody>
+<tr><td>Rails</td><td><code>RAILS_DEVELOPMENT_HOSTS=.local</code></td><td>无</td></tr>
+<tr><td>Vite 及基于它的框架</td><td><code>__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS=.local</code></td><td>无</td></tr>
+<tr><td>Next.js</td><td><code>NEXT_TELEMETRY_DISABLED=1</code>，因此不会发送使用情况报告</td><td>在 <code>next.config.ts</code> 中添加 <code>allowedDevOrigins: ["shop.local"]</code></td></tr>
+<tr><td>Django</td><td>无</td><td>在 <code>settings.py</code> 中：<code>ALLOWED_HOSTS = [".local", "localhost", "127.0.0.1"]</code> 和 <code>SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")</code></td></tr>
+</tbody>
+</table>
+<p>在<b>新建项目</b>下创建的项目已包含这些配置行。</p>
+</section>
+</article>
+
+<article id="template" data-group="sites">
+<h1>新项目</h1>
+<p class="lede">PHP、Go 或 Rust 版的 Laravel，Symfony、WordPress、Next.js、Vite、Django、Phoenix、ASP.NET Core、Deno、Go 或 Rust：一步完成创建、分配地址和启动。</p>
+<section id="template-steps">
+<h2>创建站点</h2>
+<ol>
+<li>选取<b>文件 &gt; 新建站点</b>，然后点按<b>新建项目</b>。</li>
+<li>在<b>创建位置</b>下，选取用来存放新项目的文件夹。如果你在<b>设置 &gt; 通用</b>中选择了项目文件夹，这里默认就是它。</li>
+<li>输入<b>名称</b>。项目会创建在以该名称命名的新文件夹中。</li>
+<li>点按一个<b>框架</b>。图块下方的一行会说明它的创建方式。</li>
+<li>如果框架需要而这台 Mac 缺少某种语言，它会连同大小一起列出，按钮显示为<b>安装并创建</b>：会先安装该语言。</li>
+<li>对于 Laravel，选择它的<b>语言</b>：PHP、Go 或 Rust。</li>
+<li>对于 Laravel 和 Symfony，选择版本，或保留<b>最新</b>。对于每个 PHP 框架，选择<b>PHP</b>版本；如果已安装 nginx，选择<b>Web 服务器</b>；如果项目需要，选择<b>数据库</b>。对于静态 HTML，只需选择<b>Web 服务器</b>。</li>
+<li>对于 Vite，选择它的模板：React、Vue、Svelte 或其他。</li>
+<li>点按<b>创建站点</b>。</li>
+</ol>
+<p>在终端中，同样的操作只需一行：<code>{command} site new static shop</code>。项目会用最新版本创建在<b>设置 &gt; 通用</b>的项目文件夹中，并打印它的地址。单独运行 <code>{command} site new</code> 会打印框架名称；<code>--nginx</code> 或 <code>--apache</code> 选择 Web 服务器，<code>--database</code> 选择数据库服务器。</p>
+<figure>
+<div class="mock small" role="img" aria-label="选中“新建项目”的“添加新站点”表单：创建在 Sites 文件夹中，名称 shop，“框架”下有十四个图块并选中了 Rust，启动命令 cargo run，Rust 1.100 未安装、会先安装，以及“安装并创建”按钮。">
+<div class="sheet" aria-hidden="true">
+<b>添加新站点</b>
+<span class="seg"><span>现有项目</span><span class="on">新建项目</span><span>从 Git</span></span>
+<div class="card">
+<div class="r"><span class="l">创建位置</span><span class="val">~/Sites</span><span class="btn">选取…</span></div>
+<div class="r"><span class="l">名称</span><span class="fld">shop</span></div>
+<div class="r"><span class="l">地址</span><span class="val">shop.local</span></div>
+</div>
+<div class="sect">框架</div>
+<div class="card"><div class="pick">
+<span><i class="tile big t-laravel"><svg><use href="#m-laravel"/></svg></i>Laravel</span>
+<span><i class="tile big t-symfony"><svg><use href="#g-globe"/></svg></i>Symfony</span>
+<span><i class="tile big t-wordpress"><svg><use href="#m-wordpress"/></svg></i>WordPress</span>
+<span><i class="tile big t-php"><svg><use href="#m-php"/></svg></i>空白 PHP</span>
+<span><i class="tile big t-html5"><svg><use href="#m-html5"/></svg></i>静态 HTML</span>
+<span><i class="tile big t-nextdotjs"><svg><use href="#m-nextdotjs"/></svg></i>Next.js</span>
+<span><i class="tile big t-vite"><svg><use href="#m-vite"/></svg></i>Vite</span>
+<span><i class="tile big t-django"><svg><use href="#m-django"/></svg></i>Django</span>
+<span><i class="tile big t-phoenix"><svg><use href="#m-phoenix"/></svg></i>Phoenix</span>
+<span><i class="tile big t-dotnet"><svg><use href="#m-dotnet"/></svg></i>ASP.NET Core</span>
+<span><i class="tile big t-deno"><svg><use href="#m-deno"/></svg></i>Deno</span>
+<span><i class="tile big t-go"><svg><use href="#m-go"/></svg></i>Go</span>
+<span class="on"><i class="tile big t-rust"><svg><use href="#m-rust"/></svg></i>Rust</span>
+<span><i class="tile big"><svg><use href="#g-term"/></svg></i>其他</span>
+</div></div>
+<div class="foot">Rust。一个基于 Axum 的 Cargo 项目；首次启动时会进行编译。</div>
+<div class="card">
+<div class="r"><span class="l">启动命令</span><span class="val mono">cargo run</span></div>
+<div class="r"><span class="l">Rust 1.100</span><span class="val">未安装：156.1 MB，会先安装</span></div>
+</div>
+<div class="acts"><span class="btn">取消</span><span class="btn pri">安装并创建</span></div>
+</div>
+</div>
+<figcaption>在尚未安装 Rust 的 Mac 上新建 Rust 项目。</figcaption>
+</figure>
+</section>
+<section id="template-what">
+<h2>你会得到什么</h2>
+<table>
+<thead><tr><th>框架</th><th>创建方式</th><th>所需</th></tr></thead>
+<tbody>
+<tr><td>Laravel</td><td>由 Composer 从 Laravel 官方的起步项目创建</td><td>PHP 和 Composer</td></tr>
+<tr><td>以 Go 为语言的 Laravel</td><td>由 Laravel CLI（<code>laravel new --go</code>）创建，带有由 Vite 构建的 React 页面。官方仍处于 beta 阶段</td><td>Go、Node.js 和 Laravel CLI</td></tr>
+<tr><td>以 Rust 为语言的 Laravel</td><td>由 Laravel CLI（<code>laravel new --rust</code>）创建，页面相同。仍处于 beta 阶段；编译需要一两分钟，文件夹占用 1.7 GB</td><td>Rust、Node.js、Laravel CLI，以及用于链接的 Apple 命令行工具（Command Line Tools）</td></tr>
+<tr><td>Symfony</td><td>由 Composer 从 Symfony 的骨架项目创建</td><td>PHP 和 Composer</td></tr>
+<tr><td>WordPress</td><td>从 wordpress.org 下载并校验</td><td>PHP</td></tr>
+<tr><td>空白 PHP</td><td>一个显示运行正常的 <code>public/index.php</code></td><td>PHP</td></tr>
+<tr><td>静态 HTML</td><td>一个由 Web 服务器按原样发送的 <code>index.html</code></td><td>不需要语言</td></tr>
+<tr><td>Next.js</td><td>由 <code>create-next-app</code> 按其默认选项创建：TypeScript、Tailwind CSS 和 App Router</td><td>Node.js</td></tr>
+<tr><td>Vite</td><td>由 <code>create-vite</code> 根据你选择的模板创建：React、Vue、Svelte、Solid、Preact、Lit、Qwik 或 Vanilla，均使用 TypeScript</td><td>Node.js</td></tr>
+<tr><td>Django</td><td>Django 安装在文件夹自己的 <code>.venv</code> 中，项目名为 <code>config</code>。在<b>数据库</b>下选择服务器时，数据存放在 PostgreSQL 中，否则存放在文件夹中的 SQLite 里</td><td>Python</td></tr>
+<tr><td>Phoenix</td><td>由 <code>mix phx.new</code> 按其默认选项创建。在<b>数据库</b>下选择服务器时，数据存放在 PostgreSQL 中，否则存放在文件夹中的 SQLite 里</td><td>Erlang 和 Elixir；使用 SQLite 时，还需要用于编译数据库驱动的 Apple 命令行工具（Command Line Tools）</td></tr>
+<tr><td>ASP.NET Core</td><td>由 <code>dotnet new web</code> 创建：一个返回“Hello World!”的 <code>Program.cs</code></td><td>.NET</td></tr>
+<tr><td>Deno</td><td>由 <code>deno init --serve</code> 创建：一个由 <code>deno serve</code> 运行的 <code>main.ts</code></td><td>Deno</td></tr>
+<tr><td>Go</td><td>一个文件 <code>main.go</code>，用 Go 自带的 <code>net/http</code> 响应请求，不依赖任何包</td><td>Go</td></tr>
+<tr><td>Rust</td><td>一个基于 Axum 的 Cargo 项目；首次启动时会进行编译</td><td>Rust，以及用于链接的 Apple 命令行工具（Command Line Tools）</td></tr>
+</tbody>
+</table>
+<p>四个 PHP 框架在 Web 服务器上以你选择的 PHP 版本运行。如果选择了数据库，连接信息会写入项目的 <code>.env</code> 文件（WordPress 则写入 <code>wp-config.php</code>），新站点打开即可使用。</p>
+<p>静态 HTML 只靠 Web 服务器运行，Apache 或 nginx 都可以，不需要 PHP 或其他语言：它是一个<a href="#static">静态文件</a>站点。</p>
+<p>其余八个框架，以及 Go 或 Rust 版的 Laravel，都是<a href="#app">自带服务器的应用</a>：{name} 为每个项目分配一个空闲端口和启动命令，项目中也已包含框架在站点地址上响应所需的内容。各种包来自框架自己的来源：npm、PyPI、hex.pm、jsr.io、crates.io 和 Go 的模块代理。</p>
+</section>
+<section id="template-laravel">
+<h2>Go 或 Rust 版的 Laravel</h2>
+<p>Laravel Go 和 Laravel Rust 是 Laravel 官方为这两种语言推出的框架，官方称两者都处于 beta 阶段。{name} 会连同该语言和 Node.js 一起安装用于创建它们的程序 Laravel CLI，并将其列在语言中。</p>
+<ul>
+<li>站点的<b>命令</b>下有三项：<b>Server</b> 是应用本身，文件更改时会重新编译；<b>Queue</b> 处理队列中的任务；<b>Assets</b> 在页面更改时重新构建页面。刷新浏览器即可看到更改。</li>
+<li>两者都将会话、缓存和队列保存在 PostgreSQL 中。在<b>数据库</b>下选择一个 PostgreSQL 服务器，就会创建数据库，将其地址作为 <code>DATABASE_URL</code> 写入 <code>.env</code>，并由 <code>laravel migrate</code> 创建数据表。</li>
+<li>选择<b>无</b>时，站点打开时不使用数据库：<code>.env</code> 中会写入 <code>SESSION_DRIVER=cookie</code>、<code>CACHE_STORE=memory</code> 和 <code>QUEUE_CONNECTION=sync</code>。需要存储数据行的功能必须使用数据库：创建一个数据库，将其地址写入 <code>DATABASE_URL</code>，把这三个值改回 <code>database</code>，然后在文件夹中运行 <code>laravel migrate</code>。</li>
+<li><code>.env</code> 中的 <code>APP_URL</code> 是站点的地址。更改站点名称时请一并更改它。</li>
+</ul>
+<p class="note">Vite 自己的开发服务器 <code>npm run dev:vite</code> 不会启动：它从 <code>localhost:5173</code> 发送脚本，而 Safari 不会将这些脚本加载到通过 HTTPS 获取的页面中。构建好的页面由站点自己的地址提供。</p>
+</section>
+<section id="template-other">
+<h2>其他框架</h2>
+<p>不在图块中的框架，需在终端中用其官方命令创建。点按<b>其他</b>，表单会显示以下步骤：</p>
+<ol>
+<li><b>打开终端</b>会在<b>创建位置</b>下的文件夹中打开终端。</li>
+<li>在那里运行框架的命令，即官方提供的新建项目命令。让它自行创建一个文件夹。</li>
+<li><b>选取文件夹</b>将该命令创建的文件夹作为现有项目添加。</li>
+</ol>
+<p class="note">打开<b>在终端中使用 {name} 的工具</b>后，终端中的 <code>npm</code>、<code>mix</code>、<code>dotnet</code> 等都是 {name} 安装的版本。打开该开关后请新开一个终端窗口。</p>
+<p class="note">Rails 没有图块，而且用 {name} 的 Ruby 运行 <code>rails new</code> 无法完成：如果 Ruby 所在文件夹的路径中有空格（{name} 的就有），Rails 的生成器会失败。已有的 Rails 项目可以运行：在<b>现有项目</b>下添加它的文件夹即可。</p>
+</section>
+</article>
+
+<article id="git" data-group="sites">
+<h1>来自 Git 的项目</h1>
+<p class="lede">克隆、添加并初始化别人创建的项目。</p>
+<section id="git-steps">
+<h2>克隆并添加</h2>
+<ol>
+<li>选取<b>文件 &gt; 新建站点</b>，然后点按<b>从 Git</b>。</li>
+<li>将地址粘贴到<b>Git 地址</b>下，例如 <code>https://github.com/example/shop.git</code>。</li>
+<li>在<b>创建位置</b>下选取文件夹，输入<b>名称</b>，如果项目需要，选择<b>数据库</b>。类型、PHP 版本和启动命令会从克隆下来的文件夹中读取，与这台 Mac 上已有的文件夹相同；可在站点页面上更改。</li>
+<li>点按<b>克隆并添加</b>。项目会用这台 Mac 上的 git 克隆。</li>
+</ol>
+</section>
+<section id="git-setup">
+<h2>初始化</h2>
+<p>刚克隆的项目没有依赖包、没有 <code>.env</code>，也没有构建产物。在站点页面的<b>命令</b>下，点按<b>初始化</b>。表单会列出项目仍需的步骤，每一步都有一个开关。点按<b>运行</b>。</p>
+<figure>
+<div class="mock small" role="img" aria-label="站点 shop 的初始化表单：将 .env.example 拷贝为 .env、安装 PHP 包、生成应用密钥、运行数据库迁移、安装 Node 包和构建前端的开关，以及“取消”和“运行”按钮。">
+<div class="sheet" aria-hidden="true">
+<b>初始化 shop</b>
+<div class="card">
+<div class="r"><span class="l">将 .env.example 拷贝为 .env<small class="mono">cp .env.example .env</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">安装 PHP 包<small class="mono">composer install</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">生成应用密钥<small class="mono">php artisan key:generate</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">运行数据库迁移<small class="mono">php artisan migrate --no-interaction</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">安装 Node 包<small class="mono">npm install</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">构建前端<small class="mono">npm run build</small></span><i class="sw on"></i></div>
+</div>
+<div class="acts"><span class="btn">取消</span><span class="btn pri">运行</span></div>
+</div>
+</div>
+<figcaption>每一步都写明它运行的命令。提供哪些步骤取决于文件夹中的内容：Ruby gem、Python 环境、Elixir 包和 Go 模块也有相应步骤。站点有数据库时，迁移步骤默认打开。</figcaption>
+</figure>
+<p>在终端中也可以这样做：<code>{command} site setup shop</code>。</p>
+</section>
+<section id="git-save">
+<h2>将配置随项目保存</h2>
+<p>点按站点页面末尾的<b>存储配置</b>。它会在文件夹中写入一个小文件 <code>.{command}.json</code>。任何人将该文件夹添加到 {name} 后，都会得到相同的类型、PHP 版本、Web 服务器、公开文件夹、重写规则、命令和服务，以及环境变量的名称（不含其值）。</p>
+</section>
+</article>
+
+<article id="auto" data-group="sites">
+<h1>将新文件夹作为站点</h1>
+<p class="lede">如果你把项目都放在一个文件夹中，{name} 可以自动添加其中的每个新项目。</p>
+<section id="auto-steps">
+<h2>打开此功能</h2>
+<ol>
+<li>打开<b>设置 &gt; 通用</b>。在<b>项目</b>下，点按<b>项目文件夹</b>旁边的<b>选取</b>。</li>
+<li>打开<b>将新文件夹添加为站点</b>。</li>
+</ol>
+<figure>
+<div class="mock mid" role="img" aria-label="设置的“通用”中的“项目”部分：项目文件夹 Sites，以及已打开的“将新文件夹添加为站点”开关。">
+<div class="pane part" aria-hidden="true">
+<div class="sect">项目</div>
+<div class="card">
+<div class="r"><span class="l">项目文件夹</span><span class="val">~/Sites</span><span class="btn">选取…</span></div>
+<div class="r"><span class="l">将新文件夹添加为站点</span><i class="sw on"></i></div>
+</div>
+</div>
+</div>
+</figure>
+<p>此后，出现在该文件夹中的项目（PHP 项目、自带服务器的应用，或含有 <code>index.html</code> 的文件夹）会以其文件夹名称提供服务：<code>my_shop</code> 可通过 <code>https://my-shop.local</code> 访问。原有的文件夹不受影响，你移除的站点也不会再被添加回来。</p>
+<p class="note">自带服务器的应用会被添加但不会启动：需要时在它上面点按<b>启动</b>。</p>
+</section>
+</article>
+
+<article id="branches" data-group="sites">
+<h1>每个分支一个站点</h1>
+<p class="lede">同时处理多个分支，每个分支都有自己的地址。</p>
+<section id="branches-how">
+<h2>Git worktree 自动提供访问</h2>
+<p>站点启动后，站点文件夹的每个 git worktree 都可通过其分支名称访问：站点 <code>shop</code> 的分支 <code>checkout</code> 位于 <code>https://checkout.shop.local</code>。无需打开任何开关。站点页面会在<b>分支</b>下列出它们。</p>
+<pre><code>cd ~/Sites/shop
+git worktree add -b checkout ../shop-checkout</code></pre>
+<p class="note">这适用于 PHP 站点和静态文件。自带服务器的应用只有一个端口，因此只有一个地址。</p>
+</section>
+</article>
+
+<article id="start" data-group="use">
+<h1>启动、停止和打开</h1>
+<p class="lede">站点会连同它使用的服务一起启动，停止时不会影响其他内容。</p>
+<section id="start-how">
+<h2>启动和停止</h2>
+<ul>
+<li>对站点点按<b>启动</b>会启动 Web 服务器、站点使用的服务和站点的命令，仅此而已。<b>停止</b>会停止站点的命令以及仅由它启动的服务。</li>
+<li><b>在浏览器中打开</b>（<kbd>⌘O</kbd>）会在站点未运行时先启动它，然后打开它。</li>
+<li>未启动的站点标记为<b>已停止</b>，并返回一个说明此状态的页面。</li>
+<li>主页上的<b>全部启动</b>和<b>全部停止</b>会启动和停止所有站点和服务。<b>全部停止</b>还会关闭所有公开链接。</li>
+<li>退出 {name} 会停止所有站点和服务；打开<b>退出前询问</b>时，{name} 会先询问你。该开关和<b>登录时打开 {name}</b> 位于<b>设置 &gt; 通用</b>。</li>
+</ul>
+<figure>
+<div class="mock" role="img" aria-label="站点页面：工具栏中有“打开方式”“停止”和“在浏览器中打开”，站点 shop 的标题，由 Web 服务器提供服务，“使用的服务”部分中有站点的数据库 MySQL 8.4 和 Valkey 9，各带“停止”，以及开关“{name} 打开时启动”和“闲置时休眠”。">
+<div class="pane" aria-hidden="true">
+<div class="bar"><span class="lights"><i></i><i></i><i></i></span><span class="grow"></span><span class="btn pill"><svg><use href="#g-out"/></svg>打开方式 ⌄</span><span class="btn pill"><svg><use href="#g-stop"/></svg>停止</span><span class="btn pill"><svg><use href="#g-compass"/></svg>在浏览器中打开</span></div>
+<div class="hd"><i class="tile huge t-laravel"><svg><use href="#m-laravel"/></svg></i><b>shop</b><span>PHP 8.5 站点，位于 ~/Sites/shop</span><span class="now"><i class="st on"></i>由 Web 服务器提供服务</span></div>
+<div class="sect">使用的服务</div>
+<div class="card">
+<div class="r"><i class="tile t-mysql"><svg><use href="#g-db"/></svg></i><span class="l">MySQL 8.4<small>站点的数据库</small></span><i class="st on"></i><span class="btn">停止</span></div>
+<div class="r"><i class="tile t-valkey"><svg><use href="#g-bolt"/></svg></i><span class="l">Valkey 9<small>站点的 .env 文件或变量中写有端口 6379</small></span><i class="st on"></i><span class="btn">停止</span><span class="btn">移除</span></div>
+<div class="r"><span class="l">其他服务</span><span class="btn">添加 ⌄</span></div>
+<div class="r"><span class="l">{name} 打开时启动</span><i class="sw"></i></div>
+<div class="r"><span class="l">闲置时休眠<small>30 分钟内没有请求时，此站点会自动停止，同时停止它的命令以及仅由它启动的服务。下一个请求会重新启动它，片刻后即可响应。</small></span><i class="sw on"></i></div>
+</div>
+</div>
+</div>
+<figcaption>站点页面。“启动”和“停止”位于工具栏、“站点”菜单和“站点”页面中。</figcaption>
+</figure>
+</section>
+<section id="uses">
+<h2>站点使用的服务</h2>
+<p><b>使用的服务</b>部分列出随站点一起启动的服务。{name} 会自动找到它们：站点的数据库，以及站点的 <code>.env</code> 文件或其<b>环境</b>变量中写有其端口的每个缓存、数据库、存储或邮件服务器。每一行都有<b>停止</b>或<b>启动</b>；未安装的服务会显示带其名称的<b>安装</b>。<b>其他服务</b>旁的<b>添加</b>可手动添加一个服务。</p>
+<ul>
+<li><b>{name} 打开时启动</b>会在你每次打开 {name} 时启动此站点。</li>
+<li><b>闲置时休眠</b>会在站点 30 分钟内没有请求后将其停止，并在下一个请求到来时再次启动。它的命令（包括队列 worker 或调度器）会随之停止，因此对于不依赖请求而工作的站点，请关闭此项。休眠后的第一个页面会稍慢一些。休眠中的站点以月亮图标标记。</li>
+</ul>
+</section>
+<section id="open-in">
+<h2>在其他位置打开项目</h2>
+<p>站点页面上的<b>打开方式</b>菜单可在你的编辑器、终端或访达中打开文件夹，也可打开站点的数据库和捕获的邮件。编辑器、终端和浏览器在<b>设置 &gt; 通用</b>中选择。</p>
+</section>
+</article>
+
+<article id="commands" data-group="use">
+<h1>Worker 和其他命令</h1>
+<p class="lede">命令在站点启动期间于站点文件夹中运行：队列 worker、调度器、监视更改的构建。</p>
+<section id="commands-add">
+<h2>添加命令</h2>
+<ol>
+<li>在站点页面的<b>命令</b>下，打开<b>其他命令</b>旁的<b>添加命令</b>。</li>
+<li>选择一个建议项，例如 <b>Queue worker</b>、<b>Scheduler</b>、<b>Horizon</b>、<b>Messenger worker</b> 或 <b>Front-end build</b>，或选择<b>其他</b>自行输入。</li>
+</ol>
+<p>每个命令都有<b>启动</b>、<b>停止</b>和<b>移除</b>。以错误结束的命令会被重新启动几次，之后才标记为<b>意外停止</b>。它的输出位于<b>日志</b>中。</p>
+</section>
+<section id="commands-env">
+<h2>站点的变量</h2>
+<p>站点的命令和页面应看到的变量在<b>环境</b>下通过<b>添加变量</b>设置。此处的变量优先于 <code>.env</code> 文件。在终端中：</p>
+<pre><code>{command} site env shop APP_DEBUG=true
+{command} site env shop</code></pre>
+</section>
+</article>
+
+<article id="databases" data-group="use">
+<h1>数据库</h1>
+<p class="lede">创建数据库、查看内容、导入和导出转储、备份和恢复。</p>
+<section id="databases-install">
+<h2>安装服务器</h2>
+<p>选取<b>文件 &gt; 添加服务</b>，然后点按 MySQL、MariaDB、PostgreSQL 或 MongoDB 旁的<b>获取</b>。多个服务器以及多个 MySQL 版本可同时运行，各自使用自己的端口。</p>
+</section>
+<section id="databases-tasks">
+<h2>日常任务</h2>
+<figure>
+<div class="mock mid" role="img" aria-label="MySQL 8.4 页面的“数据库”部分：按钮“在 Adminer 中打开”和“新建数据库”，数据库 shop 和 blog，以及数据库 shop 的菜单，含“在 Adminer 中打开”“导入转储”“备份”“导出转储”和“添加用户”。">
+<div class="pane part under" aria-hidden="true">
+<div class="sect">数据库<span class="grow"></span><span class="btn">在 Adminer 中打开</span><span class="btn">新建数据库…</span></div>
+<div class="card">
+<div class="r"><span class="l">shop</span><svg width="18" height="18"><use href="#g-more"/></svg></div>
+<div class="r"><span class="l">blog</span><svg width="18" height="18"><use href="#g-more"/></svg></div>
+</div>
+<div class="mock menu">
+<div class="mi">在 Adminer 中打开</div>
+<div class="mi sel">导入转储…</div>
+<div class="mi">备份…</div>
+<div class="mi">导出转储…</div>
+<div class="mi">添加用户…</div>
+</div>
+</div>
+</div>
+<figcaption>每个数据库都有一个包含其任务的菜单。</figcaption>
+</figure>
+<table>
+<thead><tr><th>目的</th><th>在服务器页面的“数据库”下执行</th></tr></thead>
+<tbody>
+<tr><td>创建数据库</td><td><b>新建数据库</b>。也可以在添加站点时选取<b>在 … 上新建数据库</b>。</td></tr>
+<tr><td>查看内容</td><td><b>在 Adminer 中打开</b>、<b>phpMyAdmin</b> 或 <b>pgweb</b>。无需登录。同时安装了 Adminer 和 phpMyAdmin 时，phpMyAdmin 页面上的<b>在 phpMyAdmin 中打开 MySQL 和 MariaDB 数据库</b>决定使用哪一个。</td></tr>
+<tr><td>导入转储</td><td>数据库的菜单，<b>导入转储</b></td></tr>
+<tr><td>导出转储</td><td>数据库的菜单，<b>导出转储</b></td></tr>
+<tr><td>备份和恢复</td><td>数据库的菜单，<b>备份</b>，然后选择<b>立即备份</b>或<b>恢复</b>。恢复前会先将当前内容存储为备份。每个备份还有<b>在访达中显示</b>和<b>删除</b>。</td></tr>
+<tr><td>添加带密码的用户</td><td>数据库的菜单，<b>添加用户</b></td></tr>
+</tbody>
+</table>
+</section>
+<section id="databases-signin">
+<h2>代码如何登录</h2>
+<p>以服务器自己的用户登录，无密码：MySQL 和 MariaDB 为 <code>root</code>，PostgreSQL 为 <code>postgres</code>，地址为 <code>127.0.0.1</code>，端口为服务器页面上显示的端口。该页面的<b>连接</b>部分显示主机、端口、用户以及可拷贝的连接 URL。</p>
+<p><b>设置 &gt; 通用</b>中的<b>每天备份一次所有数据库</b>会为每个数据库保留最新的 7 个每日备份。</p>
+</section>
+</article>
+
+<article id="env" data-group="use">
+<h1>将站点连接到其服务</h1>
+<p class="lede">{name} 不会改变代码的连接方式：这由站点自己的设置决定。它会为你提供正确的值。</p>
+<section id="env-write">
+<h2>将值写入 .env</h2>
+<ol>
+<li>在站点页面的<b>数据库与连接</b>下，选择站点的<b>数据库</b>。如果项目的 <code>.env</code> 文件中已写有一个数据库，<b>在站点的 .env 文件中指定</b>一行会提供<b>使用此项</b>，若该数据库尚未创建则提供<b>创建</b>。</li>
+<li>点按<b>写入 .env</b>，项目有 <code>.env</code> 文件时才会显示此按钮。表单显示数据库、缓存、邮件和其他已安装服务的各行，每组一个开关。搜索、文档或文件存储默认处于关闭状态，因为它的行可能会替换真实账户的键。</li>
+<li>点按<b>写入</b>。文件的原始版本会在旁边保留为 <code>.env.before-{command}</code>。</li>
+</ol>
+<figure>
+<div class="mock small" role="img" aria-label="表单“写入 shop/.env”：MySQL 8.4 上的数据库 shop 的开关、Mailpit 的开关和 Valkey 9 的开关，各带它更改或添加的键，以及按钮“取消”和“写入”。">
+<div class="sheet" aria-hidden="true">
+<div class="sect">写入 shop/.env</div>
+<div class="card">
+<div class="r"><span class="l">MySQL 8.4 上的 shop<small>更改 DB_DATABASE 和 DB_USERNAME。添加 DATABASE_URL。</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Mailpit<small>更改 MAIL_MAILER、MAIL_HOST 和 MAIL_PORT。添加 MAILER_DSN。</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Valkey 9<small>文件中已有这些值。</small></span><i class="sw on"></i></div>
+</div>
+<div class="foot">包含其中某个键的行（即使是注释）会获得新值；其余的键添加到末尾。文件中的其他内容不变。</div>
+<div class="acts"><span class="btn">取消</span><span class="btn pri">写入</span></div>
+</div>
+</div>
+</figure>
+<p><b>拷贝</b>会将相同的行放到剪贴板，适用于将设置保存在其他位置的项目。WordPress 站点在同一部分中有<b>写入 wp-config.php</b>。</p>
+</section>
+</article>
+
+<article id="services" data-group="use">
+<h1>邮件、缓存、搜索和存储</h1>
+<p class="lede">Web 服务器和数据库之外的服务。</p>
+<section id="services-which">
+<h2>按用途安装</h2>
+<table>
+<thead><tr><th>用途</th><th>安装</th><th>须知</th></tr></thead>
+<tbody>
+<tr><td>站点发送的邮件</td><td>Mailpit，位于“工具”下</td><td>捕获所有邮件，因此不会有邮件离开这台 Mac。可在 <a href="https://mailpit.local{port}">mailpit.local</a> 阅读，或使用 Mailpit 页面上的<b>在浏览器中打开邮件</b>。PHP 的 <code>mail()</code> 会自动被捕获；其他代码发送到 <code>127.0.0.1</code> 上 Mailpit 页面所示的端口，未更改时为 1025。</td></tr>
+<tr><td>缓存、会话、队列</td><td>Valkey、Redis® 或 Memcached</td><td>可通过 <a href="https://phpcacheadmin.local{port}">phpcacheadmin.local</a> 上的 phpCacheAdmin 查看内容。</td></tr>
+<tr><td>搜索</td><td>Meilisearch 或 Typesense</td><td>Typesense 的页面显示其 API 密钥；Meilisearch 不需要密钥。</td></tr>
+<tr><td>文档</td><td>MongoDB</td><td>备份方式与其他数据库相同。</td></tr>
+<tr><td>文件（如 S3）</td><td>RustFS</td><td>服务器页面显示其访问密钥。</td></tr>
+</tbody>
+</table>
+</section>
+<section id="services-page">
+<h2>服务的页面</h2>
+<p>每个服务都有一个页面，包含其<b>连接</b>，以及<b>版本与启动</b>下的<b>日志</b>和开关 <b>{name} 打开时启动</b>。数据库、缓存和 Mailpit 还有少量<b>设置</b>，例如内存限制；<b>储存空间</b>显示服务的数据和备份所在位置。在<b>主机和端口</b>下输入另一个数字并按下 Return 键，即可将服务移到另一个端口。</p>
+<figure>
+<div class="mock mid" role="img" aria-label="MySQL 8.4 页面的“连接”部分：主机和端口 127.0.0.1 和 3306，用户 root，无密码，仅限这台 Mac 访问，以及连接 URL。">
+<div class="pane part" aria-hidden="true">
+<div class="sect">连接</div>
+<div class="card">
+<div class="r"><span class="l">主机和端口</span><span class="val mono">127.0.0.1:</span><span class="fld short mono">3306</span></div>
+<div class="r"><span class="l">用户</span><span class="val">root，无密码</span></div>
+<div class="r"><span class="l">可访问范围</span><span class="val">仅限这台 Mac</span></div>
+<div class="r"><span class="l">连接 URL</span><span class="val mono">mysql://root@127.0.0.1:3306</span></div>
+</div>
+</div>
+</div>
+</figure>
+<p>工具可从边栏、主页以及它们自己的地址打开：<a href="https://adminer.local{port}">adminer.local</a>、<a href="https://phpmyadmin.local{port}">phpmyadmin.local</a>、<a href="https://pgweb.local{port}">pgweb.local</a>、<a href="https://mailpit.local{port}">mailpit.local</a> 和 <a href="https://phpcacheadmin.local{port}">phpcacheadmin.local</a>，各自在安装后可用。</p>
+</section>
+</article>
+
+<article id="languages" data-group="use">
+<h1>语言和版本</h1>
+<p class="lede">多个版本并存，每个版本都有自己的页面。</p>
+<section id="languages-add">
+<h2>添加和移除</h2>
+<ul>
+<li><b>文件 &gt; 添加语言</b>列出可安装的内容。点按<b>获取</b>；该行会显示已下载的大小。Elixir 会一并带上 Erlang。</li>
+<li>每个版本的页面都有一个移除该版本的<b>移除</b>按钮。</li>
+<li>站点选择一个版本线（例如 PHP 8.5），并运行该版本线中已安装的版本；边栏和选项中会显示具体版本，例如 8.5.1。<a href="#updates">更新</a> 不会超出该版本线。</li>
+<li><b>Python</b> 和 <b>Ruby</b> 遵循项目的 <code>.python-version</code> 或 <code>.ruby-version</code> 文件。请将 Python 项目的包保存在其自己的环境中：<code>python3 -m venv .venv</code>。</li>
+</ul>
+</section>
+<section id="languages-php">
+<h2>PHP 扩展和设置</h2>
+<figure>
+<div class="mock mid" role="img" aria-label="PHP 8.5 的页面：扩展 OPcache、APCu、Imagick 和 Redis 的开关，以及按钮“编辑 php.ini”。">
+<div class="pane top" aria-hidden="true">
+<div class="hd"><i class="tile huge t-php"><svg><use href="#m-php"/></svg></i><b>PHP 8.5</b><span>运行选用此版本的站点，以及终端中的 php</span></div>
+<div class="sect">PHP 8.5 的扩展和设置</div>
+<div class="card">
+<div class="r"><span class="l">OPcache</span><i class="sw on"></i></div>
+<div class="r"><span class="l">APCu</span><i class="sw"></i></div>
+<div class="r"><span class="l">Imagick</span><i class="sw on"></i></div>
+<div class="r"><span class="l">Redis</span><i class="sw on"></i></div>
+<div class="r"><span class="l">你自己的设置</span><span class="btn">编辑 php.ini…</span></div>
+</div>
+</div>
+</div>
+<figcaption>五个扩展开关中的四个。第五个是 Memcached。</figcaption>
+</figure>
+<ul>
+<li><b>扩展和设置</b>可为该版本打开或关闭 OPcache、APCu、Imagick、Redis 和 Memcached，<b>编辑 php.ini</b> 会打开一个文件供你写入自己的配置行。</li>
+<li>其下的<b>设置</b>适用于所有 PHP 版本：<b>上传限制</b>、<b>内存限制</b>、<b>最长请求时间</b>、<b>在浏览器中显示错误</b>和 <b>Xdebug</b>。Xdebug 会连接到监听端口 9003 的编辑器。</li>
+</ul>
+</section>
+</article>
+
+<article id="share" data-group="use">
+<h1>手机或其他电脑</h1>
+<p class="lede">在你共享之前，站点只响应这台 Mac。</p>
+<section id="share-steps">
+<h2>在本地网络上共享</h2>
+<ol>
+<li>在站点页面的<b>地址</b>下，打开<b>在本地网络上共享</b>。</li>
+<li>在同一网络上的设备上打开站点的地址，或将手机相机对准<b>在手机上打开</b>下的二维码。</li>
+</ol>
+<figure>
+<div class="mock mid" role="img" aria-label="站点页面的“地址”部分：地址 https://shop.local，带“拷贝”和“更改”，已打开的开关“在本地网络上共享”，以及“在手机上打开”下的二维码。">
+<div class="pane part" aria-hidden="true">
+<div class="sect">地址</div>
+<div class="card">
+<div class="r"><span class="l">地址</span><span class="val mono link">https://shop.local</span><span class="btn">拷贝</span><span class="btn">更改…</span></div>
+<div class="r"><span class="l">在本地网络上共享<small>同一网络上的其他设备可打开 https://shop.local。</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">在手机上打开</span><i class="qr"></i></div>
+</div>
+</div>
+</div>
+</figure>
+</section>
+<section id="share-certificate">
+<h2>消除设备上的证书警告</h2>
+<p>设备第一次会对证书发出警告，因为它尚不认识 {name} 的证书。要在该设备上消除所有共享站点的警告，请从<b>设置 &gt; 网络</b>将证书发送到设备，并让设备信任它。每台设备只需操作一次，<a href="#device">设备上的证书</a> 以图片展示了每个步骤。</p>
+<p><b>站点</b>页面上的<b>已在本地网络上共享</b>部分列出了共享的内容，每个站点都有一个开关。在连接了多个网络的 Mac 上，<b>设置 &gt; 网络</b>中的<b>共享网络</b>用于选择使用哪个网络。</p>
+</section>
+</article>
+
+<article id="device" data-group="use">
+<h1>设备上的证书</h1>
+<p class="lede">每台手机或电脑只需操作一次。之后你共享的每个站点（包括以后共享的站点）都能在该设备上通过 HTTPS 打开，不再出现警告。</p>
+<p>以下是 <a href="#device-iphone">iPhone 和 iPad</a>、<a href="#device-android">Android</a>、<a href="#device-windows">Windows</a>、<a href="#device-linux">Linux</a>、<a href="#device-mac">另一台 Mac</a> 和 <a href="#device-firefox">Firefox</a> 的步骤。</p>
+<section id="device-send">
+<h2>发送证书</h2>
+<p>{name} 使用自己的一个证书为每个站点签名，该证书名为 <strong>{name} Local Authority</strong>。信任它的设备会信任这台 Mac 的所有站点。将证书传到设备上的两种方式都位于<b>设置 &gt; 网络</b>的<b>在其他设备上</b>下：</p>
+<ul>
+<li>将设备的相机对准二维码。二维码在共享站点运行时显示，设备会从该站点下载证书。</li>
+<li>点按<b>发送证书</b>，然后选择隔空投送、邮件或任何其他传送文件的方式。</li>
+</ul>
+<p class="note">该文件不包含任何机密：证书的私钥永远不会离开这台 Mac，并且证书只能为以 <code>.local</code> 结尾的地址担保，绝不会为互联网上的站点担保。每台设备在此过程中仍会发出警告，措辞与手动添加任何证书时相同。</p>
+</section>
+<section id="device-iphone">
+<h2>iPhone 和 iPad</h2>
+<p>分两部分，位于“设置”的两个不同位置：先安装描述文件，再为网站打开该证书。在完成第二部分之前，浏览器会一直显示“不安全”。</p>
+<ol>
+<li>用相机扫描二维码并轻点 <strong>Allow</strong>，然后轻点 <strong>Close</strong>。如果使用隔空投送，则改为接受该文件。</li>
+<li>打开“设置”，轻点靠近顶部的 <strong>已下载描述文件</strong>。</li>
+<li>轻点 <strong>安装</strong>，如有要求请输入密码。在 <strong>Warning</strong> 页面上再次轻点 <strong>安装</strong>，并在其下方的询问中再轻点一次。</li>
+<li>前往“设置”&gt;“通用”&gt;“关于本机”，滚动到底部，轻点 <strong>证书信任设置</strong>。</li>
+<li>在 <strong>针对根证书启用完全信任</strong> 下，打开 <strong>{name} Local Authority</strong>，然后轻点 <strong>Continue</strong>。</li>
+<li>重新载入站点。</li>
+</ol>
+<div class="shots">
+<figure>
+<div class="mock phone dim" role="img" aria-label="iPhone 上的 Safari 浏览器在 shop.local 询问：此网站正尝试下载一个配置描述文件。你要允许吗？带有按钮“忽略”和“允许”。">
+<div aria-hidden="true">
+<div class="nb"><span class="rnd">✕</span><span class="grow">shop.local</span><span class="rnd none"></span></div>
+<div class="ask">此网站正尝试下载一个配置描述文件。你要允许吗？<div class="acts"><span class="go plain">忽略</span><span class="go">允许</span></div></div>
+</div>
+</div>
+<figcaption>1. 二维码会打开浏览器，浏览器在下载前会先询问。</figcaption>
+</figure>
+<figure>
+<div class="mock phone dim" role="img" aria-label="iPhone 显示：已下载描述文件。如果要安装此描述文件，请在“设置”App 中检查。带有按钮“关闭”。">
+<div aria-hidden="true">
+<div class="nb"><span class="rnd">✕</span><span class="grow">shop.local</span><span class="rnd none"></span></div>
+<div class="ask"><strong>已下载描述文件</strong><span>如果要安装此描述文件，请在“设置”App 中检查。</span><div class="acts"><span class="btn pri pill fill">Close</span></div></div>
+</div>
+</div>
+<figcaption>2. 此时尚未安装任何内容。</figcaption>
+</figure>
+<figure>
+<div class="mock phone" role="img" aria-label="iPhone 的“设置”，靠近顶部有新的一行“已下载描述文件”，位于“飞行模式”“无线局域网”和“蓝牙”上方。">
+<div aria-hidden="true">
+<div class="big">设置</div>
+<div class="card"><div class="r"><span class="rnd"></span><span class="l">Apple 账户<small>iCloud 等</small></span><span class="chev">›</span></div></div>
+<div class="card"><div class="r"><span class="l">已下载描述文件</span><span class="chev">›</span></div></div>
+<div class="card">
+<div class="r"><span class="l">飞行模式</span><i class="sw"></i></div>
+<div class="r"><span class="l">无线局域网</span><span class="chev">›</span></div>
+<div class="r"><span class="l">蓝牙</span><span class="val">打开</span><span class="chev">›</span></div>
+</div>
+</div>
+</div>
+<figcaption>3. “设置”在靠近顶部处显示已下载的描述文件。</figcaption>
+</figure>
+<figure>
+<div class="mock phone" role="img" aria-label="“安装描述文件”页面：{name} Local Authority，签名者 {name} Local Authority，未验证，包含证书，更多详细信息，以及“移除已下载的描述文件”；顶部有按钮“安装”。">
+<div aria-hidden="true">
+<div class="nb"><span class="rnd">✕</span><span class="grow">安装描述文件</span><span class="btn pri pill">安装</span></div>
+<div class="card">
+<div class="r"><span class="l">{name} Local Authority</span></div>
+<div class="r"><span class="val">签名者</span><span class="l">{name} Local Authority<small class="red">未验证</small></span></div>
+<div class="r"><span class="val">包含</span><span class="l">证书</span></div>
+<div class="r"><span class="l">更多详细信息</span><span class="chev">›</span></div>
+</div>
+<div class="card"><div class="r"><span class="l mid red">移除已下载的描述文件</span></div></div>
+</div>
+</div>
+<figcaption>4. 凡是没有已知机构签名的描述文件都会显示“未验证”。此描述文件是在你的 Mac 上生成的。</figcaption>
+</figure>
+<figure>
+<div class="mock phone dim" role="img" aria-label="“警告”页面。未受管理的根证书：安装证书“{name} Local Authority”会将其添加到 iPhone 上的受信任证书列表中。在“证书信任设置”中启用此证书之前，它不会被网站信任。未验证的描述文件：无法验证“{name} Local Authority”的真实性。随后是询问“安装描述文件”：安装此描述文件将更改 iPhone 上的设置，带有“取消”和“安装”。">
+<div aria-hidden="true">
+<div class="nb"><span class="rnd">✕</span><span class="grow">Warning</span><span class="btn pri pill">安装</span></div>
+<div class="cap">未受管理的根证书</div>
+<div class="card"><div class="r"><span class="l">安装证书“{name} Local Authority”会将其添加到 iPhone 上的受信任证书列表中。在“证书信任设置”中启用此证书之前，它不会被网站信任。</span></div></div>
+<div class="cap">未验证的描述文件</div>
+<div class="card"><div class="r"><span class="l">无法验证“{name} Local Authority”的真实性。</span></div></div>
+<div class="ask"><strong>Install Profile</strong><span>安装此描述文件将更改 iPhone 上的设置。</span><div class="acts"><span class="btn pill">取消</span><span class="btn pill red">安装</span></div></div>
+</div>
+</div>
+<figcaption>5. 警告提到了第二部分：证书尚未被网站信任。</figcaption>
+</figure>
+<figure>
+<div class="mock phone" role="img" aria-label="“设置”>“通用”>“关于本机”，滚动到底部：最后一行是“证书信任设置”。">
+<div aria-hidden="true">
+<div class="nb"><span class="rnd">‹</span><span class="grow">关于本机</span><span class="rnd none"></span></div>
+<div class="card">
+<div class="r"><span class="l">网络</span></div>
+<div class="r"><span class="l">运营商</span></div>
+<div class="r"><span class="l">IMEI</span></div>
+<div class="r"><span class="l">ICCID</span></div>
+</div>
+<div class="card"><div class="r"><span class="l">证书信任设置</span><span class="chev">›</span></div></div>
+</div>
+</div>
+<figcaption>6. 开关位于“设置”的另一处：“通用”“关于本机”的最后一行。</figcaption>
+</figure>
+<figure>
+<div class="mock phone dim" role="img" aria-label="证书信任设置：在“针对根证书启用完全信任”下，{name} Local Authority 已打开，iPhone 以标题“根证书”询问：警告：为网站启用此证书将允许第三方查看发送到网站的任何私人数据。带有“取消”和“继续”。">
+<div aria-hidden="true">
+<div class="nb"><span class="rnd">‹</span><span class="grow">证书信任设置</span><span class="rnd none"></span></div>
+<div class="cap">针对根证书启用完全信任</div>
+<div class="card"><div class="r"><span class="l">{name} Local Authority</span><i class="sw on"></i></div></div>
+<div class="ask"><strong>Root Certificate</strong><span>警告：为网站启用此证书将允许第三方查看发送到网站的任何私人数据。</span><div class="acts"><span class="btn pill">取消</span><span class="btn pill">Continue</span></div></div>
+</div>
+</div>
+<figcaption>7. iOS 对每个证书都会这样提示。此证书只能为 <code>.local</code> 地址担保。</figcaption>
+</figure>
+</div>
+<ul>
+<li>已下载但未在 8 分钟内安装的描述文件会被 iOS 删除：请重新扫描二维码。</li>
+<li>打开“失窃设备保护”时，iOS 只会在熟悉的地点（例如家中）安装描述文件，或者在你关闭该保护后安装。</li>
+<li>Brave 和其他一些浏览器第一次会请求查找本地网络上的设备。如果没有点按 <strong>Allow</strong>，它们无法打开 <code>.local</code> 地址；Safari 浏览器不会询问。</li>
+<li>要再次移除证书：“设置”&gt;“通用”&gt;“VPN 与设备管理”，描述文件 <strong>{name} Local Authority</strong>，<strong>Remove Profile</strong>。</li>
+</ul>
+</section>
+<section id="device-android">
+<h2>Android</h2>
+<p>Android 只能从其“设置”安装此类证书，轻点文件无法安装。以下名称来自 Pixel 上的 Android 14 至 17。其他厂商的条目名称有所不同：在“设置”中搜索“CA 证书”即可找到位置。</p>
+<ol>
+<li>用相机扫描二维码。浏览器会下载文件 <code>local-authority.crt</code>。</li>
+<li>打开“设置”&gt; <strong>安全和隐私</strong> &gt; <strong>更多安全设置</strong> &gt; <strong>加密与凭据</strong>。</li>
+<li>轻点 <strong>安装证书</strong>，然后轻点 <strong>CA certificate</strong>。</li>
+<li>在 <strong>Your data won’t be private</strong> 页面上，轻点 <strong>Install anyway</strong>，并用 PIN 码、图案或密码解锁手机。</li>
+<li>选择下载的文件。Android 会提示 <strong>CA certificate installed</strong>。</li>
+<li>重新载入站点。</li>
+</ol>
+<div class="shots">
+<figure>
+<div class="mock phone droid dim" role="img" aria-label="Android 提示：Install CA certificates in Settings。This certificate from Chrome must be installed in Settings. Only install CA certificates from organizations you trust. 带有按钮 Close。">
+<div aria-hidden="true">
+<div class="ask"><strong>Install CA certificates in Settings</strong><span>This certificate from Chrome must be installed in Settings. Only install CA certificates from organizations you trust.</span><div class="acts"><span class="go">Close</span></div></div>
+</div>
+</div>
+<figcaption>1. 轻点下载的文件可能只会告诉你该去哪里。</figcaption>
+</figure>
+<figure>
+<div class="mock phone droid" role="img" aria-label="Android 的“设置”，加密与凭据：信任的凭据、用户凭据、安装证书和清除凭据。">
+<div aria-hidden="true">
+<div class="nb"><span class="flip">←</span></div>
+<div class="big">加密与凭据</div>
+<div class="r"><span class="l">信任的凭据<small>显示信任的 CA 证书</small></span></div>
+<div class="r"><span class="l">用户凭据</span></div>
+<div class="r"><span class="l">安装证书</span></div>
+<div class="r"><span class="l">清除凭据</span></div>
+</div>
+</div>
+<figcaption>2. 设置、Security &amp; privacy、More security &amp; privacy、加密与凭据。</figcaption>
+</figure>
+<figure>
+<div class="mock phone droid" role="img" aria-label="安装证书，有三种类型：CA 证书、VPN 和应用用户证书，以及 WLAN 证书。">
+<div aria-hidden="true">
+<div class="nb"><span class="flip">←</span></div>
+<div class="big">安装证书</div>
+<div class="r"><span class="l">CA certificate</span></div>
+<div class="r"><span class="l">VPN 和应用用户证书</span></div>
+<div class="r"><span class="l">WLAN 证书</span></div>
+</div>
+</div>
+<figcaption>3. 第一种就是要选的类型。</figcaption>
+</figure>
+<figure>
+<div class="mock phone droid" role="img" aria-label="警告 Your data won’t be private：网站、应用和 VPN 使用 CA 证书进行加密。只应安装来自你信任的组织的 CA 证书。如果安装 CA 证书，证书所有者即使在数据已加密的情况下，也可能从你访问的网站或使用的应用中获取你的数据，例如密码或信用卡详细信息。带有按钮 Don’t install 和 Install anyway。">
+<div aria-hidden="true">
+<div class="big">Your data won’t be private</div>
+<div class="r"><span class="l">CA certificates are used by websites, apps, and VPNs for encryption. Only install CA certificates from organizations you trust.</span></div>
+<div class="r"><span class="l">If you install a CA certificate, the certificate owner could access your data, such as passwords or credit card details, from websites you visit or apps you use – even if your data is encrypted.</span></div>
+<div class="acts last"><span class="btn pill">Don’t install</span><span class="btn pill">Install anyway</span></div>
+</div>
+</div>
+<figcaption>4. Android 对每个证书都会这样提示。此证书只能为 <code>.local</code> 地址担保。</figcaption>
+</figure>
+</div>
+<ul>
+<li>之后 Chrome 会信任该证书。Android 版 Firefox 不会读取你添加的证书，除非打开其隐藏设置 <strong>Use third party CA certificates</strong>；其他应用只信任它们自己选择信任的证书。</li>
+<li><code>.local</code> 地址通过无线局域网打开，不能通过 VPN 或移动数据打开。</li>
+<li>要再次移除：<strong>加密与凭据</strong> &gt; <strong>Trusted credentials</strong> &gt; <strong>User</strong>，选择该证书，<strong>Uninstall</strong>。</li>
+</ul>
+</section>
+<section id="device-windows">
+<h2>Windows</h2>
+<p>Windows 10 和 11 可以自行打开 <code>.local</code> 地址。将文件传到 PC 上：在 PC 上打开 <code>http://shop.local/.well-known/local-authority.crt</code>，将 <code>shop</code> 换成你共享的站点名称，或通过<b>发送证书</b>传送文件。</p>
+<ol>
+<li>打开文件，点击 <strong>安装证书…</strong> 以启动 <strong>证书导入向导</strong>。</li>
+<li>在 <strong>存储位置</strong> 下保持选择 <strong>当前用户</strong>，然后点击 <strong>下一步</strong>。<strong>本地计算机</strong> 会为 PC 的所有用户执行相同操作，需要管理员权限。</li>
+<li>选择 <strong>将所有的证书都放入下列存储</strong>，点击 <strong>浏览</strong>，选择 <strong>受信任的根证书颁发机构</strong> 并点击 <strong>确定</strong>，然后点击 <strong>下一步</strong> 和 <strong>完成</strong>。</li>
+<li>Windows 会显示一个写有证书名称的 <strong>安全警告</strong>。点击 <strong>是</strong>。</li>
+<li>关闭浏览器，然后再次打开站点。</li>
+</ol>
+<div class="shots wide">
+<figure>
+<div class="mock small win" role="img" aria-label="Windows 上的证书导入向导：在“存储位置”下选择了“当前用户”，未选择“本地计算机”；按钮“下一步”。">
+<div aria-hidden="true">
+<div class="bar"><span class="grow">证书导入向导</span><span>✕</span></div>
+<div class="sheet">
+<strong>存储位置</strong>
+<div class="card">
+<div class="r"><i class="radio on"></i><span class="l">当前用户</span></div>
+<div class="r"><i class="radio"></i><span class="l">本地计算机</span></div>
+</div>
+<div class="acts"><span class="btn pri">下一步</span><span class="btn">取消</span></div>
+</div>
+</div>
+</div>
+<figcaption>1. 仅为你自己，或为 PC 的所有用户。</figcaption>
+</figure>
+<figure>
+<div class="mock small win" role="img" aria-label="向导的“证书存储”页面：已选择“将所有的证书都放入下列存储”，存储为“受信任的根证书颁发机构”，带按钮“浏览”；按钮“下一步”。">
+<div aria-hidden="true">
+<div class="bar"><span class="grow">证书导入向导</span><span>✕</span></div>
+<div class="sheet">
+<strong>证书存储</strong>
+<div class="card">
+<div class="r"><i class="radio on"></i><span class="l">将所有的证书都放入下列存储</span></div>
+<div class="r"><span class="l val">受信任的根证书颁发机构</span><span class="btn">浏览…</span></div>
+</div>
+<div class="acts"><span class="btn pri">下一步</span><span class="btn">取消</span></div>
+</div>
+</div>
+</div>
+<figcaption>2. 存储决定证书可以做什么：这个存储会让 Windows 信任由该证书签名的站点。</figcaption>
+</figure>
+<figure>
+<div class="mock small win" role="img" aria-label="Windows 的安全警告：你即将从一个声称代表 {name} Local Authority 的证书颁发机构(CA)安装证书。警告：如果安装此根证书，Windows 将自动信任由此 CA 颁发的所有证书。带有按钮“是”和“否”。">
+<div aria-hidden="true">
+<div class="bar"><span class="grow">安全警告</span><span>✕</span></div>
+<div class="sheet">
+<p>你即将从一个声称代表如下的证书颁发机构(CA)安装证书：</p>
+<p>{name} Local Authority</p>
+<p>警告：如果安装此根证书，Windows 将自动信任由此 CA 颁发的所有证书。</p>
+<div class="acts"><span class="btn">是</span><span class="btn">否</span></div>
+</div>
+</div>
+</div>
+<figcaption>3. Windows 在此处还会显示证书的指纹。此证书只能为 <code>.local</code> 地址担保。</figcaption>
+</figure>
+</div>
+<p>在命令提示符中为当前用户执行相同操作：</p>
+<pre><code>certutil -user -addstore Root local-authority.crt</code></pre>
+<ul>
+<li>之后 Edge、Chrome 和 Firefox 都会信任它。</li>
+<li>要再次移除：运行 <code>certmgr.msc</code>，在 <strong>受信任的根证书颁发机构</strong> &gt; <strong>证书</strong> 下查找。</li>
+</ul>
+</section>
+<section id="device-linux">
+<h2>Linux</h2>
+<p>有两处需要该证书：系统（供 <code>curl</code> 和其他程序使用）和浏览器（它大多保留自己的列表）。先下载文件，将 <code>shop</code> 换成你共享的站点名称：</p>
+<pre><code>curl -O http://shop.local/.well-known/local-authority.crt</code></pre>
+<h3>系统</h3>
+<p>Debian 和 Ubuntu 需要文件的文本副本，因此先进行转换：</p>
+<pre><code>openssl x509 -inform der -in local-authority.crt -out {command}-local-authority.crt
+sudo cp {command}-local-authority.crt /usr/local/share/ca-certificates/
+sudo update-ca-certificates</code></pre>
+<p>Fedora 和 Arch 可直接使用该文件：</p>
+<pre><code>sudo trust anchor local-authority.crt</code></pre>
+<h3>浏览器</h3>
+<ul>
+<li>Chrome 和 Chromium：打开 <code>chrome://certificate-manager</code>，然后进入 <strong>Local certificates</strong> &gt; <strong>Installed by you</strong>，点击 <strong>Trusted Certificates</strong> 旁的 <strong>Import</strong>。</li>
+<li>Firefox：在 Fedora 上它跟随系统。在 Ubuntu 和 Debian 上，请按 <a href="#device-firefox">Firefox</a> 中的步骤手动导入。</li>
+</ul>
+<figure>
+<div class="mock mid" role="img" aria-label="Linux 上 Chrome 的证书管理器：在 Local certificates、Your certificates 和 Chrome Root Store 中选择了 Local certificates；在 Installed by you 下，列表 Trusted Certificates 带有按钮“导入”，其中有 {name} Local Authority。">
+<div aria-hidden="true">
+<div class="bar"><span class="lights"><i></i><i></i><i></i></span><span class="title">证书管理器</span></div>
+<div class="cols">
+<div class="side"><div class="sr on">Local certificates</div><div class="sr">Your certificates</div><div class="sr">Chrome Root Store</div></div>
+<div class="pane top">
+<div class="sect">Installed by you</div>
+<div class="card">
+<div class="r"><span class="l">Trusted Certificates</span><span class="btn">Import</span></div>
+<div class="r"><span class="l val">{name} Local Authority</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<figcaption>Chrome 134 及更高版本。Chrome 在 Linux 上保留自己的列表。</figcaption>
+</figure>
+<p class="note"><code>.local</code> 地址需要 Avahi 和 <code>nss-mdns</code>。Ubuntu 桌面版两者都有；在其他系统上，如果地址无法打开，请安装它们。</p>
+</section>
+<section id="device-mac">
+<h2>另一台 Mac</h2>
+<ol>
+<li>通过隔空投送发送证书并打开文件，或将其拖到“钥匙串访问”上。将其添加到 <strong>登录</strong> 钥匙串。</li>
+<li>在“钥匙串访问”中，连按 <strong>{name} Local Authority</strong>，然后展开 <strong>信任</strong>。</li>
+<li>将 <strong>使用此证书时：</strong> 设为 <strong>始终信任</strong>，关闭窗口并输入密码确认。</li>
+</ol>
+<figure>
+<div class="mock small" role="img" aria-label="另一台 Mac 上的钥匙串访问，证书 {name} Local Authority：在“信任”下，“使用此证书时”设为“始终信任”。">
+<div aria-hidden="true">
+<div class="bar"><span class="lights"><i></i><i></i><i></i></span><span class="title">{name} Local Authority</span></div>
+<div class="pane">
+<div class="sect">信任</div>
+<div class="card">
+<div class="r"><span class="l">使用此证书时：</span><span class="pop">始终信任</span></div>
+</div>
+</div>
+</div>
+</div>
+<figcaption>可通过聚焦搜索找到“钥匙串访问”。该 Mac 上的 Safari 浏览器、Chrome、Edge 和 Firefox 都会遵循此设置。</figcaption>
+</figure>
+</section>
+<section id="device-firefox">
+<h2>Firefox</h2>
+<p>在 Windows 和 Mac 上，Firefox 信任系统所信任的证书，因此上述步骤就足够了。在不信任系统证书的地方（例如 Ubuntu），请在 Firefox 中导入证书：</p>
+<ol>
+<li>打开“设置”&gt; <strong>隐私与安全</strong>，在 <strong>证书</strong> 下点击 <strong>管理证书</strong>（Firefox 149 之前为 <strong>View Certificates…</strong>）。</li>
+<li>在 <strong>证书颁发机构</strong> 标签页上，点击 <strong>导入…</strong> 并选择文件。</li>
+<li>勾选 <strong>信任由此证书颁发机构来标识网站。</strong> 并确认。</li>
+</ol>
+<figure>
+<div class="mock small win" role="img" aria-label="Firefox 的询问 Downloading Certificate：You have been asked to trust a new Certificate Authority (CA). Do you want to trust {name} Local Authority for the following purposes? 已勾选 Trust this CA to identify websites，未勾选 Trust this CA to identify email users。">
+<div aria-hidden="true">
+<div class="bar"><span class="grow">Downloading Certificate</span></div>
+<div class="sheet">
+<p>You have been asked to trust a new Certificate Authority (CA).</p>
+<p>Do you want to trust “{name} Local Authority” for the following purposes?</p>
+<div class="card">
+<div class="r"><i class="radio box on"></i><span class="l">信任由此证书颁发机构来标识网站。</span></div>
+<div class="r"><i class="radio box"></i><span class="l">Trust this CA to identify email users.</span></div>
+</div>
+<div class="acts"><span class="btn">View</span><span class="grow"></span><span class="btn">Cancel</span><span class="btn pri">OK</span></div>
+</div>
+</div>
+</div>
+<figcaption>只需勾选第一个框。</figcaption>
+</figure>
+</section>
+<section id="device-again">
+<h2>何时需要重新操作</h2>
+<ul>
+<li>每台 Mac 都有自己的证书。打开两台 Mac 站点的设备需要同时安装两个证书。</li>
+<li>执行<b>移除全部内容</b>后，{name} 会生成新证书，设备需要安装新证书。</li>
+<li>证书有效期为十年。</li>
+</ul>
+</section>
+</article>
+
+<article id="public" data-group="use">
+<h1>公开链接</h1>
+<p class="lede">一个暂时可在互联网上访问的地址，供客户查看，或供必须回调你的站点的服务使用。</p>
+<section id="public-steps">
+<h2>打开链接</h2>
+<p>公开链接使用 Cloudflare 的 <code>cloudflared</code>，需要你自行安装，例如：</p>
+<pre><code>brew install cloudflared</code></pre>
+<ol>
+<li>在站点页面的<b>地址</b>下，打开<b>公开链接</b>。</li>
+<li>拷贝<b>公开地址</b>。每次打开链接时地址都会不同。</li>
+</ol>
+<p class="note care"><b>请注意。</b>在你关闭链接、停止站点或退出 {name} 之前，任何拥有该地址的人都能访问该站点。{name} 绝不会自行打开公开链接。</p>
+</section>
+</article>
+
+<article id="logs" data-group="use">
+<h1>日志与慢请求</h1>
+<p class="lede">服务器、站点和命令写下了什么，以及时间花在了哪里。</p>
+<section id="logs-page">
+<h2>“日志”页面</h2>
+<p><b>日志</b>位于边栏的“工具”下，显示服务器、站点和命令写下的内容。选择一个日志或<b>所有日志</b>，在<b>过滤</b>中输入文字，并可缩小到<b>警告和错误</b>或<b>错误</b>。</p>
+<figure>
+<div class="mock" role="img" aria-label="“日志”页面：日志选择器设为“所有日志”，一个过滤栏，选项“所有行”“警告和错误”和“错误”，一行计数，以及五行日志，其中一行是错误。">
+<div class="pane top" aria-hidden="true">
+<div class="bar" style="padding: 0"><span class="pop">所有日志</span><span class="grow"></span><span class="fld ph">过滤</span><span class="btn">在访达中显示</span></div>
+<div class="bar" style="padding: 0; height: 30px; gap: 2px; margin-bottom: 8px"><span class="btn picked">所有行</span><span class="btn flat">警告和错误</span><span class="btn flat">错误</span><span class="grow"></span><span class="val">5 行（共 5 行）· 1 个错误 · 0 个警告 · 48 KB</span></div>
+<div class="card logs">
+<div class="logline"><u>site-shop-access.log</u> 127.0.0.1 "GET /products HTTP/2.0" 200 18422</div>
+<div class="logline"><u>shop-worker.log</u> Processing: App\Jobs\SendReceipt</div>
+<div class="logline"><u>site-shop-error.log</u> <i>[proxy_fcgi:error] PHP Fatal error: Uncaught PDOException: SQLSTATE[HY000] [2002]</i></div>
+<div class="logline"><u>mysql-8.4.log</u> [System] ready for connections. port: 3306</div>
+<div class="logline"><u>site-shop-access.log</u> 127.0.0.1 "GET /cart HTTP/2.0" 200 9120</div>
+</div>
+</div>
+</div>
+</figure>
+<p>站点页面末尾的<b>日志</b>部分可打开该站点的各个日志文件。在终端中：<code>{command} logs shop -f</code> 会持续跟踪站点的日志。</p>
+</section>
+<section id="logs-slow">
+<h2>慢请求、查询和调用</h2>
+<ul>
+<li>站点页面上的<b>最慢的请求</b>列出耗时最长的请求，数据读取自站点的访问日志。</li>
+<li><b>记录查询和调用</b>位于由 Apache 提供服务、且其 PHP 带有 Xdebug 的 PHP 站点的<b>查询和调用</b>下，会保留最近 20 个请求及其数据库查询和对其他服务器的调用。它会让站点慢好几倍，所以拿到所需内容后请将其关闭；{name} 退出时它也会关闭。</li>
+</ul>
+</section>
+</article>
+
+<article id="updates" data-group="use">
+<h1>更新</h1>
+<p class="lede">{name} 本身的更新，以及它所安装内容的更新。</p>
+<section id="updates-how">
+<h2>App 及其程序</h2>
+<ul>
+<li><b>{name} &gt; 检查更新</b>会查找 {name} 的新版本。本使用手册只随新版本而改变。</li>
+<li>语言或服务有较新的版本或构建版本时，会显示在其页面的<b>版本</b>下，带有按钮<b>更新到</b>及版本号，或<b>安装较新的构建版本</b>。“主页”上的<b>全部更新</b>会安装所有这些更新。更新会保留数据；正在运行的服务会重新启动。</li>
+<li><b>自动安装语言和服务的更新</b>位于<b>设置 &gt; 通用</b>中，可在同一版本线内为你自动完成更新。数据库绝不会自行升级到新的主版本。</li>
+<li>在终端中：<code>{command} update</code> 更新全部内容，<code>{command} update php</code> 更新一个程序。</li>
+</ul>
+</section>
+</article>
+
+<article id="storage" data-group="use">
+<h1>数据、备份与移除</h1>
+<p class="lede">{name} 把内容存放在哪里，以及移除会做什么。</p>
+<section id="storage-where">
+<h2>内容存放在哪里</h2>
+<ul>
+<li><b>设置 &gt; 储存空间</b>显示 {name} 占用了多少空间以及内容的存放位置：一个文件夹存放它安装的所有内容、你的数据库和备份，另一个文件夹存放日志。时间机器不会备份这些程序，因为它们可以重新安装。</li>
+<li>你的项目保留在原处。{name} 绝不会自行移动或删除站点的文件夹：<b>移除站点</b>只是停止为它提供服务，<a href="#maintenance">维护</a>会列出已移除的站点留下的内容。</li>
+</ul>
+</section>
+<section id="storage-remove">
+<h2>移除</h2>
+<ul>
+<li>移除数据库服务器时，会先将每个数据库的副本保存到其备份中，其数据也会保留，以备你重新安装时使用。</li>
+<li><b>移除全部内容</b>位于<b>设置 &gt; 储存空间</b>中，会先提供导出数据库的选项，然后将 {name} 的程序、数据和设置从这台 Mac 上移除。项目文件夹不受影响。</li>
+</ul>
+</section>
+</article>
+
+<article id="maintenance" data-group="use">
+<h1>维护</h1>
+<p class="lede">构建、语言和已移除的站点在这台 Mac 上留下了什么，以及如何清除。</p>
+<section id="maintenance-page">
+<h2>“维护”页面</h2>
+<p><b>维护</b>位于边栏的“工具”下，测量三类内容并显示各自的大小。在你点按之前不会清除任何内容，<b>重新测量</b>会重新读取大小。</p>
+<table>
+<tr><th>部分</th><th>列出的内容</th><th>清除的代价</th></tr>
+<tr><td><b>站点的构建文件</b></td><td>构建写入站点文件夹中的文件夹：<code>node_modules</code>、<code>vendor</code>、<code>vendor/bundle</code>、<code>.venv</code>、<code>target</code>、<code>_build</code>、<code>deps</code> 和 <code>.next</code>。</td><td>该行会注明什么能让此文件夹重新生成。Rust 站点的 <code>target</code> 可能超过 1 GB，会在下次启动时重新构建。</td></tr>
+<tr><td><b>语言缓存</b></td><td>Go、Cargo、npm、pnpm、Bun、Deno、pip、uv、Composer、Hex 和 NuGet 在你的个人文件夹中保留的内容。</td><td>它们服务于这台 Mac 上的每个项目，包括 {name} 不提供服务的项目。项目会重新下载或构建它所需的内容。</td></tr>
+<tr><td><b>已移除的站点</b></td><td>你移除的每个站点：移除时间、文件夹位置、大小，以及它的数据库（如果有）。</td><td>见下一节。</td></tr>
+</table>
+<p class="note"><b>清除</b>会先询问，并注明文件夹及其大小。然后立即删除该文件夹，而不是移到废纸篓，因此无法从废纸篓放回；正在运行的站点会先被停止。你自己的代码不受影响：只有构建文件夹旁边有生成它的工具的文件时，才会列出该文件夹，例如 <code>package.json</code> 位于 <code>node_modules</code> 旁边。</p>
+<p class="note">缓存被清除后，每个用过它的项目在下次构建时都会重新下载，这需要联网，耗时也比平时长。不要在构建运行期间清除缓存。</p>
+</section>
+<section id="maintenance-removed">
+<h2>已移除的站点会留下什么</h2>
+<p><b>移除站点</b>只是停止为站点提供服务。它的文件夹、构建文件和数据库都会保留，该站点会列在<b>已移除的站点</b>下。</p>
+<ul>
+<li><b>移到废纸篓</b>会把整个项目文件夹（包括你的代码）放进废纸篓。在清倒废纸篓之前，你都可以从那里放回。</li>
+<li>对构建文件夹使用<b>清除</b>可释放其空间，并保留你的代码。</li>
+<li>对数据库使用<b>删除</b>会先保存备份，然后删除该数据库及其所有表和数据；服务器必须正在运行，如果备份失败，则不会删除任何内容。要找回该数据库，请在该服务器上创建一个同名数据库并恢复备份。其他仍在使用该数据库的内容将无法工作。</li>
+<li><b>忽略</b>会将站点从列表中移除，不删除任何内容。</li>
+</ul>
+<p>从同一文件夹再次添加的站点会自动离开此列表。列表保留最近 30 个站点。</p>
+</section>
+</article>
+
+<article id="terminal" data-group="cli">
+<h1>在终端中使用你的工具</h1>
+<p class="lede">{name} 安装的程序在终端中同样可用，版本与你的站点所用的相同。</p>
+<section id="terminal-on">
+<h2>打开它们</h2>
+<ol>
+<li>打开<b>设置 &gt; 终端与智能体</b>。</li>
+<li>打开<b>在终端中使用 {name} 的工具</b>。它会向 <code>~/.zshrc</code> 添加一行，并在其上方加一条注明 {name} 的注释；关闭开关时会将两者一并移除。<b>同时用于 bash</b> 对 bash 做同样的事；<b>同时用于 fish</b> 在这台 Mac 上配置了 fish 时显示，对 fish 做同样的事。</li>
+<li>打开新的终端窗口。</li>
+</ol>
+<figure>
+<div class="mock mid" role="img" aria-label="“设置”中的“终端与智能体”：已打开的开关“在终端中使用 {name} 的工具”，开关“同时用于 bash”和“同时用于 fish”，命令列表，以及 {name} 自己的命令。">
+<div class="pane top" aria-hidden="true">
+<div class="card">
+<div class="r"><span class="l">在终端中使用 {name} 的工具<small>向 ~/.zshrc 添加两行，或将其移除。之后请打开新的终端窗口。</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">同时用于 bash</span><i class="sw"></i></div>
+<div class="r"><span class="l">同时用于 fish</span><i class="sw"></i></div>
+</div>
+<div class="sect">命令</div>
+<div class="card">
+<div class="r"><span class="l val">composer、composer8.5、mysql、mysql8.4、mysqladmin、mysqldump、node、npm、npx、php、php8.5、{command}、valkey-cli 和 valkey-cli9</span></div>
+<div class="r"><span class="l">{name} 自己的命令<small>status、start、stop、site add、db create、logs 等，在 {name} 打开期间可用。</small></span><span class="val mono">{command} help</span></div>
+<div class="r"><span class="l">文件夹</span><span class="btn">在访达中显示</span></div>
+</div>
+</div>
+</div>
+</figure>
+</section>
+<section id="terminal-what">
+<h2>可以输入什么</h2>
+<p>现在，<code>php</code>、<code>composer</code>、<code>node</code>、<code>npm</code>、<code>python3</code>、<code>ruby</code>、<code>mysql</code>、<code>psql</code> 和其他命令都是 {name} 安装的版本。</p>
+<figure>
+<div class="mock term" role="img" aria-label="终端窗口：php -v 返回 PHP 8.5，php8.4 -v 返回 PHP 8.4，composer 安装项目的软件包，mysql 打开数据库 shop。">
+<div class="bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="title">shop — zsh</span></div>
+<pre aria-hidden="true"><span class="p">shop %</span> <span class="c">php -v</span>
+PHP 8.5.1 (cli)
+<span class="p">shop %</span> <span class="c">php8.4 -v</span>
+PHP 8.4.16 (cli)
+<span class="p">shop %</span> <span class="c">composer install</span>
+Installing dependencies from lock file
+<span class="p">shop %</span> <span class="c">mysql shop</span>
+mysql&gt; </pre>
+</div>
+<figcaption>不会询问密码：数据库命令以服务器自身的用户登录。</figcaption>
+</figure>
+<table>
+<thead><tr><th>你输入</th><th>你得到</th></tr></thead>
+<tbody>
+<tr><td><code>php</code>、<code>composer</code></td><td>你所在文件夹对应站点的 PHP；否则为 <code>.php-version</code> 文件中的版本；再否则为最新版本</td></tr>
+<tr><td><code>php8.4</code>、<code>composer8.4</code></td><td>直接使用该版本</td></tr>
+<tr><td><code>mysql</code>、<code>mysqldump</code>、<code>psql</code>、<code>pg_dump</code></td><td>已安装服务器的客户端，已指向其端口</td></tr>
+<tr><td><code>mysql8.0</code>、<code>mariadb</code></td><td>多个服务器中的某一个</td></tr>
+<tr><td><code>node</code>、<code>npm</code>、<code>npx</code></td><td>项目的 <code>.nvmrc</code> 或 <code>.node-version</code> 指定的版本，否则为最新版本；<code>node26</code> 等命令直接使用某一个版本</td></tr>
+<tr><td><code>python3</code>、<code>pip</code>、<code>ruby</code>、<code>gem</code>、<code>bundle</code></td><td>项目的 <code>.python-version</code> 或 <code>.ruby-version</code> 指定的版本</td></tr>
+<tr><td><code>valkey-cli</code>、<code>redis-cli</code>、<code>mongosh</code></td><td>缓存和 MongoDB 的客户端</td></tr>
+<tr><td><code>go</code>、<code>cargo</code>、<code>rustc</code>、<code>bun</code>、<code>deno</code>、<code>pnpm</code>、<code>uv</code>、<code>java</code>、<code>dotnet</code>、<code>elixir</code>、<code>mix</code>、<code>laravel</code></td><td>你安装的其他语言，各自带有随附的命令</td></tr>
+<tr><td><code>tsc</code>、<code>vite</code>、<code>rails</code> 等</td><td>你用 <code>npm install -g</code> 或 <code>gem install</code> 安装的内容</td></tr>
+<tr><td><code>{command}</code></td><td>{name} 自己的命令：<a href="#command">{command} 命令</a></td></tr>
+</tbody>
+</table>
+</section>
+</article>
+
+<article id="command" data-group="cli">
+<h1>{command} 命令</h1>
+<p class="lede">{name} 有自己的命令，供习惯留在终端中的人和脚本使用。</p>
+<section id="command-first">
+<h2>查看状态</h2>
+<figure>
+<div class="mock term" role="img" aria-label="终端窗口：{command} status 列出两个站点和三个服务，以及它们的地址和是否在运行。">
+<div class="bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="title">~ — zsh</span></div>
+<pre aria-hidden="true"><span class="p">~ %</span> <span class="c">{command} status</span>
+site     shop   https://shop.local   /Users/you/Sites/shop   PHP 8.5   <span class="ok">Running</span>
+site     blog   https://blog.local   /Users/you/Sites/blog   PHP 8.4   Stopped
+service  httpd-2.4   Apache 2.4   127.0.0.1:80     <span class="ok">Running on port 80</span>
+service  mysql-8.4   MySQL 8.4    127.0.0.1:3306   <span class="ok">Running on port 3306</span>
+service  valkey-9    Valkey 9     127.0.0.1:6379   Stopped</pre>
+</div>
+<figcaption>各列以制表符分隔，因此 <code>cut</code> 和 <code>awk</code> 可以读取。第二列中的名称就是其他命令所接受的名称。</figcaption>
+</figure>
+<p>大多数命令由正在运行的 App 响应。<code>{command} check</code>、<code>{command} list</code> 和 <code>{command} help</code> 在 App 关闭时也可用；其他命令会提示你先打开 {name}，然后重试。</p>
+</section>
+<section id="command-daily">
+<h2>最常用的命令</h2>
+<table>
+<thead><tr><th>命令</th><th>作用</th></tr></thead>
+<tbody>
+<tr><td><code>{command} site add . shop</code></td><td>在 <code>https://shop.local</code> 提供此文件夹</td></tr>
+<tr><td><code>{command} start shop</code></td><td>启动站点及其使用的服务；也可启动某个服务（例如 <code>mysql-8.4</code>）或 <code>all</code></td></tr>
+<tr><td><code>{command} stop shop</code></td><td>停止站点以及仅由它启动的服务</td></tr>
+<tr><td><code>{command} open shop</code></td><td>在浏览器中打开站点，未运行时先启动它</td></tr>
+<tr><td><code>{command} use php 8.4</code></td><td>设置此文件夹及其站点的 PHP 版本</td></tr>
+<tr><td><code>{command} db create shop</code></td><td>创建一个空数据库</td></tr>
+<tr><td><code>{command} logs shop -f</code></td><td>日志的最后 50 行；<code>-f</code> 持续跟踪，<code>--lines 200</code> 显示更多</td></tr>
+<tr><td><code>{command} check</code></td><td>检查这台 Mac 的配置</td></tr>
+</tbody>
+</table>
+<p>全部命令：<a href="#reference">所有命令</a>。</p>
+</section>
+<section id="command-check">
+<h2>检查配置</h2>
+<figure>
+<div class="mock term" role="img" aria-label="终端窗口：{command} check 对端口 80 和 443、HTTPS 证书和站点名称显示 ok，对终端中的命令显示 off，然后对通知显示 ok，每项下面都有一行说明。">
+<div class="bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="title">~ — zsh</span></div>
+<pre aria-hidden="true"><span class="p">~ %</span> <span class="c">{command} check</span>
+<span class="ok">ok</span>   Ports 80 and 443: Used by {name}
+     {name}'s web server is running on them.
+<span class="ok">ok</span>   HTTPS certificate: Trusted
+     Made on this Mac and kept in your login keychain.
+<span class="ok">ok</span>   Site names: Announced
+     Every site name answers on this Mac.
+<span class="off">off</span>  Commands in Terminal: Not set up
+     Switch on "Use {name}'s tools in Terminal" in Settings, then open a
+     new Terminal window. By hand: add this line to ~/.zshrc: export PATH=…
+<span class="ok">ok</span>   Notifications: Allowed
+     {name} tells you when a server, a site's command or a public link
+     stops by itself, and when a daily backup fails.</pre>
+</div>
+<figcaption>需要注意的检查项标记为 <code>FAIL</code>，可选且未配置的检查项标记为 <code>off</code>。安装了 Rust、Ruby 或 Python 时还会多一行 Developer tools，检查 Apple 的命令行工具。从磁盘映像或“下载”文件夹中运行的 {name} 会多一行“应用程序文件夹”，提示你移动它。</figcaption>
+</figure>
+</section>
+</article>
+
+<article id="recipes" data-group="cli">
+<h1>终端用法示例</h1>
+<p class="lede">无需打开窗口即可完成整个任务。每个代码块都可以原样粘贴；<code>shop</code> 代表你的站点名称。</p>
+<section id="recipe-new">
+<h2>把项目变成站点</h2>
+<pre><code>cd ~/Sites/shop
+{command} site add . shop
+{command} db create shop
+{command} site setup shop
+{command} open shop</code></pre>
+<figure>
+<div class="mock term" role="img" aria-label="终端窗口：{command} site add 返回地址 https://shop.local，db create 返回 shop on MySQL 8.4，site setup 对它运行的每一步返回 ok，open 返回 shop.local。">
+<div class="bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="title">shop — zsh</span></div>
+<pre aria-hidden="true"><span class="p">shop %</span> <span class="c">{command} site add . shop</span>
+https://shop.local
+<span class="p">shop %</span> <span class="c">{command} db create shop</span>
+shop on MySQL 8.4
+<span class="p">shop %</span> <span class="c">{command} site setup shop</span>
+<span class="ok">ok</span>	cp .env.example .env
+<span class="ok">ok</span>	composer install
+<span class="ok">ok</span>	php artisan key:generate
+<span class="ok">ok</span>	php artisan migrate
+<span class="p">shop %</span> <span class="c">{command} open shop</span>
+shop.local</pre>
+</div>
+<figcaption>这些命令返回的内容。</figcaption>
+</figure>
+</section>
+<section id="recipe-php">
+<h2>为项目换用另一个 PHP 版本或 Web 服务器</h2>
+<pre><code>cd ~/Sites/shop
+{command} install php 8.4
+{command} use php 8.4
+{command} install nginx
+{command} use nginx</code></pre>
+<p><code>use php</code> 还会写入该文件夹的 <code>.php-version</code> 文件，因此从此以后，在该文件夹中 <code>php</code> 都是同一个版本。</p>
+</section>
+<section id="recipe-day">
+<h2>开始和结束一天的工作</h2>
+<pre><code>{command} start shop
+{command} logs shop -f</code></pre>
+<pre><code>{command} stop all
+{command} quit</code></pre>
+</section>
+<section id="recipe-backup">
+<h2>在有风险的更改之前备份数据库</h2>
+<pre><code>{command} db backup shop
+{command} db list</code></pre>
+<p><code>db backup</code> 会打印它保存的文件。如果有多个服务器存有同名数据库，请指明是哪一个：<code>{command} db backup shop mysql-8.4</code>。</p>
+</section>
+<section id="recipe-script">
+<h2>在脚本中</h2>
+<p>每个命令成功时以状态 0 结束，失败时以其他数字结束；<code>status</code> 会打印以制表符分隔的行：</p>
+<pre><code>{command} start shop || exit 1
+{command} status | awk -F'\t' '$1 == "site" { print $2, $NF }'</code></pre>
+</section>
+</article>
+
+<article id="reference" data-group="cli">
+<h1>所有命令</h1>
+<p class="lede">完整列表，与 <code>{command} help</code> 打印的内容一致。</p>
+<section id="ref-look">
+<h2>查看</h2>
+<table>
+<thead><tr><th>命令</th><th>作用</th></tr></thead>
+<tbody>
+<tr><td><code>{command} check</code></td><td>检查这台 Mac 的配置</td></tr>
+<tr><td><code>{command} list</code></td><td>从文件中读取的站点、服务、PHP 版本和语言；服务、PHP 版本或语言所在的行以其完整版本号结尾</td></tr>
+<tr><td><code>{command} status</code></td><td>站点和服务，以制表符分隔，并标明正在运行的内容</td></tr>
+<tr><td><code>{command} logs &lt;site|service&gt; [-f]</code></td><td>日志的最后 50 行；<code>-f</code> 持续跟踪，<code>--lines 200</code> 显示更多</td></tr>
+<tr><td><code>{command} mail</code></td><td>打开捕获的邮件</td></tr>
+</tbody>
+</table>
+</section>
+<section id="ref-run">
+<h2>启动和停止</h2>
+<table>
+<thead><tr><th>命令</th><th>作用</th></tr></thead>
+<tbody>
+<tr><td><code>{command} start &lt;service|site|all&gt;</code></td><td>启动服务（例如 <code>mysql-8.4</code>），或启动站点及其使用的服务</td></tr>
+<tr><td><code>{command} stop &lt;service|site|all&gt;</code></td><td>停止服务，或停止站点以及仅由它启动的服务</td></tr>
+<tr><td><code>{command} restart &lt;service&gt;</code></td><td>停止并重新启动服务</td></tr>
+<tr><td><code>{command} open &lt;site&gt;</code></td><td>在浏览器中打开站点，未运行时先启动它</td></tr>
+<tr><td><code>{command} quit</code></td><td>停止所有服务并退出</td></tr>
+</tbody>
+</table>
+</section>
+<section id="ref-sites">
+<h2>站点</h2>
+<table>
+<thead><tr><th>命令</th><th>作用</th></tr></thead>
+<tbody>
+<tr><td><code>{command} site add &lt;folder&gt; [name]</code></td><td>在 <code>https://name.local</code> 提供某个文件夹</td></tr>
+<tr><td><code>{command} site new &lt;framework&gt; &lt;name&gt;</code></td><td>新建项目并提供它；单独运行时打印框架名称和选项</td></tr>
+<tr><td><code>{command} site remove &lt;name&gt;</code></td><td>停止为站点提供服务；其文件夹保留</td></tr>
+<tr><td><code>{command} site setup &lt;site&gt;</code></td><td>安装软件包，并构建克隆的项目仍需要的内容</td></tr>
+<tr><td><code>{command} site uses &lt;name&gt; [add|remove &lt;service&gt;]</code></td><td>站点的“启动”会启动哪些服务，或更改它们</td></tr>
+<tr><td><code>{command} site at-open &lt;name&gt; on|off</code></td><td>在 {name} 打开时启动该站点</td></tr>
+<tr><td><code>{command} site sleeps &lt;name&gt; on|off</code></td><td>闲置时停止站点，收到请求时再启动</td></tr>
+<tr><td><code>{command} site name &lt;site&gt; [words]</code></td><td>边栏中显示的名称；不带文字时打印该名称</td></tr>
+<tr><td><code>{command} site port &lt;site&gt; &lt;port|none&gt;</code></td><td>站点自身服务器的端口，或对文件和 PHP 站点使用 none</td></tr>
+<tr><td><code>{command} site env &lt;site&gt; [KEY=VALUE…]</code></td><td>站点自己的值；<code>KEY=</code> 移除一个值，不带参数时打印全部值</td></tr>
+<tr><td><code>{command} use php &lt;line&gt;</code></td><td>设置此文件夹及其站点的 PHP 版本</td></tr>
+<tr><td><code>{command} use &lt;apache|nginx&gt; [site]</code></td><td>设置某个站点或此文件夹的站点的 Web 服务器</td></tr>
+</tbody>
+</table>
+</section>
+<section id="ref-db">
+<h2>数据库</h2>
+<table>
+<thead><tr><th>命令</th><th>作用</th></tr></thead>
+<tbody>
+<tr><td><code>{command} db list</code></td><td>正在运行的数据库服务器上的数据库</td></tr>
+<tr><td><code>{command} db create &lt;name&gt; [server]</code></td><td>创建一个空数据库</td></tr>
+<tr><td><code>{command} db backup &lt;name&gt; [server]</code></td><td>保存备份并打印其文件</td></tr>
+</tbody>
+</table>
+</section>
+<section id="ref-programs">
+<h2>程序</h2>
+<table>
+<thead><tr><th>命令</th><th>作用</th></tr></thead>
+<tbody>
+<tr><td><code>{command} install &lt;name&gt; [line]</code></td><td>从列表中安装，例如 <code>php 8.4</code></td></tr>
+<tr><td><code>{command} update [name]</code></td><td>安装列表中较新的版本和构建版本，适用于所有已安装的程序或其中一个</td></tr>
+<tr><td><code>{command} remove &lt;name&gt; [line]</code></td><td>移除已安装的程序，例如 <code>php 8.3</code>；其数据会保留</td></tr>
+<tr><td><code>{command} mcp</code></td><td>通过标准输入和输出为 AI 智能体提供服务：<a href="#mcp-hand">手动配置</a></td></tr>
+</tbody>
+</table>
+</section>
+</article>
+
+<article id="agents" data-group="mcp">
+<h1>连接智能体</h1>
+<p class="lede">编程智能体可以通过 Model Context Protocol（MCP）询问 {name} 正在运行什么、读取日志、启动和停止服务，以及创建站点和数据库。</p>
+<section id="agents-steps">
+<h2>三个步骤</h2>
+<ol>
+<li>打开<b>设置 &gt; 终端与智能体</b>，然后打开<b>允许 AI 智能体使用 {name}</b>。它默认是关闭的。</li>
+<li>点按<b>连接智能体</b>，然后点按智能体旁边的<b>连接</b>。这里会列出在这台 Mac 上找到的智能体。</li>
+<li>重新启动智能体。它的 MCP 服务器列表中现在有一个名为 <code>{command}</code> 的服务器。</li>
+</ol>
+<figure>
+<div class="mock small" role="img" aria-label="“连接智能体”表单：Claude Code，在这台 Mac 上找到，带“连接”按钮；Cursor，已连接，带“断开连接”按钮；“智能体技能”部分，带“在访达中显示”按钮；以及“手动”部分，其中有一行要在终端中运行的命令和“拷贝”按钮。">
+<div class="sheet" aria-hidden="true">
+<div class="sect">连接智能体</div>
+<div class="card">
+<div class="r"><span class="l">Claude Code<small>在这台 Mac 上找到</small></span><span class="btn">连接</span></div>
+<div class="r"><span class="l">Cursor<small>已连接</small></span><span class="btn">断开连接</span></div>
+</div>
+<div class="foot">“连接”会向智能体自己的 MCP 服务器列表写入一个名为 {command} 的条目；对于 Claude Code，还会向它的技能文件夹写入一个指向下方技能的链接。“断开连接”会将两者都移除。之后请重新启动智能体。</div>
+<div class="sect">智能体技能</div>
+<div class="card">
+<div class="r"><span class="l">智能体需要了解的 {name} {version} 信息<small>{name} 的每种语言各有一个文件夹，每次打开时都会重新写入。对于未在此处连接的智能体，请拷贝其中一个文件夹。</small></span><span class="btn">在访达中显示</span></div>
+</div>
+<div class="sect">手动</div>
+<div class="card">
+<div class="r"><span class="l">Claude Code<small>在终端中运行一次此命令。</small><small class="mono">claude mcp add --scope user {command} -- "…/bin/{command}" mcp</small></span><span class="btn">拷贝</span></div>
+</div>
+<div class="acts"><span class="btn pri">完成</span></div>
+</div>
+</div>
+<figcaption>当 Claude Code、Cursor、Claude 桌面 App、Codex、Gemini CLI 和 GitHub Copilot 位于这台 Mac 上时，“连接智能体”会列出它们。</figcaption>
+</figure>
+<p class="note">“连接”会向智能体自己的 MCP 服务器列表写入一个条目；对于 Claude Code，还会向它的技能文件夹写入一个指向 {name} 技能的链接。<b>断开连接</b>会再将两者都移除。</p>
+</section>
+<section id="agents-skill">
+<h2>智能体技能</h2>
+<p>{name} 会为 AI 智能体写入一个技能：这个文件告诉智能体 {name} 是什么、它必须遵守的规则以及此版本的每条命令。拥有该技能的智能体会在你的请求涉及本地站点、服务器或数据库时读取它。</p>
+<ul>
+<li>{name} 的每种语言各有一个文件夹，以语言和版本命名，例如 <code>{command}-bn-v1-0</code> 对应孟加拉语和 1.0 版本。其中的命令仍为英文。</li>
+<li><b>连接</b>会为 Claude Code 链接 {name} 当前语言的文件夹。更新之后或更改语言之后，链接会指向新的文件夹。</li>
+<li>对于其他智能体，请打开<b>设置 &gt; 终端与智能体 &gt; 连接智能体</b>，点按<b>在访达中显示</b>（位于<b>智能体技能</b>下方），然后将该文件夹拷贝到该智能体存放技能的位置。</li>
+<li>{name} 每次打开时都会重新写入这些文件。要更改技能，请更改以其他名称保存的副本。</li>
+<li>通过 MCP 连接的智能体无需任何文件，也会获得主要规则的简要版本。</li>
+</ul>
+</section>
+<section id="agents-ask">
+<h2>可以问什么</h2>
+<p>连接后，用你自己的话提问即可。由智能体选择使用哪些工具。</p>
+<ul>
+<li>“这台 Mac 上正在运行什么，地址分别是什么？”</li>
+<li>“shop.local 显示 500。读一下它的日志，告诉我原因。”</li>
+<li>“把这个文件夹作为站点提供服务，并为它创建一个数据库。”</li>
+<li>“启动这个项目需要的服务，运行测试，然后再把它们停止。”</li>
+</ul>
+</section>
+</article>
+
+<article id="mcp-tools" data-group="mcp">
+<h1>智能体能做什么</h1>
+<p class="lede">九个工具，以及决定其中哪些可用的四项设置。</p>
+<section id="mcp-list">
+<h2>工具</h2>
+<table>
+<thead><tr><th>工具</th><th>作用</th><th>参数</th></tr></thead>
+<tbody>
+<tr><td><code>status</code></td><td>列出站点及其地址和文件夹，以及服务及其端口和各自是否在运行</td><td>无</td></tr>
+<tr><td><code>logs</code></td><td>站点或服务日志的最后 100 行</td><td><code>name</code></td></tr>
+<tr><td><code>databases</code></td><td>列出每个正在运行的数据库服务器上的数据库</td><td>无</td></tr>
+<tr><td><code>start</code></td><td>启动服务、启动站点及其使用的服务，或用名称 <code>all</code> 启动全部</td><td><code>name</code></td></tr>
+<tr><td><code>stop</code></td><td>停止服务、停止站点以及仅由它启动的服务，或用名称 <code>all</code> 停止全部</td><td><code>name</code></td></tr>
+<tr><td><code>site_add</code></td><td>将这台 Mac 上的文件夹作为站点，在 <code>https://name.local</code> 提供</td><td><code>folder</code>；如果名称与文件夹名不同，还需 <code>name</code></td></tr>
+<tr><td><code>site_new</code></td><td>在项目文件夹中新建项目，并在 <code>https://name.local</code> 提供。如果这台 Mac 缺少它需要的语言，会先安装，前提是允许 <code>install</code>，并且会同样询问你。</td><td><code>framework</code> 和 <code>name</code>；如果与你为新站点所做的设置不同，还需 <code>web_server</code> 和 <code>database</code></td></tr>
+<tr><td><code>database_create</code></td><td>创建一个空数据库</td><td><code>name</code>；有多个服务器时还需 <code>server</code></td></tr>
+<tr><td><code>install</code></td><td>从 {name} 的列表中安装程序，例如 <code>php 8.4</code> 或 <code>mysql</code>。每次都会询问你，你可以拒绝。</td><td><code>name</code>；指定版本时还需 <code>line</code></td></tr>
+</tbody>
+</table>
+</section>
+<section id="mcp-allow">
+<h2>智能体的权限</h2>
+<figure>
+<div class="mock mid" role="img" aria-label="“设置”中的“终端与智能体”，AI 智能体的设置：“允许 AI 智能体使用 {name}”已打开，“智能体可以启动和停止服务”已打开，“智能体可以创建站点和数据库”已打开，“智能体可以安装程序”设为“每次都询问我”，“移除任何内容”为“永不”，以及按钮“连接智能体”。">
+<div class="pane top" aria-hidden="true">
+<div class="card">
+<div class="r"><span class="l">允许 AI 智能体使用 {name}<small>你连接的智能体可以看到站点、服务及其日志。</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">智能体可以启动和停止服务</span><i class="sw on"></i></div>
+<div class="r"><span class="l">智能体可以创建站点和数据库</span><i class="sw on"></i></div>
+<div class="r"><span class="l">智能体可以安装程序<small>仅限 {name} 列表中的程序；每次都会在 {name} 中向你询问。</small></span><span class="pop">每次都询问我</span></div>
+<div class="r"><span class="l">移除任何内容</span><span class="val">永不：仅由你在窗口中操作</span></div>
+<div class="r"><span class="l">Model Context Protocol<small>配置完成后，智能体会自行启动 {command} mcp。</small></span><span class="btn">连接智能体…</span></div>
+</div>
+</div>
+</div>
+</figure>
+<table>
+<thead><tr><th>设置</th><th>初始值</th><th>决定的工具</th></tr></thead>
+<tbody>
+<tr><td><b>允许 AI 智能体使用 {name}</b></td><td>关</td><td>所有工具。打开后，智能体可以使用 <code>status</code>、<code>logs</code> 和 <code>databases</code>。</td></tr>
+<tr><td><b>智能体可以启动和停止服务</b></td><td>开</td><td><code>start</code>、<code>stop</code></td></tr>
+<tr><td><b>智能体可以创建站点和数据库</b></td><td>开</td><td><code>site_add</code>、<code>site_new</code>、<code>database_create</code></td></tr>
+<tr><td><b>智能体可以安装程序</b></td><td>永不</td><td><code>install</code>。选择<b>每次都询问我</b>时，{name} 会为每次安装显示一个询问。</td></tr>
+</tbody>
+</table>
+<p class="note care"><b>智能体永远无法移除任何内容。</b>无论是站点、数据库、程序还是设置，都只有你能在窗口中移除。已关闭的工具会向智能体说明原因，以便它告诉你。</p>
+</section>
+</article>
+
+<article id="mcp-session" data-group="mcp">
+<h1>一次会话的完整过程</h1>
+<p class="lede">从你提问到得到回答之间发生了什么。</p>
+<section id="mcp-example">
+<h2>示例</h2>
+<figure>
+<div class="mock mid" role="img" aria-label="以示例方式绘制的智能体会话。你问 shop.local 为什么显示 500。智能体调用 {command} 的工具 status 和 logs，然后回答 MySQL 8.4 已停止；你同意后，它调用 start 并报告站点已重新响应。">
+<div aria-hidden="true">
+<div class="bar"><span class="lights"><i></i><i></i><i></i></span><span class="title">智能体，位于 ~/Sites/shop</span></div>
+<div class="chat">
+<div class="say">shop.local 显示 500。为什么？</div>
+<div class="call"><i class="tile tiny t-home"><svg><use href="#g-rack"/></svg></i><b>{command}</b> · status</div>
+<div class="call"><i class="tile tiny t-home"><svg><use href="#g-rack"/></svg></i><b>{command}</b> · logs <span>name: "shop"</span></div>
+<div class="reply">站点的日志以 <span class="mono">SQLSTATE[HY000] [2002] Connection refused</span> 结尾，且 status 显示 <b>MySQL 8.4</b> 已停止。站点的数据库就在该服务器上。要我启动该站点及其使用的服务吗？</div>
+<div class="say">好的。</div>
+<div class="call"><i class="tile tiny t-home"><svg><use href="#g-rack"/></svg></i><b>{command}</b> · start <span>name: "shop"</span></div>
+<div class="reply">已启动：<span class="mono">shop.local: Running</span>，<span class="mono">MySQL 8.4: Running on port 3306</span>。页面已重新响应。</div>
+</div>
+</div>
+</div>
+<figcaption>这只是一个示例，并非某个智能体的截图。每个智能体都以自己的方式显示工具调用。</figcaption>
+</figure>
+</section>
+<section id="mcp-how">
+<h2>工作原理</h2>
+<ol>
+<li>智能体会自行启动 <code>{command} mcp</code>。这个小程序通过标准输入和输出使用 MCP 通信，并将每个工具调用转交给正在运行的 App。</li>
+<li>{name} 根据<a href="#mcp-allow">智能体的权限</a>检查调用，执行它，并以纯文本返回结果：与 <a href="#command">{command} 命令</a>打印的行相同。</li>
+<li>没有任何内容会通过 {name} 离开这台 Mac。智能体如何处理这些回答由智能体自己决定：它读取的日志会像你们对话的其余内容一样，发送给智能体的提供方。</li>
+</ol>
+<p class="note">{name} 必须处于打开状态，工具才能响应。如果它已关闭，智能体会收到提示：先打开 {name}，然后重试。</p>
+</section>
+</article>
+
+<article id="mcp-hand" data-group="mcp">
+<h1>手动配置</h1>
+<p class="lede">适用于<b>连接智能体</b>没有列出的智能体。任何通过标准输入和输出使用 MCP 的智能体都可以。</p>
+<section id="mcp-hand-claude">
+<h2>Claude Code</h2>
+<p>在终端中运行一次：</p>
+<pre><code>claude mcp add --scope user {command} -- "{bin}" mcp</code></pre>
+</section>
+<section id="mcp-hand-codex">
+<h2>Codex</h2>
+<p>在终端中运行一次：</p>
+<pre><code>codex mcp add {command} -- "{bin}" mcp</code></pre>
+</section>
+<section id="mcp-hand-json">
+<h2>Cursor 和其他智能体</h2>
+<p>将以下内容添加到智能体的 MCP 服务器列表中。该列表是一个 JSON 文件，其位置见智能体自己的文档：</p>
+<pre><code>{"mcpServers": {"{command}": {"command": "{bin}", "args": ["mcp"]}}}</code></pre>
+<p>这三行也位于<b>设置 &gt; 终端与智能体 &gt; 连接智能体</b>中的<b>手动</b>下，各带一个<b>拷贝</b>按钮。</p>
+</section>
+<section id="mcp-hand-test">
+<h2>不用智能体试一试</h2>
+<p>同一命令在终端中也会返回结果，可借此确认是否已配置好：</p>
+<pre><code>echo '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | "{bin}" mcp</code></pre>
+<p>它会打印一行 JSON，其中列出九个工具的名称。记得打开<b>允许 AI 智能体使用 {name}</b>：在此之前，每个工具都会回答智能体已被关闭。</p>
+</section>
+</article>
+
+<article id="trouble" data-group="help">
+<h1>遇到问题时</h1>
+<p class="lede">先使用<b>{name} &gt; 环境检查</b>，或在终端中运行 <code>{command} check</code>。它会检查端口、证书、站点名称、终端中的命令和通知，安装了 Rust、Ruby 或 Python 时还会检查 Apple 的开发者工具；并针对每一项说明该怎么做。</p>
+<section id="trouble-table">
+<h2>你看到的现象及处理方法</h2>
+<table>
+<thead><tr><th>你看到的现象</th><th>可能的原因及处理方法</th></tr></thead>
+<tbody>
+<tr><td>“端口 80 正被其他 App 使用”</td><td>这台 Mac 上运行着另一个 Web 服务器。退出它，或在服务的页面上点按<b>使用端口 …</b>，将 {name} 移到空闲的端口。{name} 绝不会停止不是它启动的 App。</td></tr>
+<tr><td>浏览器对证书发出警告</td><td>证书尚未被信任：在“主页”上或<b>设置 &gt; 网络</b>中点按<b>信任</b>。在其他设备上，请参阅<a href="#share">手机或其他电脑</a>。</td></tr>
+<tr><td>地址完全打不开</td><td>名称未广播。在系统设置的“隐私与安全”中，为 {name} 以及 Chrome、Brave 或 Firefox 允许<b>本地网络</b>。</td></tr>
+<tr><td>文件夹位于桌面、文稿或下载中的站点无法显示其页面</td><td>在你允许之前，macOS 不让 App 访问这些文件夹。在系统设置的“隐私与安全” &gt; <b>文件与文件夹</b>中为 {name} 打开该文件夹，或将站点放在其他文件夹中。请参阅<a href="#permissions">权限与通知</a>。</td></tr>
+<tr><td>服务器停止时没有收到通知</td><td>{name} 的通知已关闭，或你尚未允许通知：<b>环境检查</b>会说明是哪种情况，<a href="#notifications">打开通知</a>中有具体步骤。</td></tr>
+<tr><td>页面显示站点已停止</td><td>在站点上点按<b>启动</b>，或点按<b>在浏览器中打开</b>。</td></tr>
+<tr><td>“此站点未提供服务”</td><td>站点的文件夹已被移动或重命名。在站点的页面上点按<b>选取文件夹</b>。</td></tr>
+<tr><td>“使用 …，但它尚未安装”</td><td>站点使用了这台 Mac 缺少的服务：其数据库所在的服务器、在<b>使用的服务</b>下添加的服务，或其已存储的配置中指定的服务。点按<b>安装 …</b>，它位于站点页面<b>使用的服务</b>下该服务的旁边。</td></tr>
+<tr><td>应用站点显示来自 Web 服务器的错误</td><td>该应用没有在其端口上监听。在<b>日志</b>中查看 <b>Server</b> 命令的输出，并检查该应用是否使用 <code>PORT</code> 中的端口。</td></tr>
+<tr><td>改用 nginx 后重写规则不再生效</td><td>nginx 不读取 <code>.htaccess</code>。请把规则放到站点页面的<b>重写规则</b>下，或改回 Apache。</td></tr>
+<tr><td>终端中的 <code>php</code> 不是 {name} 的</td><td>打开<b>在终端中使用 {name} 的工具</b>，然后打开新的终端窗口。</td></tr>
+<tr><td>“{name} is not running. Open it, then try again.”</td><td><code>{command}</code> 命令和智能体的工具由 App 响应。请打开 {name}。</td></tr>
+<tr><td>智能体说智能体已被关闭</td><td>在<b>设置 &gt; 终端与智能体</b>中打开<b>允许 AI 智能体使用 {name}</b>。</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+
+<article id="permissions" data-group="help">
+<h1>权限与通知</h1>
+<p class="lede">macOS 代表 {name} 会询问什么、每个回答的用途，以及之后在哪里更改。前两项是必需的；其余各项只用于它们所涉及的功能。</p>
+<section id="permissions-table">
+<h2>macOS 会询问什么，何时询问</h2>
+<table>
+<thead><tr><th>macOS 询问</th><th>时机</th><th>用途</th><th>之后更改</th></tr></thead>
+<tbody>
+<tr><td>触控 ID 或你的密码</td><td>当你对 HTTPS 证书点按<b>信任</b>时</td><td>浏览器通过 HTTPS 打开每个站点时都不会警告。只需一次。</td><td>{name} 中的<b>设置 &gt; 网络</b>会显示它是否已被信任</td></tr>
+<tr><td><b>本地网络</b>：是否允许 {name} 查找本地网络上的设备</td><td>{name} 第一次广播站点名称时</td><td>以 <code>.local</code> 结尾的地址可以打开。Chrome、Brave 和 Firefox 会为自己询问同样的权限；Safari 不会。</td><td>系统设置 &gt; 隐私与安全 &gt; <b>本地网络</b></td></tr>
+<tr><td><b>通知</b></td><td>当你在<b>设置 &gt; 通用</b>或<b>环境检查</b>中点按<b>允许</b>时；否则在 {name} 第一次有事要告诉你时：见<a href="#notifications">下文</a></td><td>窗口关闭时，你也能得知服务器、命令或公开链接已停止，以及每日备份失败。可选。</td><td>系统设置 &gt; 通知 &gt; <b>{name}</b></td></tr>
+<tr><td><b>文件与文件夹</b>：是否允许 {name} 访问桌面、文稿或下载中的文件，或另一个磁盘上的文件</td><td>当站点的文件夹或备份文件夹位于其中之一时</td><td>Web 服务器读取站点的文件。位于你的其他文件夹（例如 <code>~/Sites</code>）中的站点从不询问。</td><td>系统设置 &gt; 隐私与安全 &gt; <b>文件与文件夹</b> &gt; {name}</td></tr>
+<tr><td>已添加登录项的通知</td><td>当你在<b>设置 &gt; 通用</b>中打开<b>登录时打开 {name}</b>时</td><td>重新启动后，{name} 以及随它启动的站点都会自动运行。可选。</td><td>系统设置 &gt; 通用 &gt; <b>登录项与扩展</b></td></tr>
+<tr><td>防火墙：是否允许 Web 服务器接受传入连接</td><td>仅当这台 Mac 的防火墙已打开且你<a href="#share">共享站点</a>时；macOS 也可能根本不询问</td><td>你网络上的手机或另一台电脑可以打开共享的站点。</td><td>系统设置 &gt; 网络 &gt; <b>防火墙</b> &gt; 选项</td></tr>
+</tbody>
+</table>
+<p class="note">{name} 的端口不需要管理员密码，它也从不请求完全磁盘访问权限、辅助功能、自动化或屏幕录制权限。如果 macOS 以 {name} 的名义显示此类请求，可以放心拒绝。</p>
+</section>
+<section id="notifications">
+<h2>打开通知</h2>
+<p>{name} 会在四种情况下发送通知，不带声音。点按通知会打开 {name}，并显示已停止项目的页面。服务器或命令的通知带有两个按钮：<b>重新启动</b>和<b>显示日志</b>。</p>
+<table>
+<thead><tr><th>通知</th><th>时机</th></tr></thead>
+<tbody>
+<tr><td><b>MySQL 8.4 意外停止</b><br>{name} 未再次启动它。日志的最后一行：<i>日志中的最后一行内容</i></td><td>服务器或站点的<a href="#commands">命令</a>运行了五秒或更长时间后自行停止，并且在 {name} 尝试重新启动后仍处于停止状态</td></tr>
+<tr><td><b>shop 的 Worker 未能启动</b><br>日志的最后一行：<i>日志中的最后一行内容</i></td><td>服务器或命令在启动后五秒内就结束了。如果日志中没有内容，文本为：其日志为空。</td></tr>
+<tr><td><b>MySQL 8.4 的每日备份失败</b><br><i>原因。</i>{name} 会在一小时内重试。</td><td>无法完成<a href="#databases-signin">每日备份</a>。每个服务器每天一次。</td></tr>
+<tr><td><b>shop 的公开链接已结束</b><br>它已自行结束。要获得新地址，请在站点的页面上重新打开它。</td><td>站点的<a href="#public">公开链接</a>在你没有关闭它的情况下停止了</td></tr>
+</tbody>
+</table>
+<p>一秒内停止的多个项目会合并为一条通知：<b>3 个意外停止</b>，内容为它们的名称，并附有一句：“主页”列出了它们。</p>
+<figure>
+<div class="mock small" role="img" aria-label="来自 {name} 的通知：shop 的 Worker 未能启动，附带其日志的最后一行。下方是 {name} 的“设置”中的“通用”：运行中断时通知我，尚未询问，以及“允许”按钮。再下方是系统设置的“通知”中 {name} 的页面：“允许通知”已打开，提醒样式为“持续”，旁边是“无”和“临时”。">
+<div aria-hidden="true">
+<div class="notice"><img src="icon.png" alt=""><div><b>shop 的 Worker 未能启动</b>日志的最后一行：Could not open input file: artisan</div></div>
+<div class="pane top">
+<div class="sect">通知</div>
+<div class="card">
+<div class="r"><span class="l">运行中断时通知我<small>服务器、站点的命令或公开链接自行停止，以及每日备份失败。</small></span><span class="val">尚未询问</span><span class="btn">允许</span></div>
+</div>
+<div class="sect">系统设置 &gt; 通知 &gt; {name}</div>
+<div class="card">
+<div class="r"><span class="l">允许通知</span><i class="sw on"></i></div>
+<div class="r"><span class="l">提醒样式</span><span class="seg"><span>无</span><span>临时</span><span class="on">持续</span></span></div>
+</div>
+</div>
+</div>
+</div>
+<figcaption>在 {name} 的“设置”中点按“允许”；其余设置位于系统设置中。“持续”会让通知一直留在屏幕上，直到你将其关闭，适合你离开时停止的服务器。</figcaption>
+</figure>
+<ol>
+<li>打开<b>设置 &gt; 通用</b>，点按<b>运行中断时通知我</b>旁边的<b>允许</b>；<b>环境检查</b>的<b>通知</b>一行中也有同样的按钮。macOS 会询问是否允许 {name} 发送通知：选择<b>允许</b>。如果你从不点按它，macOS 会在第一次有内容停止时询问。</li>
+<li>要在拒绝后打开通知，或将其关闭：打开系统设置 &gt; <b>通知</b>，在 App 列表中选择<b>{name}</b>，然后切换<b>允许通知</b>。</li>
+<li>在<b>提醒样式</b>下，选择<b>临时</b>（会自行消失）或<b>持续</b>（会一直保留，直到你将其关闭）。</li>
+</ol>
+<p class="note">只有在 macOS 询问过一次之后，{name} 才会出现在系统设置的列表中。通知关闭时，<a href="#window-menubar">菜单栏图标</a>也会显示同样的信息：有内容需要注意时，它会带一个感叹号。{name} 位于前台时也会显示通知。“勿扰模式”等专注模式会暂缓通知；通知会留在通知中心中。</p>
+</section>
+</article>
+
+<article id="privacy" data-group="help">
+<h1>隐私</h1>
+<p class="lede">在你另作决定之前，你的站点、数据和日志都留在这台 Mac 上。{name} 从互联网获取的内容都列在这里。</p>
+<section id="privacy-list">
+<h2>{name} 做什么、不做什么</h2>
+<ul>
+<li>{name} 没有账户，也不跟踪任何内容。</li>
+<li>每个服务器都只在这台 Mac 上监听。Web 服务器只为你共享的站点响应其他设备，并且站点只有在其<b>公开链接</b>打开时才能连接到互联网。</li>
+<li>证书只为 <code>.local</code> 地址作担保，其私钥绝不会离开这台 Mac。</li>
+<li>AI 智能体在你打开之前处于关闭状态，并且永远无法移除任何内容。</li>
+<li>本使用手册是这台 Mac 上的一个页面。它不从其他地方加载任何内容，其搜索也在页面内运行。</li>
+<li>{name} 免费且开源。<b>帮助 &gt; 许可证</b>会显示其许可证。</li>
+</ul>
+</section>
+<section id="privacy-internet">
+<h2>哪些内容会连接互联网</h2>
+<p>这些请求都不携带关于你、你的站点或这台 Mac 的任何信息。与所有下载一样，对方会看到你的 Mac 在互联网上的地址。</p>
+<table>
+<thead><tr><th>内容</th><th>时机</th><th>来源</th></tr></thead>
+<tbody>
+<tr><td>可安装的程序列表及其签名</td><td>{name} 打开期间，每六小时一次</td><td>{name} 的更新地址</td></tr>
+<tr><td>你安装或更新的程序</td><td>在你点按时；只有打开<b>自动安装语言和服务的更新</b>时才会自动进行</td><td>程序的官方；对于 {name} 构建的程序，则来自 {name} 的发布版本。每个文件在解压前都会对照列表进行检查。</td></tr>
+<tr><td>{name} 的新版本</td><td>点按<b>检查更新</b>时；只有在 {name} 询问时你同意了，才会自动进行</td><td>{name} 的更新地址</td></tr>
+<tr><td>Laravel 和 Symfony 的版本</td><td>当你在<b>新建项目</b>中选择其中之一时</td><td>Packagist，PHP 的软件包列表</td></tr>
+<tr><td><b>初始化</b>或新项目下载的内容</td><td>当你创建项目或运行其初始化时</td><td>工具自己的来源：Packagist、npm、PyPI、hex.pm、crates.io 等。这些是 Composer、npm 和其他工具发出的请求，与在任何终端中一样。Laravel CLI 还会向其官方查询最新版本。</td></tr>
+<tr><td>通过公开链接访问的站点页面</td><td>仅在<b>公开链接</b>打开时</td><td>Cloudflare，通过你安装的 <code>cloudflared</code></td></tr>
+</tbody>
+</table>
+</section>
+</article>
+
+</main>
+</div>
+
+<footer>
+<div class="fcols">
+<div><h4>使用手册</h4><ul>
+<li><a href="#intro">入门</a></li>
+<li><a href="#kinds">站点</a></li>
+<li><a href="#start">运行与使用</a></li>
+<li><a href="#trouble">帮助</a></li>
+</ul></div>
+<div><h4>终端与智能体</h4><ul>
+<li><a href="#terminal">在终端中使用你的工具</a></li>
+<li><a href="#reference">所有命令</a></li>
+<li><a href="#agents">连接智能体</a></li>
+<li><a href="#mcp-tools">智能体能做什么</a></li>
+</ul></div>
+<div><h4>在 App 中</h4><ul>
+<li>帮助 &gt; {name} 帮助</li>
+<li>{name} &gt; 环境检查</li>
+<li>{name} &gt; 检查更新</li>
+<li>帮助 &gt; 许可证</li>
+</ul></div>
+<div><h4>项目</h4><ul>
+<li><a href="{source}">源代码</a></li>
+<li>免费且开源，GPL-3.0</li>
+<li><a href="#permissions">权限</a></li>
+<li><a href="#privacy">隐私</a></li>
+</ul></div>
+</div>
+<svg class="wordmark" viewBox="0 0 1000 224" role="img" aria-label="{name}">
+<image href="icon.png" x="0" y="8" width="200" height="200"/>
+<text x="228" y="176" font-size="206" textLength="772" lengthAdjust="spacingAndGlyphs">{name}</text>
+</svg>
+<div class="fine"><span>{name} {version}</span><span>此页面位于这台 Mac 上，只有这台 Mac 可以打开它。</span></div>
+</footer>
+</div>

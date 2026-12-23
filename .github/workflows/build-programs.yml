@@ -1,0 +1,96 @@
+name: Build a program
+on:
+  workflow_dispatch:
+    inputs:
+      recipe:
+        description: "A folder of Builds/ and its arguments, for example: valkey, or: php 8.5"
+        required: true
+      needs:
+        description: "Files of the release programs the recipe needs, for example for adminer: php-8.5.14-arm64.tar.gz"
+        required: false
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 180
+    steps:
+      - name: Take the source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh repo clone "$GITHUB_REPOSITORY" . -- --depth 1 --branch "$GITHUB_REF_NAME"
+      - name: Add autoconf, which PHP's recipe needs and the image lacks
+        if: startsWith(inputs.recipe, 'php')
+        run: "[ -x /opt/homebrew/bin/autoconf ] || brew install autoconf"
+      - name: Give the Mac a short name, which MariaDB's grant tests need
+        if: startsWith(inputs.recipe, 'mariadb')
+        run: |
+          hostname
+          sudo scutil --set HostName build.local
+      - name: Say what builds it
+        run: |
+          hostname
+          sw_vers
+          xcodebuild -version
+          clang --version
+          sysctl -n hw.ncpu hw.memsize
+          for tool in cmake pkg-config gpg autoconf; do
+            if [ -x /opt/homebrew/bin/$tool ]; then /opt/homebrew/bin/$tool --version | head -1; else echo "$tool: not installed"; fi
+          done
+          df -h .
+      - name: Take what the recipe needs from the release
+        if: inputs.needs != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEEDS: ${{ inputs.needs }}
+        run: |
+          for file in $NEEDS; do
+            gh release download programs --dir .work/builds/out --pattern "$file"
+          done
+      - name: Build and test
+        env:
+          RECIPE: ${{ inputs.recipe }}
+          UPSTREAM_TESTS: 1
+        run: |
+          set -- $RECIPE
+          folder=$1
+          shift
+          case "$folder" in *[!a-z0-9]*) echo "no such recipe"; exit 1 ;; esac
+          "Builds/$folder/build.sh" "$@"
+          du -sh .work/builds
+          df -h .
+      - name: Check the sources against their makers' signatures
+        run: Builds/verify-sources
+      - name: Publish the program beside its source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RECIPE: ${{ inputs.recipe }}
+        run: |
+          gh release view programs >/dev/null 2>&1 ||
+            gh release create programs --latest=false --title "Programs" \
+              --notes "The programs the app installs, each beside the source archives it was built from."
+          have=$(gh release view programs --json assets --jq '.assets[].name')
+          set --
+          for file in .work/builds/dl/*; do
+            printf '%s\n' "$have" | grep -qxF "${file##*/}" || set -- "$@" "$file"
+          done
+          gh release upload programs --clobber .work/builds/out/"${RECIPE%% *}"-* "$@"
+      - name: Show the suites' logs, without the tests that passed or were skipped
+        if: always()
+        run: |
+          for log in .work/builds/logs/*-suite.log .work/builds/logs/*-tap.log; do
+            [ -f "$log" ] || continue
+            echo "::group::$log"
+            grep -vE '^(PASS|SKIP) |\[ (pass|skipped|disabled) \]|^ok [0-9]' "$log" || true
+            echo "::endgroup::"
+          done
+      - name: Show the end of every log after a failure
+        if: failure()
+        run: |
+          df -h .
+          cd .work/builds/logs || exit 0
+          for log in $(ls -tr); do
+            echo "::group::$log"
+            tail -60 "$log"
+            echo "::endgroup::"
+          done

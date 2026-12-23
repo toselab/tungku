@@ -1,0 +1,1926 @@
+<div id="words" hidden data-title="دليل {name}" data-copy="نسخ" data-copied="تم النسخ" data-previous="السابق" data-next="التالي" data-pager="الموضوع السابق والتالي" data-nothing="لم يُعثر على شيء لـ «{query}»."></div>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="#intro"><img src="icon.png" alt="">{name}<span class="version">{version}</span></a>
+<nav aria-label="أقسام الدليل">
+<a href="#intro" data-group="start">البدء</a>
+<a href="#kinds" data-group="sites">المواقع</a>
+<a href="#start" data-group="use">التشغيل والاستخدام</a>
+<a href="#terminal" data-group="cli">سطر الأوامر</a>
+<a href="#agents" data-group="mcp">وكلاء الذكاء الاصطناعي</a>
+<a href="#trouble" data-group="help">المساعدة</a>
+</nav>
+<select id="lang" aria-label="اللغة">{languages}</select>
+<a class="cta" href="#folder">أضف موقعك الأول <span class="flip">→</span></a>
+</div>
+</header>
+
+<div class="wrap">
+<div class="shell">
+<aside>
+<div class="search" role="search">
+<svg aria-hidden="true"><use href="#g-search"/></svg>
+<input id="q" type="search" placeholder="بحث" aria-label="البحث في الدليل" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">⌘K</kbd>
+</div>
+<div id="found" aria-live="polite" hidden></div>
+<nav id="nav" aria-label="المحتويات">
+<details open><summary>البدء</summary><ul>
+<li><a href="#intro">ما الذي يفعله {name}</a></li>
+<li><a href="#first">الخطوات الأولى</a></li>
+<li><a href="#window">النافذة</a></li>
+</ul></details>
+<details><summary>المواقع</summary><ul>
+<li><a href="#kinds">أي نوع لأي مشروع</a></li>
+<li><a href="#folder">مجلد على هذا الـ Mac</a></li>
+<li><a href="#php">موقع PHP</a></li>
+<li><a href="#static">ملفات ثابتة</a></li>
+<li><a href="#app">تطبيقات Node.js و Python و Ruby و Go وغيرها</a></li>
+<li><a href="#template">مشروع جديد</a></li>
+<li><a href="#git">مشروع من Git</a></li>
+<li><a href="#auto">المجلدات الجديدة كمواقع</a></li>
+<li><a href="#branches">موقع لكل فرع</a></li>
+</ul></details>
+<details><summary>التشغيل والاستخدام</summary><ul>
+<li><a href="#start">التشغيل والإيقاف والفتح</a></li>
+<li><a href="#commands">العمّال والأوامر الأخرى</a></li>
+<li><a href="#databases">قواعد البيانات</a></li>
+<li><a href="#env">ربط الموقع بخدماته</a></li>
+<li><a href="#services">البريد وذاكرات التخزين المؤقت والبحث والمخازن</a></li>
+<li><a href="#languages">اللغات والإصدارات</a></li>
+<li><a href="#share">هاتف أو حاسوب آخر</a></li>
+<li><a href="#device">الشهادة على جهاز</a></li>
+<li><a href="#public">رابط عام</a></li>
+<li><a href="#logs">السجلات والطلبات البطيئة</a></li>
+<li><a href="#updates">التحديثات</a></li>
+<li><a href="#storage">البيانات والنسخ الاحتياطية والإزالة</a></li>
+<li><a href="#maintenance">الصيانة</a></li>
+</ul></details>
+<details><summary>سطر الأوامر</summary><ul>
+<li><a href="#terminal">أدواتك في الطرفية</a></li>
+<li><a href="#command">الأمر {command}</a></li>
+<li><a href="#recipes">وصفات للطرفية</a></li>
+<li><a href="#reference">كل الأوامر</a></li>
+</ul></details>
+<details><summary>وكلاء الذكاء الاصطناعي</summary><ul>
+<li><a href="#agents">توصيل وكيل</a></li>
+<li><a href="#mcp-tools">ما يستطيع الوكيل فعله</a></li>
+<li><a href="#mcp-session">جلسة، خطوة بخطوة</a></li>
+<li><a href="#mcp-hand">الإعداد يدويًا</a></li>
+</ul></details>
+<details><summary>المساعدة</summary><ul>
+<li><a href="#trouble">حين لا يعمل شيء ما</a></li>
+<li><a href="#permissions">الأذونات والإشعارات</a></li>
+<li><a href="#privacy">الخصوصية</a></li>
+</ul></details>
+</nav>
+</aside>
+
+<main>
+
+<article id="intro" data-group="start">
+<h1>ما الذي يفعله {name}</h1>
+<p class="lede">يشغّل {name} الخوادم التي يحتاجها مشروع الويب، على هذا الـ Mac، لعملك أنت: خادم ويب، وإصدارات اللغات، وقواعد البيانات، والتخزين المؤقت، وبعض الأدوات.</p>
+<ul class="cards">
+<li><a href="#php"><i class="tile big t-php"><svg><use href="#m-php"/></svg></i><span><b>تقديم مشروع PHP</b><span>مجلد، وإصدار PHP، وعنوان</span></span></a></li>
+<li><a href="#template"><i class="tile big t-laravel"><svg><use href="#m-laravel"/></svg></i><span><b>بدء مشروع جديد</b><span>Laravel و Next.js و Vite و Django و Phoenix و Go و Rust وغيرها</span></span></a></li>
+<li><a href="#app"><i class="tile big t-node"><svg><use href="#m-node"/></svg></i><span><b>تشغيل تطبيق بخادمه الخاص</b><span>Node.js و Python و Ruby و Go و Rust وغيرها</span></span></a></li>
+<li><a href="#git"><i class="tile big t-sites"><svg><use href="#g-folder"/></svg></i><span><b>استنساخ مشروع</b><span>من عنوان Git، ثم إعداده</span></span></a></li>
+<li><a href="#databases"><i class="tile big t-mysql"><svg><use href="#g-db"/></svg></i><span><b>إنشاء قاعدة بيانات</b><span>إنشاء، وفتح، واستيراد، ونسخ احتياطي</span></span></a></li>
+<li><a href="#share"><i class="tile big t-home"><svg><use href="#g-phone"/></svg></i><span><b>فتح موقع على هاتف</b><span>مشاركة على الشبكة المحلية</span></span></a></li>
+<li><a href="#terminal"><i class="tile big t-term"><svg><use href="#g-term"/></svg></i><span><b>العمل في الطرفية</b><span>php و composer والأمر {command}</span></span></a></li>
+<li><a href="#agents"><i class="tile big t-agent"><svg><use href="#g-spark"/></svg></i><span><b>توصيل وكيل ذكاء اصطناعي</b><span>عبر بروتوكول Model Context Protocol</span></span></a></li>
+</ul>
+
+<section id="three-things">
+<h2>المواقع والخدمات واللغات</h2>
+<p>في {name} ثلاثة أنواع من العناصر.</p>
+<ul>
+<li><b>المواقع</b> هي مشاريعك. كل موقع مجلد يعمل على عنوان خاص به، مثل <code>https://shop.local</code>، عبر HTTPS.</li>
+<li><b>الخدمات</b> تعمل في الخلفية: خادم الويب (Apache، و nginx للمواقع التي تختاره)، وقواعد البيانات (MySQL و MariaDB و PostgreSQL و MongoDB)، والتخزين المؤقت (Valkey و Redis® و Memcached)، والبحث (Meilisearch و Typesense)، ومخزن ملفات (RustFS).</li>
+<li><b>اللغات</b> هي ما تعمل عليه شيفرتك: PHP بعدة إصدارات جنبًا إلى جنب، و Composer و Node.js و Python و Ruby و Go و Rust و Bun و Deno و pnpm و uv و Java و ‎.NET و Erlang و Elixir و Laravel CLI.</li>
+</ul>
+<p>وهناك أيضًا <b>الأدوات</b>، وهي صفحات في المتصفح تطّلع بها على عملك: Adminer و phpMyAdmin و pgweb لقواعد البيانات، و Mailpit للبريد، و phpCacheAdmin للتخزين المؤقت، و<a href="#logs">السجلات</a> و<a href="#maintenance">الصيانة</a> في النافذة.</p>
+<figure>
+<div class="mock" role="img" aria-label="نافذة {name}: شريط جانبي فيه الرئيسية والمواقع والخدمات واللغات والأدوات، وصفحة الرئيسية بعدد المواقع والخوادم قيد التشغيل والمواقع التي تعمل، لكل منها إيقاف وفتح.">
+<div class="cols" aria-hidden="true">
+<div class="side">
+<div class="bar"><span class="lights"><i></i><i></i><i></i></span></div>
+<div class="sr on"><i class="tile t-home"><svg><use href="#g-home"/></svg></i><span class="l">الرئيسية</span></div>
+<div class="sr"><i class="tile t-sites"><svg><use href="#g-globe"/></svg></i><span class="l">المواقع</span></div>
+<div class="sr sub"><i class="tile t-laravel"><svg><use href="#m-laravel"/></svg></i><span class="l">shop</span><i class="st on"></i></div>
+<div class="sr sub"><i class="tile t-wordpress"><svg><use href="#m-wordpress"/></svg></i><span class="l">blog</span><i class="st"></i></div>
+<div class="sr sub"><i class="tile t-go"><svg><use href="#m-go"/></svg></i><span class="l">api</span><i class="st on"></i></div>
+<div class="sr"><i class="tile t-services"><svg><use href="#g-rack"/></svg></i><span class="l">الخدمات</span></div>
+<div class="sr sub"><i class="tile t-httpd"><svg><use href="#g-globe"/></svg></i><span class="l">Apache 2.4.72</span><i class="st on"></i></div>
+<div class="sr sub"><i class="tile t-mysql"><svg><use href="#g-db"/></svg></i><span class="l">MySQL 8.4.13</span><i class="st on"></i></div>
+<div class="sr sub"><i class="tile t-valkey"><svg><use href="#g-bolt"/></svg></i><span class="l">Valkey 9.2.2</span><i class="st on"></i></div>
+<div class="sr"><i class="tile t-languages"><svg><use href="#g-braces"/></svg></i><span class="l">اللغات</span></div>
+<div class="sr sub"><i class="tile t-php"><svg><use href="#m-php"/></svg></i><span class="l">PHP 8.5.1</span></div>
+<div class="sr sub"><i class="tile t-node"><svg><use href="#m-node"/></svg></i><span class="l">Node.js 26.15.0</span></div>
+<div class="sr"><i class="tile t-tools"><svg><use href="#g-wrench"/></svg></i><span class="l">الأدوات</span></div>
+</div>
+<div class="pane">
+<div class="bar"><span class="grow"></span><span class="btn pill"><svg><use href="#g-play"/></svg>تشغيل الكل</span><span class="btn pill"><svg><use href="#g-stop"/></svg>إيقاف الكل</span></div>
+<div class="hd"><i class="tile huge t-home"><svg><use href="#g-home"/></svg></i><b>{name}</b><span>كل شيء على ما يرام</span></div>
+<div class="card counts"><div><b>2</b> <span>من 3</span><span>مواقع قيد التشغيل</span></div><div><b>3</b><span>خوادم قيد التشغيل</span></div></div>
+<div class="sect">المواقع</div>
+<div class="card">
+<div class="r"><i class="tile t-laravel"><svg><use href="#m-laravel"/></svg></i><span class="l">shop<small>shop.local · PHP 8.5 على Apache</small></span><i class="st on"></i><span class="btn">إيقاف</span><span class="btn">فتح</span><span class="go">›</span></div>
+<div class="r"><i class="tile t-go"><svg><use href="#m-go"/></svg></i><span class="l">api<small>api.local · تطبيق على المنفذ 4100</small></span><i class="st on"></i><span class="btn">إيقاف</span><span class="btn">فتح</span><span class="go">›</span></div>
+<div class="r"><span class="l val">أخرى متوقفة: 1</span><span class="btn">كل المواقع</span></div>
+</div>
+</div>
+</div>
+</div>
+<figcaption>النافذة. يعرض الشريط الجانبي كل شيء، وتعرض الرئيسية ما يعمل.</figcaption>
+</figure>
+<p class="note">لا شيء يطلب كلمة سر للتثبيت. يبقى كل برنامج داخل مجلد {name} الخاص، ولا يُفتح أي خادم إلا من هذا الـ Mac حتى تشارك موقعًا.</p>
+</section>
+</article>
+
+<article id="first" data-group="start">
+<h1>الخطوات الأولى</h1>
+<p class="lede">أربعة أمور، مرة واحدة: ثبّت ما تبدأ به، ووثِق بالشهادة، واسمح بإذن الشبكة المحلية، وأضف موقعًا.</p>
+<section id="first-install">
+<h2>ثبّت ما تبدأ به</h2>
+<p>تبدأ النافذة الأولى، <b>مرحبًا بك في {name}</b>، بـ<b>اللغة</b>: اختر لغة غير لغة هذا الـ Mac فيُعاد فتح {name} بها. وتحتها تعرض مجموعة للبدء تحت <b>ابدأ بهذه</b>. عطّل ما لا تريده وانقر <b>تثبيت</b>. PostgreSQL و nginx و phpMyAdmin و uv و Python موجودة في القائمة معطّلة: فعّل ما تريده منها أيضًا. يمكنك إضافة أي منها أو إزالته لاحقًا.</p>
+<figure>
+<div class="mock mid" role="img" aria-label="صفحة الترحيب: اللغة، ثم قائمة باسم ابدأ بهذه فيها مفتاح لكل برنامج، ثمانية مفعّلة وخمسة معطّلة، وزر تثبيت.">
+<div class="pane top" aria-hidden="true">
+<div class="hd"><i class="tile huge t-home"><svg><use href="#g-home"/></svg></i><b>مرحبًا بك في {name}</b><span>مواقع وخوادم ولغات للعمل على هذا الـ Mac</span><span>لم يُثبَّت أي شيء بعد</span></div>
+<div class="card"><div class="r"><span class="l">اللغة</span><span class="pop">لغة النظام</span></div></div>
+<div class="sect">ابدأ بهذه</div>
+<div class="card">
+<div class="r"><span class="l">Apache 2.4<small>خادم ويب لكل المواقع، عبر HTTPS</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">MySQL 8.4<small>خادم قواعد بيانات للمواقع على هذا الـ Mac</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Valkey 9<small>مخزن في الذاكرة للتخزين المؤقت والجلسات</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Mailpit 1<small>يلتقط كل رسالة ترسلها مواقعك؛ لا شيء يغادر هذا الـ Mac</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">PHP 8.5<small>يشغّل المواقع التي تختار هذا الإصدار، و php في الطرفية</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Adminer 6<small>قواعد بيانات MySQL و MariaDB و PostgreSQL و SQLite في المتصفح</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Composer 2<small>مدير حزم لمشاريع PHP</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Node.js 26<small>لبناء الواجهة الأمامية في مجلد الموقع</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">PostgreSQL 19<small>خادم قواعد بيانات للمواقع على هذا الـ Mac</small></span><i class="sw"></i></div>
+<div class="r"><span class="l">nginx 1.30<small>خادم ويب للمواقع التي تختاره؛ يمرّر Apache طلباتها إليه</small></span><i class="sw"></i></div>
+<div class="r"><span class="l">phpMyAdmin 5<small>قواعد بيانات MySQL و MariaDB في المتصفح</small></span><i class="sw"></i></div>
+<div class="r"><span class="l">uv 0.13<small>مدير حزم ومشاريع Python</small></span><i class="sw"></i></div>
+<div class="r"><span class="l">Python 3.15<small>لغة Python مع pip، للتطبيقات التي تشغّل خادمها الخاص</small></span><i class="sw"></i></div>
+</div>
+<div class="foot">180.6 MB للتنزيل. يمكنك إضافة أي منها أو إزالته لاحقًا.</div>
+<div class="card"><div class="r"><span class="l">تثبيت ما تم تفعيله</span><span class="btn pri">تثبيت</span></div></div>
+</div>
+</div>
+<figcaption>قائمة الترحيب: ثمانية برامج مفعّلة وخمسة معطّلة. الإصدارات هي الأحدث وقت التثبيت.</figcaption>
+</figure>
+</section>
+<section id="first-trust">
+<h2>ثِق بالشهادة</h2>
+<p>ينشئ {name} شهادة HTTPS على هذا الـ Mac. في <b>الرئيسية</b>، يعرض فحص باسم <b>شهادة HTTPS</b> الزر <b>وثوق</b>: انقره وأكّد مرة واحدة باستخدام Touch ID أو كلمة السر. بعد ذلك تفتح المتصفحات كل موقع دون تحذير.</p>
+</section>
+<section id="first-network">
+<h2>اسمح بإذن الشبكة المحلية</h2>
+<p>ينتهي عنوان كل موقع بـ <code>.local</code>. يسأل macOS مرة واحدة هل يجوز لـ {name} استخدام الشبكة المحلية: اسمح بذلك كي تُعلَن الأسماء. يطلب Chrome و Brave و Firefox الإذن نفسه لأنفسها؛ أما Safari فلا يحتاج إليه. كل ما قد يسأله macOS غير ذلك موجود في <a href="#permissions">الأذونات والإشعارات</a>.</p>
+</section>
+<section id="first-check">
+<h2>افحص الإعداد</h2>
+<p>ما يزال هذا الـ Mac يحتاج إليه مُدرج دائمًا في <b>{name} &gt; فحص الإعداد</b>. وتعمل الفحوص نفسها في الطرفية بالأمر <code>{command} check</code>.</p>
+<figure>
+<div class="mock mid" role="img" aria-label="فحص الإعداد: كل شيء على ما يرام، وعنصر اختياري واحد غير مُعَدّ، مع الزر إعادة الفحص. المنفذان 80 و 443 وشهادة HTTPS وأسماء المواقع ناجحة؛ الأوامر في الطرفية غير مُعَدّة؛ الإشعارات مسموح بها.">
+<div class="pane top" aria-hidden="true">
+<div class="sect"><span class="grow">كل شيء على ما يرام؛ عناصر اختيارية غير مُعَدّة: 1</span><span class="btn">إعادة الفحص</span></div>
+<div class="card">
+<div class="r"><i class="st on"></i><span class="l">المنفذان 80 و 443</span><span class="val">يستخدمه {name}</span></div>
+<div class="r"><i class="st on"></i><span class="l">شهادة HTTPS</span><span class="val">موثوق بها</span></div>
+<div class="r"><i class="st on"></i><span class="l">أسماء المواقع</span><span class="val">مُعلَنة</span></div>
+<div class="r"><i class="st"></i><span class="l">الأوامر في الطرفية<small>فعّل "استخدام أدوات {name} في الطرفية" في الإعدادات، ثم افتح نافذة طرفية جديدة.</small></span><span class="val">غير مُعَدّة</span></div>
+<div class="r"><i class="st on"></i><span class="l">الإشعارات</span><span class="val">مسموح بها</span></div>
+</div>
+</div>
+</div>
+<figcaption>فحص الإعداد، في الإعدادات وفي قائمة {name}.</figcaption>
+</figure>
+<p>ثم أضف موقعك الأول: <a href="#folder">مجلد على هذا الـ Mac</a>.</p>
+</section>
+</article>
+
+<article id="window" data-group="start">
+<h1>النافذة</h1>
+<p class="lede">أين توجد الأشياء، وماذا تعني العلامات.</p>
+<section id="window-parts">
+<h2>الشريط الجانبي والرئيسية والإعدادات</h2>
+<ul>
+<li>يعرض <b>الشريط الجانبي</b> <b>الرئيسية</b>، ثم <b>المواقع</b> و<b>الخدمات</b> و<b>اللغات</b> و<b>الأدوات</b>. تُسمّى كل خدمة ولغة بإصدارها الكامل، مثل PHP 8.5.1، فترى فورًا هل ثُبّت إصلاح ما.</li>
+<li>تعرض <b>الرئيسية</b> ما يعمل، وما فيه خلل، وما هو متاح للآخرين: المواقع والخوادم التي تعمل، لكل منها <b>إيقاف</b>، وللموقع أيضًا <b>فتح</b>؛ والمواقع المشارَكة على الشبكة أو برابط عام؛ وأخطاء آخر يوم؛ والإصدارات الأحدث والنسخ الاحتياطية. يعرض السهم في آخر الصف صفحته. المواقع والخوادم المتوقفة موجودة في صفحتي <b>المواقع</b> و<b>الخدمات</b>؛ ومع عشرة مواقع أو أكثر، يجد عامل تصفية في الرئيسية أيًّا منها.</li>
+<li>يضم <b>زر الإضافة</b> في شريط الأدوات، وقائمة <b>ملف</b>، الأوامر <b>موقع جديد</b> (<kbd>⌘N</kbd>) و<b>إضافة خدمة</b> و<b>إضافة لغة</b>.</li>
+<li>في <b>الإعدادات</b> (<kbd>⌘,</kbd>) ست علامات تبويب: <b>عام</b> و<b>الشبكة</b> و<b>الطرفية والوكلاء</b> و<b>التخزين</b> و<b>فحص الإعداد</b> و<b>حول</b>. يعرض <b>حول</b> إصدار {name} ويضم <b>عرض على GitHub</b>. يبدأ <b>عام</b> بـ<b>اللغة</b>: يتبع {name} لغة هذا الـ Mac حتى تختار غيرها، ويعيد <b>إعادة الفتح الآن</b> فتح {name} بها.</li>
+<li>يُفتح هذا الدليل من <b>مساعدة &gt; مساعدة {name}</b> (<kbd>⌘?</kbd>).</li>
+</ul>
+</section>
+<section id="window-marks">
+<h2>الحالات الخمس</h2>
+<table>
+<thead><tr><th>العلامة</th><th>الحالة</th><th>المعنى</th></tr></thead>
+<tbody>
+<tr><td><span class="mock swatch" role="img" aria-label="دائرة ممتلئة"><i class="st on"></i></span></td><td>قيد التشغيل</td><td>الموقع أو الخدمة يعمل.</td></tr>
+<tr><td><span class="mock swatch" role="img" aria-label="دائرة منقطة"><i class="st dots"></i></span></td><td>جارٍ التشغيل</td><td>يجري تشغيله. سيعمل بعد لحظة.</td></tr>
+<tr><td><span class="mock swatch" role="img" aria-label="دائرة فارغة"><i class="st"></i></span></td><td>متوقف</td><td>لم يُشغَّل، أو أوقفته أنت.</td></tr>
+<tr><td><span class="mock swatch" role="img" aria-label="هلال"><i class="st moon"></i></span></td><td>في وضع السكون</td><td>موقع مفعّل فيه <b>السكون عند عدم الاستخدام</b> لم يصله طلب منذ مدة. يبدأ التشغيل من تلقاء نفسه عند الطلب التالي.</td></tr>
+<tr><td><span class="mock swatch" role="img" aria-label="معيّن"><i class="st bad"></i></span></td><td>يحتاج إلى معالجة</td><td>هناك خلل: منفذ مشغول، أو مجلد مفقود، أو أمر توقف بشكل غير متوقع. يذكر الصف ما هو.</td></tr>
+</tbody>
+</table>
+</section>
+<section id="window-menubar">
+<h2>أيقونة شريط القائمة</h2>
+<p>الأيقونة في شريط القائمة هي علامة {name}. يكون لهبها ممتلئًا ما دامت أي خدمة تعمل، وحدًّا باهتًا ما دام لا شيء يعمل؛ وتحمل علامة تعجب ما دام شيء يحتاج إلى معالجة. يذكر سطرها الأول ما يعمل. تحته لا يظهر <b>يحتاج إلى معالجة</b> و<b>متاح للآخرين</b> إلا حين يوجد ما يُدرج: خادم أو موقع أو فحص إعداد يحتاج إلى نظرة، وكل موقع مشارَك أو له رابط عام، وبجانبه <b>إيقاف المشاركة</b> و<b>نسخ الرابط</b> و<b>إغلاق الرابط</b>. ثم يأتي ما يصل إلى خمسة مواقع تعمل أو في وضع السكون أو تحتاج إلى معالجة، و<b>كل المواقع</b> إن كان هناك المزيد؛ ثم <b>الخدمات</b> و<b>الأدوات</b>؛ ثم <b>إيقاف الكل</b> (<b>تشغيل الكل</b> حين لا يعمل شيء)؛ ثم <b>فتح {name}</b> و<b>الإعدادات</b> و<b>إنهاء وإيقاف كل شيء</b>. يحدد <b>الإعدادات &gt; عام</b> هل يظهر {name} في شريط القائمة، أو في Dock، أو في كليهما.</p>
+<figure>
+<div class="mock small" role="img" aria-label="قائمة أيقونة شريط القائمة: موقعان و3 خدمات قيد التشغيل؛ تحت متاح للآخرين، shop برابط عام، وقائمته الفرعية مفتوحة فيها نسخ الرابط وإغلاق الرابط؛ الموقعان shop.local و api.local قيد التشغيل و blog.local في وضع السكون؛ ثم كل المواقع والخدمات والأدوات وإيقاف الكل وفتح {name} والإعدادات وإنهاء وإيقاف كل شيء.">
+<div aria-hidden="true">
+<div class="menubar"><svg><use href="#g-wifi"/></svg><svg><use href="#g-mark"/></svg><span>الثلاثاء 9:41</span></div>
+<div class="desk">
+<div class="mock menu">
+<div class="mi sel">نسخ الرابط</div>
+<div class="mi">إغلاق الرابط</div>
+</div>
+<div class="mock menu">
+<div class="mi dim">قيد التشغيل: المواقع 2، الخدمات 3</div>
+<div class="mh">متاح للآخرين</div>
+<div class="mi picked btn flat">shop: الرابط العام<span class="grow"></span>›</div>
+<hr>
+<div class="mi"><i class="st on"></i>shop.local</div>
+<div class="mi"><i class="st on"></i>api.local</div>
+<div class="mi"><i class="st moon"></i>blog.local: في وضع السكون</div>
+<div class="mi">كل المواقع<span class="grow"></span>›</div>
+<hr>
+<div class="mi">الخدمات<span class="grow"></span>›</div>
+<div class="mi">الأدوات<span class="grow"></span>›</div>
+<hr>
+<div class="mi">إيقاف الكل</div>
+<hr>
+<div class="mi">فتح {name}</div>
+<div class="mi">الإعدادات…</div>
+<div class="mi">إنهاء وإيقاف كل شيء</div>
+</div>
+</div>
+</div>
+</div>
+<figcaption>اختيار موقع في القائمة يفتحه في المتصفح، بعد تشغيله أولًا إن لم يكن قيد التشغيل. الموقع الذي يحتاج إلى معالجة تُفتح صفحته في النافذة.</figcaption>
+</figure>
+</section>
+</article>
+
+<article id="kinds" data-group="sites">
+<h1>أي نوع لأي مشروع</h1>
+<p class="lede">للموقع نوع واحد من ثلاثة أنواع. يحدد النوع من يجيب المتصفح.</p>
+<section id="kinds-table">
+<h2>الأنواع الثلاثة</h2>
+<table>
+<thead><tr><th>مشروعك</th><th>النوع</th><th>ما يفعله {name}</th></tr></thead>
+<tbody>
+<tr><td>Laravel أو Symfony أو WordPress أو Drupal أو Craft أو CodeIgniter أو CakePHP أو Statamic أو Joomla أو PHP عادي
+<div class="kinds" aria-hidden="true"><i class="tile t-php"><svg><use href="#m-php"/></svg></i><i class="tile t-laravel"><svg><use href="#m-laravel"/></svg></i><i class="tile t-wordpress"><svg><use href="#m-wordpress"/></svg></i><i class="tile t-drupal"><svg><use href="#m-drupal"/></svg></i><i class="tile t-craftcms"><svg><use href="#m-craftcms"/></svg></i><i class="tile t-statamic"><svg><use href="#m-statamic"/></svg></i></div></td><td><a href="#php">PHP</a></td><td>يشغّل خادم الويب صفحاتك على إصدار PHP الذي تختاره.</td></tr>
+<tr><td>ملفات HTML و CSS و JavaScript، أو ناتج بناء واجهة أمامية
+<div class="kinds" aria-hidden="true"><i class="tile t-html5"><svg><use href="#m-html5"/></svg></i></div></td><td><a href="#static">ملفات ثابتة</a></td><td>يرسل خادم الويب الملفات كما هي.</td></tr>
+<tr><td>Next.js أو Express أو Django أو Flask أو Rails أو Sinatra أو Phoenix، أو خادم Go أو Rust أو Java أو ‎.NET أو Bun أو Deno
+<div class="kinds" aria-hidden="true"><i class="tile t-node"><svg><use href="#m-node"/></svg></i><i class="tile t-nextdotjs"><svg><use href="#m-nextdotjs"/></svg></i><i class="tile t-python"><svg><use href="#m-python"/></svg></i><i class="tile t-django"><svg><use href="#m-django"/></svg></i><i class="tile t-ruby"><svg><use href="#m-ruby"/></svg></i><i class="tile t-rails"><svg><use href="#m-rails"/></svg></i><i class="tile t-go"><svg><use href="#m-go"/></svg></i><i class="tile t-rust"><svg><use href="#m-rust"/></svg></i><i class="tile t-elixir"><svg><use href="#m-elixir"/></svg></i><i class="tile t-java"><svg><use href="#m-java"/></svg></i><i class="tile t-dotnet"><svg><use href="#m-dotnet"/></svg></i><i class="tile t-bun"><svg><use href="#m-bun"/></svg></i><i class="tile t-deno"><svg><use href="#m-deno"/></svg></i></div></td><td><a href="#app">تطبيق بخادمه الخاص</a></td><td>يستمع تطبيقك على منفذ. يشغّله {name}، ويعطيه عنوانه و HTTPS، ويمرّر إليه الطلبات.</td></tr>
+</tbody>
+</table>
+<p>يحصل كل نوع على الأشياء نفسها من حوله: عنوان ينتهي بـ <code>.local</code>، و HTTPS، وقاعدة بيانات إن أردت، وأوامر تعمل بجانبه، وسجلات.</p>
+</section>
+<section id="kinds-ways">
+<h2>ثلاث طرق للبدء</h2>
+<table>
+<thead><tr><th>في أعلى إضافة موقع جديد</th><th>متى</th><th>الدليل</th></tr></thead>
+<tbody>
+<tr><td><b>مشروع موجود</b></td><td>المشروع موجود على الـ Mac. يشغّله {name} من مكانه.</td><td><a href="#folder">مجلد على هذا الـ Mac</a></td></tr>
+<tr><td><b>مشروع جديد</b></td><td>تبدأ مشروعًا جديدًا. ينشئ {name} مشاريع Laravel و Symfony و WordPress و PHP فارغ و HTML ثابت و Next.js و Vite و Django و Phoenix و ASP.NET Core و Deno و Go و Rust، ويثبّت اللغة أولًا إن لم تكن على هذا الـ Mac.</td><td><a href="#template">مشروع جديد</a></td></tr>
+<tr><td><b>من Git</b></td><td>المشروع في مستودع.</td><td><a href="#git">مشروع من Git</a></td></tr>
+</tbody>
+</table>
+</section>
+</article>
+
+<article id="folder" data-group="sites">
+<h1>مجلد على هذا الـ Mac</h1>
+<p class="lede">الطريقة المعتادة: المشروع موجود على الـ Mac، وأنت تعطيه عنوانًا.</p>
+<section id="folder-steps">
+<h2>أضف الموقع</h2>
+<ol>
+<li>اختر <b>ملف &gt; موقع جديد</b> (<kbd>⌘N</kbd>).</li>
+<li>اترك <b>مشروع موجود</b> مختارًا في الأعلى وانقر <b>اختيار</b> بجانب <b>المجلد</b>.</li>
+<li>يقرأ {name} المجلد ويملأ الباقي: النوع، والمجلد العام، وإصدار PHP من ملف <code>.php-version</code>، أو أمر تشغيل للتطبيق. إطار العمل الذي يعرفه يُذكر بجانب <b>المكتشَف</b>. غيّر ما لا يناسب.</li>
+<li>تحقق من <b>الاسم</b>. يصبح هو العنوان: الاسم <code>shop</code> يعمل على <code>https://shop.local</code>. يتكوّن الاسم من أحرف صغيرة وأرقام وشرطات.</li>
+<li>إن أردت قاعدة بيانات، فاختر <b>قاعدة بيانات جديدة على …</b> تحت <b>قاعدة البيانات</b>. حين يحتوي المجلد على ملف <code>.env</code>، يضع <b>كتابة الاتصال في ‎.env</b> أسطر قاعدة البيانات والبريد والتخزين المؤقت فيه، ويُحفظ الملف كما كان بجانبه.</li>
+<li>انقر <b>إضافة موقع</b>. يُشغَّل الموقع فورًا، ويفتحه <b>فتح في المتصفح</b>.</li>
+</ol>
+<p>يحتاج <b>موقع جديد</b> إلى خادم الويب، لذا ينتظر حتى يُثبَّت Apache. يحدد <b>خادم الويب للمواقع الجديدة</b> و<b>قاعدة البيانات للمواقع الجديدة</b>، في <b>الإعدادات &gt; عام</b>، ما تبدأ به الورقة.</p>
+<figure>
+<div class="mock small" role="img" aria-label="ورقة إضافة موقع جديد مع اختيار مشروع موجود: المجلد shop، والاسم shop بالعنوان shop.local، والمكتشَف Laravel، والنوع PHP، والمجلد العام public، و PHP 8.5، وخادم الويب Apache، وقاعدة بيانات جديدة على MySQL 8.4، والزران إلغاء وإضافة موقع.">
+<div class="sheet" aria-hidden="true">
+<b>إضافة موقع جديد</b>
+<span class="seg"><span class="on">مشروع موجود</span><span>مشروع جديد</span><span>من Git</span></span>
+<div class="card">
+<div class="r"><span class="l">المجلد</span><span class="val">&lrm;~‎/Sites/shop</span><span class="btn">اختيار…</span></div>
+<div class="r"><span class="l">الاسم</span><span class="fld">shop</span></div>
+<div class="r"><span class="l">العنوان</span><span class="val">shop.local</span></div>
+<div class="r"><span class="l">المكتشَف</span><i class="tile tiny t-laravel"><svg><use href="#m-laravel"/></svg></i><span class="val">Laravel</span></div>
+</div>
+<div class="card">
+<div class="r"><span class="l">النوع</span><span class="pop">PHP</span></div>
+<div class="r"><span class="l">المجلد العام</span><span class="fld">public</span></div>
+<div class="r"><span class="l">PHP</span><span class="pop">8.5.1</span></div>
+<div class="r"><span class="l">خادم الويب</span><span class="pop">Apache</span></div>
+</div>
+<div class="card"><div class="r"><span class="l">قاعدة البيانات</span><span class="pop">قاعدة بيانات جديدة على MySQL 8.4</span></div></div>
+<div class="foot">باسم shop. يُشغَّل الخادم إن لم يكن قيد التشغيل.</div>
+<div class="acts"><span class="btn">إلغاء</span><span class="btn pri">إضافة موقع</span></div>
+</div>
+</div>
+<figcaption>إضافة موقع جديد، مملوءة من مجلد مشروع Laravel.</figcaption>
+</figure>
+<p class="note">الأسماء <code>adminer</code> و<code>mailpit</code> و<code>pgweb</code> و<code>phpcacheadmin</code> و<code>phpmyadmin</code> و<code>{command}</code> محجوزة للأدوات ولهذا الدليل.</p>
+</section>
+<section id="folder-later">
+<h2>غيّره لاحقًا</h2>
+<p>كل ما اخترته موجود في صفحة الموقع: الاسم المعروض في الشريط الجانبي، والعنوان، والمجلد والمجلد العام، وإصدار PHP، وخادم الويب، وقاعدة البيانات. يعطي <b>تغيير</b> بجانب <b>العنوان</b> الموقع عنوانًا جديدًا؛ ويضيف <b>عناوين إضافية</b> أسماء تفتح الموقع نفسه.</p>
+<p>ينشئ <b>تكرار</b>، في آخر الصفحة، نسخة من الموقع باسم آخر، ويزيل <b>إزالة الموقع</b> الموقع من التطبيق. لا يتأثر مجلد الموقع ولا ملفاته ولا قاعدة بياناته؛ وتعرض <a href="#maintenance">الصيانة</a> ما يتركه الموقع وراءه.</p>
+</section>
+</article>
+
+<article id="php" data-group="sites">
+<h1>موقع PHP</h1>
+<p class="lede">Laravel و Symfony و WordPress وكل مشروع PHP آخر، كل منها على إصدار PHP الذي يحتاجه.</p>
+<section id="php-steps">
+<h2>أضفه</h2>
+<ol>
+<li>في <b>إضافة موقع جديد</b>، اختر المجلد واضبط <b>النوع</b> على <b>PHP</b>.</li>
+<li><b>المجلد العام</b> هو المجلد داخل المشروع الذي يراه المتصفح. يستخدم Laravel و Symfony المجلد <code>public</code>؛ ويستخدم WordPress المجلد كله، فاترك الحقل فارغًا.</li>
+<li>اختر الإصدار تحت <b>PHP</b>. لكل موقع إصداره، وتعمل عدة إصدارات جنبًا إلى جنب.</li>
+<li>إن كان nginx مثبّتًا، يعرض <b>خادم الويب</b> الخيارين <b>Apache</b> أو <b>nginx</b>.</li>
+</ol>
+<p>إصدار PHP غير المثبّت بعد يأتي من <b>ملف &gt; إضافة لغة</b>.</p>
+</section>
+<section id="php-server">
+<h2>إصدار PHP وخادم الويب</h2>
+<p>في صفحة الموقع، تحت <b>اللغة وخادم الويب</b>، تغيّر إصدار PHP أو خادم الويب في أي وقت.</p>
+<figure>
+<div class="mock mid" role="img" aria-label="قسم اللغة وخادم الويب في صفحة موقع: PHP 8.5، وقيم PHP لهذا الموقع مع الزر تحرير .user.ini، وخادم الويب Apache.">
+<div class="pane part" aria-hidden="true">
+<div class="sect">اللغة وخادم الويب</div>
+<div class="card">
+<div class="r"><span class="l">PHP</span><span class="pop">8.5.1</span></div>
+<div class="r"><span class="l">قيم PHP لهذا الموقع</span><span class="btn">تحرير ‎.user.ini…</span></div>
+<div class="r"><span class="l">خادم الويب</span><span class="pop">Apache</span></div>
+</div>
+</div>
+</div>
+</figure>
+<ul>
+<li>يضبط <b>تحرير ‎.user.ini</b> قيم PHP لهذا الموقع وحده، مثل حد الذاكرة.</li>
+<li>يقرأ Apache ملفات <code>.htaccess</code>. أما nginx فلا يقرؤها، وله بدلًا منها <b>قواعد إعادة الكتابة</b> في صفحة الموقع.</li>
+<li>الإضافات والإعدادات لكل المواقع موجودة في صفحة إصدار PHP: <a href="#languages">اللغات والإصدارات</a>.</li>
+</ul>
+</section>
+</article>
+
+<article id="static" data-group="sites">
+<h1>ملفات ثابتة</h1>
+<p class="lede">HTML و CSS و JavaScript، تُرسل كما هي.</p>
+<section id="static-steps">
+<h2>أضفه</h2>
+<ol>
+<li>في <b>إضافة موقع جديد</b>، اختر المجلد واضبط <b>النوع</b> على <b>ملفات ثابتة</b>.</li>
+<li>إن كانت الصفحات في مجلد داخل المشروع، مثل <code>dist</code> أو <code>public</code>، فاكتب اسمه تحت <b>المجلد العام</b>.</li>
+</ol>
+<p>لبدء موقع جديد، اختر <b>مشروع جديد</b> ثم المربع <b>HTML ثابت</b>: <a href="#template">مشروع جديد</a>.</p>
+</section>
+<section id="static-build">
+<h2>واجهة أمامية تحتاج إلى بناء</h2>
+<p>ابنها باستخدام Node.js الذي يثبّته {name}: أضف Node.js من <b>إضافة لغة</b>، ثم في مجلد المشروع:</p>
+<pre><code>npm install
+npm run build</code></pre>
+<p>وجّه <b>المجلد العام</b> إلى الناتج. لإعادة البناء أثناء العمل، أضف البناء أمرًا للموقع: <a href="#commands">العمّال والأوامر الأخرى</a>.</p>
+</section>
+</article>
+
+<article id="app" data-group="sites">
+<h1>تطبيقات Node.js و Python و Ruby و Go وغيرها</h1>
+<p class="lede">التطبيق الذي يأتي بخادمه الخاص يعمل على منفذ. يشغّله {name} ويضع أمامه عنوانًا و HTTPS.</p>
+<section id="app-steps">
+<h2>أضفه</h2>
+<ol>
+<li>ثبّت اللغة من <b>ملف &gt; إضافة لغة</b>.</li>
+<li>في <b>إضافة موقع جديد</b>، اختر المجلد. لمشروع يعرفه {name}، يكون <b>النوع</b> مضبوطًا مسبقًا على <b>تطبيق بخادمه الخاص</b>؛ وإلا فاضبطه بنفسك.</li>
+<li>يُملأ <b>منفذ التطبيق</b> بمنفذ حر. أبقه، أو اكتب المنفذ الذي يستمع عليه تطبيقك.</li>
+<li>تحقق من <b>أمر التشغيل</b>، أو اكتب واحدًا. يعمل في مجلد المشروع مع ضبط <code>PORT</code> على المنفذ، في كل مرة يُشغَّل فيها الموقع. اتركه فارغًا إن كنت تشغّل التطبيق بنفسك.</li>
+<li>انقر <b>إضافة موقع</b>.</li>
+</ol>
+<figure>
+<div class="mock small" role="img" aria-label="ورقة إضافة موقع جديد لتطبيق، مع اختيار مشروع موجود والعثور على Node.js: النوع تطبيق بخادمه الخاص، ومنفذ التطبيق 4100، وأمر التشغيل npm run dev مع المنفذ.">
+<div class="sheet" aria-hidden="true">
+<b>إضافة موقع جديد</b>
+<span class="seg"><span class="on">مشروع موجود</span><span>مشروع جديد</span><span>من Git</span></span>
+<div class="card">
+<div class="r"><span class="l">المجلد</span><span class="val">&lrm;~‎/Sites/dashboard</span><span class="btn">اختيار…</span></div>
+<div class="r"><span class="l">الاسم</span><span class="fld">dashboard</span></div>
+<div class="r"><span class="l">العنوان</span><span class="val">dashboard.local</span></div>
+<div class="r"><span class="l">المكتشَف</span><i class="tile tiny t-node"><svg><use href="#m-node"/></svg></i><span class="val">Node.js</span></div>
+</div>
+<div class="card">
+<div class="r"><span class="l">النوع</span><span class="pop">تطبيق بخادمه الخاص</span></div>
+<div class="r"><span class="l">منفذ التطبيق</span><span class="fld short mono">4100</span></div>
+<div class="r"><span class="l">أمر التشغيل</span><span class="fld long mono">npm run dev -- --port $PORT</span></div>
+</div>
+<div class="acts"><span class="btn">إلغاء</span><span class="btn pri">إضافة موقع</span></div>
+</div>
+</div>
+<figcaption>مشروع Node.js. مُلئ أمر التشغيل من ملف package.json الخاص به.</figcaption>
+</figure>
+</section>
+<section id="app-commands">
+<h2>أوامر التشغيل</h2>
+<p>لمجلد فيه أحد هذه الملفات، يُملأ أمر التشغيل لك:</p>
+<table>
+<thead><tr><th>الملف في المجلد</th><th>لـ</th><th>أمر التشغيل</th></tr></thead>
+<tbody>
+<tr><td><code>next.config.ts</code> أو <code>.mjs</code> أو <code>.js</code></td><td>Next.js</td><td><code>npm run dev -- --hostname 127.0.0.1 --port $PORT</code></td></tr>
+<tr><td><code>vite.config.ts</code> أو <code>.mjs</code> أو <code>.js</code></td><td>Vite</td><td><code>npm run dev -- --host 127.0.0.1 --port $PORT</code></td></tr>
+<tr><td><code>package.json</code></td><td>Node.js: ‏Express وغيره</td><td><code>npm run dev -- --port $PORT</code></td></tr>
+<tr><td><code>manage.py</code></td><td>Python: ‏Django</td><td><code>python3 manage.py runserver 127.0.0.1:$PORT</code>، مع <code>.venv/bin/python</code> حين يحتوي المجلد عليه</td></tr>
+<tr><td><code>bin/rails</code></td><td>Ruby: ‏Rails</td><td><code>bin/rails server -b 127.0.0.1 -p $PORT</code></td></tr>
+<tr><td><code>config.ru</code></td><td>Ruby: ‏Sinatra وتطبيقات Rack الأخرى</td><td><code>bundle exec rackup --port $PORT</code></td></tr>
+<tr><td><code>go.mod</code> يذكر <code>go.laravel.com</code></td><td>Laravel Go</td><td rowspan="2"><code>env SERVER_PORT=$PORT npm run dev:server</code>، مع الأمرين <b>Queue</b> و<b>Assets</b> بجانبه</td></tr>
+<tr><td><code>Cargo.toml</code> يذكر <code>laravel-rust</code></td><td>Laravel Rust</td></tr>
+<tr><td><code>go.mod</code></td><td>Go</td><td><code>go run .</code></td></tr>
+<tr><td><code>Cargo.toml</code></td><td>Rust</td><td><code>cargo run</code></td></tr>
+<tr><td><code>mix.exs</code> يذكر Phoenix</td><td>Elixir: ‏Phoenix</td><td><code>mix phx.server</code></td></tr>
+<tr><td><code>mix.exs</code></td><td>Elixir</td><td><code>mix run --no-halt</code></td></tr>
+<tr><td>ملف <code>.csproj</code> أو <code>.fsproj</code></td><td>.NET: ‏ASP.NET Core</td><td><code>dotnet run --urls http://127.0.0.1:$PORT</code></td></tr>
+<tr><td><code>deno.json</code> أو <code>deno.jsonc</code></td><td>Deno</td><td><code>deno serve --watch -R --host 127.0.0.1 --port $PORT main.ts</code></td></tr>
+</tbody>
+</table>
+<p>لأي شيء آخر، اكتب الأمر الذي كنت ستكتبه في الطرفية، مثل <code>.venv/bin/flask run --port $PORT</code> أو <code>bun run dev</code> أو <code>java -jar app.jar</code>.</p>
+<p class="note">يجب أن يستمع تطبيقك على المنفذ الموجود في <code>PORT</code>، على عنوان هذا الـ Mac نفسه، 127.0.0.1. أمر التشغيل هو أول مُدخل تحت <b>الأوامر</b> في صفحة الموقع، باسم <b>Server</b>، وما يطبعه موجود في <b>السجلات</b>. إن عرض المتصفح خطأ، فانظر هناك أولًا.</p>
+</section>
+<section id="app-address">
+<h2>ما يحتاجه إطار العمل لعنوانه</h2>
+<p>بعض أطر العمل لا تعمل إلا على أسماء تعرفها، و<code>shop.local</code> ليس منها في البداية. يعطي {name} الموقع القيم التي تحل ذلك حيث تكفي قيمة؛ وحيث يقرأ إطار العمل ملفًا خاصًا به، تضيف أنت السطر، وتذكر صفحة الموقع ذلك تحت <b>خادم التطبيق</b> إلى أن يحتويه الملف.</p>
+<table class="long">
+<thead><tr><th>إطار العمل</th><th>ما يضبطه {name} للموقع</th><th>ما تضيفه أنت</th></tr></thead>
+<tbody>
+<tr><td>Rails</td><td><code>RAILS_DEVELOPMENT_HOSTS=.local</code></td><td>لا شيء</td></tr>
+<tr><td>Vite، وما بُني عليه</td><td><code>__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS=.local</code></td><td>لا شيء</td></tr>
+<tr><td>Next.js</td><td><code>NEXT_TELEMETRY_DISABLED=1</code>، فلا تُرسل تقارير استخدام</td><td><code>allowedDevOrigins: ["shop.local"]</code> في <code>next.config.ts</code></td></tr>
+<tr><td>Django</td><td>لا شيء</td><td>في <code>settings.py</code>: ‏<code>ALLOWED_HOSTS = [".local", "localhost", "127.0.0.1"]</code> و<code>SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")</code></td></tr>
+</tbody>
+</table>
+<p>المشروع المُنشأ من <b>مشروع جديد</b> يحتوي هذه الأسطر مسبقًا.</p>
+</section>
+</article>
+
+<article id="template" data-group="sites">
+<h1>مشروع جديد</h1>
+<p class="lede">Laravel بلغة PHP أو Go أو Rust، و Symfony و WordPress و Next.js و Vite و Django و Phoenix و ASP.NET Core و Deno و Go و Rust: يُنشأ المشروع ويُعطى عنوانًا ويُشغَّل في خطوة واحدة.</p>
+<section id="template-steps">
+<h2>أنشئ الموقع</h2>
+<ol>
+<li>اختر <b>ملف &gt; موقع جديد</b> وانقر <b>مشروع جديد</b>.</li>
+<li>تحت <b>إنشاؤه في</b>، اختر المجلد الذي سيضم المشروع الجديد. يبدأ بمجلد المشاريع المحدد في <b>الإعدادات &gt; عام</b>، إن كنت قد اخترت واحدًا هناك.</li>
+<li>اكتب <b>الاسم</b>. يُنشأ المشروع في مجلد جديد بهذا الاسم.</li>
+<li>انقر <b>إطار العمل</b> الذي تريده. يذكر السطر تحت المربعات كيف يُنشأ.</li>
+<li>اللغة التي يحتاجها إطار العمل ولا يملكها هذا الـ Mac تُدرج مع حجمها، ويصبح الزر <b>تثبيت وإنشاء</b>: تُثبَّت اللغة أولًا.</li>
+<li>لـ Laravel، اختر <b>اللغة</b>: PHP أو Go أو Rust.</li>
+<li>لـ Laravel و Symfony، اختر الإصدار، أو اترك <b>الأحدث</b>. لكل إطار عمل PHP، اختر إصدار <b>PHP</b>، و<b>خادم الويب</b> إن كان nginx مثبّتًا، و<b>قاعدة البيانات</b> إن احتاج المشروع إلى واحدة. لـ HTML ثابت، لا يُختار إلا <b>خادم الويب</b>.</li>
+<li>لـ Vite، اختر قالبه: React أو Vue أو Svelte أو غيرها.</li>
+<li>انقر <b>إنشاء الموقع</b>.</li>
+</ol>
+<p>في الطرفية يتم ذلك بسطر واحد، <code>{command} site new static shop</code>: يُنشأ المشروع في مجلد المشاريع المحدد في <b>الإعدادات &gt; عام</b> بأحدث إصدار، ويُطبع عنوانه. الأمر <code>{command} site new</code> وحده يطبع أسماء إطارات العمل؛ ويختار <code>--nginx</code> أو <code>--apache</code> خادم الويب، ويختار <code>--database</code> خادم قاعدة البيانات.</p>
+<figure>
+<div class="mock small" role="img" aria-label="ورقة إضافة موقع جديد مع اختيار مشروع جديد: إنشاؤه في مجلد Sites، والاسم shop، وأربعة عشر مربعًا تحت إطار العمل مع اختيار Rust، وأمر التشغيل cargo run، و Rust 1.100 غير مثبّت ويُثبَّت أولًا، والزر تثبيت وإنشاء.">
+<div class="sheet" aria-hidden="true">
+<b>إضافة موقع جديد</b>
+<span class="seg"><span>مشروع موجود</span><span class="on">مشروع جديد</span><span>من Git</span></span>
+<div class="card">
+<div class="r"><span class="l">إنشاؤه في</span><span class="val">&lrm;~‎/Sites</span><span class="btn">اختيار…</span></div>
+<div class="r"><span class="l">الاسم</span><span class="fld">shop</span></div>
+<div class="r"><span class="l">العنوان</span><span class="val">shop.local</span></div>
+</div>
+<div class="sect">إطار العمل</div>
+<div class="card"><div class="pick">
+<span><i class="tile big t-laravel"><svg><use href="#m-laravel"/></svg></i>Laravel</span>
+<span><i class="tile big t-symfony"><svg><use href="#g-globe"/></svg></i>Symfony</span>
+<span><i class="tile big t-wordpress"><svg><use href="#m-wordpress"/></svg></i>WordPress</span>
+<span><i class="tile big t-php"><svg><use href="#m-php"/></svg></i>PHP فارغ</span>
+<span><i class="tile big t-html5"><svg><use href="#m-html5"/></svg></i>HTML ثابت</span>
+<span><i class="tile big t-nextdotjs"><svg><use href="#m-nextdotjs"/></svg></i>Next.js</span>
+<span><i class="tile big t-vite"><svg><use href="#m-vite"/></svg></i>Vite</span>
+<span><i class="tile big t-django"><svg><use href="#m-django"/></svg></i>Django</span>
+<span><i class="tile big t-phoenix"><svg><use href="#m-phoenix"/></svg></i>Phoenix</span>
+<span><i class="tile big t-dotnet"><svg><use href="#m-dotnet"/></svg></i>ASP.NET Core</span>
+<span><i class="tile big t-deno"><svg><use href="#m-deno"/></svg></i>Deno</span>
+<span><i class="tile big t-go"><svg><use href="#m-go"/></svg></i>Go</span>
+<span class="on"><i class="tile big t-rust"><svg><use href="#m-rust"/></svg></i>Rust</span>
+<span><i class="tile big"><svg><use href="#g-term"/></svg></i>آخر</span>
+</div></div>
+<div class="foot">Rust. مشروع Cargo يجيب عبر Axum؛ يُصرَّف عند أول تشغيل له.</div>
+<div class="card">
+<div class="r"><span class="l">أمر التشغيل</span><span class="val mono">cargo run</span></div>
+<div class="r"><span class="l">Rust 1.100</span><span class="val">غير مثبّت: 156.1 MB، يُثبَّت أولًا</span></div>
+</div>
+<div class="acts"><span class="btn">إلغاء</span><span class="btn pri">تثبيت وإنشاء</span></div>
+</div>
+</div>
+<figcaption>مشروع Rust جديد على Mac ليس عليه Rust بعد.</figcaption>
+</figure>
+</section>
+<section id="template-what">
+<h2>ما تحصل عليه</h2>
+<table>
+<thead><tr><th>إطار العمل</th><th>كيف يُنشأ</th><th>يحتاج إلى</th></tr></thead>
+<tbody>
+<tr><td>Laravel</td><td>بواسطة Composer، من مشروع البداية الخاص بـ Laravel</td><td>PHP و Composer</td></tr>
+<tr><td>Laravel، بلغة Go</td><td>بواسطة Laravel CLI ‏(<code>laravel new --go</code>)، مع صفحات React يبنيها Vite. في مرحلة تجريبية (beta) لدى مطوّره</td><td>Go و Node.js و Laravel CLI</td></tr>
+<tr><td>Laravel، بلغة Rust</td><td>بواسطة Laravel CLI ‏(<code>laravel new --rust</code>)، مع الصفحات نفسها. في مرحلة تجريبية؛ يستغرق تصريفه دقيقة أو اثنتين ويشغل مجلده 1.7 GB</td><td>Rust و Node.js و Laravel CLI، و Command Line Tools من Apple لربطه</td></tr>
+<tr><td>Symfony</td><td>بواسطة Composer، من الهيكل الأساسي لـ Symfony</td><td>PHP و Composer</td></tr>
+<tr><td>WordPress</td><td>يُنزَّل من wordpress.org ويُتحقق منه</td><td>PHP</td></tr>
+<tr><td>PHP فارغ</td><td>ملف <code>public/index.php</code> يقول إنه يعمل</td><td>PHP</td></tr>
+<tr><td>HTML ثابت</td><td>ملف <code>index.html</code> يرسله خادم الويب كما هو</td><td>بلا لغة</td></tr>
+<tr><td>Next.js</td><td>بواسطة <code>create-next-app</code> بخياراته الخاصة: TypeScript و Tailwind CSS و App Router</td><td>Node.js</td></tr>
+<tr><td>Vite</td><td>بواسطة <code>create-vite</code> من القالب الذي تختاره: React أو Vue أو Svelte أو Solid أو Preact أو Lit أو Qwik أو Vanilla، كلها بلغة TypeScript</td><td>Node.js</td></tr>
+<tr><td>Django</td><td>Django في <code>.venv</code> الخاص بالمجلد، مع مشروع باسم <code>config</code>. بياناته في PostgreSQL حين تختار خادمًا تحت <b>قاعدة البيانات</b>، وإلا ففي SQLite داخل المجلد</td><td>Python</td></tr>
+<tr><td>Phoenix</td><td>بواسطة <code>mix phx.new</code> بخياراته الخاصة. بياناته في PostgreSQL حين تختار خادمًا تحت <b>قاعدة البيانات</b>، وإلا ففي SQLite داخل المجلد</td><td>Erlang و Elixir، ومع SQLite أدوات Command Line Tools من Apple لمشغّل قاعدة البيانات</td></tr>
+<tr><td>ASP.NET Core</td><td>بواسطة <code>dotnet new web</code>: ملف <code>Program.cs</code> واحد يجيب بـ "Hello World!"</td><td>‎.NET</td></tr>
+<tr><td>Deno</td><td>بواسطة <code>deno init --serve</code>: ملف <code>main.ts</code> واحد يشغّله <code>deno serve</code></td><td>Deno</td></tr>
+<tr><td>Go</td><td>ملف واحد، <code>main.go</code>، يجيب باستخدام <code>net/http</code> الخاص بـ Go دون حزم</td><td>Go</td></tr>
+<tr><td>Rust</td><td>مشروع Cargo يجيب عبر Axum؛ يُصرَّف عند أول تشغيل له</td><td>Rust، و Command Line Tools من Apple لربطه</td></tr>
+</tbody>
+</table>
+<p>تعمل أطر عمل PHP الأربعة على خادم الويب بإصدار PHP الذي تختاره. عند اختيار قاعدة بيانات، يُكتب الاتصال في ملف <code>.env</code> الخاص بالمشروع، أو في <code>wp-config.php</code> لـ WordPress، فيُفتح الموقع الجديد جاهزًا.</p>
+<p>يعمل HTML ثابت على خادم الويب وحده، Apache أو nginx، دون PHP ودون أي لغة أخرى: موقع من <a href="#static">ملفات ثابتة</a>.</p>
+<p>أما الثمانية الأخرى، و Laravel بلغة Go أو Rust، فهي <a href="#app">تطبيقات بخادمها الخاص</a>: يعطي {name} كلًّا منها منفذًا حرًّا وأمر تشغيله، ويحتوي المشروع مسبقًا ما يحتاجه إطار العمل ليجيب على عنوان الموقع. تأتي الحزم من مصادر إطار العمل نفسه: npm و PyPI و hex.pm و jsr.io و crates.io ووكيل وحدات Go.</p>
+</section>
+<section id="template-laravel">
+<h2>Laravel بلغة Go أو Rust</h2>
+<p>Laravel Go و Laravel Rust هما إطارا عمل Laravel نفسها لهاتين اللغتين. يصف مطوّرهما كليهما بأنه تجريبي (beta). يثبّت {name} أداة Laravel CLI، وهي البرنامج الذي ينشئهما، مع اللغة و Node.js، ويُدرجها بين اللغات.</p>
+<ul>
+<li>يحصل الموقع على ثلاثة مُدخلات تحت <b>الأوامر</b>: <b>Server</b> هو التطبيق، ويُصرَّف من جديد حين يتغير ملف؛ و<b>Queue</b> يعالج مهامه؛ و<b>Assets</b> يبني الصفحات من جديد حين تتغير إحداها. أعد تحميل المتصفح لترى التغيير.</li>
+<li>يحفظ كلاهما الجلسات والتخزين المؤقت والطابور في PostgreSQL. اختر خادم PostgreSQL تحت <b>قاعدة البيانات</b>، فتُنشأ قاعدة البيانات، ويُكتب عنوانها في <code>.env</code> باسم <code>DATABASE_URL</code>، وتُنشأ الجداول بالأمر <code>laravel migrate</code>.</li>
+<li>مع <b>بلا</b> يُفتح الموقع دون قاعدة بيانات: يحصل <code>.env</code> على <code>SESSION_DRIVER=cookie</code> و<code>CACHE_STORE=memory</code> و<code>QUEUE_CONNECTION=sync</code>. ما يخزّن صفوفًا يحتاج إلى قاعدة بيانات: أنشئ واحدة، واكتب عنوانها في <code>DATABASE_URL</code>، وأعد القيم الثلاث إلى <code>database</code>، ونفّذ <code>laravel migrate</code> في المجلد.</li>
+<li><code>APP_URL</code> في <code>.env</code> هو عنوان الموقع. غيّره حين تغيّر اسم الموقع.</li>
+</ul>
+<p class="note">لا يُشغَّل خادم التطوير الخاص بـ Vite، أي <code>npm run dev:vite</code>: فهو يرسل نصوصه البرمجية من <code>localhost:5173</code>، وهو ما لا يحمّله Safari في صفحة جاءت عبر HTTPS. تأتي الصفحات المبنية من عنوان الموقع نفسه.</p>
+</section>
+<section id="template-other">
+<h2>إطار عمل آخر</h2>
+<p>إطار العمل غير الموجود بين المربعات يُنشأ في الطرفية بأمر مطوّره الخاص. انقر <b>آخر</b>، فتعرض الورقة الخطوات:</p>
+<ol>
+<li>يفتح <b>فتح الطرفية</b> الطرفية في المجلد المحدد تحت <b>إنشاؤه في</b>.</li>
+<li>نفّذ أمر إطار العمل هناك: الأمر الذي يعطيه مطوّره لمشروع جديد. دعه ينشئ مجلدًا خاصًا به.</li>
+<li>يضيف <b>اختيار مجلد</b> المجلد الذي أنشأه الأمر، كمشروع موجود.</li>
+</ol>
+<p class="note">مع تفعيل <b>استخدام أدوات {name} في الطرفية</b>، تكون <code>npm</code> و<code>mix</code> و<code>dotnet</code> وغيرها في الطرفية هي التي ثبّتها {name}. افتح نافذة طرفية جديدة بعد تفعيله.</p>
+<p class="note">لا مربع لـ Rails، ولا يكتمل <code>rails new</code> مع Ruby الخاص بـ {name}: يفشل مولّد Rails حين يحتوي مسار مجلد Ruby على مسافة، كما هو حال مسار {name}. مشروع Rails الموجود يعمل: أضف مجلده من <b>مشروع موجود</b>.</p>
+</section>
+</article>
+
+<article id="git" data-group="sites">
+<h1>مشروع من Git</h1>
+<p class="lede">استنسخ مشروعًا بدأه شخص آخر، وأضفه، وأعِدّه.</p>
+<section id="git-steps">
+<h2>الاستنساخ والإضافة</h2>
+<ol>
+<li>اختر <b>ملف &gt; موقع جديد</b> وانقر <b>من Git</b>.</li>
+<li>الصق العنوان تحت <b>عنوان Git</b>، مثل <code>https://github.com/example/shop.git</code>.</li>
+<li>اختر المجلد تحت <b>إنشاؤه في</b>، واكتب <b>الاسم</b>، واختر <b>قاعدة البيانات</b> إن احتاج المشروع إلى واحدة. يُقرأ النوع وإصدار PHP وأمر التشغيل من المجلد المستنسخ، كما في مجلد موجود على هذا الـ Mac؛ غيّرها في صفحة الموقع.</li>
+<li>انقر <b>استنساخ وإضافة</b>. يُستنسخ المشروع باستخدام git الموجود على هذا الـ Mac.</li>
+</ol>
+</section>
+<section id="git-setup">
+<h2>أعِدّه</h2>
+<p>النسخة المستنسخة حديثًا ليس فيها حزم ولا <code>.env</code> ولا بناء. في صفحة الموقع، تحت <b>الأوامر</b>، انقر <b>إعداد</b>. تعرض الورقة ما يزال المشروع يحتاج إليه، لكل خطوة مفتاح. انقر <b>تنفيذ</b>.</p>
+<figure>
+<div class="mock small" role="img" aria-label="ورقة الإعداد للموقع shop: مفاتيح لـ نسخ .env.example إلى .env، وتثبيت حزم PHP، وإنشاء مفتاح التطبيق، وتنفيذ ترحيلات قاعدة البيانات، وتثبيت حزم Node، وبناء الواجهة الأمامية، مع الزرين إلغاء وتنفيذ.">
+<div class="sheet" aria-hidden="true">
+<b>إعداد shop</b>
+<div class="card">
+<div class="r"><span class="l">نسخ ‎.env.example إلى ‎.env<small class="mono">cp .env.example .env</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">تثبيت حزم PHP<small class="mono">composer install</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">إنشاء مفتاح التطبيق<small class="mono">php artisan key:generate</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">تنفيذ ترحيلات قاعدة البيانات<small class="mono">php artisan migrate --no-interaction</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">تثبيت حزم Node<small class="mono">npm install</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">بناء الواجهة الأمامية<small class="mono">npm run build</small></span><i class="sw on"></i></div>
+</div>
+<div class="acts"><span class="btn">إلغاء</span><span class="btn pri">تنفيذ</span></div>
+</div>
+</div>
+<figcaption>تذكر كل خطوة الأمر الذي تنفّذه. تتوقف الخطوات المعروضة على محتوى المجلد: لحزم Ruby (gems)، وبيئة Python، وحزم Elixir، ووحدات Go خطوات أيضًا. تُفعَّل الترحيلات حين يكون للموقع قاعدة بيانات.</figcaption>
+</figure>
+<p>والأمر نفسه من الطرفية: <code>{command} site setup shop</code>.</p>
+</section>
+<section id="git-save">
+<h2>احفظ الإعداد مع المشروع</h2>
+<p>انقر <b>حفظ الإعداد</b> في آخر صفحة الموقع. يكتب ملفًا صغيرًا، <code>.{command}.json</code>، في المجلد. كل من يضيف ذلك المجلد إلى {name} يحصل على النوع نفسه، وإصدار PHP، وخادم الويب، والمجلد العام، وقواعد إعادة الكتابة، والأوامر، والخدمات، وأسماء قيم البيئة دون قيمها.</p>
+</section>
+</article>
+
+<article id="auto" data-group="sites">
+<h1>المجلدات الجديدة كمواقع</h1>
+<p class="lede">إن كنت تحفظ مشاريعك في مجلد واحد، يستطيع {name} إضافة كل مشروع جديد من تلقاء نفسه.</p>
+<section id="auto-steps">
+<h2>فعّله</h2>
+<ol>
+<li>افتح <b>الإعدادات &gt; عام</b>. تحت <b>المشاريع</b>، انقر <b>اختيار</b> بجانب <b>مجلد المشاريع</b>.</li>
+<li>فعّل <b>إضافة المجلدات الجديدة كمواقع</b>.</li>
+</ol>
+<figure>
+<div class="mock mid" role="img" aria-label="الإعدادات، عام، قسم المشاريع: مجلد المشاريع Sites والمفتاح إضافة المجلدات الجديدة كمواقع، مفعّل.">
+<div class="pane part" aria-hidden="true">
+<div class="sect">المشاريع</div>
+<div class="card">
+<div class="r"><span class="l">مجلد المشاريع</span><span class="val">&lrm;~‎/Sites</span><span class="btn">اختيار…</span></div>
+<div class="r"><span class="l">إضافة المجلدات الجديدة كمواقع</span><i class="sw on"></i></div>
+</div>
+</div>
+</div>
+</figure>
+<p>من ذلك الحين، أي مشروع يظهر في ذلك المجلد (PHP، أو تطبيق بخادمه الخاص، أو مجلد فيه <code>index.html</code>) يُفتح باسم مجلده: <code>my_shop</code> يعمل على <code>https://my-shop.local</code>. المجلدات التي كانت موجودة من قبل تُترك كما هي، والموقع الذي تزيله لا يعود.</p>
+<p class="note">التطبيق الذي له خادمه الخاص يُضاف لكن لا يُشغَّل: انقر <b>تشغيل</b> عليه حين تريده.</p>
+</section>
+</article>
+
+<article id="branches" data-group="sites">
+<h1>موقع لكل فرع</h1>
+<p class="lede">اعمل على عدة فروع في وقت واحد، لكلٍّ منها عنوانه الخاص.</p>
+<section id="branches-how">
+<h2>الـ git worktrees تُفتح من تلقاء نفسها</h2>
+<p>كل git worktree لمجلد الموقع يُفتح على عنوان باسم فرعه ما دام الموقع مشغَّلًا: الفرع <code>checkout</code> للموقع <code>shop</code> متاح على <code>https://checkout.shop.local</code>. لا شيء يحتاج إلى تفعيل. تسردها صفحة الموقع تحت <b>الفروع</b>.</p>
+<pre><code>cd ~/Sites/shop
+git worktree add -b checkout ../shop-checkout</code></pre>
+<p class="note">يعمل هذا لمواقع PHP والملفات الثابتة. التطبيق الذي له خادمه الخاص له منفذ واحد، وبالتالي عنوان واحد.</p>
+</section>
+</article>
+
+<article id="start" data-group="use">
+<h1>التشغيل والإيقاف والفتح</h1>
+<p class="lede">يبدأ الموقع مع ما يستخدمه، ويتوقف دون أن يوقف البقية.</p>
+<section id="start-how">
+<h2>التشغيل والإيقاف</h2>
+<ul>
+<li><b>تشغيل</b> في موقع يشغّل خادم الويب والخدمات التي يستخدمها الموقع وأوامر الموقع، ولا شيء غير ذلك. <b>إيقاف</b> يوقف أوامر الموقع والخدمات التي شغّلها هو وحده.</li>
+<li><b>فتح في المتصفح</b> (<kbd>⌘O</kbd>) يشغّل الموقع إن لم يكن قيد التشغيل، ثم يفتحه.</li>
+<li>الموقع غير المشغَّل يُعلَّم بـ <b>متوقف</b> ويعرض صفحة تقول ذلك.</li>
+<li><b>تشغيل الكل</b> و<b>إيقاف الكل</b> في الرئيسية يشغّلان ويوقفان كل موقع وكل خدمة. <b>إيقاف الكل</b> يغلق أيضًا كل رابط عام.</li>
+<li>إنهاء {name} يوقف كل موقع وكل خدمة، ويسأل {name} أولًا ما دام <b>السؤال قبل الإنهاء</b> مفعَّلًا. في <b>الإعدادات &gt; عام</b> هذا المفتاح و<b>فتح {name} عند تسجيل الدخول</b>.</li>
+</ul>
+<figure>
+<div class="mock" role="img" aria-label="صفحة موقع: شريط الأدوات مع فتح في وإيقاف وفتح في المتصفح، والترويسة للموقع shop الذي يشغّله خادم الويب، والقسم يستخدم مع MySQL 8.4، قاعدة بيانات الموقع، و Valkey 9، ولكلٍّ منهما إيقاف، والمفتاحان التشغيل عند فتح {name} والسكون عند عدم الاستخدام.">
+<div class="pane" aria-hidden="true">
+<div class="bar"><span class="lights"><i></i><i></i><i></i></span><span class="grow"></span><span class="btn pill"><svg><use href="#g-out"/></svg>فتح في ⌄</span><span class="btn pill"><svg><use href="#g-stop"/></svg>إيقاف</span><span class="btn pill"><svg><use href="#g-compass"/></svg>فتح في المتصفح</span></div>
+<div class="hd"><i class="tile huge t-laravel"><svg><use href="#m-laravel"/></svg></i><b>shop</b><span>موقع PHP 8.5 في &lrm;~‎/Sites/shop</span><span class="now"><i class="st on"></i>يشغّله خادم الويب</span></div>
+<div class="sect">يستخدم</div>
+<div class="card">
+<div class="r"><i class="tile t-mysql"><svg><use href="#g-db"/></svg></i><span class="l">MySQL 8.4<small>قاعدة بيانات الموقع</small></span><i class="st on"></i><span class="btn">إيقاف</span></div>
+<div class="r"><i class="tile t-valkey"><svg><use href="#g-bolt"/></svg></i><span class="l">Valkey 9<small>ملف &lrm;.env الخاص بالموقع أو قيمه تذكر المنفذ 6379</small></span><i class="st on"></i><span class="btn">إيقاف</span><span class="btn">إزالة</span></div>
+<div class="r"><span class="l">خدمة أخرى</span><span class="btn">إضافة ⌄</span></div>
+<div class="r"><span class="l">التشغيل عند فتح {name}</span><i class="sw"></i></div>
+<div class="r"><span class="l">السكون عند عدم الاستخدام<small>بعد 30 من الدقائق دون أي طلب، يتوقف هذا الموقع مع أوامره والخدمات التي شغّلها هو وحده. الطلب التالي يشغّله من جديد، ويصل الرد بعد لحظة.</small></span><i class="sw on"></i></div>
+</div>
+</div>
+</div>
+<figcaption>صفحة موقع. "تشغيل" و"إيقاف" موجودان في شريط الأدوات، وفي قائمة "موقع"، وفي صفحة "المواقع".</figcaption>
+</figure>
+</section>
+<section id="uses">
+<h2>ما يستخدمه الموقع</h2>
+<p>يسرد القسم <b>يستخدم</b> الخدمات التي تبدأ مع الموقع. يجدها {name} من تلقاء نفسه: قاعدة بيانات الموقع، وكل ذاكرة تخزين مؤقت أو قاعدة بيانات أو مخزن أو خادم بريد يذكر منفذَه ملفُ <code>.env</code> الخاص بالموقع أو قيمُ <b>البيئة</b> الخاصة به. في كل صف <b>إيقاف</b> أو <b>تشغيل</b>؛ والخدمة غير المثبّتة لها <b>تثبيت</b> مع اسمها. <b>إضافة</b> بجانب <b>خدمة أخرى</b> تضيف خدمة يدويًا.</p>
+<ul>
+<li><b>التشغيل عند فتح {name}</b> يشغّل هذا الموقع في كل مرة تفتح فيها {name}.</li>
+<li><b>السكون عند عدم الاستخدام</b> يوقف الموقع بعد 30 دقيقة دون طلب ويشغّله من جديد عند الطلب التالي. تتوقف أوامره معه، ومنها عامل الطابور والمجدول، لذا اتركه معطَّلًا لموقع يعمل دون طلبات. تستغرق أول صفحة بعد السكون لحظة أطول. يُعلَّم الموقع الذي في وضع السكون بهلال.</li>
+</ul>
+</section>
+<section id="open-in">
+<h2>فتح المشروع في مكان آخر</h2>
+<p>قائمة <b>فتح في</b> في صفحة الموقع تفتح المجلد في محرّرك أو في الطرفية أو في Finder، وتفتح قاعدة بيانات الموقع وبريده الملتقَط. يُختار المحرّر والطرفية والمتصفح في <b>الإعدادات &gt; عام</b>.</p>
+</section>
+</article>
+
+<article id="commands" data-group="use">
+<h1>العمّال والأوامر الأخرى</h1>
+<p class="lede">يعمل الأمر في مجلد الموقع ما دام الموقع مشغَّلًا: عامل طابور، أو مجدول، أو بناء يراقب التغييرات.</p>
+<section id="commands-add">
+<h2>إضافة أمر</h2>
+<ol>
+<li>في صفحة الموقع، تحت <b>الأوامر</b>، افتح <b>إضافة أمر</b> بجانب <b>أمر آخر</b>.</li>
+<li>اختر اقتراحًا، مثل <b>Queue worker</b> أو <b>Scheduler</b> أو <b>Horizon</b> أو <b>Messenger worker</b> أو <b>Front-end build</b>، أو <b>آخر</b> لتكتب أمرك بنفسك.</li>
+</ol>
+<p>لكل أمر <b>تشغيل</b> و<b>إيقاف</b> و<b>إزالة</b>. الأمر الذي ينتهي بخطأ يُشغَّل من جديد بضع مرات قبل أن يُعلَّم بـ <b>توقف بشكل غير متوقع</b>. ما يطبعه موجود في <b>السجلات</b>.</p>
+</section>
+<section id="commands-env">
+<h2>قيم الموقع</h2>
+<p>القيم التي يجب أن تراها أوامر الموقع وصفحاته تُضبط تحت <b>البيئة</b> بـ <b>إضافة قيمة</b>. القيمة هناك لها الأولوية على ملف <code>.env</code>. من الطرفية:</p>
+<pre><code>{command} site env shop APP_DEBUG=true
+{command} site env shop</code></pre>
+</section>
+</article>
+
+<article id="databases" data-group="use">
+<h1>قواعد البيانات</h1>
+<p class="lede">أنشئ قاعدة بيانات، وتصفّحها، وحمّل ملفات التفريغ واحفظها، وانسخها احتياطيًا واستعدها.</p>
+<section id="databases-install">
+<h2>تثبيت خادم</h2>
+<p>اختر <b>ملف &gt; إضافة خدمة</b>، ثم <b>احصل</b> بجانب MySQL أو MariaDB أو PostgreSQL أو MongoDB. تعمل عدة خوادم، وعدة إصدارات من MySQL، جنبًا إلى جنب، كلٌّ على منفذه الخاص.</p>
+</section>
+<section id="databases-tasks">
+<h2>المهام اليومية</h2>
+<figure>
+<div class="mock mid" role="img" aria-label="القسم قواعد البيانات في صفحة MySQL 8.4: الزرّان فتح في Adminer وقاعدة بيانات جديدة، وقاعدتا البيانات shop و blog، وقائمة قاعدة البيانات shop مع فتح في Adminer واستيراد ملف تفريغ والنسخ الاحتياطية وتصدير ملف تفريغ وإضافة مستخدم.">
+<div class="pane part under" aria-hidden="true">
+<div class="sect">قواعد البيانات<span class="grow"></span><span class="btn">فتح في Adminer</span><span class="btn">قاعدة بيانات جديدة…</span></div>
+<div class="card">
+<div class="r"><span class="l">shop</span><svg width="18" height="18"><use href="#g-more"/></svg></div>
+<div class="r"><span class="l">blog</span><svg width="18" height="18"><use href="#g-more"/></svg></div>
+</div>
+<div class="mock menu">
+<div class="mi">فتح في Adminer</div>
+<div class="mi sel">استيراد ملف تفريغ…</div>
+<div class="mi">النسخ الاحتياطية…</div>
+<div class="mi">تصدير ملف تفريغ…</div>
+<div class="mi">إضافة مستخدم…</div>
+</div>
+</div>
+</div>
+<figcaption>لكل قاعدة بيانات قائمة بمهامها.</figcaption>
+</figure>
+<table>
+<thead><tr><th>لكي</th><th>افعل هذا في صفحة الخادم، تحت "قواعد البيانات"</th></tr></thead>
+<tbody>
+<tr><td>تنشئ قاعدة بيانات</td><td><b>قاعدة بيانات جديدة</b>. أو اختر <b>قاعدة بيانات جديدة على …</b> عند إضافة موقع.</td></tr>
+<tr><td>تتصفّحها</td><td><b>فتح في Adminer</b> أو <b>phpMyAdmin</b> أو <b>pgweb</b>. لا يُطلب تسجيل دخول. إذا كان Adminer و phpMyAdmin مثبّتين كلاهما، يختار <b>فتح قواعد بيانات MySQL و MariaDB في phpMyAdmin</b> في صفحة phpMyAdmin بينهما.</td></tr>
+<tr><td>تحمّل ملف تفريغ</td><td>قائمة قاعدة البيانات، <b>استيراد ملف تفريغ</b></td></tr>
+<tr><td>تحفظ ملف تفريغ</td><td>قائمة قاعدة البيانات، <b>تصدير ملف تفريغ</b></td></tr>
+<tr><td>تنسخ احتياطيًا وتستعيد</td><td>قائمة قاعدة البيانات، <b>النسخ الاحتياطية</b>، ثم <b>نسخ احتياطي الآن</b> أو <b>استعادة</b>. تحفظ الاستعادة ما هو موجود الآن كنسخة احتياطية أولًا. لكل نسخة احتياطية أيضًا <b>إظهار في Finder</b> و<b>حذف</b>.</td></tr>
+<tr><td>تضيف مستخدمًا بكلمة سر</td><td>قائمة قاعدة البيانات، <b>إضافة مستخدم</b></td></tr>
+</tbody>
+</table>
+</section>
+<section id="databases-signin">
+<h2>كيف تتصل شيفرتك</h2>
+<p>بصفتها مستخدم الخادم نفسه بلا كلمة سر: <code>root</code> لـ MySQL و MariaDB، و<code>postgres</code> لـ PostgreSQL، على <code>127.0.0.1</code> والمنفذ المذكور في صفحة الخادم. يعرض القسم <b>الاتصال</b> هناك المضيف والمنفذ والمستخدم وعنوان URL للاتصال لتنسخه.</p>
+<p><b>نسخ كل قاعدة بيانات احتياطيًا مرة في اليوم</b>، في <b>الإعدادات &gt; عام</b>، يحتفظ بأحدث 7 نسخ احتياطية يومية لكل قاعدة بيانات.</p>
+</section>
+</article>
+
+<article id="env" data-group="use">
+<h1>ربط الموقع بخدماته</h1>
+<p class="lede">لا يغيّر {name} طريقة اتصال شيفرتك: إعدادات الموقع نفسه هي التي تحددها. وهو يعطيك القيم الصحيحة.</p>
+<section id="env-write">
+<h2>كتابة القيم في &lrm;.env</h2>
+<ol>
+<li>في صفحة الموقع، تحت <b>قاعدة البيانات والاتصالات</b>، اختر <b>قاعدة البيانات</b> الخاصة بالموقع. عندما يذكر ملف <code>.env</code> في المشروع قاعدة بيانات بالفعل، يعرض الصف <b>مذكور في ملف ‎.env الخاص بالموقع</b> الزر <b>استخدام هذه</b>، أو <b>إنشاء</b> إن لم تكن قاعدة البيانات تلك قد أُنشئت بعد.</li>
+<li>انقر <b>كتابة في ‎.env</b>، الموجود عندما يحتوي المشروع على ملف <code>.env</code>. تعرض الورقة أسطر قاعدة البيانات وذاكرة التخزين المؤقت والبريد والخدمات المثبّتة الأخرى، بمفتاح لكل مجموعة. مخزن البحث أو المستندات أو الملفات يبدأ معطَّلًا، لأن أسطره قد تحل محل مفاتيح حساب حقيقي.</li>
+<li>انقر <b>كتابة</b>. يُحفظ الملف كما كان إلى جانبه باسم <code>.env.before-{command}</code>.</li>
+</ol>
+<figure>
+<div class="mock small" role="img" aria-label="الورقة كتابة في shop/.env: مفتاح لقاعدة البيانات shop على MySQL 8.4، ومفتاح لـ Mailpit، ومفتاح لـ Valkey 9، ولكلٍّ منها المفاتيح التي يغيّرها أو يضيفها، والزرّان إلغاء وكتابة.">
+<div class="sheet" aria-hidden="true">
+<div class="sect">كتابة في shop/.env</div>
+<div class="card">
+<div class="r"><span class="l">shop على MySQL 8.4<small>يغيّر DB_DATABASE و DB_USERNAME. يضيف DATABASE_URL.</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Mailpit<small>يغيّر MAIL_MAILER و MAIL_HOST و MAIL_PORT. يضيف MAILER_DSN.</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Valkey 9<small>الملف يحتوي على هذه القيم بالفعل.</small></span><i class="sw on"></i></div>
+</div>
+<div class="foot">السطر الذي يذكر أحد هذه المفاتيح، ولو كان تعليقًا، يأخذ القيمة الجديدة؛ والمفاتيح الأخرى تُضاف في النهاية. لا يتغيّر أي شيء آخر في الملف.</div>
+<div class="acts"><span class="btn">إلغاء</span><span class="btn pri">كتابة</span></div>
+</div>
+</div>
+</figure>
+<p><b>نسخ</b> يضع الأسطر نفسها في الحافظة، لمشروع يحفظ إعداداته في مكان آخر. لموقع WordPress الزر <b>كتابة في wp-config.php</b> في القسم نفسه.</p>
+</section>
+</article>
+
+<article id="services" data-group="use">
+<h1>البريد وذاكرات التخزين المؤقت والبحث والمخازن</h1>
+<p class="lede">الخدمات التي تعمل إلى جانب خادم الويب وقواعد البيانات.</p>
+<section id="services-which">
+<h2>ماذا تثبّت ولأي غرض</h2>
+<table>
+<thead><tr><th>لـ</th><th>ثبّت</th><th>من المفيد معرفته</th></tr></thead>
+<tbody>
+<tr><td>البريد الذي ترسله مواقعك</td><td>Mailpit، تحت "الأدوات"</td><td>يلتقط كل بريد، فلا يغادر أيٌّ منه هذا الـ Mac. اقرأه على <a href="https://mailpit.local{port}">mailpit.local</a>، أو بـ <b>فتح البريد في المتصفح</b> في صفحة Mailpit. يُلتقط <code>mail()</code> في PHP تلقائيًا؛ والشيفرة الأخرى ترسل إلى <code>127.0.0.1</code> على المنفذ المذكور في صفحة Mailpit، وهو 1025 ما لم تغيّره.</td></tr>
+<tr><td>ذاكرات التخزين المؤقت والجلسات والطوابير</td><td>Valkey أو Redis® أو Memcached</td><td>تصفّح محتواها بـ phpCacheAdmin على <a href="https://phpcacheadmin.local{port}">phpcacheadmin.local</a>.</td></tr>
+<tr><td>البحث</td><td>Meilisearch أو Typesense</td><td>تعرض صفحة Typesense مفتاح API الخاص به؛ و Meilisearch لا يطلب أي مفتاح.</td></tr>
+<tr><td>المستندات</td><td>MongoDB</td><td>تعمل النسخ الاحتياطية كما في قواعد البيانات الأخرى.</td></tr>
+<tr><td>الملفات، كما في S3</td><td>RustFS</td><td>تعرض صفحة الخادم مفتاح الوصول الخاص به.</td></tr>
+</tbody>
+</table>
+</section>
+<section id="services-page">
+<h2>صفحة الخدمة</h2>
+<p>لكل خدمة صفحة فيها <b>الاتصال</b>، وتحت <b>الإصدار وبدء التشغيل</b> <b>السجل</b> الخاص بها والمفتاح <b>التشغيل عند فتح {name}</b>. لقواعد البيانات وذاكرات التخزين المؤقت و Mailpit أيضًا بعض <b>الإعدادات</b>، مثل حد الذاكرة، ويعرض <b>التخزين</b> مكان بيانات الخدمة ونسخها الاحتياطية. اكتب رقمًا آخر تحت <b>المضيف والمنفذ</b> واضغط Return لنقل الخدمة إلى منفذ آخر.</p>
+<figure>
+<div class="mock mid" role="img" aria-label="القسم الاتصال في صفحة MySQL 8.4: المضيف والمنفذ 127.0.0.1 و 3306، والمستخدم root بلا كلمة سر، ويمكن الوصول إليه من هذا الـ Mac فقط، وعنوان URL للاتصال.">
+<div class="pane part" aria-hidden="true">
+<div class="sect">الاتصال</div>
+<div class="card">
+<div class="r"><span class="l">المضيف والمنفذ</span><span class="val mono">127.0.0.1:</span><span class="fld short mono">3306</span></div>
+<div class="r"><span class="l">المستخدم</span><span class="val">root، بلا كلمة سر</span></div>
+<div class="r"><span class="l">يمكن الوصول إليه من</span><span class="val">هذا الـ Mac فقط</span></div>
+<div class="r"><span class="l">عنوان URL للاتصال</span><span class="val mono">mysql://root@127.0.0.1:3306</span></div>
+</div>
+</div>
+</div>
+</figure>
+<p>تُفتح الأدوات من الشريط الجانبي، ومن الرئيسية، وعلى عناوينها الخاصة: <a href="https://adminer.local{port}">adminer.local</a> و<a href="https://phpmyadmin.local{port}">phpmyadmin.local</a> و<a href="https://pgweb.local{port}">pgweb.local</a> و<a href="https://mailpit.local{port}">mailpit.local</a> و<a href="https://phpcacheadmin.local{port}">phpcacheadmin.local</a>، كلٌّ منها بعد تثبيته.</p>
+</section>
+</article>
+
+<article id="languages" data-group="use">
+<h1>اللغات والإصدارات</h1>
+<p class="lede">عدة إصدارات جنبًا إلى جنب، لكلٍّ منها صفحته.</p>
+<section id="languages-add">
+<h2>الإضافة والإزالة</h2>
+<ul>
+<li><b>ملف &gt; إضافة لغة</b> يسرد ما يمكن تثبيته. انقر <b>احصل</b>؛ ويُظهر الصف مقدار ما نُزّل. يأتي Elixir ومعه Erlang.</li>
+<li>في صفحة كل إصدار زر <b>إزالة</b> لذلك الإصدار.</li>
+<li>يختار الموقع خطًّا، مثل PHP 8.5، ويعمل على إصدار ذلك الخط المثبّت؛ ويُظهر الشريط الجانبي والاختيار أيّ إصدار هو، مثل 8.5.1. تبقى <a href="#updates">التحديثات</a> داخل الخط.</li>
+<li><b>Python</b> و<b>Ruby</b> يتبعان ملف <code>.python-version</code> أو <code>.ruby-version</code> في المشروع. احتفظ بحزم مشروع Python في بيئته الخاصة: <code>python3 -m venv .venv</code>.</li>
+</ul>
+</section>
+<section id="languages-php">
+<h2>ملحقات PHP وإعداداته</h2>
+<figure>
+<div class="mock mid" role="img" aria-label="صفحة PHP 8.5: مفاتيح للملحقات OPcache و APCu و Imagick و Redis، والزر تحرير php.ini.">
+<div class="pane top" aria-hidden="true">
+<div class="hd"><i class="tile huge t-php"><svg><use href="#m-php"/></svg></i><b>PHP 8.5</b><span>يشغّل المواقع التي تختار هذا الإصدار، و php في الطرفية</span></div>
+<div class="sect">ملحقات وإعدادات PHP 8.5</div>
+<div class="card">
+<div class="r"><span class="l">OPcache</span><i class="sw on"></i></div>
+<div class="r"><span class="l">APCu</span><i class="sw"></i></div>
+<div class="r"><span class="l">Imagick</span><i class="sw on"></i></div>
+<div class="r"><span class="l">Redis</span><i class="sw on"></i></div>
+<div class="r"><span class="l">إعداداتك الخاصة</span><span class="btn">تحرير php.ini…</span></div>
+</div>
+</div>
+</div>
+<figcaption>أربعة من مفاتيح الملحقات الخمسة. Memcached هو الخامس.</figcaption>
+</figure>
+<ul>
+<li><b>ملحقات وإعدادات</b> يفعّل OPcache و APCu و Imagick و Redis و Memcached ويعطّلها لذلك الإصدار، و<b>تحرير php.ini</b> يفتح ملفًا لأسطرك الخاصة.</li>
+<li><b>الإعدادات</b> التي تحتها تنطبق على كل إصدارات PHP: <b>حد الرفع</b> و<b>حد الذاكرة</b> و<b>أطول طلب</b> و<b>إظهار الأخطاء في المتصفح</b> و<b>Xdebug</b>. يتصل Xdebug بمحرّر يستمع على المنفذ 9003.</li>
+</ul>
+</section>
+</article>
+
+<article id="share" data-group="use">
+<h1>هاتف أو حاسوب آخر</h1>
+<p class="lede">لا يُفتح الموقع إلا من هذا الـ Mac حتى تشاركه.</p>
+<section id="share-steps">
+<h2>المشاركة على الشبكة المحلية</h2>
+<ol>
+<li>في صفحة الموقع، تحت <b>العنوان</b>، فعّل <b>مشاركة على الشبكة المحلية</b>.</li>
+<li>على جهاز متصل بالشبكة نفسها، افتح عنوان الموقع، أو وجّه كاميرا الهاتف إلى الرمز تحت <b>فتح على هاتف</b>.</li>
+</ol>
+<figure>
+<div class="mock mid" role="img" aria-label="القسم العنوان في صفحة موقع: العنوان https://shop.local مع نسخ وتغيير، والمفتاح مشاركة على الشبكة المحلية مفعَّلًا، ورمز تحت فتح على هاتف.">
+<div class="pane part" aria-hidden="true">
+<div class="sect">العنوان</div>
+<div class="card">
+<div class="r"><span class="l">العنوان</span><span class="val mono link">https://shop.local</span><span class="btn">نسخ</span><span class="btn">تغيير…</span></div>
+<div class="r"><span class="l">مشاركة على الشبكة المحلية<small>الأجهزة الأخرى على الشبكة نفسها تفتح https://shop.local.</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">فتح على هاتف</span><i class="qr"></i></div>
+</div>
+</div>
+</div>
+</figure>
+</section>
+<section id="share-certificate">
+<h2>إنهاء تحذير الشهادة على جهاز</h2>
+<p>يحذّر الجهاز من الشهادة في المرة الأولى، لأنه لا يعرف شهادة {name} بعد. لإنهاء التحذيرات على ذلك الجهاز لكل موقع مشارَك، أرسل إليه الشهادة من <b>الإعدادات &gt; الشبكة</b> واجعل الجهاز يثق بها. يُفعل هذا مرة واحدة لكل جهاز، ويعرض الموضوع <a href="#device">الشهادة على جهاز</a> كل خطوة بالصور.</p>
+<p>يسرد القسم <b>مشارَك على الشبكة المحلية</b> في صفحة <b>المواقع</b> ما هو مشارَك، مع مفتاح لكل موقع. على Mac متصل بأكثر من شبكة، يختار <b>المشاركة على</b> في <b>الإعدادات &gt; الشبكة</b> أيّها يُستخدم.</p>
+</section>
+</article>
+
+<article id="device" data-group="use">
+<h1>الشهادة على جهاز</h1>
+<p class="lede">تُفعل مرة واحدة على كل هاتف أو حاسوب. بعد ذلك يُفتح هناك كل موقع تشاركه عبر HTTPS دون تحذير، ومنها المواقع التي تشاركها لاحقًا.</p>
+<p>الخطوات لـ <a href="#device-iphone">iPhone و iPad</a>، و<a href="#device-android">Android</a>، و<a href="#device-windows">Windows</a>، و<a href="#device-linux">Linux</a>، و<a href="#device-mac">Mac آخر</a>، و<a href="#device-firefox">Firefox</a>.</p>
+<section id="device-send">
+<h2>إرسال الشهادة</h2>
+<p>يوقّع {name} كل موقع بشهادة واحدة خاصة به، اسمها <strong>{name} Local Authority</strong>. الجهاز الذي يثق بها يثق بكل مواقع هذا الـ Mac. الطريقتان لنقلها إلى جهاز موجودتان في <b>الإعدادات &gt; الشبكة</b>، تحت <b>على الأجهزة الأخرى</b>:</p>
+<ul>
+<li>وجّه كاميرا الجهاز إلى الرمز. يظهر الرمز ما دام موقع مشارَك قيد التشغيل، ويُنزّل الجهاز الشهادة من ذلك الموقع.</li>
+<li>انقر <b>إرسال الشهادة</b> واختر AirDrop أو البريد أو أي طريقة أخرى لنقل ملف.</li>
+</ul>
+<p class="note">لا يحمل الملف أي سر: المفتاح الخاص للشهادة لا يغادر هذا الـ Mac أبدًا، ولا تستطيع الشهادة أن تضمن إلا العناوين التي تنتهي بـ <code>.local</code>، ولا تضمن أبدًا موقعًا على الإنترنت. ومع ذلك يحذّر كل جهاز أثناء الخطوات، بالكلمات نفسها التي يستخدمها لأي شهادة تُضاف يدويًا.</p>
+</section>
+<section id="device-iphone">
+<h2>iPhone و iPad</h2>
+<p>جزءان، في مكانين من الإعدادات: ثبّت ملف التعريف، ثم فعّل الشهادة للمواقع. إلى أن يتم الجزء الثاني، يظل المتصفح يقول "غير آمن".</p>
+<ol>
+<li>امسح الرمز بالكاميرا واضغط <strong>Allow</strong>، ثم <strong>Close</strong>. مع AirDrop، اقبل الملف بدلًا من ذلك.</li>
+<li>افتح الإعدادات واضغط <strong>تم تنزيل ملف التعريف</strong>، قرب الأعلى.</li>
+<li>اضغط <strong>تثبيت</strong> وأدخل رمز الدخول إن طُلب. في صفحة <strong>Warning</strong> اضغط <strong>تثبيت</strong> مرة أخرى، ثم مرة ثالثة في السؤال الذي يظهر تحتها.</li>
+<li>انتقل إلى الإعدادات &gt; عام &gt; حول، ومرّر إلى النهاية واضغط <strong>إعدادات ثقة الشهادة</strong>.</li>
+<li>تحت <strong>تمكين منح الثقة الكاملة للشهادات الجذرية</strong>، فعّل <strong>{name} Local Authority</strong> واضغط <strong>Continue</strong>.</li>
+<li>حمّل الموقع مرة أخرى.</li>
+</ol>
+<div class="shots">
+<figure>
+<div class="mock phone dim" role="img" aria-label="Safari على iPhone عند shop.local يسأل: This website is trying to download a configuration profile. Do you want to allow this? مع الزرّين Ignore و Allow.">
+<div aria-hidden="true">
+<div class="nb"><span class="rnd">✕</span><span class="grow">shop.local</span><span class="rnd none"></span></div>
+<div class="ask">This website is trying to download a configuration profile. Do you want to allow this?<div class="acts"><span class="go plain">Ignore</span><span class="go">Allow</span></div></div>
+</div>
+</div>
+<figcaption>1. يفتح الرمز المتصفح، الذي يسأل قبل أن ينزّل.</figcaption>
+</figure>
+<figure>
+<div class="mock phone dim" role="img" aria-label="يقول iPhone: تم تنزيل ملف التعريف. Review the profile in the Settings app if you want to install it. مع الزر Close.">
+<div aria-hidden="true">
+<div class="nb"><span class="rnd">✕</span><span class="grow">shop.local</span><span class="rnd none"></span></div>
+<div class="ask"><strong>تم تنزيل ملف التعريف</strong><span>Review the profile in the Settings app if you want to install it.</span><div class="acts"><span class="btn pri pill fill">Close</span></div></div>
+</div>
+</div>
+<figcaption>2. لم يُثبَّت شيء بعد.</figcaption>
+</figure>
+<figure>
+<div class="mock phone" role="img" aria-label="الإعدادات في iPhone مع صف جديد قرب الأعلى، تم تنزيل ملف التعريف، فوق Airplane Mode و Wi-Fi و Bluetooth.">
+<div aria-hidden="true">
+<div class="big">الإعدادات</div>
+<div class="card"><div class="r"><span class="rnd"></span><span class="l">Apple Account<small>iCloud, and more</small></span><span class="chev">›</span></div></div>
+<div class="card"><div class="r"><span class="l">تم تنزيل ملف التعريف</span><span class="chev">›</span></div></div>
+<div class="card">
+<div class="r"><span class="l">Airplane Mode</span><i class="sw"></i></div>
+<div class="r"><span class="l">Wi-Fi</span><span class="chev">›</span></div>
+<div class="r"><span class="l">Bluetooth</span><span class="val">On</span><span class="chev">›</span></div>
+</div>
+</div>
+</div>
+<figcaption>3. تعرض الإعدادات ملف التعريف المُنزَّل قرب الأعلى.</figcaption>
+</figure>
+<figure>
+<div class="mock phone" role="img" aria-label="الصفحة Install Profile: {name} Local Authority، الموقِّع {name} Local Authority، Not Verified، يحتوي على Certificate، ثم More Details و Remove Downloaded Profile؛ والزر تثبيت في الأعلى.">
+<div aria-hidden="true">
+<div class="nb"><span class="rnd">✕</span><span class="grow">Install Profile</span><span class="btn pri pill">تثبيت</span></div>
+<div class="card">
+<div class="r"><span class="l">{name} Local Authority</span></div>
+<div class="r"><span class="val">Signed by</span><span class="l">{name} Local Authority<small class="red">Not Verified</small></span></div>
+<div class="r"><span class="val">Contains</span><span class="l">Certificate</span></div>
+<div class="r"><span class="l">More Details</span><span class="chev">›</span></div>
+</div>
+<div class="card"><div class="r"><span class="l mid red">Remove Downloaded Profile</span></div></div>
+</div>
+</div>
+<figcaption>4. تُقال "Not Verified" عن كل ملف تعريف لم توقّعه جهة معروفة. هذا الملف أُنشئ على جهاز Mac الخاص بك.</figcaption>
+</figure>
+<figure>
+<div class="mock phone dim" role="img" aria-label="الصفحة تحذير. Unmanaged Root Certificate: Installing the certificate {name} Local Authority will add it to the list of trusted certificates on your iPhone. This certificate will not be trusted for websites until you enable it in Certificate Trust Settings. Unverified Profile: The authenticity of {name} Local Authority cannot be verified. ثم السؤال Install Profile: Installing this profile will change settings on your iPhone، مع إلغاء وتثبيت.">
+<div aria-hidden="true">
+<div class="nb"><span class="rnd">✕</span><span class="grow">Warning</span><span class="btn pri pill">تثبيت</span></div>
+<div class="cap">Unmanaged Root Certificate</div>
+<div class="card"><div class="r"><span class="l">Installing the certificate “{name} Local Authority” will add it to the list of trusted certificates on your iPhone. This certificate will not be trusted for websites until you enable it in Certificate Trust Settings.</span></div></div>
+<div class="cap">Unverified Profile</div>
+<div class="card"><div class="r"><span class="l">The authenticity of “{name} Local Authority” cannot be verified.</span></div></div>
+<div class="ask"><strong>Install Profile</strong><span>Installing this profile will change settings on your iPhone.</span><div class="acts"><span class="btn pill">إلغاء</span><span class="btn pill red">تثبيت</span></div></div>
+</div>
+</div>
+<figcaption>5. يذكر التحذير الجزء الثاني: الشهادة ليست موثوقًا بها للمواقع بعد.</figcaption>
+</figure>
+<figure>
+<div class="mock phone" role="img" aria-label="الإعدادات، عام، حول، بعد التمرير إلى النهاية: الصف الأخير هو Certificate Trust Settings.">
+<div aria-hidden="true">
+<div class="nb"><span class="rnd">‹</span><span class="grow">حول</span><span class="rnd none"></span></div>
+<div class="card">
+<div class="r"><span class="l">Network</span></div>
+<div class="r"><span class="l">Carrier</span></div>
+<div class="r"><span class="l">IMEI</span></div>
+<div class="r"><span class="l">ICCID</span></div>
+</div>
+<div class="card"><div class="r"><span class="l">إعدادات ثقة الشهادة</span><span class="chev">›</span></div></div>
+</div>
+</div>
+<figcaption>6. المفتاح في جزء آخر من الإعدادات: عام، حول، الصف الأخير.</figcaption>
+</figure>
+<figure>
+<div class="mock phone dim" role="img" aria-label="Certificate Trust Settings: تحت Enable full trust for root certificates، الشهادة {name} Local Authority مفعَّلة، ويسأل iPhone تحت العنوان Root Certificate: Warning: enabling this certificate for websites will allow third parties to view any private data sent to websites. مع إلغاء ومتابعة.">
+<div aria-hidden="true">
+<div class="nb"><span class="rnd">‹</span><span class="grow">إعدادات ثقة الشهادة</span><span class="rnd none"></span></div>
+<div class="cap">تمكين منح الثقة الكاملة للشهادات الجذرية</div>
+<div class="card"><div class="r"><span class="l">{name} Local Authority</span><i class="sw on"></i></div></div>
+<div class="ask"><strong>Root Certificate</strong><span>Warning: enabling this certificate for websites will allow third parties to view any private data sent to websites.</span><div class="acts"><span class="btn pill">إلغاء</span><span class="btn pill">Continue</span></div></div>
+</div>
+</div>
+<figcaption>7. يقول iOS هذا عن كل شهادة. هذه الشهادة لا تضمن إلا عناوين <code>.local</code>.</figcaption>
+</figure>
+</div>
+<ul>
+<li>يحذف iOS ملف التعريف المُنزَّل الذي لا يُثبَّت خلال 8 دقائق: امسح الرمز مرة أخرى.</li>
+<li>مع تفعيل "حماية الجهاز المسروق"، لا يثبّت iOS ملف تعريف إلا في مكان مألوف مثل المنزل، أو بعد أن تعطّل الحماية.</li>
+<li>يطلب Brave وبعض المتصفحات الأخرى في المرة الأولى العثور على الأجهزة في الشبكة المحلية. دون <strong>Allow</strong> لا يمكنها فتح عنوان <code>.local</code>؛ أما Safari فلا يسأل.</li>
+<li>لإزالة الشهادة مرة أخرى: الإعدادات &gt; عام &gt; VPN وإدارة الأجهزة، ثم ملف التعريف <strong>{name} Local Authority</strong>، ثم <strong>Remove Profile</strong>.</li>
+</ul>
+</section>
+<section id="device-android">
+<h2>Android</h2>
+<p>لا يثبّت Android شهادة من هذا النوع إلا من إعداداته، لا بالنقر على الملف. الأسماء أدناه هي أسماء Android من 14 إلى 17 على هاتف Pixel. تسمّي الشركات المصنّعة الأخرى العناصر بأسماء مختلفة: البحث في الإعدادات عن "CA certificate" يجد المكان.</p>
+<ol>
+<li>امسح الرمز بالكاميرا. يُنزّل المتصفح الملف <code>local-authority.crt</code>.</li>
+<li>افتح الإعدادات &gt; <strong>الأمان والخصوصية</strong> &gt; <strong>تعزيز الأمان والخصوصية</strong> &gt; <strong>التشفير وبيانات الاعتماد</strong>.</li>
+<li>اضغط <strong>تثبيت شهادة</strong>، ثم <strong>شهادة CA</strong>.</li>
+<li>في الصفحة <strong>لن تكون بياناتك خاصة</strong>، اضغط <strong>التثبيت على أي حال</strong> وافتح قفل الهاتف برمز PIN أو النقش أو كلمة السر.</li>
+<li>اختر الملف المُنزَّل. يجيب Android بـ <strong>تم تثبيت شهادة CA</strong>.</li>
+<li>حمّل الموقع مرة أخرى.</li>
+</ol>
+<div class="shots">
+<figure>
+<div class="mock phone droid dim" role="img" aria-label="يقول Android: Install CA certificates in Settings. This certificate from Chrome must be installed in Settings. Only install CA certificates from organizations you trust. مع الزر Close.">
+<div aria-hidden="true">
+<div class="ask"><strong>تثبيت شهادات CA في "الإعدادات"</strong><span>This certificate from Chrome must be installed in Settings. Only install CA certificates from organizations you trust.</span><div class="acts"><span class="go">إغلاق</span></div></div>
+</div>
+</div>
+<figcaption>1. قد يكتفي النقر على الملف المُنزَّل بإخبارك إلى أين تذهب.</figcaption>
+</figure>
+<figure>
+<div class="mock phone droid" role="img" aria-label="إعدادات Android، Encryption &amp; credentials: Trusted credentials و User credentials و Install a certificate و Clear credentials.">
+<div aria-hidden="true">
+<div class="nb"><span class="flip">←</span></div>
+<div class="big">التشفير وبيانات الاعتماد</div>
+<div class="r"><span class="l">بيانات الاعتماد الموثوقة<small>Display trusted CA certificates</small></span></div>
+<div class="r"><span class="l">User credentials</span></div>
+<div class="r"><span class="l">تثبيت شهادة</span></div>
+<div class="r"><span class="l">Clear credentials</span></div>
+</div>
+</div>
+<figcaption>2. الإعدادات، Security &amp; privacy، More security &amp; privacy، Encryption &amp; credentials.</figcaption>
+</figure>
+<figure>
+<div class="mock phone droid" role="img" aria-label="Install a certificate، مع الأنواع الثلاثة CA certificate و VPN &amp; app user certificate و Wi-Fi certificate.">
+<div aria-hidden="true">
+<div class="nb"><span class="flip">←</span></div>
+<div class="big">تثبيت شهادة</div>
+<div class="r"><span class="l">شهادة CA</span></div>
+<div class="r"><span class="l">VPN &amp; app user certificate</span></div>
+<div class="r"><span class="l">Wi‑Fi certificate</span></div>
+</div>
+</div>
+<figcaption>3. النوع الأول هو الصحيح.</figcaption>
+</figure>
+<figure>
+<div class="mock phone droid" role="img" aria-label="التحذير Your data won’t be private: CA certificates are used by websites, apps, and VPNs for encryption. Only install CA certificates from organizations you trust. If you install a CA certificate, the certificate owner could access your data, such as passwords or credit card details, from websites you visit or apps you use, even if your data is encrypted. مع الزرّين Don’t install و Install anyway.">
+<div aria-hidden="true">
+<div class="big">لن تكون بياناتك خاصة</div>
+<div class="r"><span class="l">CA certificates are used by websites, apps, and VPNs for encryption. Only install CA certificates from organizations you trust.</span></div>
+<div class="r"><span class="l">If you install a CA certificate, the certificate owner could access your data, such as passwords or credit card details, from websites you visit or apps you use – even if your data is encrypted.</span></div>
+<div class="acts last"><span class="btn pill">Don’t install</span><span class="btn pill">التثبيت على أي حال</span></div>
+</div>
+</div>
+<figcaption>4. يقول Android هذا عن كل شهادة. هذه الشهادة لا تضمن إلا عناوين <code>.local</code>.</figcaption>
+</figure>
+</div>
+<ul>
+<li>يثق Chrome بالشهادة بعد ذلك. لا يقرأ Firefox لـ Android الشهادات التي تضيفها ما لم يكن إعداده المخفي <strong>Use third party CA certificates</strong> مفعَّلًا، والتطبيقات الأخرى لا تثق إلا بما اختارت أن تثق به.</li>
+<li>يُفتح عنوان <code>.local</code> عبر Wi-Fi، لا عبر VPN أو بيانات الجوال.</li>
+<li>لإزالتها مرة أخرى: <strong>التشفير وبيانات الاعتماد</strong> &gt; <strong>بيانات الاعتماد الموثوقة</strong> &gt; <strong>المستخدم</strong>، ثم الشهادة، ثم <strong>إلغاء التثبيت</strong>.</li>
+</ul>
+</section>
+<section id="device-windows">
+<h2>Windows</h2>
+<p>يفتح Windows 10 و 11 عناوين <code>.local</code> من تلقاء نفسيهما. انقل الملف إلى الحاسوب: افتح <code>http://shop.local/.well-known/local-authority.crt</code> هناك، مع اسم موقعك المشارَك مكان <code>shop</code>، أو مرّر الملف من <b>إرسال الشهادة</b>.</p>
+<ol>
+<li>افتح الملف وانقر <strong>Install Certificate…</strong> لبدء <strong>Certificate Import Wizard</strong>.</li>
+<li>اترك <strong>Current User</strong> مختارًا تحت <strong>Store Location</strong> وانقر <strong>Next</strong>. يفعل <strong>Local Machine</strong> الشيء نفسه لكل مستخدمي الحاسوب ويحتاج إلى مسؤول.</li>
+<li>اختر <strong>Place all certificates in the following store</strong>، وانقر <strong>Browse</strong>، واختر <strong>Trusted Root Certification Authorities</strong> وانقر <strong>OK</strong>، ثم <strong>Next</strong> و<strong>Finish</strong>.</li>
+<li>يعرض Windows الرسالة <strong>Security Warning</strong> التي تذكر الشهادة. انقر <strong>Yes</strong>.</li>
+<li>أغلق المتصفح وافتح الموقع مرة أخرى.</li>
+</ol>
+<div class="shots wide">
+<figure>
+<div class="mock small win" role="img" aria-label="Certificate Import Wizard في Windows: تحت Store Location، الخيار Current User مختار و Local Machine غير مختار؛ والزر Next.">
+<div aria-hidden="true">
+<div class="bar"><span class="grow">Certificate Import Wizard</span><span>✕</span></div>
+<div class="sheet">
+<strong>Store Location</strong>
+<div class="card">
+<div class="r"><i class="radio on"></i><span class="l">Current User</span></div>
+<div class="r"><i class="radio"></i><span class="l">Local Machine</span></div>
+</div>
+<div class="acts"><span class="btn pri">Next</span><span class="btn">Cancel</span></div>
+</div>
+</div>
+</div>
+<figcaption>1. لك وحدك، أو لكل مستخدمي الحاسوب.</figcaption>
+</figure>
+<figure>
+<div class="mock small win" role="img" aria-label="صفحة المعالج Certificate Store: الخيار Place all certificates in the following store مختار، والمخزن هو Trusted Root Certification Authorities، مع الزر Browse؛ والزر Next.">
+<div aria-hidden="true">
+<div class="bar"><span class="grow">Certificate Import Wizard</span><span>✕</span></div>
+<div class="sheet">
+<strong>Certificate Store</strong>
+<div class="card">
+<div class="r"><i class="radio on"></i><span class="l">Place all certificates in the following store</span></div>
+<div class="r"><span class="l val">Trusted Root Certification Authorities</span><span class="btn">Browse…</span></div>
+</div>
+<div class="acts"><span class="btn pri">Next</span><span class="btn">Cancel</span></div>
+</div>
+</div>
+</div>
+<figcaption>2. المخزن يحدد ما يمكن للشهادة فعله: هذا المخزن يجعل Windows يثق بالمواقع التي وقّعتها.</figcaption>
+</figure>
+<figure>
+<div class="mock small win" role="img" aria-label="الرسالة Security Warning في Windows: You are about to install a certificate from a certification authority (CA) claiming to represent {name} Local Authority. Warning: If you install this root certificate, Windows will automatically trust any certificate issued by this CA. مع الزرّين Yes و No.">
+<div aria-hidden="true">
+<div class="bar"><span class="grow">Security Warning</span><span>✕</span></div>
+<div class="sheet">
+<p>You are about to install a certificate from a certification authority (CA) claiming to represent:</p>
+<p>{name} Local Authority</p>
+<p>Warning: If you install this root certificate, Windows will automatically trust any certificate issued by this CA.</p>
+<div class="acts"><span class="btn">Yes</span><span class="btn">No</span></div>
+</div>
+</div>
+</div>
+<figcaption>3. يعرض Windows هنا أيضًا بصمة الشهادة. هذه الشهادة لا تضمن إلا عناوين <code>.local</code>.</figcaption>
+</figure>
+</div>
+<p>الأمر نفسه من موجّه الأوامر، للمستخدم الحالي:</p>
+<pre><code>certutil -user -addstore Root local-authority.crt</code></pre>
+<ul>
+<li>يثق بها Edge و Chrome و Firefox جميعًا بعد ذلك.</li>
+<li>لإزالتها مرة أخرى: شغّل <code>certmgr.msc</code> وابحث تحت <strong>Trusted Root Certification Authorities</strong> &gt; <strong>Certificates</strong>.</li>
+</ul>
+</section>
+<section id="device-linux">
+<h2>Linux</h2>
+<p>مكانان يحتاجان إلى الشهادة: النظام، لـ <code>curl</code> والبرامج الأخرى، والمتصفح، الذي يحتفظ غالبًا بقائمة خاصة به. نزّل الملف أولًا، مع اسم موقعك المشارَك مكان <code>shop</code>:</p>
+<pre><code>curl -O http://shop.local/.well-known/local-authority.crt</code></pre>
+<h3>النظام</h3>
+<p>يأخذ Debian و Ubuntu نسخة نصية من الملف، لذا يُحوَّل أولًا:</p>
+<pre><code>openssl x509 -inform der -in local-authority.crt -out {command}-local-authority.crt
+sudo cp {command}-local-authority.crt /usr/local/share/ca-certificates/
+sudo update-ca-certificates</code></pre>
+<p>يأخذ Fedora و Arch الملف كما هو:</p>
+<pre><code>sudo trust anchor local-authority.crt</code></pre>
+<h3>المتصفح</h3>
+<ul>
+<li>Chrome و Chromium: افتح <code>chrome://certificate-manager</code>، ثم <strong>الشهادات المُخزَّنة على الجهاز</strong> &gt; <strong>الشهادات التي ثبَّتها</strong>، وانقر <strong>الاستيراد</strong> بجانب <strong>الشهادات الموثوق بها</strong>.</li>
+<li>Firefox: على Fedora يتبع النظام. على Ubuntu و Debian، استورد الشهادة يدويًا كما في <a href="#device-firefox">Firefox</a>.</li>
+</ul>
+<figure>
+<div class="mock mid" role="img" aria-label="Certificate Manager في Chrome على Linux: الخيار Local certificates مختار بين Local certificates و Your certificates و Chrome Root Store؛ تحت Installed by you، القائمة Trusted Certificates فيها الزر Import وتحتوي على {name} Local Authority.">
+<div aria-hidden="true">
+<div class="bar"><span class="lights"><i></i><i></i><i></i></span><span class="title">Certificate Manager</span></div>
+<div class="cols">
+<div class="side"><div class="sr on">الشهادات المُخزَّنة على الجهاز</div><div class="sr">Your certificates</div><div class="sr">Chrome Root Store</div></div>
+<div class="pane top">
+<div class="sect">الشهادات التي ثبَّتها</div>
+<div class="card">
+<div class="r"><span class="l">الشهادات الموثوق بها</span><span class="btn">الاستيراد</span></div>
+<div class="r"><span class="l val">{name} Local Authority</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<figcaption>Chrome 134 وما بعده. يحتفظ Chrome بقائمة خاصة به على Linux.</figcaption>
+</figure>
+<p class="note">يحتاج عنوان <code>.local</code> إلى Avahi مع <code>nss-mdns</code>. سطح مكتب Ubuntu فيه كلاهما؛ على نظام آخر، ثبّتهما إن لم يُفتح العنوان.</p>
+</section>
+<section id="device-mac">
+<h2>Mac آخر</h2>
+<ol>
+<li>أرسل الشهادة عبر AirDrop وافتح الملف، أو اسحبه إلى "الوصول إلى سلسلة المفاتيح" (Keychain Access). أضفه إلى سلسلة المفاتيح <strong>login</strong>.</li>
+<li>في "الوصول إلى سلسلة المفاتيح"، انقر نقرًا مزدوجًا على <strong>{name} Local Authority</strong> وافتح <strong>الوثوق</strong>.</li>
+<li>اضبط <strong>عند استخدام هذه الشهادة:</strong> على <strong>الوثوق دومًا</strong>، ثم أغلق النافذة وأكّد بكلمة السر.</li>
+</ol>
+<figure>
+<div class="mock small" role="img" aria-label="الوصول إلى سلسلة المفاتيح على Mac آخر، الشهادة {name} Local Authority: تحت Trust، الخيار When using this certificate مضبوط على Always Trust.">
+<div aria-hidden="true">
+<div class="bar"><span class="lights"><i></i><i></i><i></i></span><span class="title">{name} Local Authority</span></div>
+<div class="pane">
+<div class="sect">الوثوق</div>
+<div class="card">
+<div class="r"><span class="l">عند استخدام هذه الشهادة:</span><span class="pop">الوثوق دومًا</span></div>
+</div>
+</div>
+</div>
+</div>
+<figcaption>يُعثر على "الوصول إلى سلسلة المفاتيح" بـ Spotlight. يتبع Safari و Chrome و Edge و Firefox على ذلك الـ Mac هذا الإعداد.</figcaption>
+</figure>
+</section>
+<section id="device-firefox">
+<h2>Firefox</h2>
+<p>على Windows وعلى Mac، يثق Firefox بما يثق به النظام، فتكفي الخطوات أعلاه. وحيث لا يفعل، كما على Ubuntu، استورد الشهادة في Firefox نفسه:</p>
+<ol>
+<li>افتح الإعدادات &gt; <strong>الخصوصية و الأمان</strong>، وتحت <strong>الشهادات</strong> انقر <strong>أدر الشهادات</strong> (<strong>View Certificates…</strong> قبل Firefox 149).</li>
+<li>في التبويب <strong>السّلطات</strong>، انقر <strong>استورِد…</strong> واختر الملف.</li>
+<li>حدّد <strong>ثِق في سلطة الشّهادات هذه لتعريف مواقع وِب.</strong> وأكّد.</li>
+</ol>
+<figure>
+<div class="mock small win" role="img" aria-label="سؤال Firefox بعنوان Downloading Certificate: You have been asked to trust a new Certificate Authority (CA). Do you want to trust {name} Local Authority for the following purposes? الخيار Trust this CA to identify websites محدَّد، و Trust this CA to identify email users غير محدَّد.">
+<div aria-hidden="true">
+<div class="bar"><span class="grow">Downloading Certificate</span></div>
+<div class="sheet">
+<p>You have been asked to trust a new Certificate Authority (CA).</p>
+<p>Do you want to trust “{name} Local Authority” for the following purposes?</p>
+<div class="card">
+<div class="r"><i class="radio box on"></i><span class="l">ثِق في سلطة الشّهادات هذه لتعريف مواقع وِب.</span></div>
+<div class="r"><i class="radio box"></i><span class="l">Trust this CA to identify email users.</span></div>
+</div>
+<div class="acts"><span class="btn">View</span><span class="grow"></span><span class="btn">Cancel</span><span class="btn pri">OK</span></div>
+</div>
+</div>
+</div>
+<figcaption>لا يلزم إلا المربع الأول.</figcaption>
+</figure>
+</section>
+<section id="device-again">
+<h2>متى يُعاد ذلك</h2>
+<ul>
+<li>لكل Mac شهادته الخاصة. الجهاز الذي يفتح مواقع جهازَي Mac يأخذ الشهادتين كلتيهما.</li>
+<li>بعد <b>إزالة كل شيء</b> ينشئ {name} شهادة جديدة، وتأخذ الأجهزة الشهادة الجديدة.</li>
+<li>تدوم الشهادة عشر سنوات.</li>
+</ul>
+</section>
+</article>
+
+<article id="public" data-group="use">
+<h1>رابط عام</h1>
+<p class="lede">عنوان على الإنترنت لبعض الوقت، ليطّلع عليه عميل، أو لخدمة يجب أن تستدعي موقعك.</p>
+<section id="public-steps">
+<h2>فتح رابط</h2>
+<p>يستخدم الرابط العام <code>cloudflared</code> من Cloudflare، الذي تثبّته بنفسك، مثلًا:</p>
+<pre><code>brew install cloudflared</code></pre>
+<ol>
+<li>في صفحة الموقع، تحت <b>العنوان</b>، فعّل <b>الرابط العام</b>.</li>
+<li>انسخ <b>العنوان العام</b>. يتغيّر في كل مرة يُفعَّل فيها الرابط.</li>
+</ol>
+<p class="note care"><b>انتبه.</b> كل من لديه العنوان يصل إلى الموقع حتى تعطّل الرابط، أو توقف الموقع، أو تنهي {name}. لا يفتح {name} رابطًا عامًا من تلقاء نفسه أبدًا.</p>
+</section>
+</article>
+
+<article id="logs" data-group="use">
+<h1>السجلات والطلبات البطيئة</h1>
+<p class="lede">ما كتبته الخوادم والمواقع والأوامر، وأين يذهب الوقت.</p>
+<section id="logs-page">
+<h2>صفحة السجلات</h2>
+<p>تعرض <b>السجلات</b>، تحت "الأدوات" في الشريط الجانبي، ما كتبته الخوادم والمواقع والأوامر. اختر سجلًا واحدًا أو <b>كل السجلات</b>، واكتب في <b>تصفية</b>، وضيّق العرض إلى <b>التحذيرات والأخطاء</b> أو <b>الأخطاء</b>.</p>
+<figure>
+<div class="mock" role="img" aria-label="صفحة السجلات: منتقي سجل على كل السجلات، وحقل تصفية، والخيارات كل الأسطر والتحذيرات والأخطاء والأخطاء، وسطر بالأعداد، وخمسة أسطر من السجلات أحدها خطأ.">
+<div class="pane top" aria-hidden="true">
+<div class="bar" style="padding: 0"><span class="pop">كل السجلات</span><span class="grow"></span><span class="fld ph">تصفية</span><span class="btn">إظهار في Finder</span></div>
+<div class="bar" style="padding: 0; height: 30px; gap: 2px; margin-bottom: 8px"><span class="btn picked">كل الأسطر</span><span class="btn flat">التحذيرات والأخطاء</span><span class="btn flat">الأخطاء</span><span class="grow"></span><span class="val">الأسطر: 5 من 5 · خطأ واحد · التحذيرات: 0 · 48 KB</span></div>
+<div class="card logs">
+<div class="logline"><u>site-shop-access.log</u> 127.0.0.1 "GET /products HTTP/2.0" 200 18422</div>
+<div class="logline"><u>shop-worker.log</u> Processing: App\Jobs\SendReceipt</div>
+<div class="logline"><u>site-shop-error.log</u> <i>[proxy_fcgi:error] PHP Fatal error: Uncaught PDOException: SQLSTATE[HY000] [2002]</i></div>
+<div class="logline"><u>mysql-8.4.log</u> [System] ready for connections. port: 3306</div>
+<div class="logline"><u>site-shop-access.log</u> 127.0.0.1 "GET /cart HTTP/2.0" 200 9120</div>
+</div>
+</div>
+</div>
+</figure>
+<p>يفتح قسم <b>السجلات</b> في آخر صفحة الموقع كل ملف من ملفات سجل ذلك الموقع. ومن الطرفية: <code>{command} logs shop -f</code> يتابع سجل موقع.</p>
+</section>
+<section id="logs-slow">
+<h2>الطلبات والاستعلامات والاستدعاءات البطيئة</h2>
+<ul>
+<li>يسرد <b>أبطأ الطلبات</b> في صفحة الموقع الطلبات التي استغرقت أطول وقت، مقروءةً من سجل الوصول للموقع.</li>
+<li><b>تسجيل الاستعلامات والاستدعاءات</b>، تحت <b>الاستعلامات والاستدعاءات</b> في موقع PHP يشغّله Apache وفي PHP الخاص به Xdebug، يحتفظ بآخر 20 طلبًا مع استعلامات قاعدة البيانات واستدعاءاتها لخوادم أخرى. يجعل الموقع أبطأ بعدة مرات، فعطّله حين تحصل على ما تحتاجه؛ ويتعطّل أيضًا عند إنهاء {name}.</li>
+</ul>
+</section>
+</article>
+
+<article id="updates" data-group="use">
+<h1>التحديثات</h1>
+<p class="lede">تحديثات {name} نفسه، وتحديثات ما يثبّته.</p>
+<section id="updates-how">
+<h2>التطبيق وبرامجه</h2>
+<ul>
+<li>يبحث <b>{name} &gt; التحقق من وجود تحديثات</b> عن إصدار جديد من {name}. ولا يتغيّر هذا الدليل إلا مع إصدار جديد.</li>
+<li>يظهر الإصدار أو البناء الأحدث للغة أو خدمة في صفحتها تحت <b>الإصدار</b>، مع الزر <b>تحديث إلى</b> والإصدار، أو <b>تثبيت بناء أحدث</b>. ويثبّتها <b>تحديث الكل</b> في الرئيسية جميعًا. يحتفظ التحديث بالبيانات؛ ويُعاد تشغيل الخدمة إن كانت تعمل.</li>
+<li>يقوم <b>تثبيت تحديثات اللغات والخدمات تلقائيًا</b>، في <b>الإعدادات &gt; عام</b>، بذلك نيابةً عنك ضمن خط الإصدار نفسه. ولا تنتقل قاعدة البيانات أبدًا إلى إصدار رئيسي جديد من تلقاء نفسها.</li>
+<li>ومن الطرفية: <code>{command} update</code> لكل شيء، و<code>{command} update php</code> لبرنامج واحد.</li>
+</ul>
+</section>
+</article>
+
+<article id="storage" data-group="use">
+<h1>البيانات والنسخ الاحتياطية والإزالة</h1>
+<p class="lede">أين يحفظ {name} الأشياء، وماذا تفعل الإزالة.</p>
+<section id="storage-where">
+<h2>أين توجد الأشياء</h2>
+<ul>
+<li>يعرض <b>الإعدادات &gt; التخزين</b> المساحة التي يستخدمها {name} وأين يحفظ الأشياء: مجلد واحد لكل ما يثبّته ولقواعد بياناتك ونسخها الاحتياطية، ومجلد للسجلات. يستثني Time Machine البرامج، لأنه يمكن تثبيتها من جديد.</li>
+<li>تبقى مشاريعك حيث هي. لا ينقل {name} مجلد موقع ولا يحذفه من تلقاء نفسه أبدًا: <b>إزالة الموقع</b> يزيل الموقع من التطبيق فقط، و<a href="#maintenance">الصيانة</a> تسرد ما تركه الموقع المُزال.</li>
+</ul>
+</section>
+<section id="storage-remove">
+<h2>الإزالة</h2>
+<ul>
+<li>إزالة خادم قاعدة بيانات تحفظ أولًا نسخة من كل قاعدة بيانات في نسخه الاحتياطية، وتبقى بياناته جاهزة لحين تثبيته من جديد.</li>
+<li><b>إزالة كل شيء</b>، في <b>الإعدادات &gt; التخزين</b>، يزيل برامج {name} وبياناته وإعداداته من هذا الـ Mac، بعد أن يعرض تصدير قواعد البيانات. ولا تتأثر مجلدات المشاريع.</li>
+</ul>
+</section>
+</article>
+
+<article id="maintenance" data-group="use">
+<h1>الصيانة</h1>
+<p class="lede">ما تركته عمليات البناء واللغات والمواقع المُزالة على هذا الـ Mac، وكيف تمسحه.</p>
+<section id="maintenance-page">
+<h2>صفحة الصيانة</h2>
+<p>تقيس <b>الصيانة</b>، تحت "الأدوات" في الشريط الجانبي، ثلاثة أشياء وتعرض كلًّا منها مع حجمه. لا يُمسح شيء حتى تنقر، و<b>إعادة القياس</b> يقرأ الأحجام من جديد.</p>
+<table>
+<tr><th>القسم</th><th>ما يسرده</th><th>ثمن المسح</th></tr>
+<tr><td><b>ملفات البناء لمواقعك</b></td><td>مجلدات كتبها البناء داخل مجلد الموقع: <code>node_modules</code> و<code>vendor</code> و<code>vendor/bundle</code> و<code>.venv</code> و<code>target</code> و<code>_build</code> و<code>deps</code> و<code>.next</code>.</td><td>يذكر السطر ما يعيد المجلد. قد يتجاوز <code>target</code> لموقع Rust حجم 1 GB، ويُبنى من جديد عند التشغيل التالي.</td></tr>
+<tr><td><b>ذاكرات التخزين المؤقت للّغات</b></td><td>ما يحفظه Go و Cargo و npm و pnpm و Bun و Deno و pip و uv و Composer و Hex و NuGet في مجلد المنزل لديك.</td><td>تخدم كل مشروع على هذا الـ Mac، ومنها المشاريع التي لا يشغّلها {name}. ينزّل المشروع أو يبني من جديد ما يحتاجه.</td></tr>
+<tr><td><b>المواقع المُزالة</b></td><td>كل موقع أزلته: متى، وأين مجلده، وما حجمه، وقاعدة بياناته إن كانت له واحدة.</td><td>انظر القسم التالي.</td></tr>
+</table>
+<p class="note">يسأل <b>مسح</b> أولًا ويذكر المجلد وحجمه. ثم يحذف المجلد فورًا، لا إلى سلة المهملات، فلا يمكن استعادته من هناك؛ ويُوقف الموقع قيد التشغيل أولًا. لا تتأثر شيفرتك: لا يُسرد مجلد البناء إلا بجانب ملف الأداة التي أنشأته، مثل <code>package.json</code> بجانب <code>node_modules</code>.</p>
+<p class="note">بعد مسح ذاكرة تخزين مؤقت، ينزّل البناء التالي لكل مشروع استخدمها من جديد، وهذا يحتاج إلى الإنترنت ويستغرق وقتًا أطول من المعتاد. لا تمسح ذاكرة تخزين مؤقت أثناء بناء قيد التشغيل.</p>
+</section>
+<section id="maintenance-removed">
+<h2>ما يتركه الموقع المُزال</h2>
+<p><b>إزالة الموقع</b> يزيل الموقع من التطبيق فقط. يبقى مجلده وملفات بنائه وقاعدة بياناته، ويُسرد الموقع تحت <b>المواقع المُزالة</b>.</p>
+<ul>
+<li><b>نقل إلى سلة المهملات</b> ينقل مجلد المشروع كاملًا إلى سلة المهملات، بما فيه شيفرتك. ويمكنك استعادته من هناك ما لم تفرغ سلة المهملات.</li>
+<li><b>مسح</b> على مجلد بناء يحرّر مساحته ويحتفظ بشيفرتك.</li>
+<li><b>حذف</b> على قاعدة البيانات يحفظ نسخة احتياطية أولًا، ثم يحذف قاعدة البيانات بكل جداولها وبياناتها؛ يجب أن يكون الخادم قيد التشغيل، وإن فشل النسخ الاحتياطي فلا يُحذف شيء. لاستعادة قاعدة البيانات، أنشئ واحدة بالاسم نفسه على ذلك الخادم واستعد النسخة الاحتياطية. أي شيء آخر ما زال يستخدم قاعدة البيانات يتوقف عن العمل.</li>
+<li><b>نسيان</b> يُخرج الموقع من القائمة ولا يحذف شيئًا.</li>
+</ul>
+<p>الموقع الذي تضيفه من جديد من المجلد نفسه يخرج من القائمة تلقائيًا. تحتفظ القائمة بآخر 30 موقعًا.</p>
+</section>
+</article>
+
+<article id="terminal" data-group="cli">
+<h1>أدواتك في الطرفية</h1>
+<p class="lede">البرامج التي يثبّتها {name} تعمل في الطرفية أيضًا، بالإصدارات نفسها التي تستخدمها مواقعك.</p>
+<section id="terminal-on">
+<h2>فعّلها</h2>
+<ol>
+<li>افتح <b>الإعدادات &gt; الطرفية والوكلاء</b>.</li>
+<li>فعّل <b>استخدام أدوات {name} في الطرفية</b>. يضيف سطرًا إلى <code>~/.zshrc</code>، فوقه تعليق يذكر {name}، ويزيلهما كليهما عند تعطيله. ويفعل <b>أيضًا في bash</b> الشيء نفسه لـ bash، و<b>أيضًا في fish</b>، الظاهر حين يكون fish معدًّا على هذا الـ Mac، لـ fish.</li>
+<li>افتح نافذة طرفية جديدة.</li>
+</ol>
+<figure>
+<div class="mock mid" role="img" aria-label="الإعدادات، الطرفية والوكلاء: المفتاح استخدام أدوات {name} في الطرفية مفعّل، والمفتاحان أيضًا في bash وأيضًا في fish، وقائمة الأوامر، وأمر {name} الخاص.">
+<div class="pane top" aria-hidden="true">
+<div class="card">
+<div class="r"><span class="l">استخدام أدوات {name} في الطرفية<small>يضيف سطرين إلى ‎~/.zshrc أو يزيلهما منه. افتح نافذة طرفية جديدة بعد ذلك.</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">أيضًا في bash</span><i class="sw"></i></div>
+<div class="r"><span class="l">أيضًا في fish</span><i class="sw"></i></div>
+</div>
+<div class="sect">الأوامر</div>
+<div class="card">
+<div class="r"><span class="l val">composer, composer8.5, mysql, mysql8.4, mysqladmin, mysqldump, node, npm, npx, php, php8.5, {command}, valkey-cli and valkey-cli9</span></div>
+<div class="r"><span class="l">أمر {name} الخاص<small>status و start و stop و site add و db create و logs وغيرها، ما دام {name} مفتوحًا.</small></span><span class="val mono">{command} help</span></div>
+<div class="r"><span class="l">المجلد</span><span class="btn">إظهار في Finder</span></div>
+</div>
+</div>
+</div>
+</figure>
+</section>
+<section id="terminal-what">
+<h2>ما يمكنك كتابته</h2>
+<p>الآن صارت <code>php</code> و<code>composer</code> و<code>node</code> و<code>npm</code> و<code>python3</code> و<code>ruby</code> و<code>mysql</code> و<code>psql</code> وغيرها هي التي ثبّتها {name}.</p>
+<figure>
+<div class="mock term" role="img" aria-label="نافذة طرفية: يجيب php -v بـ PHP 8.5، ويجيب php8.4 -v بـ PHP 8.4، ويثبّت composer حزم المشروع، ويفتح mysql قاعدة البيانات shop.">
+<div class="bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="title">shop — zsh</span></div>
+<pre aria-hidden="true"><span class="p">shop %</span> <span class="c">php -v</span>
+PHP 8.5.1 (cli)
+<span class="p">shop %</span> <span class="c">php8.4 -v</span>
+PHP 8.4.16 (cli)
+<span class="p">shop %</span> <span class="c">composer install</span>
+Installing dependencies from lock file
+<span class="p">shop %</span> <span class="c">mysql shop</span>
+mysql&gt; </pre>
+</div>
+<figcaption>لا تُطلب كلمة سر: أوامر قواعد البيانات تسجّل الدخول بمستخدم الخادم نفسه.</figcaption>
+</figure>
+<table>
+<thead><tr><th>ما تكتبه</th><th>ما تحصل عليه</th></tr></thead>
+<tbody>
+<tr><td><code>php</code>، <code>composer</code></td><td>PHP الموقع الذي أنت في مجلده، وإلا فالإصدار المذكور في ملف <code>.php-version</code>، وإلا فالأحدث</td></tr>
+<tr><td><code>php8.4</code>، <code>composer8.4</code></td><td>ذلك الإصدار مباشرة</td></tr>
+<tr><td><code>mysql</code>، <code>mysqldump</code>، <code>psql</code>، <code>pg_dump</code></td><td>عملاء الخوادم المثبّتة، موجَّهة مسبقًا إلى منافذها</td></tr>
+<tr><td><code>mysql8.0</code>، <code>mariadb</code></td><td>خادم واحد من بين عدة خوادم</td></tr>
+<tr><td><code>node</code>، <code>npm</code>، <code>npx</code></td><td>الإصدار الذي يذكره <code>.nvmrc</code> أو <code>.node-version</code> في المشروع، وإلا فالأحدث؛ و<code>node26</code> وما شابهه لإصدار واحد مباشرة</td></tr>
+<tr><td><code>python3</code>، <code>pip</code>، <code>ruby</code>، <code>gem</code>، <code>bundle</code></td><td>الإصدار الذي يذكره <code>.python-version</code> أو <code>.ruby-version</code> في المشروع</td></tr>
+<tr><td><code>valkey-cli</code>، <code>redis-cli</code>، <code>mongosh</code></td><td>عملاء ذاكرات التخزين المؤقت وعميل MongoDB</td></tr>
+<tr><td><code>go</code>، <code>cargo</code>، <code>rustc</code>، <code>bun</code>، <code>deno</code>، <code>pnpm</code>، <code>uv</code>، <code>java</code>، <code>dotnet</code>، <code>elixir</code>، <code>mix</code>، <code>laravel</code></td><td>اللغات الأخرى التي ثبّتها، كلٌّ مع الأوامر التي تأتي معها</td></tr>
+<tr><td><code>tsc</code>، <code>vite</code>، <code>rails</code> وما شابهها</td><td>ما ثبّته بـ <code>npm install -g</code> أو <code>gem install</code></td></tr>
+<tr><td><code>{command}</code></td><td>أمر {name} الخاص: <a href="#command">الأمر {command}</a></td></tr>
+</tbody>
+</table>
+</section>
+</article>
+
+<article id="command" data-group="cli">
+<h1>الأمر {command}</h1>
+<p class="lede">لـ {name} أمر خاص به، لمن يبقون في الطرفية وللسكربتات.</p>
+<section id="command-first">
+<h2>استكشف</h2>
+<figure>
+<div class="mock term" role="img" aria-label="نافذة طرفية: يسرد {command} status موقعين وثلاث خدمات مع عناوينها وهل هي قيد التشغيل.">
+<div class="bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="title">~ — zsh</span></div>
+<pre aria-hidden="true"><span class="p">~ %</span> <span class="c">{command} status</span>
+site     shop   https://shop.local   /Users/you/Sites/shop   PHP 8.5   <span class="ok">Running</span>
+site     blog   https://blog.local   /Users/you/Sites/blog   PHP 8.4   Stopped
+service  httpd-2.4   Apache 2.4   127.0.0.1:80     <span class="ok">Running on port 80</span>
+service  mysql-8.4   MySQL 8.4    127.0.0.1:3306   <span class="ok">Running on port 3306</span>
+service  valkey-9    Valkey 9     127.0.0.1:6379   Stopped</pre>
+</div>
+<figcaption>الأعمدة مفصولة بعلامات جدولة، فيقرؤها <code>cut</code> و<code>awk</code>. والأسماء في العمود الثاني هي التي تأخذها الأوامر الأخرى.</figcaption>
+</figure>
+<p>يجيب التطبيق قيد التشغيل عن معظم الأوامر. تعمل <code>{command} check</code> و<code>{command} list</code> و<code>{command} help</code> وهو مغلق؛ وتقول الأخرى: افتح {name}، ثم حاول مرة أخرى.</p>
+</section>
+<section id="command-daily">
+<h2>الأكثر استخدامًا</h2>
+<table>
+<thead><tr><th>الأمر</th><th>ما يفعله</th></tr></thead>
+<tbody>
+<tr><td><code>{command} site add . shop</code></td><td>يشغّل هذا المجلد على <code>https://shop.local</code></td></tr>
+<tr><td><code>{command} start shop</code></td><td>يشغّل موقعًا مع ما يستخدمه؛ أو خدمة أيضًا، مثل <code>mysql-8.4</code>، أو <code>all</code></td></tr>
+<tr><td><code>{command} stop shop</code></td><td>يوقف موقعًا والخدمات التي شغّلها هو وحده</td></tr>
+<tr><td><code>{command} open shop</code></td><td>يفتح موقعًا في المتصفح، بعد تشغيله أولًا إن لم يكن قيد التشغيل</td></tr>
+<tr><td><code>{command} use php 8.4</code></td><td>يضبط إصدار PHP لهذا المجلد وموقعه</td></tr>
+<tr><td><code>{command} db create shop</code></td><td>ينشئ قاعدة بيانات فارغة</td></tr>
+<tr><td><code>{command} logs shop -f</code></td><td>آخر 50 سطرًا من سجل؛ <code>-f</code> يواصل متابعته، و<code>--lines 200</code> يعرض المزيد</td></tr>
+<tr><td><code>{command} check</code></td><td>يفحص إعداد هذا الـ Mac</td></tr>
+</tbody>
+</table>
+<p>جميعها: <a href="#reference">كل الأوامر</a>.</p>
+</section>
+<section id="command-check">
+<h2>فحص الإعداد</h2>
+<figure>
+<div class="mock term" role="img" aria-label="نافذة طرفية: يطبع {command} check القيمة ok للمنفذين 80 و 443 ولشهادة HTTPS ولأسماء المواقع، والقيمة off للأوامر في الطرفية، ثم ok للإشعارات، ولكلٍّ منها سطر يشرحه.">
+<div class="bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="title">~ — zsh</span></div>
+<pre aria-hidden="true"><span class="p">~ %</span> <span class="c">{command} check</span>
+<span class="ok">ok</span>   Ports 80 and 443: Used by {name}
+     {name}'s web server is running on them.
+<span class="ok">ok</span>   HTTPS certificate: Trusted
+     Made on this Mac and kept in your login keychain.
+<span class="ok">ok</span>   Site names: Announced
+     Every site name answers on this Mac.
+<span class="off">off</span>  Commands in Terminal: Not set up
+     Switch on "Use {name}'s tools in Terminal" in Settings, then open a
+     new Terminal window. By hand: add this line to ~/.zshrc: export PATH=…
+<span class="ok">ok</span>   Notifications: Allowed
+     {name} tells you when a server, a site's command or a public link
+     stops by itself, and when a daily backup fails.</pre>
+</div>
+<figcaption>الفحص الذي يحتاج إلى معالجة يُعلَّم بـ <code>FAIL</code>، والاختياري غير المُعَدّ بـ <code>off</code>. ومع تثبيت Rust أو Ruby أو Python يظهر سطر إضافي، Developer tools، لأدوات Command Line Tools من Apple. ونسخة {name} التي تعمل من صورة القرص الخاصة بها أو من مجلد التنزيلات يظهر لها السطر مجلد التطبيقات، الذي يطلب نقلها.</figcaption>
+</figure>
+</section>
+</article>
+
+<article id="recipes" data-group="cli">
+<h1>وصفات للطرفية</h1>
+<p class="lede">مهام كاملة دون النافذة. يمكن لصق كل كتلة كما هي؛ و<code>shop</code> يمثّل اسم موقعك.</p>
+<section id="recipe-new">
+<h2>مشروع يصبح موقعًا</h2>
+<pre><code>cd ~/Sites/shop
+{command} site add . shop
+{command} db create shop
+{command} site setup shop
+{command} open shop</code></pre>
+<figure>
+<div class="mock term" role="img" aria-label="نافذة طرفية: يجيب {command} site add بالعنوان https://shop.local، ويجيب db create بـ shop on MySQL 8.4، ويجيب site setup بـ ok لكل خطوة نفّذها، ويجيب open بـ shop.local.">
+<div class="bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="title">shop — zsh</span></div>
+<pre aria-hidden="true"><span class="p">shop %</span> <span class="c">{command} site add . shop</span>
+https://shop.local
+<span class="p">shop %</span> <span class="c">{command} db create shop</span>
+shop on MySQL 8.4
+<span class="p">shop %</span> <span class="c">{command} site setup shop</span>
+<span class="ok">ok</span>	cp .env.example .env
+<span class="ok">ok</span>	composer install
+<span class="ok">ok</span>	php artisan key:generate
+<span class="ok">ok</span>	php artisan migrate
+<span class="p">shop %</span> <span class="c">{command} open shop</span>
+shop.local</pre>
+</div>
+<figcaption>ما تجيب به الأوامر.</figcaption>
+</figure>
+</section>
+<section id="recipe-php">
+<h2>إصدار PHP آخر أو خادم ويب آخر لمشروع</h2>
+<pre><code>cd ~/Sites/shop
+{command} install php 8.4
+{command} use php 8.4
+{command} install nginx
+{command} use nginx</code></pre>
+<p>يكتب <code>use php</code> أيضًا ملف <code>.php-version</code> في المجلد، فيكون <code>php</code> في ذلك المجلد هو الإصدار نفسه من الآن فصاعدًا.</p>
+</section>
+<section id="recipe-day">
+<h2>بدء اليوم وإنهاؤه</h2>
+<pre><code>{command} start shop
+{command} logs shop -f</code></pre>
+<pre><code>{command} stop all
+{command} quit</code></pre>
+</section>
+<section id="recipe-backup">
+<h2>نسخ قاعدة بيانات احتياطيًا قبل تغيير محفوف بالمخاطر</h2>
+<pre><code>{command} db backup shop
+{command} db list</code></pre>
+<p>يطبع <code>db backup</code> الملف الذي حفظه. ومع عدة خوادم فيها قاعدة بيانات بذلك الاسم، حدّد أيّها: <code>{command} db backup shop mysql-8.4</code>.</p>
+</section>
+<section id="recipe-script">
+<h2>في سكربت</h2>
+<p>ينتهي كل أمر بالحالة 0 حين ينجح وبرقم آخر حين لا ينجح، ويطبع <code>status</code> أسطرًا مفصولة بعلامات جدولة:</p>
+<pre><code>{command} start shop || exit 1
+{command} status | awk -F'\t' '$1 == "site" { print $2, $NF }'</code></pre>
+</section>
+</article>
+
+<article id="reference" data-group="cli">
+<h1>كل الأوامر</h1>
+<p class="lede">القائمة كاملة، كما يطبعها <code>{command} help</code>.</p>
+<section id="ref-look">
+<h2>العرض</h2>
+<table>
+<thead><tr><th>الأمر</th><th>ما يفعله</th></tr></thead>
+<tbody>
+<tr><td><code>{command} check</code></td><td>يفحص إعداد هذا الـ Mac</td></tr>
+<tr><td><code>{command} list</code></td><td>المواقع والخدمات وإصدارات PHP واللغات، مقروءة من الملفات؛ وينتهي سطر الخدمة أو إصدار PHP أو اللغة بإصدارها الكامل</td></tr>
+<tr><td><code>{command} status</code></td><td>المواقع والخدمات، مفصولة بعلامات جدولة، مع ما هو قيد التشغيل</td></tr>
+<tr><td><code>{command} logs &lt;site|service&gt; [-f]</code></td><td>آخر 50 سطرًا من سجل؛ <code>-f</code> يواصل متابعته، و<code>--lines 200</code> يعرض المزيد</td></tr>
+<tr><td><code>{command} mail</code></td><td>يفتح البريد الملتقَط</td></tr>
+</tbody>
+</table>
+</section>
+<section id="ref-run">
+<h2>التشغيل والإيقاف</h2>
+<table>
+<thead><tr><th>الأمر</th><th>ما يفعله</th></tr></thead>
+<tbody>
+<tr><td><code>{command} start &lt;service|site|all&gt;</code></td><td>يشغّل خدمة، مثل <code>mysql-8.4</code>، أو موقعًا مع ما يستخدمه</td></tr>
+<tr><td><code>{command} stop &lt;service|site|all&gt;</code></td><td>يوقف خدمة، أو موقعًا والخدمات التي شغّلها هو وحده</td></tr>
+<tr><td><code>{command} restart &lt;service&gt;</code></td><td>يوقف خدمة ثم يشغّلها</td></tr>
+<tr><td><code>{command} open &lt;site&gt;</code></td><td>يفتح موقعًا في المتصفح، بعد تشغيله أولًا إن لم يكن قيد التشغيل</td></tr>
+<tr><td><code>{command} quit</code></td><td>يوقف كل خدمة وينهي التطبيق</td></tr>
+</tbody>
+</table>
+</section>
+<section id="ref-sites">
+<h2>المواقع</h2>
+<table>
+<thead><tr><th>الأمر</th><th>ما يفعله</th></tr></thead>
+<tbody>
+<tr><td><code>{command} site add &lt;folder&gt; [name]</code></td><td>يشغّل مجلدًا على <code>https://name.local</code></td></tr>
+<tr><td><code>{command} site new &lt;framework&gt; &lt;name&gt;</code></td><td>ينشئ مشروعًا جديدًا ويشغّله؛ ووحده يطبع أسماء إطارات العمل والخيارات</td></tr>
+<tr><td><code>{command} site remove &lt;name&gt;</code></td><td>يزيل موقعًا من التطبيق؛ ويبقى مجلده</td></tr>
+<tr><td><code>{command} site setup &lt;site&gt;</code></td><td>يثبّت الحزم ويبني ما لا يزال المشروع المستنسخ يحتاجه</td></tr>
+<tr><td><code>{command} site uses &lt;name&gt; [add|remove &lt;service&gt;]</code></td><td>ما يشغّله "تشغيل" الموقع، أو تغييره</td></tr>
+<tr><td><code>{command} site at-open &lt;name&gt; on|off</code></td><td>يشغّل الموقع عند فتح {name}</td></tr>
+<tr><td><code>{command} site sleeps &lt;name&gt; on|off</code></td><td>يوقف الموقع حين لا يُستخدم، ويشغّله عند طلب</td></tr>
+<tr><td><code>{command} site name &lt;site&gt; [words]</code></td><td>الاسم المعروض في الشريط الجانبي؛ ودون كلمات يُطبع</td></tr>
+<tr><td><code>{command} site port &lt;site&gt; &lt;port|none&gt;</code></td><td>منفذ الخادم الخاص بالموقع، أو none للملفات و PHP</td></tr>
+<tr><td><code>{command} site env &lt;site&gt; [KEY=VALUE…]</code></td><td>قيم الموقع الخاصة؛ <code>KEY=</code> يزيل واحدة، ووحده يطبعها</td></tr>
+<tr><td><code>{command} use php &lt;line&gt;</code></td><td>يضبط إصدار PHP لهذا المجلد وموقعه</td></tr>
+<tr><td><code>{command} use &lt;apache|nginx&gt; [site]</code></td><td>يضبط خادم الويب لموقع، أو لموقع هذا المجلد</td></tr>
+</tbody>
+</table>
+</section>
+<section id="ref-db">
+<h2>قواعد البيانات</h2>
+<table>
+<thead><tr><th>الأمر</th><th>ما يفعله</th></tr></thead>
+<tbody>
+<tr><td><code>{command} db list</code></td><td>قواعد بيانات خوادم قواعد البيانات قيد التشغيل</td></tr>
+<tr><td><code>{command} db create &lt;name&gt; [server]</code></td><td>ينشئ قاعدة بيانات فارغة</td></tr>
+<tr><td><code>{command} db backup &lt;name&gt; [server]</code></td><td>يحفظ نسخة احتياطية ويطبع ملفها</td></tr>
+</tbody>
+</table>
+</section>
+<section id="ref-programs">
+<h2>البرامج</h2>
+<table>
+<thead><tr><th>الأمر</th><th>ما يفعله</th></tr></thead>
+<tbody>
+<tr><td><code>{command} install &lt;name&gt; [line]</code></td><td>يثبّت من القائمة، مثل <code>php 8.4</code></td></tr>
+<tr><td><code>{command} update [name]</code></td><td>يثبّت الإصدارات والبناءات الأحدث التي في القائمة، لكل ما هو مثبّت أو لبرنامج واحد</td></tr>
+<tr><td><code>{command} remove &lt;name&gt; [line]</code></td><td>يزيل برنامجًا مثبّتًا، مثل <code>php 8.3</code>؛ وتبقى بياناته</td></tr>
+<tr><td><code>{command} mcp</code></td><td>يخدم وكلاء الذكاء الاصطناعي عبر الإدخال والإخراج القياسيين: <a href="#mcp-hand">الإعداد يدويًا</a></td></tr>
+</tbody>
+</table>
+</section>
+</article>
+
+<article id="agents" data-group="mcp">
+<h1>توصيل وكيل</h1>
+<p class="lede">يستطيع وكيل البرمجة أن يسأل {name} عمّا هو قيد التشغيل، وأن يقرأ السجلات، ويشغّل الخدمات ويوقفها، وينشئ مواقع وقواعد بيانات، عبر Model Context Protocol (MCP).</p>
+<section id="agents-steps">
+<h2>ثلاث خطوات</h2>
+<ol>
+<li>افتح <b>الإعدادات &gt; الطرفية والوكلاء</b> وفعّل <b>السماح لوكلاء الذكاء الاصطناعي باستخدام {name}</b>. وهو معطّل في البداية.</li>
+<li>انقر <b>توصيل وكيل</b> ثم <b>توصيل</b> بجانب الوكيل. تُسرد الوكلاء الموجودة على هذا الـ Mac.</li>
+<li>أعد تشغيل الوكيل. صار لديه الآن خادم باسم <code>{command}</code> في قائمة خوادم MCP لديه.</li>
+</ol>
+<figure>
+<div class="mock small" role="img" aria-label="ورقة توصيل وكيل: Claude Code، موجود على هذا الـ Mac، مع زر توصيل؛ و Cursor، متصل، مع زر قطع الاتصال؛ وقسم مهارة للوكلاء مع زر إظهار في Finder؛ وقسم يدويًا مع سطر لتنفيذه في الطرفية وزر نسخ.">
+<div class="sheet" aria-hidden="true">
+<div class="sect">توصيل وكيل</div>
+<div class="card">
+<div class="r"><span class="l">Claude Code<small>موجود على هذا الـ Mac</small></span><span class="btn">توصيل</span></div>
+<div class="r"><span class="l">Cursor<small>متصل</small></span><span class="btn">قطع الاتصال</span></div>
+</div>
+<div class="foot">"توصيل" يكتب إدخالًا واحدًا باسم {command} في قائمة خوادم MCP الخاصة بالوكيل، ولـ Claude Code رابطًا إلى المهارة أدناه في مجلد مهاراته؛ و"قطع الاتصال" يزيلهما كليهما. أعد تشغيل الوكيل بعد ذلك.</div>
+<div class="sect">مهارة للوكلاء</div>
+<div class="card">
+<div class="r"><span class="l">ما يجب أن يعرفه الوكيل عن {name} {version}<small>مجلد واحد لكل لغة من لغات {name}، يُكتب من جديد في كل مرة يُفتح فيها. انسخ أحدها لوكيل غير متصل من هنا.</small></span><span class="btn">إظهار في Finder</span></div>
+</div>
+<div class="sect">يدويًا</div>
+<div class="card">
+<div class="r"><span class="l">Claude Code<small>نفّذ هذا مرة واحدة في الطرفية.</small><small class="mono">claude mcp add --scope user {command} -- "…‎/bin/{command}" mcp</small></span><span class="btn">نسخ</span></div>
+</div>
+<div class="acts"><span class="btn pri">تم</span></div>
+</div>
+</div>
+<figcaption>يسرد "توصيل وكيل" كلًّا من Claude Code و Cursor وتطبيق Claude لسطح المكتب و Codex و Gemini CLI و GitHub Copilot حين تكون على هذا الـ Mac.</figcaption>
+</figure>
+<p class="note">يكتب "توصيل" إدخالًا واحدًا في قائمة خوادم MCP الخاصة بالوكيل، ولـ Claude Code رابطًا إلى مهارة {name} في مجلد مهاراته. و<b>قطع الاتصال</b> يزيلهما كليهما من جديد.</p>
+</section>
+<section id="agents-skill">
+<h2>مهارة للوكلاء</h2>
+<p>يكتب {name} مهارة لوكلاء الذكاء الاصطناعي: ملفًا يخبر الوكيل ما هو {name}، والقواعد التي عليه الالتزام بها، وكل أوامر هذا الإصدار. الوكيل الذي لديه هذه المهارة يقرؤها حين يتعلق طلبك بموقع محلي أو خادم أو قاعدة بيانات.</p>
+<ul>
+<li>هناك مجلد واحد لكل لغة من لغات {name}، يُسمّى باسم اللغة والإصدار، مثل <code>{command}-bn-v1-0</code> للبنغالية والإصدار 1.0. تبقى الأوامر داخله بالإنجليزية.</li>
+<li>يربط <b>توصيل</b> المجلدَ الذي بلغة {name} لـ Claude Code. بعد التحديث، أو بعد تغيير اللغة، يشير الرابط إلى المجلد الجديد.</li>
+<li>لوكيل آخر، افتح <b>الإعدادات &gt; الطرفية والوكلاء &gt; توصيل وكيل</b> وانقر <b>إظهار في Finder</b> تحت <b>مهارة للوكلاء</b>، ثم انسخ المجلد إلى حيث يحفظ ذلك الوكيل مهاراته.</li>
+<li>يكتب {name} الملفات من جديد في كل مرة يُفتح فيها. لتغيير مهارة، غيّر نسخة منها باسم آخر.</li>
+<li>الوكيل المتصل عبر MCP يحصل أيضًا على القواعد الرئيسية باختصار، دون أي ملف.</li>
+</ul>
+</section>
+<section id="agents-ask">
+<h2>ماذا تسأل</h2>
+<p>بعد التوصيل، اسأل بكلماتك. والوكيل يختار الأدوات.</p>
+<ul>
+<li>"ما الذي يعمل على هذا الـ Mac، وعلى أي عناوين؟"</li>
+<li>"يعرض shop.local الخطأ 500. اقرأ سجله وأخبرني بالسبب."</li>
+<li>"قدّم هذا المجلد موقعًا وأنشئ له قاعدة بيانات."</li>
+<li>"شغّل ما يحتاجه هذا المشروع، ونفّذ الاختبارات، ثم أوقفه من جديد."</li>
+</ul>
+</section>
+</article>
+
+<article id="mcp-tools" data-group="mcp">
+<h1>ما يستطيع الوكيل فعله</h1>
+<p class="lede">تسع أدوات، وأربعة إعدادات تحدّد أيّها يعمل.</p>
+<section id="mcp-list">
+<h2>الأدوات</h2>
+<table>
+<thead><tr><th>الأداة</th><th>ما تفعله</th><th>ما تأخذه</th></tr></thead>
+<tbody>
+<tr><td><code>status</code></td><td>تسرد المواقع مع عناوينها ومجلداتها، والخدمات مع منافذها وهل كلٌّ منها قيد التشغيل</td><td>لا شيء</td></tr>
+<tr><td><code>logs</code></td><td>آخر 100 سطر من سجل موقع أو خدمة</td><td><code>name</code></td></tr>
+<tr><td><code>databases</code></td><td>تسرد قواعد بيانات كل خادم قاعدة بيانات قيد التشغيل</td><td>لا شيء</td></tr>
+<tr><td><code>start</code></td><td>تشغّل خدمة، أو موقعًا مع الخدمات التي يستخدمها، أو كل شيء بالاسم <code>all</code></td><td><code>name</code></td></tr>
+<tr><td><code>stop</code></td><td>توقف خدمة، أو موقعًا والخدمات التي شغّلها هو وحده، أو كل شيء بالاسم <code>all</code></td><td><code>name</code></td></tr>
+<tr><td><code>site_add</code></td><td>تشغّل مجلدًا من هذا الـ Mac موقعًا على <code>https://name.local</code></td><td><code>folder</code>، و<code>name</code> إن اختلف عن اسم المجلد</td></tr>
+<tr><td><code>site_new</code></td><td>تنشئ مشروعًا جديدًا في مجلد المشاريع وتشغّله على <code>https://name.local</code>. اللغة التي يحتاج إليها وليست على هذا الـ Mac تُثبَّت أولًا، إن كان <code>install</code> مسموحًا، وبالسؤال نفسه.</td><td><code>framework</code> و<code>name</code>؛ و<code>web_server</code> و<code>database</code> إن اختلفا عن إعداداتك للمواقع الجديدة</td></tr>
+<tr><td><code>database_create</code></td><td>تنشئ قاعدة بيانات فارغة</td><td><code>name</code>، و<code>server</code> حين تكون هناك عدة خوادم</td></tr>
+<tr><td><code>install</code></td><td>تثبّت برنامجًا من قائمة {name}، مثل <code>php 8.4</code> أو <code>mysql</code>. تُسأل في كل مرة ويمكنك الرفض.</td><td><code>name</code>، و<code>line</code> لإصدار</td></tr>
+</tbody>
+</table>
+</section>
+<section id="mcp-allow">
+<h2>ما يُسمح للوكلاء بفعله</h2>
+<figure>
+<div class="mock mid" role="img" aria-label="الإعدادات، الطرفية والوكلاء، إعدادات وكلاء الذكاء الاصطناعي: السماح لوكلاء الذكاء الاصطناعي باستخدام {name} مفعّل، ويُسمح للوكلاء بتشغيل الخدمات وإيقافها مفعّل، ويُسمح للوكلاء بإنشاء مواقع وقواعد بيانات مفعّل، ويُسمح للوكلاء بتثبيت برامج مضبوط على اسألني في كل مرة، وإزالة أي شيء على أبدًا، والزر توصيل وكيل.">
+<div class="pane top" aria-hidden="true">
+<div class="card">
+<div class="r"><span class="l">السماح لوكلاء الذكاء الاصطناعي باستخدام {name}<small>الوكيل الذي توصّله يرى المواقع والخدمات وسجلاتها.</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">يُسمح للوكلاء بتشغيل الخدمات وإيقافها</span><i class="sw on"></i></div>
+<div class="r"><span class="l">يُسمح للوكلاء بإنشاء مواقع وقواعد بيانات</span><i class="sw on"></i></div>
+<div class="r"><span class="l">يُسمح للوكلاء بتثبيت برامج<small>من قائمة {name} فقط؛ ويظهر لك سؤال في {name} في كل مرة.</small></span><span class="pop">اسألني في كل مرة</span></div>
+<div class="r"><span class="l">إزالة أي شيء</span><span class="val">أبدًا: أنت وحدك، من النافذة</span></div>
+<div class="r"><span class="l">Model Context Protocol<small>يشغّل الوكيل {command} mcp بنفسه بعد إعداده.</small></span><span class="btn">توصيل وكيل…</span></div>
+</div>
+</div>
+</div>
+</figure>
+<table>
+<thead><tr><th>الإعداد</th><th>في البداية</th><th>الأدوات التي يتحكم فيها</th></tr></thead>
+<tbody>
+<tr><td><b>السماح لوكلاء الذكاء الاصطناعي باستخدام {name}</b></td><td>معطّل</td><td>جميعها. حين يكون مفعّلًا، يمكن للوكيل استخدام <code>status</code> و<code>logs</code> و<code>databases</code>.</td></tr>
+<tr><td><b>يُسمح للوكلاء بتشغيل الخدمات وإيقافها</b></td><td>مفعّل</td><td><code>start</code>، <code>stop</code></td></tr>
+<tr><td><b>يُسمح للوكلاء بإنشاء مواقع وقواعد بيانات</b></td><td>مفعّل</td><td><code>site_add</code>، <code>site_new</code>، <code>database_create</code></td></tr>
+<tr><td><b>يُسمح للوكلاء بتثبيت برامج</b></td><td>أبدًا</td><td><code>install</code>. ومع <b>اسألني في كل مرة</b>، يعرض {name} سؤالًا عند كل تثبيت.</td></tr>
+</tbody>
+</table>
+<p class="note care"><b>لا يستطيع الوكيل إزالة أي شيء أبدًا.</b> لا موقع ولا قاعدة بيانات ولا برنامج ولا إعداد: أنت وحدك تستطيع ذلك، من النافذة. والأداة المعطّلة تجيب الوكيل بالسبب، ليتمكن من إخبارك.</p>
+</section>
+</article>
+
+<article id="mcp-session" data-group="mcp">
+<h1>جلسة، خطوة بخطوة</h1>
+<p class="lede">ما يحدث بين سؤالك والإجابة.</p>
+<section id="mcp-example">
+<h2>مثال</h2>
+<figure>
+<div class="mock mid" role="img" aria-label="جلسة وكيل، مرسومة مثالًا. تسأل لماذا يعرض shop.local الخطأ 500. يستدعي الوكيل الأداتين status و logs من {command}، ثم يجيب بأن MySQL 8.4 متوقف، وبعد موافقتك يستدعي start ويُبلغ بأن الموقع يعمل من جديد.">
+<div aria-hidden="true">
+<div class="bar"><span class="lights"><i></i><i></i><i></i></span><span class="title">وكيل، في &lrm;~‎/Sites/shop</span></div>
+<div class="chat">
+<div class="say">يعرض shop.local الخطأ 500. لماذا؟</div>
+<div class="call"><i class="tile tiny t-home"><svg><use href="#g-rack"/></svg></i><b>{command}</b> · status</div>
+<div class="call"><i class="tile tiny t-home"><svg><use href="#g-rack"/></svg></i><b>{command}</b> · logs <span>name: "shop"</span></div>
+<div class="reply">ينتهي سجل الموقع بـ <span class="mono">SQLSTATE[HY000] [2002] Connection refused</span>، وتسرد status الخادم <b>MySQL 8.4</b> متوقفًا. قاعدة بيانات الموقع على ذلك الخادم. هل أشغّل الموقع مع ما يستخدمه؟</div>
+<div class="say">نعم.</div>
+<div class="call"><i class="tile tiny t-home"><svg><use href="#g-rack"/></svg></i><b>{command}</b> · start <span>name: "shop"</span></div>
+<div class="reply">تم التشغيل: <span class="mono">shop.local: Running</span>، <span class="mono">MySQL 8.4: Running on port 3306</span>. الصفحة تعمل من جديد.</div>
+</div>
+</div>
+</div>
+<figcaption>مثال، لا صورة لوكيل بعينه. كل وكيل يرسم استدعاءات أدواته بطريقته.</figcaption>
+</figure>
+</section>
+<section id="mcp-how">
+<h2>كيف يعمل</h2>
+<ol>
+<li>يشغّل الوكيل <code>{command} mcp</code> بنفسه. هذا البرنامج الصغير يتحدث MCP عبر الإدخال والإخراج القياسيين ويمرّر كل استدعاء أداة إلى التطبيق قيد التشغيل.</li>
+<li>يتحقق {name} من الاستدعاء وفق <a href="#mcp-allow">ما يُسمح للوكلاء بفعله</a>، وينفّذه، ويجيب بنص عادي: الأسطر نفسها التي يطبعها <a href="#command">الأمر {command}</a>.</li>
+<li>لا يغادر شيء هذا الـ Mac عبر {name}. أما ما يفعله الوكيل بالإجابات فشأن الوكيل نفسه: السجل الذي يقرؤه يُرسَل إلى مطوّره كبقية محادثتك.</li>
+</ol>
+<p class="note">يجب أن يكون {name} مفتوحًا لتجيب الأدوات. وإن كان مغلقًا، يُقال للوكيل: افتح {name}، ثم حاول مرة أخرى.</p>
+</section>
+</article>
+
+<article id="mcp-hand" data-group="mcp">
+<h1>الإعداد يدويًا</h1>
+<p class="lede">لوكيل لا يسرده <b>توصيل وكيل</b>. أي وكيل يتحدث MCP عبر الإدخال والإخراج القياسيين يعمل.</p>
+<section id="mcp-hand-claude">
+<h2>Claude Code</h2>
+<p>نفّذ هذا مرة واحدة في الطرفية:</p>
+<pre><code>claude mcp add --scope user {command} -- "{bin}" mcp</code></pre>
+</section>
+<section id="mcp-hand-codex">
+<h2>Codex</h2>
+<p>نفّذ هذا مرة واحدة في الطرفية:</p>
+<pre><code>codex mcp add {command} -- "{bin}" mcp</code></pre>
+</section>
+<section id="mcp-hand-json">
+<h2>Cursor والوكلاء الآخرون</h2>
+<p>أضف هذا إلى قائمة خوادم MCP لدى الوكيل، وهي ملف JSON يذكر دليل الوكيل نفسه مكانه:</p>
+<pre><code>{"mcpServers": {"{command}": {"command": "{bin}", "args": ["mcp"]}}}</code></pre>
+<p>الأسطر الثلاثة موجودة أيضًا في <b>الإعدادات &gt; الطرفية والوكلاء &gt; توصيل وكيل</b>، تحت <b>يدويًا</b>، ولكلٍّ منها زر <b>نسخ</b>.</p>
+</section>
+<section id="mcp-hand-test">
+<h2>جرّبه دون وكيل</h2>
+<p>الأمر نفسه يجيب في الطرفية، وهذا يبيّن هل هو معدّ:</p>
+<pre><code>echo '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | "{bin}" mcp</code></pre>
+<p>يطبع سطرًا واحدًا من JSON يذكر الأدوات التسع. تذكّر أن تفعّل <b>السماح لوكلاء الذكاء الاصطناعي باستخدام {name}</b>: فحتى ذلك الحين تجيب كل أداة بأن الوكلاء معطّلون.</p>
+</section>
+</article>
+
+<article id="trouble" data-group="help">
+<h1>حين لا يعمل شيء ما</h1>
+<p class="lede">ابدأ بـ <b>{name} &gt; فحص الإعداد</b>، أو <code>{command} check</code> في الطرفية. يفحص المنافذ والشهادة وأسماء المواقع وأوامر الطرفية والإشعارات، وكذلك أدوات المطوّرين من Apple حين تكون Rust أو Ruby أو Python مثبّتة؛ ويقول ما يجب فعله لكلٍّ منها.</p>
+<section id="trouble-table">
+<h2>ما تراه، وما تفعله</h2>
+<table>
+<thead><tr><th>ما تراه</th><th>السبب المحتمل وما تفعله</th></tr></thead>
+<tbody>
+<tr><td>"المنفذ 80 يستخدمه تطبيق آخر"</td><td>خادم ويب آخر يعمل على هذا الـ Mac. أنهِه، أو انقر <b>استخدام المنفذ …</b> في صفحة الخدمة لنقل {name} إلى منفذ حر. لا يوقف {name} أبدًا تطبيقًا لم يشغّله.</td></tr>
+<tr><td>يحذّر المتصفح من الشهادة</td><td>الشهادة ليست موثوقًا بها بعد: انقر <b>وثوق</b> في الرئيسية أو في <b>الإعدادات &gt; الشبكة</b>. وعلى جهاز آخر، انظر <a href="#share">هاتف أو حاسوب آخر</a>.</td></tr>
+<tr><td>العنوان لا يُفتح إطلاقًا</td><td>الاسم غير مُعلَن. اسمح بـ <b>الشبكة المحلية</b> لـ {name}، ولـ Chrome أو Brave أو Firefox، في إعدادات النظام تحت الخصوصية والأمن.</td></tr>
+<tr><td>موقع مجلده في سطح المكتب أو المستندات أو التنزيلات لا يعرض صفحاته</td><td>يُبقي macOS تلك المجلدات مغلقة أمام التطبيقات حتى تسمح بذلك. فعّل المجلد لـ {name} في إعدادات النظام تحت الخصوصية والأمن &gt; <b>الملفات والمجلدات</b>، أو احتفظ بالموقع في مجلد آخر. انظر <a href="#permissions">الأذونات والإشعارات</a>.</td></tr>
+<tr><td>لا إشعار حين توقف خادم</td><td>الإشعارات معطّلة لـ {name}، أو لم تسمح بها بعد: يقول <b>فحص الإعداد</b> أيّهما، وفي <a href="#notifications">تفعيل الإشعارات</a> الخطوات.</td></tr>
+<tr><td>صفحة تقول إن الموقع متوقف</td><td>انقر <b>تشغيل</b> على الموقع، أو <b>فتح في المتصفح</b>.</td></tr>
+<tr><td>"هذا الموقع غير متاح"</td><td>نُقل مجلد الموقع أو أُعيدت تسميته. انقر <b>اختيار مجلد</b> في صفحة الموقع.</td></tr>
+<tr><td>"يستخدم …، وهو غير مثبّت"</td><td>يستخدم الموقع خدمة يفتقدها هذا الـ Mac: خادم قاعدة بياناته، أو خدمة أُضيفت تحت <b>يستخدم</b>، أو خدمة يذكرها إعداده المحفوظ. انقر <b>تثبيت …</b> بجانبها تحت <b>يستخدم</b> في صفحة الموقع.</td></tr>
+<tr><td>موقع تطبيق يعرض خطأ من خادم الويب</td><td>التطبيق لا يستمع على منفذه. اقرأ مخرجات الأمر <b>Server</b> في <b>السجلات</b>، وتحقق من أن التطبيق يستخدم المنفذ الموجود في <code>PORT</code>.</td></tr>
+<tr><td>توقفت إعادة الكتابة عن العمل بعد الانتقال إلى nginx</td><td>لا يقرأ nginx ملف <code>.htaccess</code>. ضع القواعد تحت <b>قواعد إعادة الكتابة</b> في صفحة الموقع، أو عُد إلى Apache.</td></tr>
+<tr><td><code>php</code> في الطرفية ليس الذي من {name}</td><td>فعّل <b>استخدام أدوات {name} في الطرفية</b> وافتح نافذة طرفية جديدة.</td></tr>
+<tr><td>"{name} is not running. Open it, then try again."</td><td>يجيب التطبيق عن الأمر <code>{command}</code> وعن أدوات الوكلاء. افتح {name}.</td></tr>
+<tr><td>يقول الوكيل إن الوكلاء معطّلون</td><td>فعّل <b>السماح لوكلاء الذكاء الاصطناعي باستخدام {name}</b> في <b>الإعدادات &gt; الطرفية والوكلاء</b>.</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+
+<article id="permissions" data-group="help">
+<h1>الأذونات والإشعارات</h1>
+<p class="lede">ما يطلبه macOS نيابةً عن {name}، والغرض من كل إجابة، وأين تغيّرها لاحقًا. الأولان مطلوبان؛ والباقي فقط لما يذكره.</p>
+<section id="permissions-table">
+<h2>ما يطلبه macOS، ومتى</h2>
+<table>
+<thead><tr><th>ما يطلبه macOS</th><th>متى</th><th>الغرض منه</th><th>تغييره لاحقًا</th></tr></thead>
+<tbody>
+<tr><td>Touch ID أو كلمة السر</td><td>حين تنقر <b>وثوق</b> على شهادة HTTPS</td><td>تفتح المتصفحات كل موقع عبر HTTPS دون تحذير. مطلوب مرة واحدة.</td><td>يعرض <b>الإعدادات &gt; الشبكة</b> في {name} هل هي موثوق بها</td></tr>
+<tr><td><b>الشبكة المحلية</b>: هل يُسمح لـ {name} بالعثور على الأجهزة في الشبكات المحلية</td><td>أول مرة يُعلن فيها {name} اسم موقع</td><td>تُفتح العناوين التي تنتهي بـ <code>.local</code>. يطلب Chrome و Brave و Firefox الشيء نفسه لأنفسها؛ أما Safari فلا.</td><td>إعدادات النظام &gt; الخصوصية والأمن &gt; <b>الشبكة المحلية</b></td></tr>
+<tr><td><b>الإشعارات</b></td><td>حين تنقر <b>السماح</b> في <b>الإعدادات &gt; عام</b> أو في <b>فحص الإعداد</b>، وإلا فأول مرة يكون لدى {name} ما يخبرك به: انظر <a href="#notifications">أدناه</a></td><td>تعلم بخادم أو أمر أو رابط عام توقف، وبنسخ احتياطي يومي فشل، والنافذة مغلقة. اختياري.</td><td>إعدادات النظام &gt; الإشعارات &gt; <b>{name}</b></td></tr>
+<tr><td><b>الملفات والمجلدات</b>: هل يُسمح لـ {name} بالوصول إلى الملفات في سطح المكتب أو المستندات أو التنزيلات، أو على قرص آخر</td><td>حين يكون مجلد موقع، أو مجلد النسخ الاحتياطية، في أحدها</td><td>يقرأ خادم الويب ملفات الموقع. والموقع في مجلد آخر من مجلداتك، مثل <code>~/Sites</code>، لا يطلب ذلك أبدًا.</td><td>إعدادات النظام &gt; الخصوصية والأمن &gt; <b>الملفات والمجلدات</b> &gt; {name}</td></tr>
+<tr><td>إشعار بأنه أُضيف عنصر تسجيل دخول</td><td>حين تفعّل <b>فتح {name} عند تسجيل الدخول</b> في <b>الإعدادات &gt; عام</b></td><td>يكون {name} والمواقع التي تبدأ معه حاضرة بعد إعادة التشغيل. اختياري.</td><td>إعدادات النظام &gt; عام &gt; <b>عناصر الدخول والملحقات</b></td></tr>
+<tr><td>جدار الحماية: هل يُسمح لخادم الويب بقبول الاتصالات الواردة</td><td>فقط حين يكون جدار حماية هذا الـ Mac مفعّلًا و<a href="#share">تشارك موقعًا</a>؛ وقد لا يسأل macOS إطلاقًا</td><td>يفتح هاتف أو حاسوب آخر على شبكتك الموقع المشارَك.</td><td>إعدادات النظام &gt; الشبكة &gt; <b>جدار الحماية</b> &gt; خيارات…</td></tr>
+</tbody>
+</table>
+<p class="note">لا يحتاج {name} إلى كلمة سر المسؤول لمنافذه، ولا يطلب أبدًا الوصول الكامل إلى القرص أو تسهيلات الاستخدام أو الأتمتة أو تسجيل الشاشة. وإن عرض macOS طلبًا كهذا باسم {name}، فمن الآمن رفضه.</p>
+</section>
+<section id="notifications">
+<h2>تفعيل الإشعارات</h2>
+<p>يرسل {name} إشعارًا في أربع حالات، دون صوت. والنقر عليه يفتح {name} على صفحة ما توقف. وإشعار الخادم أو الأمر فيه زرّان، <b>تشغيل من جديد</b> و<b>إظهار السجل</b>.</p>
+<table>
+<thead><tr><th>الإشعار</th><th>متى</th></tr></thead>
+<tbody>
+<tr><td><b>توقف MySQL 8.4 بشكل غير متوقع</b><br>لم يُعِد {name} تشغيله. آخر ما في سجله: <i>آخر سطر في السجل</i></td><td>خادم، أو <a href="#commands">أمر</a> موقع، عمل خمس ثوانٍ أو أكثر ثم توقف من تلقاء نفسه وما زال متوقفًا بعد أن حاول {name} تشغيله من جديد</td></tr>
+<tr><td><b>تعذّر تشغيل Worker في shop</b><br>آخر ما في سجله: <i>آخر سطر في السجل</i></td><td>خادم أو أمر انتهى خلال خمس ثوانٍ من تشغيله. وإن لم يكن في السجل شيء، يكون النص: سجله فارغ.</td></tr>
+<tr><td><b>فشل النسخ الاحتياطي اليومي لـ MySQL 8.4</b><br><i>السبب.</i> سيحاول {name} مرة أخرى خلال ساعة.</td><td>تعذّر إنشاء <a href="#databases-signin">نسخة احتياطية يومية</a>. مرة في اليوم لكل خادم.</td></tr>
+<tr><td><b>انتهى الرابط العام لـ shop</b><br>انتهى من تلقاء نفسه. فعّله من جديد في صفحة الموقع للحصول على عنوان جديد.</td><td><a href="#public">الرابط العام</a> لموقع توقف دون أن تعطّله أنت</td></tr>
+</tbody>
+</table>
+<p>عدة إشعارات تتوقف خلال ثانية تصل في إشعار واحد: <b>توقفت بشكل غير متوقع: 3</b>، مع أسمائها والعبارة: تعرضها "الرئيسية".</p>
+<figure>
+<div class="mock small" role="img" aria-label="إشعار من {name}: تعذّر تشغيل Worker في shop، مع آخر سطر من سجله. وتحته إعدادات {name}، عام: إعلامي عند توقف شيء، لم يُطلب الإذن بعد، والزر السماح. وتحت ذلك صفحة {name} في إعدادات النظام، الإشعارات: السماح بالإشعارات مفعّل، ونمط التنبيه مستمر، بجانب لا شيء و مؤقت.">
+<div aria-hidden="true">
+<div class="notice"><img src="icon.png" alt=""><div><b>تعذّر تشغيل Worker في shop</b>آخر ما في سجله: Could not open input file: artisan</div></div>
+<div class="pane top">
+<div class="sect">الإشعارات</div>
+<div class="card">
+<div class="r"><span class="l">إعلامي عند توقف شيء<small>خادم أو أمر موقع أو رابط عام توقف من تلقاء نفسه، ونسخ احتياطي يومي فشل.</small></span><span class="val">لم يُطلب الإذن بعد</span><span class="btn">السماح</span></div>
+</div>
+<div class="sect">إعدادات النظام &gt; الإشعارات &gt; {name}</div>
+<div class="card">
+<div class="r"><span class="l">السماح بالإشعارات</span><i class="sw on"></i></div>
+<div class="r"><span class="l">نمط التنبيه</span><span class="seg"><span>لا شيء</span><span>مؤقت</span><span class="on">مستمر</span></span></div>
+</div>
+</div>
+</div>
+</div>
+<figcaption>"السماح" في إعدادات {name}؛ والباقي في إعدادات النظام. يُبقي «مستمر» الإشعار على الشاشة حتى تغلقه، وهذا يناسب خادمًا توقف وأنت بعيد.</figcaption>
+</figure>
+<ol>
+<li>افتح <b>الإعدادات &gt; عام</b> وانقر <b>السماح</b> بجانب <b>إعلامي عند توقف شيء</b>؛ والزر نفسه موجود في سطر <b>الإشعارات</b> في <b>فحص الإعداد</b>. يسأل macOS هل يُسمح لـ {name} بإرسال الإشعارات: اختر <b>السماح</b>. وإن لم تنقره أبدًا، يسأل macOS أول مرة يتوقف فيها شيء.</li>
+<li>لتفعيلها بعد الرفض، أو لتعطيلها: افتح إعدادات النظام &gt; <b>الإشعارات</b>، واختر <b>{name}</b> في قائمة التطبيقات، وبدّل <b>السماح بالإشعارات</b>.</li>
+<li>تحت <b>نمط التنبيه</b>، اختر <b>مؤقت</b> (يختفي من تلقاء نفسه) أو <b>مستمر</b> (يبقى حتى تغلقه).</li>
+</ol>
+<p class="note">لا يظهر {name} في قائمة إعدادات النظام إلا بعد أن يسأل macOS مرة. ومع تعطيل الإشعارات، تُظهر <a href="#window-menubar">أيقونة شريط القائمة</a> الشيء نفسه: تحمل علامة تعجب ما دام شيء يحتاج إلى معالجة. ويظهر الإشعار أيضًا و{name} في المقدمة. ووضع تركيز مثل "عدم الإزعاج" يحجبه؛ فينتظر في مركز الإشعارات.</p>
+</section>
+</article>
+
+<article id="privacy" data-group="help">
+<h1>الخصوصية</h1>
+<p class="lede">مواقعك وبياناتك وسجلاتك تبقى على هذا الـ Mac حتى تقرر غير ذلك. وما يجلبه {name} من الإنترنت مذكور هنا.</p>
+<section id="privacy-list">
+<h2>ما يفعله {name} وما لا يفعله</h2>
+<ul>
+<li>ليس لـ {name} حساب ولا يتتبّع شيئًا.</li>
+<li>كل خادم يستمع على هذا الـ Mac فقط. ولا تفتح الأجهزةُ الأخرى من خادم الويب إلا المواقع التي تشاركها، ولا يصل الموقع إلى الإنترنت إلا ما دام <b>الرابط العام</b> الخاص به مفعّلًا.</li>
+<li>تضمن الشهادة عناوين <code>.local</code> فقط، ومفتاحها الخاص لا يغادر هذا الـ Mac أبدًا.</li>
+<li>وكلاء الذكاء الاصطناعي معطّلون حتى تفعّلهم، ولا يستطيعون إزالة أي شيء أبدًا.</li>
+<li>هذا الدليل صفحة واحدة على هذا الـ Mac. لا يحمّل شيئًا من مكان آخر، وبحثه يعمل داخل الصفحة.</li>
+<li>{name} مجاني ومفتوح المصدر. يعرض <b>مساعدة &gt; الترخيص</b> ترخيصه.</li>
+</ul>
+</section>
+<section id="privacy-internet">
+<h2>ما يصل إلى الإنترنت</h2>
+<p>لا شيء من هذا يحمل أي معلومة عنك أو عن مواقعك أو عن هذا الـ Mac. وكما في كل تنزيل، يرى الطرف الآخر العنوان الذي لجهاز Mac الخاص بك على الإنترنت.</p>
+<table>
+<thead><tr><th>ماذا</th><th>متى</th><th>من أين</th></tr></thead>
+<tbody>
+<tr><td>قائمة البرامج القابلة للتثبيت، مع توقيعها</td><td>ما دام {name} مفتوحًا، كل ست ساعات</td><td>عنوان التحديثات الخاص بـ {name}</td></tr>
+<tr><td>برنامج تثبّته أو تحدّثه</td><td>عند نقرك؛ ومن تلقاء نفسه فقط مع تفعيل <b>تثبيت تحديثات اللغات والخدمات تلقائيًا</b></td><td>مطوّر البرنامج، أو إصدارات {name} لما يبنيه {name}. يُتحقق من كل ملف وفق القائمة قبل فك حزمته.</td></tr>
+<tr><td>إصدار جديد من {name}</td><td>عند <b>التحقق من وجود تحديثات</b>؛ ومن تلقاء نفسه فقط إن وافقت حين سألك {name}</td><td>عنوان التحديثات الخاص بـ {name}</td></tr>
+<tr><td>إصدارات Laravel و Symfony</td><td>حين تختار أحدهما في <b>مشروع جديد</b></td><td>Packagist، قائمة حزم PHP</td></tr>
+<tr><td>ما ينزّله مشروع جديد أو <b>إعداد</b></td><td>حين تنشئ مشروعًا أو تنفّذ إعداده</td><td>مصادر الأدوات نفسها: Packagist و npm و PyPI و hex.pm و crates.io وغيرها. هذه طلبات Composer و npm والأدوات الأخرى، كما في أي طرفية. ويسأل Laravel CLI مطوّره أيضًا عن أحدث إصدار له.</td></tr>
+<tr><td>صفحات موقع، عبر رابط عام</td><td>فقط ما دام <b>الرابط العام</b> مفعّلًا</td><td>Cloudflare، عبر <code>cloudflared</code> الذي ثبّته</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+
+</main>
+</div>
+
+<footer>
+<div class="fcols">
+<div><h4>الدليل</h4><ul>
+<li><a href="#intro">البدء</a></li>
+<li><a href="#kinds">المواقع</a></li>
+<li><a href="#start">التشغيل والاستخدام</a></li>
+<li><a href="#trouble">المساعدة</a></li>
+</ul></div>
+<div><h4>الطرفية والوكلاء</h4><ul>
+<li><a href="#terminal">أدواتك في الطرفية</a></li>
+<li><a href="#reference">كل الأوامر</a></li>
+<li><a href="#agents">توصيل وكيل</a></li>
+<li><a href="#mcp-tools">ما يستطيع الوكيل فعله</a></li>
+</ul></div>
+<div><h4>في التطبيق</h4><ul>
+<li>مساعدة &gt; مساعدة {name}</li>
+<li>{name} &gt; فحص الإعداد</li>
+<li>{name} &gt; التحقق من وجود تحديثات</li>
+<li>مساعدة &gt; الترخيص</li>
+</ul></div>
+<div><h4>المشروع</h4><ul>
+<li><a href="{source}">الشيفرة المصدرية</a></li>
+<li>مجاني ومفتوح المصدر، GPL-3.0</li>
+<li><a href="#permissions">الأذونات</a></li>
+<li><a href="#privacy">الخصوصية</a></li>
+</ul></div>
+</div>
+<svg class="wordmark" viewBox="0 0 1000 224" role="img" aria-label="{name}">
+<image href="icon.png" x="0" y="8" width="200" height="200"/>
+<text x="228" y="176" font-size="206" textLength="772" lengthAdjust="spacingAndGlyphs">{name}</text>
+</svg>
+<div class="fine"><span>{name} {version}</span><span>هذه الصفحة على هذا الـ Mac، ولا يستطيع فتحها إلا هذا الـ Mac.</span></div>
+</footer>
+</div>

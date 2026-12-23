@@ -1,0 +1,6 @@
+{
+  "name": "example-python-flask",
+  "ownServer": true,
+  "environment": ["PORT"],
+  "commands": [{"name": "Server", "command": ".venv/bin/python app.py", "runs": true}]
+}

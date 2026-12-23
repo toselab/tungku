@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+mkdir -p .work/run/programs
+for archive in "${PROGRAMS_FROM:-.work/builds/out}"/*.tar.gz; do
+  [ -e "$archive" ] || continue
+  tar -xf "$archive" -C .work/run/programs
+  entry=${archive%-arm64.tar.gz}
+  sed -n 's/.*"build": *\([0-9]*\).*/\1/p' "$entry.json" \
+    >".work/run/programs/$(basename "$entry")/.build"
+done
+ls .work/run/programs

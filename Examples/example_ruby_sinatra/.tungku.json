@@ -1,0 +1,6 @@
+{
+  "name": "example-ruby-sinatra",
+  "ownServer": true,
+  "environment": ["PORT"],
+  "commands": [{"name": "Server", "command": "bundle exec puma --bind tcp://127.0.0.1:$PORT", "runs": true}]
+}

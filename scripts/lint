@@ -1,0 +1,5 @@
+#!/bin/sh
+set -u
+cd "$(dirname "$0")/.."
+export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}"
+swift format lint --strict --recursive App AppTests Core/Package.swift Core/Sources Core/Tests && echo "lint ok"

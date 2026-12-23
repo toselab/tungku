@@ -1,0 +1,15 @@
+#!/bin/sh
+set -u
+cd "$(dirname "$0")/.."
+export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}"
+mkdir -p .work/build
+export DEV_DATA_ROOT="${DEV_DATA_ROOT:-$PWD/.work/run}"
+scripts/install-programs >/dev/null 2>&1
+log=.work/build/test.log
+if swift test --package-path Core --scratch-path .work/build/spm "$@" >"$log" 2>&1; then
+  grep -E "Test run with" "$log" | tail -1
+else
+  grep -E "error:|recorded an issue|failed|Test run with" "$log" | head -40
+  echo "tests failed, log: $log"
+  exit 1
+fi

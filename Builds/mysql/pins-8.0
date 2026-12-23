@@ -1,0 +1,7 @@
+VERSION=8.0.46
+URL=https://dev.mysql.com/get/Downloads/MySQL-8.0/mysql-8.0.46-macos15-arm64.tar.gz
+PAGE=https://dev.mysql.com/downloads/mysql/8.0.html?os=33
+MD5=aefb850c25a2c703a63554283fb94cae
+SHA256=6ca4a361a45f5019fbf6d500997986b4aaf6f0e30ff9c41179d1e8ecd635f3db
+TEAM=VB5E2TV963
+TEST_PORT=16492

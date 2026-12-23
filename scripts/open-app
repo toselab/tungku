@@ -1,0 +1,31 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+name=$(sed -n 's/^APP_NAME = //p' Config/Product.xcconfig)
+[ -n "$name" ] || { echo "no APP_NAME in Config/Product.xcconfig"; exit 1; }
+list="$PWD/.work/builds/out"
+built="$PWD/.work/build/DerivedData/Build/Products/Release/$name.app"
+target="$HOME/Applications/$name.app"
+command="$HOME/Library/Application Support/$name/bin/$(echo "$name" | tr '[:upper:]' '[:lower:]')"
+real() {
+  pgrep -fl "\.app/Contents/MacOS/" | grep -F "$1/" | grep -v -e " -dataRoot " -e " -command " \
+    >/dev/null
+}
+quit() {
+  real "$1" || return 0
+  "$command" quit >/dev/null || true
+  tries=0
+  while real "$1" && [ $tries -lt 120 ]; do sleep 1; tries=$((tries + 1)); done
+  if real "$1"; then echo "the running app did not quit"; exit 1; fi
+}
+quit "$built"
+app=$(scripts/build-app Release) || { echo "$app"; exit 1; }
+quit "$target"
+mkdir -p "$HOME/Applications"
+rm -rf "$target"
+cp -c -R "$app" "$target"
+open "$target" --args -catalogFolder "$list"
+tries=0
+until "$command" status >/dev/null 2>&1 || [ $tries -gt 60 ]; do sleep 1; tries=$((tries + 1)); done
+"$command" status >/dev/null 2>&1 || { echo "$target did not open"; exit 1; }
+echo "opened $target with its own data folder and the default ports; programs come from $list"

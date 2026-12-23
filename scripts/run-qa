@@ -1,0 +1,62 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+usage="usage: scripts/run-qa build | scripts/run-qa <1-8> [empty|hosted|stop]"
+name=$(sed -n 's/^APP_NAME = //p' Config/Product.xcconfig)
+[ -n "$name" ] || { echo "no APP_NAME in Config/Product.xcconfig"; exit 1; }
+command=$(echo "$name" | tr '[:upper:]' '[:lower:]')
+qa="$PWD/.work/qa"
+copy="$qa/$name.app"
+if [ "${1:-}" = build ]; then
+  app=$(scripts/build-app)
+  scripts/install-programs >/dev/null
+  mkdir -p "$qa"
+  rm -rf "$copy"
+  cp -c -R "$app" "$copy"
+  echo "$copy"
+  exit 0
+fi
+case "${1:-}" in [1-8]) n=$1 ;; *) echo "$usage"; exit 64 ;; esac
+mode=${2:-}
+root="$qa/$n"
+running() { pgrep -f -- "-dataRoot $root " >/dev/null; }
+if [ "$mode" = stop ]; then
+  running || { echo "copy $n is not running"; exit 0; }
+  "$root/bin/$command" quit >/dev/null || true
+  tries=0
+  while running && [ $tries -lt 120 ]; do sleep 1; tries=$((tries + 1)); done
+  running && { echo "copy $n did not quit"; exit 1; }
+  echo "copy $n quit"
+  exit 0
+fi
+[ -d "$copy" ] || { echo "no app to run: scripts/run-qa build"; exit 1; }
+running && { echo "copy $n runs already: $root/bin/$command"; exit 0; }
+base=$((17000 + n * 100))
+if ! ls "$root"/run/*.pid >/dev/null 2>&1 &&
+  lsof -nP -iTCP:$((base + 80)) -iTCP:$((base + 43)) -sTCP:LISTEN >/dev/null; then
+  echo "ports $((base + 80)) or $((base + 43)) are in use"
+  exit 1
+fi
+mkdir -p "$root"
+rm -f "$root/run/control.sock"
+if [ "$mode" != empty ] && [ "$mode" != hosted ] && [ ! -d "$root/programs" ]; then
+  cp -c -R .work/run/programs "$root/programs"
+fi
+set -- -catalogFolder "$PWD/.work/builds/out"
+if [ "$mode" = hosted ]; then
+  set --
+  defaults delete "$(sed -n 's/^PRODUCT_BUNDLE_IDENTIFIER = //p' Config/Product.xcconfig).development.$n" \
+    catalogFolder 2>/dev/null || true
+fi
+open -n -g "$copy" --args -runsTests YES -dataRoot "$root" \
+  "$@" -httpdPort $((base + 80)) -httpsPort $((base + 43)) \
+  -nginxPort $((base + 48)) -phpPort $((base + 1000)) -valkeyPort $((base + 79)) \
+  -redisPort $((base + 63)) -memcachedPort $((base + 11)) -postgresqlPort $((base + 32)) \
+  -mysqlPort $((base + 6)) -mysql-8_0Port $((base + 8)) -mysql-9_7Port $((base + 9)) \
+  -mariadbPort $((base + 7)) -mailpitPort $((base + 25)) -pgwebPort $((base + 81)) \
+  -meilisearchPort $((base + 70)) -typesensePort $((base + 72)) -mongodbPort $((base + 74)) \
+  -rustfsPort $((base + 76))
+tries=0
+until [ -S "$root/run/control.sock" ] || [ $tries -gt 60 ]; do sleep 1; tries=$((tries + 1)); done
+[ -S "$root/run/control.sock" ] || { echo "copy $n did not open"; exit 1; }
+echo "copy $n: commands in $root/bin, web ports $((base + 80)) and $((base + 43)), others from $base"

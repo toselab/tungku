@@ -1,0 +1,1926 @@
+<div id="words" hidden data-title="{name} Kılavuzu" data-copy="Kopyala" data-copied="Kopyalandı" data-previous="Önceki" data-next="Sonraki" data-pager="Önceki ve sonraki konu" data-nothing="“{query}” için sonuç bulunamadı."></div>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="#intro"><img src="icon.png" alt="">{name}<span class="version">{version}</span></a>
+<nav aria-label="Kılavuzun bölümleri">
+<a href="#intro" data-group="start">Başlarken</a>
+<a href="#kinds" data-group="sites">Siteler</a>
+<a href="#start" data-group="use">Çalıştırma ve Kullanım</a>
+<a href="#terminal" data-group="cli">Komut Satırı</a>
+<a href="#agents" data-group="mcp">Yapay Zekâ Ajanları</a>
+<a href="#trouble" data-group="help">Yardım</a>
+</nav>
+<select id="lang" aria-label="Dil">{languages}</select>
+<a class="cta" href="#folder">İlk sitenizi ekleyin <span class="flip">→</span></a>
+</div>
+</header>
+
+<div class="wrap">
+<div class="shell">
+<aside>
+<div class="search" role="search">
+<svg aria-hidden="true"><use href="#g-search"/></svg>
+<input id="q" type="search" placeholder="Ara" aria-label="Kılavuzda ara" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">⌘K</kbd>
+</div>
+<div id="found" aria-live="polite" hidden></div>
+<nav id="nav" aria-label="İçindekiler">
+<details open><summary>Başlarken</summary><ul>
+<li><a href="#intro">{name} ne yapar</a></li>
+<li><a href="#first">İlk adımlar</a></li>
+<li><a href="#window">Pencere</a></li>
+</ul></details>
+<details><summary>Siteler</summary><ul>
+<li><a href="#kinds">Hangi proje için hangi tür</a></li>
+<li><a href="#folder">Bu Mac’teki bir klasör</a></li>
+<li><a href="#php">Bir PHP sitesi</a></li>
+<li><a href="#static">Statik dosyalar</a></li>
+<li><a href="#app">Node.js, Python, Ruby, Go ve diğer uygulamalar</a></li>
+<li><a href="#template">Yeni bir proje</a></li>
+<li><a href="#git">Git’ten bir proje</a></li>
+<li><a href="#auto">Site olarak yeni klasörler</a></li>
+<li><a href="#branches">Her dal için bir site</a></li>
+</ul></details>
+<details><summary>Çalıştırma ve Kullanım</summary><ul>
+<li><a href="#start">Başlatma, durdurma ve açma</a></li>
+<li><a href="#commands">İşçiler ve diğer komutlar</a></li>
+<li><a href="#databases">Veritabanları</a></li>
+<li><a href="#env">Bir siteyi servislerine bağlama</a></li>
+<li><a href="#services">E-posta, önbellekler, arama ve depolar</a></li>
+<li><a href="#languages">Diller ve sürümler</a></li>
+<li><a href="#share">Bir telefon veya başka bir bilgisayar</a></li>
+<li><a href="#device">Bir aygıtta sertifika</a></li>
+<li><a href="#public">Herkese açık bağlantı</a></li>
+<li><a href="#logs">Günlükler ve yavaş istekler</a></li>
+<li><a href="#updates">Güncellemeler</a></li>
+<li><a href="#storage">Veriler, yedekler ve kaldırma</a></li>
+<li><a href="#maintenance">Bakım</a></li>
+</ul></details>
+<details><summary>Komut Satırı</summary><ul>
+<li><a href="#terminal">Terminal’deki araçlarınız</a></li>
+<li><a href="#command">{command} komutu</a></li>
+<li><a href="#recipes">Terminal için tarifler</a></li>
+<li><a href="#reference">Bütün komutlar</a></li>
+</ul></details>
+<details><summary>Yapay Zekâ Ajanları</summary><ul>
+<li><a href="#agents">Bir ajan bağlayın</a></li>
+<li><a href="#mcp-tools">Bir ajan neler yapabilir</a></li>
+<li><a href="#mcp-session">Adım adım bir oturum</a></li>
+<li><a href="#mcp-hand">Elle kurulum</a></li>
+</ul></details>
+<details><summary>Yardım</summary><ul>
+<li><a href="#trouble">Bir şey çalışmadığında</a></li>
+<li><a href="#permissions">İzinler ve bildirimler</a></li>
+<li><a href="#privacy">Gizlilik</a></li>
+</ul></details>
+</nav>
+</aside>
+
+<main>
+
+<article id="intro" data-group="start">
+<h1>{name} ne yapar</h1>
+<p class="lede">{name}, bir web projesinin ihtiyaç duyduğu sunucuları bu Mac’te, kendi çalışmanız için çalıştırır: bir web sunucusu, dil sürümleri, veritabanları, önbellekler ve birkaç araç.</p>
+<ul class="cards">
+<li><a href="#php"><i class="tile big t-php"><svg><use href="#m-php"/></svg></i><span><b>Bir PHP projesini sunun</b><span>Bir klasör, bir PHP sürümü, bir adres</span></span></a></li>
+<li><a href="#template"><i class="tile big t-laravel"><svg><use href="#m-laravel"/></svg></i><span><b>Yeni bir proje başlatın</b><span>Laravel, Next.js, Vite, Django, Phoenix, Go, Rust ve diğerleri</span></span></a></li>
+<li><a href="#app"><i class="tile big t-node"><svg><use href="#m-node"/></svg></i><span><b>Kendi sunucusu olan bir uygulamayı çalıştırın</b><span>Node.js, Python, Ruby, Go, Rust ve diğerleri</span></span></a></li>
+<li><a href="#git"><i class="tile big t-sites"><svg><use href="#g-folder"/></svg></i><span><b>Bir projeyi klonlayın</b><span>Bir Git adresinden; ardından kurulumunu yapın</span></span></a></li>
+<li><a href="#databases"><i class="tile big t-mysql"><svg><use href="#g-db"/></svg></i><span><b>Bir veritabanı oluşturun</b><span>Oluşturun, açın, içe aktarın, yedekleyin</span></span></a></li>
+<li><a href="#share"><i class="tile big t-home"><svg><use href="#g-phone"/></svg></i><span><b>Bir siteyi telefonda açın</b><span>Yerel ağda paylaşın</span></span></a></li>
+<li><a href="#terminal"><i class="tile big t-term"><svg><use href="#g-term"/></svg></i><span><b>Terminal’de çalışın</b><span>php, composer ve {command} komutu</span></span></a></li>
+<li><a href="#agents"><i class="tile big t-agent"><svg><use href="#g-spark"/></svg></i><span><b>Bir yapay zekâ ajanı bağlayın</b><span>Model Context Protocol üzerinden</span></span></a></li>
+</ul>
+
+<section id="three-things">
+<h2>Siteler, servisler ve diller</h2>
+<p>{name} uygulamasında üç tür şey vardır.</p>
+<ul>
+<li><b>Siteler</b> projelerinizdir. Her biri, HTTPS üzerinden <code>https://shop.local</code> gibi kendine ait bir adreste yanıt veren bir klasördür.</li>
+<li><b>Servisler</b> arka planda çalışır: web sunucusu (Apache ve onu seçen siteler için nginx), veritabanları (MySQL, MariaDB, PostgreSQL, MongoDB), önbellekler (Valkey, Redis®, Memcached), arama (Meilisearch, Typesense) ve bir dosya deposu (RustFS).</li>
+<li><b>Diller</b> kodunuzun üzerinde çalıştığı şeylerdir: yan yana birkaç sürümüyle PHP, Composer, Node.js, Python, Ruby, Go, Rust, Bun, Deno, pnpm, uv, Java, .NET, Erlang, Elixir ve Laravel CLI.</li>
+</ul>
+<p>Bir de <b>Araçlar</b> vardır: çalışmanızın içine bakmanızı sağlayan tarayıcı sayfaları. Veritabanları için Adminer, phpMyAdmin ve pgweb, e-posta için Mailpit, önbellekler için phpCacheAdmin; pencerede ise <a href="#logs">Günlükler</a> ve <a href="#maintenance">Bakım</a>.</p>
+<figure>
+<div class="mock" role="img" aria-label="{name} penceresi: Ana Sayfa, Siteler, Servisler, Diller ve Araçlar içeren bir kenar çubuğu ve çalışan site ve sunucu sayılarını ve çalışan siteleri, her birinin yanında Durdur ve Aç ile gösteren Ana Sayfa.">
+<div class="cols" aria-hidden="true">
+<div class="side">
+<div class="bar"><span class="lights"><i></i><i></i><i></i></span></div>
+<div class="sr on"><i class="tile t-home"><svg><use href="#g-home"/></svg></i><span class="l">Ana Sayfa</span></div>
+<div class="sr"><i class="tile t-sites"><svg><use href="#g-globe"/></svg></i><span class="l">Siteler</span></div>
+<div class="sr sub"><i class="tile t-laravel"><svg><use href="#m-laravel"/></svg></i><span class="l">shop</span><i class="st on"></i></div>
+<div class="sr sub"><i class="tile t-wordpress"><svg><use href="#m-wordpress"/></svg></i><span class="l">blog</span><i class="st"></i></div>
+<div class="sr sub"><i class="tile t-go"><svg><use href="#m-go"/></svg></i><span class="l">api</span><i class="st on"></i></div>
+<div class="sr"><i class="tile t-services"><svg><use href="#g-rack"/></svg></i><span class="l">Servisler</span></div>
+<div class="sr sub"><i class="tile t-httpd"><svg><use href="#g-globe"/></svg></i><span class="l">Apache 2.4.72</span><i class="st on"></i></div>
+<div class="sr sub"><i class="tile t-mysql"><svg><use href="#g-db"/></svg></i><span class="l">MySQL 8.4.13</span><i class="st on"></i></div>
+<div class="sr sub"><i class="tile t-valkey"><svg><use href="#g-bolt"/></svg></i><span class="l">Valkey 9.2.2</span><i class="st on"></i></div>
+<div class="sr"><i class="tile t-languages"><svg><use href="#g-braces"/></svg></i><span class="l">Diller</span></div>
+<div class="sr sub"><i class="tile t-php"><svg><use href="#m-php"/></svg></i><span class="l">PHP 8.5.1</span></div>
+<div class="sr sub"><i class="tile t-node"><svg><use href="#m-node"/></svg></i><span class="l">Node.js 26.15.0</span></div>
+<div class="sr"><i class="tile t-tools"><svg><use href="#g-wrench"/></svg></i><span class="l">Araçlar</span></div>
+</div>
+<div class="pane">
+<div class="bar"><span class="grow"></span><span class="btn pill"><svg><use href="#g-play"/></svg>Tümünü Başlat</span><span class="btn pill"><svg><use href="#g-stop"/></svg>Tümünü Durdur</span></div>
+<div class="hd"><i class="tile huge t-home"><svg><use href="#g-home"/></svg></i><b>{name}</b><span>Her şey yolunda</span></div>
+<div class="card counts"><div><b>2</b> <span>/ 3</span><span>site çalışıyor</span></div><div><b>3</b><span>sunucu çalışıyor</span></div></div>
+<div class="sect">Siteler</div>
+<div class="card">
+<div class="r"><i class="tile t-laravel"><svg><use href="#m-laravel"/></svg></i><span class="l">shop<small>shop.local · Apache üzerinde PHP 8.5</small></span><i class="st on"></i><span class="btn">Durdur</span><span class="btn">Aç</span><span class="go">›</span></div>
+<div class="r"><i class="tile t-go"><svg><use href="#m-go"/></svg></i><span class="l">api<small>api.local · 4100 portunda uygulama</small></span><i class="st on"></i><span class="btn">Durdur</span><span class="btn">Aç</span><span class="go">›</span></div>
+<div class="r"><span class="l val">1 tane daha durduruldu</span><span class="btn">Tüm Siteler</span></div>
+</div>
+</div>
+</div>
+</div>
+<figcaption>Pencere. Kenar çubuğu her şeyi listeler; Ana Sayfa neyin çalıştığını gösterir.</figcaption>
+</figure>
+<p class="note">Yükleme için hiçbir şey parola istemez. Her program {name} uygulamasının kendi klasöründe kalır ve siz bir siteyi paylaşana kadar her sunucu yalnızca bu Mac’e yanıt verir.</p>
+</section>
+</article>
+
+<article id="first" data-group="start">
+<h1>İlk adımlar</h1>
+<p class="lede">Bir kez yapılacak dört şey: başlangıç programlarını yükleyin, sertifikaya güvenin, Yerel Ağ iznini verin, bir site ekleyin.</p>
+<section id="first-install">
+<h2>Başlangıç programlarını yükleyin</h2>
+<p>İlk pencere, <b>{name} Uygulamasına Hoş Geldiniz</b>, <b>Dil</b> ile başlar: bu Mac’inkinden başka bir dil seçerseniz {name} o dilde yeniden açılır. Altında, <b>Bunlarla Başlayın</b> başlığı altında bir başlangıç listesi yer alır. İstemediklerinizi kapatın ve <b>Yükle</b> düğmesini tıklayın. PostgreSQL, nginx, phpMyAdmin, uv ve Python listede kapalı olarak bulunur: bunlardan istediklerinizi de açın. Bunları daha sonra ekleyebilir veya kaldırabilirsiniz.</p>
+<figure>
+<div class="mock mid" role="img" aria-label="Hoş Geldiniz sayfası: dil, ardından her programa ait bir anahtarın bulunduğu Bunlarla Başlayın adlı bir liste (sekizi açık, beşi kapalı) ve bir Yükle düğmesi.">
+<div class="pane top" aria-hidden="true">
+<div class="hd"><i class="tile huge t-home"><svg><use href="#g-home"/></svg></i><b>{name} Uygulamasına Hoş Geldiniz</b><span>Bu Mac’teki çalışmalar için siteler, sunucular ve diller</span><span>Henüz hiçbir şey yüklenmedi</span></div>
+<div class="card"><div class="r"><span class="l">Dil</span><span class="pop">Sistem Dili</span></div></div>
+<div class="sect">Bunlarla Başlayın</div>
+<div class="card">
+<div class="r"><span class="l">Apache 2.4<small>Her site için HTTPS üzerinden yanıt veren web sunucusu</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">MySQL 8.4<small>Bu Mac’teki siteler için veritabanı sunucusu</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Valkey 9<small>Önbellekler ve oturumlar için bellek içi veri deposu</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Mailpit 1<small>Sitelerinizin gönderdiği her iletiyi yakalar; hiçbir şey bu Mac’ten çıkmaz</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">PHP 8.5<small>Bu sürümü seçen siteleri ve Terminal’deki php komutunu çalıştırır</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Adminer 6<small>Tarayıcıda MySQL, MariaDB, PostgreSQL ve SQLite veritabanları</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Composer 2<small>PHP projeleri için paket yöneticisi</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Node.js 26<small>Bir sitenin klasöründeki ön yüz derlemeleri için</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">PostgreSQL 19<small>Bu Mac’teki siteler için veritabanı sunucusu</small></span><i class="sw"></i></div>
+<div class="r"><span class="l">nginx 1.30<small>Onu seçen siteler için web sunucusu; Apache bu sitelerin isteklerini ona iletir</small></span><i class="sw"></i></div>
+<div class="r"><span class="l">phpMyAdmin 5<small>Tarayıcıda MySQL ve MariaDB veritabanları</small></span><i class="sw"></i></div>
+<div class="r"><span class="l">uv 0.13<small>Python paket ve proje yöneticisi</small></span><i class="sw"></i></div>
+<div class="r"><span class="l">Python 3.15<small>Kendi sunucusunu çalıştıran uygulamalar için pip ile birlikte Python dili</small></span><i class="sw"></i></div>
+</div>
+<div class="foot">İndirilecek: 180.6 MB. Bunları daha sonra ekleyebilir veya kaldırabilirsiniz.</div>
+<div class="card"><div class="r"><span class="l">Açık olanları yükle</span><span class="btn pri">Yükle</span></div></div>
+</div>
+</div>
+<figcaption>Hoş Geldiniz listesi: sekiz program açık, beşi kapalı. Sürümler, yüklediğiniz andaki en yeni sürümlerdir.</figcaption>
+</figure>
+</section>
+<section id="first-trust">
+<h2>Sertifikaya güvenin</h2>
+<p>{name}, bu Mac’te bir HTTPS sertifikası oluşturur. <b>Ana Sayfa</b>’da <b>HTTPS sertifikası</b> adlı bir denetim <b>Güven</b> düğmesini gösterir: onu tıklayın ve bir kez Touch ID veya parolanızla onaylayın. Bundan sonra tarayıcılar her siteyi uyarı olmadan açar.</p>
+</section>
+<section id="first-network">
+<h2>Yerel Ağ iznini verin</h2>
+<p>Her sitenin adresi <code>.local</code> ile biter. macOS, {name} uygulamasının yerel ağı kullanıp kullanamayacağını bir kez sorar: adların duyurulabilmesi için izin verin. Chrome, Brave ve Firefox aynı izni kendileri için ister; Safari’nin buna ihtiyacı yoktur. macOS’in sorabileceği diğer her şey <a href="#permissions">İzinler ve bildirimler</a> bölümündedir.</p>
+</section>
+<section id="first-check">
+<h2>Kurulumu denetleyin</h2>
+<p>Bu Mac’in hâlâ neye ihtiyaç duyduğu her zaman <b>{name} &gt; Kurulumu Denetle</b> içinde listelenir. Aynı denetimler Terminal’de <code>{command} check</code> ile çalışır.</p>
+<figure>
+<div class="mock mid" role="img" aria-label="Kurulumu Denetle: Her şey yolunda; isteğe bağlı 1 öğe ayarlanmadı, Yeniden Denetle düğmesiyle. 80 ve 443 portları, HTTPS sertifikası ve Site adları geçti; Terminal’deki komutlar ayarlanmadı; Bildirimlere izin verildi.">
+<div class="pane top" aria-hidden="true">
+<div class="sect"><span class="grow">Her şey yolunda; isteğe bağlı 1 öğe ayarlanmadı</span><span class="btn">Yeniden Denetle</span></div>
+<div class="card">
+<div class="r"><i class="st on"></i><span class="l">80 ve 443 portları</span><span class="val">{name} tarafından kullanılıyor</span></div>
+<div class="r"><i class="st on"></i><span class="l">HTTPS sertifikası</span><span class="val">Güveniliyor</span></div>
+<div class="r"><i class="st on"></i><span class="l">Site adları</span><span class="val">Duyuruldu</span></div>
+<div class="r"><i class="st"></i><span class="l">Terminal’deki komutlar<small>Ayarlar’da “{name} uygulamasının araçlarını Terminal’de kullan” seçeneğini açın, sonra yeni bir Terminal penceresi açın.</small></span><span class="val">Ayarlanmadı</span></div>
+<div class="r"><i class="st on"></i><span class="l">Bildirimler</span><span class="val">İzin verildi</span></div>
+</div>
+</div>
+</div>
+<figcaption>Kurulumu Denetle; Ayarlar’da ve {name} menüsünde.</figcaption>
+</figure>
+<p>Ardından ilk sitenizi ekleyin: <a href="#folder">Bu Mac’teki bir klasör</a>.</p>
+</section>
+</article>
+
+<article id="window" data-group="start">
+<h1>Pencere</h1>
+<p class="lede">Neyin nerede olduğu ve işaretlerin ne anlama geldiği.</p>
+<section id="window-parts">
+<h2>Kenar çubuğu, Ana Sayfa ve Ayarlar</h2>
+<ul>
+<li><b>Kenar çubuğu</b> önce <b>Ana Sayfa</b>’yı, ardından <b>Siteler</b>, <b>Servisler</b>, <b>Diller</b> ve <b>Araçlar</b>’ı listeler. Bir servis ve bir dil, PHP 8.5.1 gibi tam sürümüyle adlandırılır; böylece bir düzeltmenin yüklü olup olmadığını hemen görürsünüz.</li>
+<li><b>Ana Sayfa</b> neyin çalıştığını, neyin yanlış olduğunu ve neyin başkalarına açık olduğunu gösterir: çalışan siteler ve sunucular, her biri <b>Durdur</b> ile, bir site ayrıca <b>Aç</b> ile; ağda veya herkese açık bir bağlantıyla paylaşılan siteler; son günün hataları; daha yeni sürümler ve yedekler. Bir satırın sonundaki ok, o satırın sayfasını gösterir. Durdurulmuş siteler ve sunucular <b>Siteler</b> ve <b>Servisler</b> sayfalarındadır; on veya daha fazla site olduğunda Ana Sayfa’daki bir filtre bunlardan herhangi birini bulur.</li>
+<li>Araç çubuğundaki <b>artı düğmesi</b> ve <b>Dosya</b> menüsü <b>Yeni Site</b> (<kbd>⌘N</kbd>), <b>Servis Ekle</b> ve <b>Dil Ekle</b> öğelerini içerir.</li>
+<li><b>Ayarlar</b> (<kbd>⌘,</kbd>) altı sekmeden oluşur: <b>Genel</b>, <b>Ağ</b>, <b>Terminal ve Ajanlar</b>, <b>Saklama Alanı</b>, <b>Kurulumu Denetle</b> ve <b>Hakkında</b>. <b>Hakkında</b>, {name} sürümünü gösterir ve <b>GitHub’da Görüntüle</b> düğmesini içerir. <b>Genel</b>, <b>Dil</b> ile başlar: siz başka bir dil seçene kadar {name} bu Mac’in dilini izler, <b>Şimdi Yeniden Aç</b> ise {name} uygulamasını o dilde yeniden açar.</li>
+<li>Bu kılavuz <b>Yardım &gt; {name} Yardım</b> (<kbd>⌘?</kbd>) ile açılır.</li>
+</ul>
+</section>
+<section id="window-marks">
+<h2>Beş durum</h2>
+<table>
+<thead><tr><th>İşaret</th><th>Durum</th><th>Anlamı</th></tr></thead>
+<tbody>
+<tr><td><span class="mock swatch" role="img" aria-label="Dolu bir daire"><i class="st on"></i></span></td><td>Çalışıyor</td><td>Site veya servis yanıt veriyor.</td></tr>
+<tr><td><span class="mock swatch" role="img" aria-label="Noktalı bir daire"><i class="st dots"></i></span></td><td>Başlatılıyor</td><td>Başlatılma aşamasında. Birazdan yanıt verir.</td></tr>
+<tr><td><span class="mock swatch" role="img" aria-label="İçi boş bir daire"><i class="st"></i></span></td><td>Durduruldu</td><td>Başlatılmadı veya sizin tarafınızdan durduruldu.</td></tr>
+<tr><td><span class="mock swatch" role="img" aria-label="Bir ay"><i class="st moon"></i></span></td><td>Uyuyor</td><td><b>Kullanılmadığında uykuya geç</b> açık olan ve bir süredir istek almamış bir site. Bir sonraki istekte kendiliğinden başlar.</td></tr>
+<tr><td><span class="mock swatch" role="img" aria-label="Bir eşkenar dörtgen"><i class="st bad"></i></span></td><td>Dikkat gerektiriyor</td><td>Bir şeyler yanlış: bir port kullanımda, bir klasör eksik, bir komut beklenmedik şekilde durdu. Satır neyin yanlış olduğunu söyler.</td></tr>
+</tbody>
+</table>
+</section>
+<section id="window-menubar">
+<h2>Menü çubuğu simgesi</h2>
+<p>Menü çubuğundaki simge, {name} uygulamasının işaretidir. Herhangi bir servis çalışırken alevi doludur, hiçbiri çalışmazken daha soluk bir dış çizgidir; dikkat gerektiren bir şey varken bir ünlem işareti taşır. İlk satırı neyin çalıştığını söyler. Altında <b>Dikkat Gerektiriyor</b> ve <b>Başkalarına Açık</b> yalnızca listelenecek bir şey olduğunda görünür: incelenmesi gereken bir sunucu, site veya kurulum denetimi ve paylaşılan ya da herkese açık bağlantısı olan her site, yanında <b>Paylaşmayı Durdur</b>, <b>Bağlantıyı Kopyala</b> ve <b>Bağlantıyı Kapat</b> ile. Ardından çalışan, uyuyan veya dikkat gerektiren en fazla beş site ve daha fazlası olduğunda <b>Tüm Siteler</b>; <b>Servisler</b> ve <b>Araçlar</b>; <b>Tümünü Durdur</b> (hiçbir şey çalışmıyorsa <b>Tümünü Başlat</b>); <b>Aç: {name}</b>, <b>Ayarlar</b> ve <b>Çık ve Her Şeyi Durdur</b> gelir. <b>Ayarlar &gt; Genel</b>, {name} uygulamasının menü çubuğunda mı, Dock’ta mı yoksa her ikisinde mi görüneceğini belirler.</p>
+<figure>
+<div class="mock small" role="img" aria-label="Menü çubuğu simgesinin menüsü: 2 site ve 3 servis çalışıyor; Başkalarına Açık altında, alt menüsü Bağlantıyı Kopyala ve Bağlantıyı Kapat ile açık olan, herkese açık bağlantılı shop; çalışan shop.local ve api.local siteleri ve uyuyan blog.local; ardından Tüm Siteler, Servisler, Araçlar, Tümünü Durdur, Aç: {name}, Ayarlar ve Çık ve Her Şeyi Durdur.">
+<div aria-hidden="true">
+<div class="menubar"><svg><use href="#g-wifi"/></svg><svg><use href="#g-mark"/></svg><span>Sal 9:41</span></div>
+<div class="desk">
+<div class="mock menu">
+<div class="mi sel">Bağlantıyı Kopyala</div>
+<div class="mi">Bağlantıyı Kapat</div>
+</div>
+<div class="mock menu">
+<div class="mi dim">2 site ve 3 servis çalışıyor</div>
+<div class="mh">Başkalarına Açık</div>
+<div class="mi picked btn flat">shop: herkese açık bağlantı<span class="grow"></span>›</div>
+<hr>
+<div class="mi"><i class="st on"></i>shop.local</div>
+<div class="mi"><i class="st on"></i>api.local</div>
+<div class="mi"><i class="st moon"></i>blog.local: Uyuyor</div>
+<div class="mi">Tüm Siteler<span class="grow"></span>›</div>
+<hr>
+<div class="mi">Servisler<span class="grow"></span>›</div>
+<div class="mi">Araçlar<span class="grow"></span>›</div>
+<hr>
+<div class="mi">Tümünü Durdur</div>
+<hr>
+<div class="mi">Aç: {name}</div>
+<div class="mi">Ayarlar…</div>
+<div class="mi">Çık ve Her Şeyi Durdur</div>
+</div>
+</div>
+</div>
+</div>
+<figcaption>Menüde bir site seçmek onu tarayıcıda açar; site çalışmıyorsa önce başlatılır. Dikkat gerektiren bir site, penceredeki kendi sayfasını açar.</figcaption>
+</figure>
+</section>
+</article>
+
+<article id="kinds" data-group="sites">
+<h1>Hangi proje için hangi tür</h1>
+<p class="lede">Bir site üç türden birine sahiptir. Tarayıcıya kimin yanıt vereceğini tür belirler.</p>
+<section id="kinds-table">
+<h2>Üç tür</h2>
+<table>
+<thead><tr><th>Projeniz</th><th>Tür</th><th>{name} ne yapar</th></tr></thead>
+<tbody>
+<tr><td>Laravel, Symfony, WordPress, Drupal, Craft, CodeIgniter, CakePHP, Statamic, Joomla veya düz PHP
+<div class="kinds" aria-hidden="true"><i class="tile t-php"><svg><use href="#m-php"/></svg></i><i class="tile t-laravel"><svg><use href="#m-laravel"/></svg></i><i class="tile t-wordpress"><svg><use href="#m-wordpress"/></svg></i><i class="tile t-drupal"><svg><use href="#m-drupal"/></svg></i><i class="tile t-craftcms"><svg><use href="#m-craftcms"/></svg></i><i class="tile t-statamic"><svg><use href="#m-statamic"/></svg></i></div></td><td><a href="#php">PHP</a></td><td>Web sunucusu sayfalarınızı seçtiğiniz PHP sürümüyle çalıştırır.</td></tr>
+<tr><td>HTML, CSS ve JavaScript dosyaları veya bir ön yüzün derlenmiş çıktısı
+<div class="kinds" aria-hidden="true"><i class="tile t-html5"><svg><use href="#m-html5"/></svg></i></div></td><td><a href="#static">Statik dosyalar</a></td><td>Web sunucusu dosyaları olduğu gibi gönderir.</td></tr>
+<tr><td>Next.js, Express, Django, Flask, Rails, Sinatra, Phoenix veya bir Go, Rust, Java, .NET, Bun ya da Deno sunucusu
+<div class="kinds" aria-hidden="true"><i class="tile t-node"><svg><use href="#m-node"/></svg></i><i class="tile t-nextdotjs"><svg><use href="#m-nextdotjs"/></svg></i><i class="tile t-python"><svg><use href="#m-python"/></svg></i><i class="tile t-django"><svg><use href="#m-django"/></svg></i><i class="tile t-ruby"><svg><use href="#m-ruby"/></svg></i><i class="tile t-rails"><svg><use href="#m-rails"/></svg></i><i class="tile t-go"><svg><use href="#m-go"/></svg></i><i class="tile t-rust"><svg><use href="#m-rust"/></svg></i><i class="tile t-elixir"><svg><use href="#m-elixir"/></svg></i><i class="tile t-java"><svg><use href="#m-java"/></svg></i><i class="tile t-dotnet"><svg><use href="#m-dotnet"/></svg></i><i class="tile t-bun"><svg><use href="#m-bun"/></svg></i><i class="tile t-deno"><svg><use href="#m-deno"/></svg></i></div></td><td><a href="#app">Kendi sunucusu olan uygulama</a></td><td>Uygulamanız bir portu dinler. {name} onu başlatır, ona adresini ve HTTPS’i verir ve istekleri ona iletir.</td></tr>
+</tbody>
+</table>
+<p>Her tür çevresinde aynı şeyleri alır: <code>.local</code> ile biten bir adres, HTTPS, isterseniz bir veritabanı, yanında çalışan komutlar ve günlükler.</p>
+</section>
+<section id="kinds-ways">
+<h2>Başlamanın üç yolu</h2>
+<table>
+<thead><tr><th>Yeni Site Ekle’nin üst kısmında</th><th>Ne zaman</th><th>Kılavuz</th></tr></thead>
+<tbody>
+<tr><td><b>Var Olan Proje</b></td><td>Proje zaten Mac’inizde. {name} onu bulunduğu yerden sunar.</td><td><a href="#folder">Bu Mac’teki bir klasör</a></td></tr>
+<tr><td><b>Yeni Proje</b></td><td>Yeni bir proje başlatıyorsunuz. {name}; Laravel, Symfony, WordPress, boş PHP, statik HTML, Next.js, Vite, Django, Phoenix, ASP.NET Core, Deno, Go ve Rust projeleri oluşturur ve bu Mac’te dil yoksa önce onu yükler.</td><td><a href="#template">Yeni bir proje</a></td></tr>
+<tr><td><b>Git’ten</b></td><td>Proje bir depoda.</td><td><a href="#git">Git’ten bir proje</a></td></tr>
+</tbody>
+</table>
+</section>
+</article>
+
+<article id="folder" data-group="sites">
+<h1>Bu Mac’teki bir klasör</h1>
+<p class="lede">Olağan yol: proje zaten Mac’inizdedir ve ona bir adres verirsiniz.</p>
+<section id="folder-steps">
+<h2>Siteyi ekleyin</h2>
+<ol>
+<li><b>Dosya &gt; Yeni Site</b> (<kbd>⌘N</kbd>) komutunu seçin.</li>
+<li>Üstte <b>Var Olan Proje</b> seçili kalsın ve <b>Seç</b> düğmesini <b>Klasör</b> satırının yanında tıklayın.</li>
+<li>{name} klasörü okur ve gerisini doldurur: tür, web kök klasörü, bir <code>.php-version</code> dosyasından PHP sürümü veya bir uygulama için başlatma komutu. Tanıdığı bir framework <b>Bulunan</b> yanında adlandırılır. Uymayanı değiştirin.</li>
+<li><b>Ad</b> alanını denetleyin. Ad, adres olur: <code>shop</code> adı <code>https://shop.local</code> adresinde yanıt verir. Bir ad küçük harfler, rakamlar ve kısa çizgiler içerir.</li>
+<li>İsterseniz <b>… üzerinde yeni veritabanı</b> seçeneğini <b>Veritabanı</b> altında seçin. Klasörde bir <code>.env</code> dosyası varsa <b>Bağlantıyı .env dosyasına yaz</b> veritabanı, e-posta ve önbellek satırlarını bu dosyaya yazar; dosyanın önceki hâli yanında saklanır.</li>
+<li><b>Site Ekle</b> düğmesini tıklayın. Site hemen başlatılır ve <b>Tarayıcıda Aç</b> onu açar.</li>
+</ol>
+<p><b>Yeni Site</b> web sunucusuna ihtiyaç duyar; bu yüzden Apache yüklenene kadar bekler. <b>Yeni siteler için web sunucusu</b> ve <b>Yeni siteler için veritabanı</b> (<b>Ayarlar &gt; Genel</b> içinde), sayfanın hangi değerlerle açılacağını belirler.</p>
+<figure>
+<div class="mock small" role="img" aria-label="Var Olan Proje seçili Yeni Site Ekle sayfası: shop klasörü, shop.local adresiyle shop adı, bulunan Laravel, tür PHP, web kök klasörü public, PHP 8.5, web sunucusu Apache, MySQL 8.4 üzerinde yeni veritabanı ve Vazgeç ile Site Ekle düğmeleri.">
+<div class="sheet" aria-hidden="true">
+<b>Yeni Site Ekle</b>
+<span class="seg"><span class="on">Var Olan Proje</span><span>Yeni Proje</span><span>Git’ten</span></span>
+<div class="card">
+<div class="r"><span class="l">Klasör</span><span class="val">~/Sites/shop</span><span class="btn">Seç…</span></div>
+<div class="r"><span class="l">Ad</span><span class="fld">shop</span></div>
+<div class="r"><span class="l">Adres</span><span class="val">shop.local</span></div>
+<div class="r"><span class="l">Bulunan</span><i class="tile tiny t-laravel"><svg><use href="#m-laravel"/></svg></i><span class="val">Laravel</span></div>
+</div>
+<div class="card">
+<div class="r"><span class="l">Tür</span><span class="pop">PHP</span></div>
+<div class="r"><span class="l">Web kök klasörü</span><span class="fld">public</span></div>
+<div class="r"><span class="l">PHP</span><span class="pop">8.5.1</span></div>
+<div class="r"><span class="l">Web sunucusu</span><span class="pop">Apache</span></div>
+</div>
+<div class="card"><div class="r"><span class="l">Veritabanı</span><span class="pop">MySQL 8.4 üzerinde yeni veritabanı</span></div></div>
+<div class="foot">Adı: shop. Sunucu çalışmıyorsa başlatılır.</div>
+<div class="acts"><span class="btn">Vazgeç</span><span class="btn pri">Site Ekle</span></div>
+</div>
+</div>
+<figcaption>Bir Laravel projesinin klasöründen doldurulmuş Yeni Site Ekle.</figcaption>
+</figure>
+<p class="note"><code>adminer</code>, <code>mailpit</code>, <code>pgweb</code>, <code>phpcacheadmin</code>, <code>phpmyadmin</code> ve <code>{command}</code> adları araçlar ve bu kılavuz için ayrılmıştır.</p>
+</section>
+<section id="folder-later">
+<h2>Daha sonra değiştirin</h2>
+<p>Seçtiğiniz her şey sitenin sayfasındadır: kenar çubuğunda gösterilen ad, adres, klasör ve web kök klasörü, PHP sürümü, web sunucusu ve veritabanı. <b>Değiştir</b> (<b>Adres</b> yanında) siteye yeni bir adres verir; <b>Ek adresler</b> aynı siteyi açan adlar ekler.</p>
+<p>Sayfanın sonundaki <b>Çoğalt</b>, sitenin başka bir ad altında bir kopyasını oluşturur; <b>Siteyi Kaldır</b> ise siteyi sunmayı bırakır. Sitenin klasörüne, dosyalarına ve veritabanına dokunulmaz; sitenin geride bıraktıklarını <a href="#maintenance">Bakım</a> listeler.</p>
+</section>
+</article>
+
+<article id="php" data-group="sites">
+<h1>Bir PHP sitesi</h1>
+<p class="lede">Laravel, Symfony, WordPress ve diğer tüm PHP projeleri, her biri ihtiyaç duyduğu PHP sürümüyle.</p>
+<section id="php-steps">
+<h2>Ekleyin</h2>
+<ol>
+<li><b>Yeni Site Ekle</b> içinde klasörü seçin ve <b>Tür</b> değerini <b>PHP</b> yapın.</li>
+<li><b>Web kök klasörü</b>, projenin içinde tarayıcının gördüğü klasördür. Laravel ve Symfony <code>public</code> kullanır; WordPress klasörün tamamını kullanır, bu yüzden alanı boş bırakın.</li>
+<li>Sürümü <b>PHP</b> altında seçin. Her sitenin kendi sürümü vardır ve birkaç sürüm yan yana çalışır.</li>
+<li>nginx yüklüyse <b>Web sunucusu</b>, <b>Apache</b> veya <b>nginx</b> seçeneklerini sunar.</li>
+</ol>
+<p>Henüz yüklü olmayan bir PHP sürümü <b>Dosya &gt; Dil Ekle</b> ile gelir.</p>
+</section>
+<section id="php-server">
+<h2>PHP sürümü ve web sunucusu</h2>
+<p>Sitenin sayfasında, <b>Dil ve Web Sunucusu</b> altında PHP sürümünü veya web sunucusunu istediğiniz zaman değiştirirsiniz.</p>
+<figure>
+<div class="mock mid" role="img" aria-label="Bir site sayfasının Dil ve Web Sunucusu bölümü: PHP 8.5, .user.ini Dosyasını Düzenle düğmesiyle bu site için PHP değerleri ve web sunucusu Apache.">
+<div class="pane part" aria-hidden="true">
+<div class="sect">Dil ve Web Sunucusu</div>
+<div class="card">
+<div class="r"><span class="l">PHP</span><span class="pop">8.5.1</span></div>
+<div class="r"><span class="l">Bu site için PHP değerleri</span><span class="btn">.user.ini Dosyasını Düzenle…</span></div>
+<div class="r"><span class="l">Web sunucusu</span><span class="pop">Apache</span></div>
+</div>
+</div>
+</div>
+</figure>
+<ul>
+<li><b>.user.ini Dosyasını Düzenle</b>, bellek sınırı gibi PHP değerlerini yalnızca bu site için ayarlar.</li>
+<li>Apache <code>.htaccess</code> dosyalarını okur. nginx okumaz; onun yerine sitenin sayfasında <b>Yeniden yazma kuralları</b> bulunur.</li>
+<li>Uzantılar ve tüm siteler için geçerli ayarlar PHP sürümünün sayfasındadır: <a href="#languages">Diller ve sürümler</a>.</li>
+</ul>
+</section>
+</article>
+
+<article id="static" data-group="sites">
+<h1>Statik dosyalar</h1>
+<p class="lede">Olduğu gibi gönderilen HTML, CSS ve JavaScript.</p>
+<section id="static-steps">
+<h2>Ekleyin</h2>
+<ol>
+<li><b>Yeni Site Ekle</b> içinde klasörü seçin ve <b>Tür</b> değerini <b>Statik dosyalar</b> yapın.</li>
+<li>Sayfalar projenin içindeki <code>dist</code> veya <code>public</code> gibi bir klasördeyse, onu <b>Web kök klasörü</b> altında belirtin.</li>
+</ol>
+<p>Yeni bir tane başlatmak için <b>Yeni Proje</b> ile <b>Statik HTML</b> döşemesini seçin: <a href="#template">Yeni bir proje</a>.</p>
+</section>
+<section id="static-build">
+<h2>Derleme gerektiren bir ön yüz</h2>
+<p>Onu {name} uygulamasının yüklediği Node.js ile derleyin: <b>Dil Ekle</b> altında Node.js’i ekleyin, ardından projenin klasöründe:</p>
+<pre><code>npm install
+npm run build</code></pre>
+<p><b>Web kök klasörü</b> değerini çıktıya yöneltin. Çalışırken yeniden derlemek için derlemeyi sitenin bir komutu olarak ekleyin: <a href="#commands">İşçiler ve diğer komutlar</a>.</p>
+</section>
+</article>
+
+<article id="app" data-group="sites">
+<h1>Node.js, Python, Ruby, Go ve diğer uygulamalar</h1>
+<p class="lede">Kendi sunucusunu getiren bir uygulama bir portta çalışır. {name} onu başlatır ve önüne bir adres ve HTTPS koyar.</p>
+<section id="app-steps">
+<h2>Ekleyin</h2>
+<ol>
+<li>Dili <b>Dosya &gt; Dil Ekle</b> altında yükleyin.</li>
+<li><b>Yeni Site Ekle</b> içinde klasörü seçin. {name} uygulamasının tanıdığı bir proje için <b>Tür</b> zaten <b>Kendi sunucusu olan uygulama</b> olur; aksi takdirde kendiniz ayarlayın.</li>
+<li><b>Uygulamanın portu</b> boş bir portla doldurulur. Onu koruyun veya uygulamanızın dinlediği portu yazın.</li>
+<li><b>Başlatma komutu</b> alanını denetleyin veya bir komut yazın. Komut, site her başlatıldığında projenin klasöründe, <code>PORT</code> bu porta ayarlanmış olarak çalışır. Uygulamayı kendiniz başlatıyorsanız boş bırakın.</li>
+<li><b>Site Ekle</b> düğmesini tıklayın.</li>
+</ol>
+<figure>
+<div class="mock small" role="img" aria-label="Bir uygulama için Yeni Site Ekle sayfası; Var Olan Proje seçili ve Node.js bulunmuş: tür Kendi sunucusu olan uygulama, uygulamanın portu 4100 ve portla birlikte npm run dev başlatma komutu.">
+<div class="sheet" aria-hidden="true">
+<b>Yeni Site Ekle</b>
+<span class="seg"><span class="on">Var Olan Proje</span><span>Yeni Proje</span><span>Git’ten</span></span>
+<div class="card">
+<div class="r"><span class="l">Klasör</span><span class="val">~/Sites/dashboard</span><span class="btn">Seç…</span></div>
+<div class="r"><span class="l">Ad</span><span class="fld">dashboard</span></div>
+<div class="r"><span class="l">Adres</span><span class="val">dashboard.local</span></div>
+<div class="r"><span class="l">Bulunan</span><i class="tile tiny t-node"><svg><use href="#m-node"/></svg></i><span class="val">Node.js</span></div>
+</div>
+<div class="card">
+<div class="r"><span class="l">Tür</span><span class="pop">Kendi sunucusu olan uygulama</span></div>
+<div class="r"><span class="l">Uygulamanın portu</span><span class="fld short mono">4100</span></div>
+<div class="r"><span class="l">Başlatma komutu</span><span class="fld long mono">npm run dev -- --port $PORT</span></div>
+</div>
+<div class="acts"><span class="btn">Vazgeç</span><span class="btn pri">Site Ekle</span></div>
+</div>
+</div>
+<figcaption>Bir Node.js projesi. Başlatma komutu package.json dosyasından dolduruldu.</figcaption>
+</figure>
+</section>
+<section id="app-commands">
+<h2>Başlatma komutları</h2>
+<p>Bu dosyalardan birini içeren bir klasör için başlatma komutu sizin yerinize doldurulur:</p>
+<table>
+<thead><tr><th>Klasördeki dosya</th><th>Ne için</th><th>Başlatma komutu</th></tr></thead>
+<tbody>
+<tr><td><code>next.config.ts</code>, <code>.mjs</code> veya <code>.js</code></td><td>Next.js</td><td><code>npm run dev -- --hostname 127.0.0.1 --port $PORT</code></td></tr>
+<tr><td><code>vite.config.ts</code>, <code>.mjs</code> veya <code>.js</code></td><td>Vite</td><td><code>npm run dev -- --host 127.0.0.1 --port $PORT</code></td></tr>
+<tr><td><code>package.json</code></td><td>Node.js: Express ve diğerleri</td><td><code>npm run dev -- --port $PORT</code></td></tr>
+<tr><td><code>manage.py</code></td><td>Python: Django</td><td><code>python3 manage.py runserver 127.0.0.1:$PORT</code>; klasörde varsa <code>.venv/bin/python</code> ile</td></tr>
+<tr><td><code>bin/rails</code></td><td>Ruby: Rails</td><td><code>bin/rails server -b 127.0.0.1 -p $PORT</code></td></tr>
+<tr><td><code>config.ru</code></td><td>Ruby: Sinatra ve diğer Rack uygulamaları</td><td><code>bundle exec rackup --port $PORT</code></td></tr>
+<tr><td><code>go.mod</code>, <code>go.laravel.com</code> adını içeriyorsa</td><td>Laravel Go</td><td rowspan="2"><code>env SERVER_PORT=$PORT npm run dev:server</code>; yanında <b>Queue</b> ve <b>Assets</b> komutlarıyla</td></tr>
+<tr><td><code>Cargo.toml</code>, <code>laravel-rust</code> adını içeriyorsa</td><td>Laravel Rust</td></tr>
+<tr><td><code>go.mod</code></td><td>Go</td><td><code>go run .</code></td></tr>
+<tr><td><code>Cargo.toml</code></td><td>Rust</td><td><code>cargo run</code></td></tr>
+<tr><td><code>mix.exs</code>, Phoenix adını içeriyorsa</td><td>Elixir: Phoenix</td><td><code>mix phx.server</code></td></tr>
+<tr><td><code>mix.exs</code></td><td>Elixir</td><td><code>mix run --no-halt</code></td></tr>
+<tr><td>Bir <code>.csproj</code> veya <code>.fsproj</code> dosyası</td><td>.NET: ASP.NET Core</td><td><code>dotnet run --urls http://127.0.0.1:$PORT</code></td></tr>
+<tr><td><code>deno.json</code> veya <code>deno.jsonc</code></td><td>Deno</td><td><code>deno serve --watch -R --host 127.0.0.1 --port $PORT main.ts</code></td></tr>
+</tbody>
+</table>
+<p>Başka her şey için Terminal’de yazacağınız komutu yazın; örneğin <code>.venv/bin/flask run --port $PORT</code>, <code>bun run dev</code> veya <code>java -jar app.jar</code>.</p>
+<p class="note">Uygulamanız <code>PORT</code> içindeki portu, bu Mac’in kendi adresi olan 127.0.0.1 üzerinde dinlemelidir. Başlatma komutu, sitenin sayfasında <b>Komutlar</b> altındaki <b>Server</b> adlı ilk kayıttır ve yazdırdıkları <b>Günlükler</b> içindedir. Tarayıcı bir hata gösterirse önce oraya bakın.</p>
+</section>
+<section id="app-address">
+<h2>Bir framework’ün adresi için gerekenler</h2>
+<p>Bazı framework’ler yalnızca tanıdıkları adlarda yanıt verir ve <code>shop.local</code> başta bunlardan biri değildir. Bir değerin yettiği yerde {name} siteye bu sorunu çözen değerleri verir; framework’ün kendi dosyasını okuduğu yerde satırı siz eklersiniz ve dosya bu satırı içerene kadar sitenin sayfası bunu <b>Uygulama Sunucusu</b> altında belirtir.</p>
+<table class="long">
+<thead><tr><th>Framework</th><th>{name} uygulamasının site için ayarladığı</th><th>Sizin eklediğiniz</th></tr></thead>
+<tbody>
+<tr><td>Rails</td><td><code>RAILS_DEVELOPMENT_HOSTS=.local</code></td><td>Hiçbir şey</td></tr>
+<tr><td>Vite ve onun üzerine kurulanlar</td><td><code>__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS=.local</code></td><td>Hiçbir şey</td></tr>
+<tr><td>Next.js</td><td><code>NEXT_TELEMETRY_DISABLED=1</code>; böylece kullanım raporu gönderilmez</td><td><code>allowedDevOrigins: ["shop.local"]</code>, <code>next.config.ts</code> içinde</td></tr>
+<tr><td>Django</td><td>Hiçbir şey</td><td><code>settings.py</code> içinde: <code>ALLOWED_HOSTS = [".local", "localhost", "127.0.0.1"]</code> ve <code>SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")</code></td></tr>
+</tbody>
+</table>
+<p><b>Yeni Proje</b> altında oluşturulan bir projede bu satırlar zaten bulunur.</p>
+</section>
+</article>
+
+<article id="template" data-group="sites">
+<h1>Yeni bir proje</h1>
+<p class="lede">PHP, Go veya Rust ile Laravel, Symfony, WordPress, Next.js, Vite, Django, Phoenix, ASP.NET Core, Deno, Go ya da Rust: tek adımda oluşturulur, bir adres verilir ve başlatılır.</p>
+<section id="template-steps">
+<h2>Siteyi oluşturun</h2>
+<ol>
+<li><b>Dosya &gt; Yeni Site</b> komutunu seçin ve <b>Yeni Proje</b> sekmesini tıklayın.</li>
+<li><b>Oluşturulacağı yer</b> altında yeni projeyi barındıracak klasörü seçin. Orada bir klasör seçtiyseniz bu alan başlangıçta <b>Ayarlar &gt; Genel</b> içindeki projeler klasörüdür.</li>
+<li><b>Ad</b> alanına adı yazın. Proje bu adla yeni bir klasörde oluşturulur.</li>
+<li>Bir <b>Framework</b> döşemesini tıklayın. Döşemelerin altındaki satır onun nasıl oluşturulduğunu söyler.</li>
+<li>Framework’ün ihtiyaç duyduğu ve bu Mac’te olmayan bir dil boyutuyla listelenir ve düğme <b>Yükle ve Oluştur</b> olur: önce dil yüklenir.</li>
+<li>Laravel için <b>Dil</b> seçin: PHP, Go veya Rust.</li>
+<li>Laravel ve Symfony için sürümü seçin veya <b>En yeni</b> olarak bırakın. Her PHP framework’ü için <b>PHP</b> sürümünü, nginx yüklüyse <b>Web sunucusu</b> değerini ve proje gerektiriyorsa bir <b>Veritabanı</b> seçin. Statik HTML için yalnızca <b>Web sunucusu</b> seçilir.</li>
+<li>Vite için şablonunu seçin: React, Vue, Svelte veya başka biri.</li>
+<li><b>Site Oluştur</b> düğmesini tıklayın.</li>
+</ol>
+<p>Terminal’de aynı iş tek satırdır, <code>{command} site new static shop</code>: proje, <b>Ayarlar &gt; Genel</b> içindeki projeler klasöründe en yeni sürümle oluşturulur ve adresi yazdırılır. <code>{command} site new</code> tek başına framework’lerin adlarını yazdırır; <code>--nginx</code> veya <code>--apache</code> web sunucusunu, <code>--database</code> veritabanı sunucusunu seçer.</p>
+<figure>
+<div class="mock small" role="img" aria-label="Yeni Proje seçili Yeni Site Ekle sayfası: Sites klasöründe oluşturulacak, adı shop, Framework altında Rust seçili on dört döşeme, cargo run başlatma komutu, yüklü olmayan ve önce yüklenecek Rust 1.100 ve Yükle ve Oluştur düğmesi.">
+<div class="sheet" aria-hidden="true">
+<b>Yeni Site Ekle</b>
+<span class="seg"><span>Var Olan Proje</span><span class="on">Yeni Proje</span><span>Git’ten</span></span>
+<div class="card">
+<div class="r"><span class="l">Oluşturulacağı yer</span><span class="val">~/Sites</span><span class="btn">Seç…</span></div>
+<div class="r"><span class="l">Ad</span><span class="fld">shop</span></div>
+<div class="r"><span class="l">Adres</span><span class="val">shop.local</span></div>
+</div>
+<div class="sect">Framework</div>
+<div class="card"><div class="pick">
+<span><i class="tile big t-laravel"><svg><use href="#m-laravel"/></svg></i>Laravel</span>
+<span><i class="tile big t-symfony"><svg><use href="#g-globe"/></svg></i>Symfony</span>
+<span><i class="tile big t-wordpress"><svg><use href="#m-wordpress"/></svg></i>WordPress</span>
+<span><i class="tile big t-php"><svg><use href="#m-php"/></svg></i>Boş PHP</span>
+<span><i class="tile big t-html5"><svg><use href="#m-html5"/></svg></i>Statik HTML</span>
+<span><i class="tile big t-nextdotjs"><svg><use href="#m-nextdotjs"/></svg></i>Next.js</span>
+<span><i class="tile big t-vite"><svg><use href="#m-vite"/></svg></i>Vite</span>
+<span><i class="tile big t-django"><svg><use href="#m-django"/></svg></i>Django</span>
+<span><i class="tile big t-phoenix"><svg><use href="#m-phoenix"/></svg></i>Phoenix</span>
+<span><i class="tile big t-dotnet"><svg><use href="#m-dotnet"/></svg></i>ASP.NET Core</span>
+<span><i class="tile big t-deno"><svg><use href="#m-deno"/></svg></i>Deno</span>
+<span><i class="tile big t-go"><svg><use href="#m-go"/></svg></i>Go</span>
+<span class="on"><i class="tile big t-rust"><svg><use href="#m-rust"/></svg></i>Rust</span>
+<span><i class="tile big"><svg><use href="#g-term"/></svg></i>Diğer</span>
+</div></div>
+<div class="foot">Rust. Axum üzerinden yanıt veren bir Cargo projesi; ilk başlatmada derlenir.</div>
+<div class="card">
+<div class="r"><span class="l">Başlatma komutu</span><span class="val mono">cargo run</span></div>
+<div class="r"><span class="l">Rust 1.100</span><span class="val">Yüklü değil: 156.1 MB, önce yüklenir</span></div>
+</div>
+<div class="acts"><span class="btn">Vazgeç</span><span class="btn pri">Yükle ve Oluştur</span></div>
+</div>
+</div>
+<figcaption>Henüz Rust’ı olmayan bir Mac’te yeni bir Rust projesi.</figcaption>
+</figure>
+</section>
+<section id="template-what">
+<h2>Neler elde edersiniz</h2>
+<table>
+<thead><tr><th>Framework</th><th>Nasıl oluşturulur</th><th>Gerekenler</th></tr></thead>
+<tbody>
+<tr><td>Laravel</td><td>Composer ile, Laravel’in kendi başlangıç projesinden</td><td>PHP ve Composer</td></tr>
+<tr><td>Laravel, dil olarak Go ile</td><td>Laravel CLI ile (<code>laravel new --go</code>), Vite’ın derlediği React sayfalarıyla. Yapımcısında beta aşamasında</td><td>Go, Node.js ve Laravel CLI</td></tr>
+<tr><td>Laravel, dil olarak Rust ile</td><td>Laravel CLI ile (<code>laravel new --rust</code>), aynı sayfalarla. Beta aşamasında; bir iki dakika derlenir ve klasörü 1.7 GB yer kaplar</td><td>Rust, Node.js, Laravel CLI ve bağlamak için Apple’ın Command Line Tools paketi</td></tr>
+<tr><td>Symfony</td><td>Composer ile, Symfony’nin iskeletinden</td><td>PHP ve Composer</td></tr>
+<tr><td>WordPress</td><td>wordpress.org’dan indirilir ve doğrulanır</td><td>PHP</td></tr>
+<tr><td>Boş PHP</td><td>Çalıştığını söyleyen bir <code>public/index.php</code></td><td>PHP</td></tr>
+<tr><td>Statik HTML</td><td>Web sunucusunun olduğu gibi gönderdiği bir <code>index.html</code></td><td>Dil gerekmez</td></tr>
+<tr><td>Next.js</td><td><code>create-next-app</code> ile, kendi seçimleriyle: TypeScript, Tailwind CSS ve App Router</td><td>Node.js</td></tr>
+<tr><td>Vite</td><td><code>create-vite</code> ile, seçtiğiniz şablondan: React, Vue, Svelte, Solid, Preact, Lit, Qwik veya Vanilla, her biri TypeScript ile</td><td>Node.js</td></tr>
+<tr><td>Django</td><td>Klasörün kendi <code>.venv</code> ortamında Django, <code>config</code> adlı bir projeyle. <b>Veritabanı</b> altında bir sunucu seçerseniz verileri PostgreSQL’de, aksi hâlde klasördeki SQLite veritabanında tutulur</td><td>Python</td></tr>
+<tr><td>Phoenix</td><td><code>mix phx.new</code> ile, kendi seçimleriyle. <b>Veritabanı</b> altında bir sunucu seçerseniz verileri PostgreSQL’de, aksi hâlde klasördeki SQLite veritabanında tutulur</td><td>Erlang ve Elixir, SQLite ile de veritabanı sürücüsü için Apple’ın Command Line Tools paketi</td></tr>
+<tr><td>ASP.NET Core</td><td><code>dotnet new web</code> ile: "Hello World!" yanıtını veren tek bir <code>Program.cs</code></td><td>.NET</td></tr>
+<tr><td>Deno</td><td><code>deno init --serve</code> ile: <code>main.ts</code> adlı tek bir dosya; <code>deno serve</code> onunla yanıt verir</td><td>Deno</td></tr>
+<tr><td>Go</td><td>Tek bir dosya, <code>main.go</code>; paket kullanmadan Go’nun kendi <code>net/http</code> kütüphanesiyle yanıt verir</td><td>Go</td></tr>
+<tr><td>Rust</td><td>Axum üzerinden yanıt veren bir Cargo projesi; ilk başlatmada derlenir</td><td>Rust ve bağlamak için Apple’ın Command Line Tools paketi</td></tr>
+</tbody>
+</table>
+<p>Dört PHP framework’ü, seçtiğiniz PHP sürümüyle web sunucusunda çalışır. Bir veritabanı seçildiğinde bağlantı projenin <code>.env</code> dosyasına veya WordPress için <code>wp-config.php</code> dosyasına yazılır; böylece yeni site hazır açılır.</p>
+<p>Statik HTML yalnızca web sunucusunda, Apache veya nginx’te çalışır; PHP ya da başka bir dil gerekmez. Bu, <a href="#static">statik dosyalar</a> sunan bir sitedir.</p>
+<p>Diğer sekizi ve Go ya da Rust ile Laravel, <a href="#app">kendi sunucusu olan uygulamalardır</a>: {name} her birine boş bir port ve başlatma komutunu verir; proje, framework’ünün sitenin adresinde yanıt vermesi için gerekenleri zaten içerir. Paketler framework’ün kendi kaynaklarından gelir: npm, PyPI, hex.pm, jsr.io, crates.io ve Go’nun modül proxy’si.</p>
+</section>
+<section id="template-laravel">
+<h2>Go veya Rust ile Laravel</h2>
+<p>Laravel Go ve Laravel Rust, Laravel’in bu iki dil için kendi framework’leridir. Yapımcısı ikisine de beta diyor. {name}, onları oluşturan program olan Laravel CLI’ı dil ve Node.js ile birlikte yükler ve onu diller arasında listeler.</p>
+<ul>
+<li>Site <b>Komutlar</b> altında üç kayıt alır: <b>Server</b> uygulamadır ve bir dosya değiştiğinde yeniden derlenir; <b>Queue</b> işlerini sırayla yürütür; <b>Assets</b> sayfalardan biri değiştiğinde sayfaları yeniden derler. Bir değişikliği görmek için tarayıcıyı yeniden yükleyin.</li>
+<li>Her ikisi de oturumları, önbelleği ve kuyruğu PostgreSQL’de tutar. <b>Veritabanı</b> altında bir PostgreSQL sunucusu seçin; veritabanı oluşturulur, adresi <code>.env</code> dosyasına <code>DATABASE_URL</code> olarak yazılır ve tablolar <code>laravel migrate</code> ile oluşturulur.</li>
+<li><b>Yok</b> seçildiğinde site veritabanı olmadan açılır: <code>.env</code> dosyası <code>SESSION_DRIVER=cookie</code>, <code>CACHE_STORE=memory</code> ve <code>QUEUE_CONNECTION=sync</code> değerlerini alır. Satır saklayan her şey bir veritabanı gerektirir: bir tane oluşturun, adresini <code>DATABASE_URL</code> içine yazın, üç değeri yeniden <code>database</code> yapın ve klasörde <code>laravel migrate</code> çalıştırın.</li>
+<li><code>APP_URL</code>, <code>.env</code> içinde sitenin adresidir. Sitenin adını değiştirdiğinizde onu da değiştirin.</li>
+</ul>
+<p class="note">Vite’ın kendi geliştirme sunucusu, <code>npm run dev:vite</code>, başlatılmaz: betiklerini <code>localhost:5173</code> adresinden gönderir ve Safari bunları HTTPS üzerinden gelen bir sayfaya yüklemez. Derlenmiş sayfalar sitenin kendi adresinden gelir.</p>
+</section>
+<section id="template-other">
+<h2>Başka bir framework</h2>
+<p>Döşemeler arasında olmayan bir framework, Terminal’de yapımcısının kendi komutuyla oluşturulur. <b>Diğer</b> döşemesini tıklayın; sayfa adımları gösterir:</p>
+<ol>
+<li><b>Terminal’i Aç</b>, Terminal’i <b>Oluşturulacağı yer</b> altındaki klasörde açar.</li>
+<li>Framework’ün komutunu orada çalıştırın: yapımcısının yeni bir proje için verdiği komutu. Kendine ait bir klasör oluşturmasına izin verin.</li>
+<li><b>Klasör Seç</b>, komutun oluşturduğu klasörü var olan bir proje olarak ekler.</li>
+</ol>
+<p class="note"><b>{name} uygulamasının araçlarını Terminal’de kullan</b> açıkken Terminal’deki <code>npm</code>, <code>mix</code>, <code>dotnet</code> ve diğerleri, {name} uygulamasının yüklediği programlardır. Açtıktan sonra yeni bir Terminal penceresi açın.</p>
+<p class="note">Rails’in döşemesi yoktur ve <code>rails new</code>, {name} uygulamasının Ruby’siyle tamamlanmaz: Rails’in oluşturucusu, Ruby’nin kendi klasörünün yolunda boşluk olduğunda başarısız olur; {name} uygulamasınınkinde de böyledir. Var olan bir Rails projesi çalışır: klasörünü <b>Var Olan Proje</b> altında ekleyin.</p>
+</section>
+</article>
+
+<article id="git" data-group="sites">
+<h1>Git’ten bir proje</h1>
+<p class="lede">Başka birinin başlattığı bir projeyi klonlayın, ekleyin ve kurun.</p>
+<section id="git-steps">
+<h2>Klonlayın ve ekleyin</h2>
+<ol>
+<li><b>Dosya &gt; Yeni Site</b> komutunu seçin ve <b>Git’ten</b> sekmesini tıklayın.</li>
+<li>Adresi <b>Git adresi</b> altına yapıştırın; örneğin <code>https://github.com/example/shop.git</code>.</li>
+<li><b>Oluşturulacağı yer</b> altında klasörü seçin, <b>Ad</b> alanını yazın ve proje gerektiriyorsa bir <b>Veritabanı</b> seçin. Tür, PHP sürümü ve başlatma komutu, bu Mac’te zaten bulunan bir klasörde olduğu gibi klonlanan klasörden okunur; bunları sitenin sayfasında değiştirin.</li>
+<li><b>Klonla ve Ekle</b> düğmesini tıklayın. Proje bu Mac’teki git ile klonlanır.</li>
+</ol>
+</section>
+<section id="git-setup">
+<h2>Kurun</h2>
+<p>Yeni bir klonda paket, <code>.env</code> ve derleme yoktur. Sitenin sayfasında, <b>Komutlar</b> altında <b>Kurulum</b> düğmesini tıklayın. Sayfa, projenin hâlâ ihtiyaç duyduğu şeyleri her adım için bir anahtarla listeler. <b>Çalıştır</b> düğmesini tıklayın.</p>
+<figure>
+<div class="mock small" role="img" aria-label="shop sitesi için Kurulum sayfası: .env.example dosyasını .env olarak kopyala, PHP paketlerini yükle, Uygulamanın anahtarını oluştur, Veritabanı migration’larını çalıştır, Node paketlerini yükle ve Ön yüzü derle anahtarları, Vazgeç ve Çalıştır düğmeleriyle.">
+<div class="sheet" aria-hidden="true">
+<b>shop Kurulumu</b>
+<div class="card">
+<div class="r"><span class="l">.env.example dosyasını .env olarak kopyala<small class="mono">cp .env.example .env</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">PHP paketlerini yükle<small class="mono">composer install</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Uygulamanın anahtarını oluştur<small class="mono">php artisan key:generate</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Veritabanı migration’larını çalıştır<small class="mono">php artisan migrate --no-interaction</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Node paketlerini yükle<small class="mono">npm install</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Ön yüzü derle<small class="mono">npm run build</small></span><i class="sw on"></i></div>
+</div>
+<div class="acts"><span class="btn">Vazgeç</span><span class="btn pri">Çalıştır</span></div>
+</div>
+</div>
+<figcaption>Her adım çalıştırdığı komutu belirtir. Sunulan adımlar klasörde ne olduğuna bağlıdır: Ruby gem’leri, bir Python ortamı, Elixir paketleri ve Go modülleri için de adımlar vardır. Sitenin bir veritabanı varsa migration’lar açıktır.</figcaption>
+</figure>
+<p>Terminal’den aynısı: <code>{command} site setup shop</code>.</p>
+</section>
+<section id="git-save">
+<h2>Kurulumu projeyle birlikte saklayın</h2>
+<p>Sitenin sayfasının sonundaki <b>Kurulumu Kaydet</b> düğmesini tıklayın. Klasöre küçük bir dosya, <code>.{command}.json</code>, yazar. Bu klasörü {name} uygulamasına ekleyen herkes aynı türü, PHP sürümünü, web sunucusunu, web kök klasörünü, yeniden yazma kurallarını, komutları ve servisleri ve ortam değişkenlerinin adlarını değerleri olmadan alır.</p>
+</section>
+</article>
+
+<article id="auto" data-group="sites">
+<h1>Site olarak yeni klasörler</h1>
+<p class="lede">Projelerinizi tek bir klasörde tutuyorsanız {name} her yenisini kendiliğinden ekleyebilir.</p>
+<section id="auto-steps">
+<h2>Açın</h2>
+<ol>
+<li><b>Ayarlar &gt; Genel</b> bölümünü açın. <b>Projeler</b> altında, <b>Seç</b> düğmesini <b>Projeler klasörü</b> yanında tıklayın.</li>
+<li><b>Yeni klasörleri site olarak ekle</b> anahtarını açın.</li>
+</ol>
+<figure>
+<div class="mock mid" role="img" aria-label="Ayarlar, Genel, Projeler bölümü: projeler klasörü Sites ve açık durumda Yeni klasörleri site olarak ekle anahtarı.">
+<div class="pane part" aria-hidden="true">
+<div class="sect">Projeler</div>
+<div class="card">
+<div class="r"><span class="l">Projeler klasörü</span><span class="val">~/Sites</span><span class="btn">Seç…</span></div>
+<div class="r"><span class="l">Yeni klasörleri site olarak ekle</span><i class="sw on"></i></div>
+</div>
+</div>
+</div>
+</figure>
+<p>Bundan sonra o klasörde beliren bir proje (PHP, kendi sunucusu olan bir uygulama veya <code>index.html</code> içeren bir klasör) klasörünün adıyla sunulur: <code>my_shop</code>, <code>https://my-shop.local</code> adresinde yanıt verir. Zaten orada olan klasörlere dokunulmaz ve kaldırdığınız bir site geri gelmez.</p>
+<p class="note">Kendi sunucusu olan bir uygulama eklenir ama başlatılmaz: istediğinizde üzerindeki <b>Başlat</b> düğmesini tıklayın.</p>
+</section>
+</article>
+
+<article id="branches" data-group="sites">
+<h1>Her dal için bir site</h1>
+<p class="lede">Aynı anda birkaç dalda çalışın; her biri kendi adresinde.</p>
+<section id="branches-how">
+<h2>Git çalışma ağaçları kendiliğinden yanıt verir</h2>
+<p>Bir site klasörünün her git çalışma ağacı (worktree), site başlatılmışken kendi dalının adıyla yanıt verir: <code>checkout</code> dalı, <code>shop</code> sitesinde <code>https://checkout.shop.local</code> adresindedir. Açılacak bir şey yoktur. Sitenin sayfası bunları <b>Dallar</b> altında listeler.</p>
+<pre><code>cd ~/Sites/shop
+git worktree add -b checkout ../shop-checkout</code></pre>
+<p class="note">Bu, PHP siteleri ve statik dosyalar için çalışır. Kendi sunucusu olan bir uygulamanın tek bir portu, dolayısıyla tek bir adresi vardır.</p>
+</section>
+</article>
+
+<article id="start" data-group="use">
+<h1>Başlatma, durdurma ve açma</h1>
+<p class="lede">Bir site kullandıklarıyla birlikte başlar ve gerisini kapatmadan durur.</p>
+<section id="start-how">
+<h2>Başlatma ve durdurma</h2>
+<ul>
+<li>Bir sitede <b>Başlat</b>, web sunucusunu, sitenin kullandığı servisleri ve sitenin komutlarını başlatır; başka hiçbir şeyi başlatmaz. <b>Durdur</b>, sitenin komutlarını ve yalnızca sitenin başlattığı servisleri durdurur.</li>
+<li><b>Tarayıcıda Aç</b> (<kbd>⌘O</kbd>) site çalışmıyorsa önce siteyi başlatır, sonra açar.</li>
+<li>Başlatılmamış bir site <b>Durduruldu</b> olarak işaretlenir ve bunu belirten bir sayfayla yanıt verir.</li>
+<li>Ana Sayfa’daki <b>Tümünü Başlat</b> ve <b>Tümünü Durdur</b> her siteyi ve servisi başlatır ve durdurur. <b>Tümünü Durdur</b> ayrıca her herkese açık bağlantıyı kapatır.</li>
+<li>{name} uygulamasından çıkmak her siteyi ve servisi durdurur; <b>Çıkmadan önce sor</b> açıkken {name} önce sorar. Bu anahtar ve <b>Girişte {name} uygulamasını aç</b> <b>Ayarlar &gt; Genel</b> bölümündedir.</li>
+</ul>
+<figure>
+<div class="mock" role="img" aria-label="Bir sitenin sayfası: Şurada Aç, Durdur ve Tarayıcıda Aç düğmelerinin olduğu araç çubuğu, web sunucusu tarafından sunulan shop sitesinin başlığı ve her biri Durdur düğmeli MySQL 8.4 (sitenin veritabanı) ile Valkey 9’un yer aldığı Kullandıkları bölümü, ayrıca {name} açıldığında başlat ve Kullanılmadığında uykuya geç anahtarları.">
+<div class="pane" aria-hidden="true">
+<div class="bar"><span class="lights"><i></i><i></i><i></i></span><span class="grow"></span><span class="btn pill"><svg><use href="#g-out"/></svg>Şurada Aç ⌄</span><span class="btn pill"><svg><use href="#g-stop"/></svg>Durdur</span><span class="btn pill"><svg><use href="#g-compass"/></svg>Tarayıcıda Aç</span></div>
+<div class="hd"><i class="tile huge t-laravel"><svg><use href="#m-laravel"/></svg></i><b>shop</b><span>~/Sites/shop içinde PHP 8.5 sitesi</span><span class="now"><i class="st on"></i>web sunucusu tarafından sunuluyor</span></div>
+<div class="sect">Kullandıkları</div>
+<div class="card">
+<div class="r"><i class="tile t-mysql"><svg><use href="#g-db"/></svg></i><span class="l">MySQL 8.4<small>Sitenin veritabanı</small></span><i class="st on"></i><span class="btn">Durdur</span></div>
+<div class="r"><i class="tile t-valkey"><svg><use href="#g-bolt"/></svg></i><span class="l">Valkey 9<small>Sitenin .env dosyasında veya değerlerinde 6379 portu geçiyor</small></span><i class="st on"></i><span class="btn">Durdur</span><span class="btn">Kaldır</span></div>
+<div class="r"><span class="l">Başka bir servis</span><span class="btn">Ekle ⌄</span></div>
+<div class="r"><span class="l">{name} açıldığında başlat</span><i class="sw"></i></div>
+<div class="r"><span class="l">Kullanılmadığında uykuya geç<small>İstek gelmeden 30 dakika geçince bu site, komutları ve yalnızca kendisinin başlattığı servislerle birlikte durdurulur. Sonraki istek siteyi yeniden başlatır ve kısa bir süre sonra yanıtlanır.</small></span><i class="sw on"></i></div>
+</div>
+</div>
+</div>
+<figcaption>Bir sitenin sayfası. Başlat ve Durdur araç çubuğunda, Site menüsünde ve Siteler sayfasında bulunur.</figcaption>
+</figure>
+</section>
+<section id="uses">
+<h2>Bir sitenin kullandıkları</h2>
+<p><b>Kullandıkları</b> bölümü siteyle birlikte başlayan servisleri listeler. {name} bunları kendisi bulur: sitenin veritabanını ve portu sitenin <code>.env</code> dosyasında veya <b>Ortam</b> değerlerinde geçen her önbelleği, veritabanını, depoyu veya e-posta sunucusunu. Her satırda <b>Durdur</b> veya <b>Başlat</b> vardır; yüklü olmayan bir servisin satırında adıyla birlikte <b>Yükle</b> bulunur. <b>Başka bir servis</b> yanındaki <b>Ekle</b> elle bir servis ekler.</p>
+<ul>
+<li><b>{name} açıldığında başlat</b>, {name} uygulamasını her açışınızda bu siteyi başlatır.</li>
+<li><b>Kullanılmadığında uykuya geç</b>, istek gelmeden 30 dakika geçince siteyi durdurur ve sonraki istekte yeniden başlatır. Komutları da, bir kuyruk işçisi veya zamanlayıcı da olsa, siteyle birlikte durur; bu yüzden istek olmadan da çalışan bir site için kapalı bırakın. Uykudan sonraki ilk sayfa biraz daha uzun sürer. Uyuyan bir site ay simgesiyle işaretlenir.</li>
+</ul>
+</section>
+<section id="open-in">
+<h2>Projeyi başka bir yerde açma</h2>
+<p>Sitenin sayfasındaki <b>Şurada Aç</b> menüsü klasörü düzenleyicinizde, Terminal’de veya Finder’da açar; ayrıca sitenin veritabanını ve yakalanan e-postalarını açar. Düzenleyici, terminal ve tarayıcı <b>Ayarlar &gt; Genel</b> bölümünde seçilir.</p>
+</section>
+</article>
+
+<article id="commands" data-group="use">
+<h1>İşçiler ve diğer komutlar</h1>
+<p class="lede">Bir komut, site başlatılmışken sitenin klasöründe çalışır: bir kuyruk işçisi, bir zamanlayıcı, değişiklikleri izleyen bir derleme.</p>
+<section id="commands-add">
+<h2>Komut ekleme</h2>
+<ol>
+<li>Sitenin sayfasında, <b>Komutlar</b> altında, <b>Başka bir komut</b> yanındaki <b>Komut Ekle</b> menüsünü açın.</li>
+<li><b>Queue worker</b>, <b>Scheduler</b>, <b>Horizon</b>, <b>Messenger worker</b> veya <b>Front-end build</b> gibi bir öneri seçin ya da kendi komutunuzu yazmak için <b>Diğer</b> seçeneğini seçin.</li>
+</ol>
+<p>Her komutun <b>Başlat</b>, <b>Durdur</b> ve <b>Kaldır</b> düğmeleri vardır. Hatayla biten bir komut, <b>Beklenmedik şekilde durdu</b> olarak işaretlenmeden önce birkaç kez yeniden başlatılır. Komutun yazdıkları <b>Günlükler</b> bölümündedir.</p>
+</section>
+<section id="commands-env">
+<h2>Bir site için değerler</h2>
+<p>Sitenin komutlarının ve sayfalarının görmesi gereken değerler <b>Ortam</b> altında <b>Değişken Ekle</b> ile ayarlanır. Oradaki bir değer <code>.env</code> dosyasındakinden önce gelir. Terminal’den:</p>
+<pre><code>{command} site env shop APP_DEBUG=true
+{command} site env shop</code></pre>
+</section>
+</article>
+
+<article id="databases" data-group="use">
+<h1>Veritabanları</h1>
+<p class="lede">Veritabanı oluşturun, içine bakın, döküm yükleyip kaydedin, yedekleyin ve geri yükleyin.</p>
+<section id="databases-install">
+<h2>Sunucu yükleme</h2>
+<p><b>Dosya &gt; Servis Ekle</b> komutunu seçin, ardından MySQL, MariaDB, PostgreSQL veya MongoDB yanındaki <b>Al</b> düğmesine tıklayın. Birkaç sunucu ve MySQL’in birkaç sürümü yan yana, her biri kendi portunda çalışır.</p>
+</section>
+<section id="databases-tasks">
+<h2>Günlük işler</h2>
+<figure>
+<div class="mock mid" role="img" aria-label="MySQL 8.4 sayfasının Veritabanları bölümü: Adminer ile Aç ve Yeni Veritabanı düğmeleri, shop ve blog veritabanları ve shop veritabanının Adminer ile Aç, Dökümü İçe Aktar, Yedekler, Dökümü Dışa Aktar ve Kullanıcı Ekle öğelerini içeren menüsü.">
+<div class="pane part under" aria-hidden="true">
+<div class="sect">Veritabanları<span class="grow"></span><span class="btn">Adminer ile Aç</span><span class="btn">Yeni Veritabanı…</span></div>
+<div class="card">
+<div class="r"><span class="l">shop</span><svg width="18" height="18"><use href="#g-more"/></svg></div>
+<div class="r"><span class="l">blog</span><svg width="18" height="18"><use href="#g-more"/></svg></div>
+</div>
+<div class="mock menu">
+<div class="mi">Adminer ile Aç</div>
+<div class="mi sel">Dökümü İçe Aktar…</div>
+<div class="mi">Yedekler…</div>
+<div class="mi">Dökümü Dışa Aktar…</div>
+<div class="mi">Kullanıcı Ekle…</div>
+</div>
+</div>
+</div>
+<figcaption>Her veritabanının, işlerini içeren bir menüsü vardır.</figcaption>
+</figure>
+<table>
+<thead><tr><th>Amaç</th><th>Sunucunun sayfasında, Veritabanları altında yapılacak</th></tr></thead>
+<tbody>
+<tr><td>Veritabanı oluşturma</td><td><b>Yeni Veritabanı</b>. Ya da site eklerken <b>… üzerinde yeni veritabanı</b> seçeneğini seçin.</td></tr>
+<tr><td>İçine bakma</td><td><b>Adminer ile Aç</b>, <b>phpMyAdmin</b> veya <b>pgweb</b>. Oturum açma istenmez. Hem Adminer hem phpMyAdmin yüklüyse, phpMyAdmin’in sayfasındaki <b>MySQL ve MariaDB veritabanlarını phpMyAdmin’de aç</b> ikisi arasında seçim yapar.</td></tr>
+<tr><td>Döküm yükleme</td><td>Veritabanının menüsü, <b>Dökümü İçe Aktar</b></td></tr>
+<tr><td>Döküm kaydetme</td><td>Veritabanının menüsü, <b>Dökümü Dışa Aktar</b></td></tr>
+<tr><td>Yedekleme ve geri yükleme</td><td>Veritabanının menüsü, <b>Yedekler</b>, ardından <b>Şimdi Yedekle</b> veya <b>Geri Yükle</b>. Geri yükleme, önce o anki hâli bir yedek olarak kaydeder. Her yedekte ayrıca <b>Finder’da Göster</b> ve <b>Sil</b> vardır.</td></tr>
+<tr><td>Parolalı bir kullanıcı ekleme</td><td>Veritabanının menüsü, <b>Kullanıcı Ekle</b></td></tr>
+</tbody>
+</table>
+</section>
+<section id="databases-signin">
+<h2>Kodunuz nasıl oturum açar</h2>
+<p>Sunucunun kendi kullanıcısıyla, parolasız: MySQL ve MariaDB için <code>root</code>, PostgreSQL için <code>postgres</code>; adres <code>127.0.0.1</code>, port ise sunucunun sayfasındaki port. Oradaki <b>Bağlantı</b> bölümü ana makineyi, portu, kullanıcıyı ve kopyalanabilecek bir bağlantı URL’sini gösterir.</p>
+<p><b>Ayarlar &gt; Genel</b> bölümündeki <b>Her veritabanını günde bir kez yedekle</b>, her veritabanının en yeni 7 günlük yedeğini saklar.</p>
+</section>
+</article>
+
+<article id="env" data-group="use">
+<h1>Bir siteyi servislerine bağlama</h1>
+<p class="lede">{name}, kodunuzun nasıl bağlandığını değiştirmez: bunu sitenin kendi ayarları belirler. Size doğru değerleri o verir.</p>
+<section id="env-write">
+<h2>Değerleri .env dosyasına yazma</h2>
+<ol>
+<li>Sitenin sayfasında, <b>Veritabanı ve Bağlantılar</b> altında sitenin <b>Veritabanı</b> seçimini yapın. Projenin <code>.env</code> dosyası zaten bir veritabanı adı içeriyorsa, <b>Sitenin .env dosyasında adı geçiyor</b> satırı <b>Bunu Kullan</b> düğmesini, o veritabanı henüz oluşturulmamışsa <b>Oluştur</b> düğmesini sunar.</li>
+<li><b>.env Dosyasına Yaz</b> düğmesine tıklayın; bu düğme projede bir <code>.env</code> dosyası varsa görünür. Açılan sayfa veritabanı, önbellek, e-posta ve yüklü diğer servisler için satırları, her grup için bir anahtarla gösterir. Arama, belge veya dosya deposu kapalı olarak başlar, çünkü satırları gerçek bir hesabın anahtarlarının yerini alabilir.</li>
+<li><b>Yaz</b> düğmesine tıklayın. Dosyanın önceki hâli yanında <code>.env.before-{command}</code> olarak saklanır.</li>
+</ol>
+<figure>
+<div class="mock small" role="img" aria-label="shop/.env dosyasına yaz sayfası: MySQL 8.4 üzerindeki shop veritabanı, Mailpit ve Valkey 9 için birer anahtar, her birinde değiştirdiği veya eklediği anahtarlar, ayrıca Vazgeç ve Yaz düğmeleri.">
+<div class="sheet" aria-hidden="true">
+<div class="sect">shop/.env dosyasına yaz</div>
+<div class="card">
+<div class="r"><span class="l">MySQL 8.4 üzerinde shop<small>Değiştirilecek: DB_DATABASE ve DB_USERNAME. Eklenecek: DATABASE_URL.</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Mailpit<small>Değiştirilecek: MAIL_MAILER, MAIL_HOST ve MAIL_PORT. Eklenecek: MAILER_DSN.</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Valkey 9<small>Dosyada bu değerler zaten var.</small></span><i class="sw on"></i></div>
+</div>
+<div class="foot">Bu anahtarlardan birini içeren satır, yorum satırı olsa bile, yeni değeri alır; diğer anahtarlar sona eklenir. Dosyada başka hiçbir şey değişmez.</div>
+<div class="acts"><span class="btn">Vazgeç</span><span class="btn pri">Yaz</span></div>
+</div>
+</div>
+</figure>
+<p><b>Kopyala</b>, ayarlarını başka bir yerde tutan bir proje için aynı satırları panoya koyar. Bir WordPress sitesinin aynı bölümünde <b>wp-config.php Dosyasına Yaz</b> bulunur.</p>
+</section>
+</article>
+
+<article id="services" data-group="use">
+<h1>E-posta, önbellekler, arama ve depolar</h1>
+<p class="lede">Web sunucusu ve veritabanlarının yanındaki servisler.</p>
+<section id="services-which">
+<h2>Ne için ne yüklenir</h2>
+<table>
+<thead><tr><th>Amaç</th><th>Yüklenecek</th><th>Bilinmesi iyi olur</th></tr></thead>
+<tbody>
+<tr><td>Sitelerinizin gönderdiği e-postalar</td><td>Mailpit, Araçlar altında</td><td>Her e-postayı yakalar, böylece hiçbiri bu Mac’ten çıkmaz. E-postaları <a href="https://mailpit.local{port}">mailpit.local</a> adresinde veya Mailpit’in sayfasındaki <b>E-postaları Tarayıcıda Aç</b> ile okuyun. PHP’nin <code>mail()</code> çağrısı kendiliğinden yakalanır; diğer kodlar <code>127.0.0.1</code> adresine, Mailpit’in sayfasındaki porta gönderir; bu port, siz değiştirmediyseniz 1025’tir.</td></tr>
+<tr><td>Önbellekler, oturumlar, kuyruklar</td><td>Valkey, Redis® veya Memcached</td><td>İçlerine <a href="https://phpcacheadmin.local{port}">phpcacheadmin.local</a> adresindeki phpCacheAdmin ile bakın.</td></tr>
+<tr><td>Arama</td><td>Meilisearch veya Typesense</td><td>Typesense’in sayfası API anahtarını gösterir; Meilisearch anahtar istemez.</td></tr>
+<tr><td>Belgeler</td><td>MongoDB</td><td>Yedekler diğer veritabanlarındaki gibi çalışır.</td></tr>
+<tr><td>S3’teki gibi dosyalar</td><td>RustFS</td><td>Sunucunun sayfası erişim anahtarını gösterir.</td></tr>
+</tbody>
+</table>
+</section>
+<section id="services-page">
+<h2>Bir servisin sayfası</h2>
+<p>Her servisin, <b>Bağlantı</b> bölümünü ve <b>Sürüm ve Başlangıç</b> altında <b>Günlük</b> ile <b>{name} açıldığında başlat</b> anahtarını içeren bir sayfası vardır. Veritabanları, önbellekler ve Mailpit’te ayrıca bellek sınırı gibi birkaç <b>Ayarlar</b> öğesi bulunur; <b>Saklama Alanı</b> ise bir servisin verilerinin ve yedeklerinin nerede olduğunu gösterir. Bir servisi başka bir porta taşımak için <b>Ana makine ve port</b> altına başka bir sayı yazıp Return tuşuna basın.</p>
+<figure>
+<div class="mock mid" role="img" aria-label="MySQL 8.4 sayfasının Bağlantı bölümü: ana makine ve port olarak 127.0.0.1 ve 3306, parolasız root kullanıcısı, yalnızca bu Mac’ten erişilebilir oluşu ve bağlantı URL’si.">
+<div class="pane part" aria-hidden="true">
+<div class="sect">Bağlantı</div>
+<div class="card">
+<div class="r"><span class="l">Ana makine ve port</span><span class="val mono">127.0.0.1:</span><span class="fld short mono">3306</span></div>
+<div class="r"><span class="l">Kullanıcı</span><span class="val">root, parola yok</span></div>
+<div class="r"><span class="l">Erişilebildiği yer</span><span class="val">Yalnızca bu Mac</span></div>
+<div class="r"><span class="l">Bağlantı URL’si</span><span class="val mono">mysql://root@127.0.0.1:3306</span></div>
+</div>
+</div>
+</div>
+</figure>
+<p>Araçlar kenar çubuğundan, Ana Sayfa’dan ve kendi adreslerinden açılır: <a href="https://adminer.local{port}">adminer.local</a>, <a href="https://phpmyadmin.local{port}">phpmyadmin.local</a>, <a href="https://pgweb.local{port}">pgweb.local</a>, <a href="https://mailpit.local{port}">mailpit.local</a> ve <a href="https://phpcacheadmin.local{port}">phpcacheadmin.local</a>; her biri yüklendikten sonra.</p>
+</section>
+</article>
+
+<article id="languages" data-group="use">
+<h1>Diller ve sürümler</h1>
+<p class="lede">Yan yana birkaç sürüm, her birinin kendi sayfası.</p>
+<section id="languages-add">
+<h2>Ekleme ve kaldırma</h2>
+<ul>
+<li><b>Dosya &gt; Dil Ekle</b> yüklenebilecekleri listeler. <b>Al</b> düğmesine tıklayın; satır, ne kadarının indirildiğini gösterir. Elixir, Erlang’ı da beraberinde getirir.</li>
+<li>Her sürümün sayfasında o sürüm için bir <b>Kaldır</b> düğmesi vardır.</li>
+<li>Bir site PHP 8.5 gibi bir sürüm serisi seçer ve o serinin yüklü sürümünde çalışır; kenar çubuğu ve seçim bunun hangisi olduğunu gösterir, örneğin 8.5.1. <a href="#updates">Güncellemeler</a> serinin içinde kalır.</li>
+<li><b>Python</b> ve <b>Ruby</b>, projenin <code>.python-version</code> veya <code>.ruby-version</code> dosyasına uyar. Bir Python projesinin paketlerini kendi ortamında tutun: <code>python3 -m venv .venv</code>.</li>
+</ul>
+</section>
+<section id="languages-php">
+<h2>PHP eklentileri ve ayarları</h2>
+<figure>
+<div class="mock mid" role="img" aria-label="PHP 8.5 sayfası: OPcache, APCu, Imagick ve Redis eklentileri için anahtarlar ve php.ini Dosyasını Düzenle düğmesi.">
+<div class="pane top" aria-hidden="true">
+<div class="hd"><i class="tile huge t-php"><svg><use href="#m-php"/></svg></i><b>PHP 8.5</b><span>Bu sürümü seçen siteleri ve Terminal’deki php komutunu çalıştırır</span></div>
+<div class="sect">PHP 8.5 Eklentileri ve Ayarları</div>
+<div class="card">
+<div class="r"><span class="l">OPcache</span><i class="sw on"></i></div>
+<div class="r"><span class="l">APCu</span><i class="sw"></i></div>
+<div class="r"><span class="l">Imagick</span><i class="sw on"></i></div>
+<div class="r"><span class="l">Redis</span><i class="sw on"></i></div>
+<div class="r"><span class="l">Kendi ayarlarınız</span><span class="btn">php.ini Dosyasını Düzenle…</span></div>
+</div>
+</div>
+</div>
+<figcaption>Beş eklenti anahtarından dördü. Beşincisi Memcached’dir.</figcaption>
+</figure>
+<ul>
+<li><b>PHP Eklentileri ve Ayarları</b>, o sürüm için OPcache, APCu, Imagick, Redis ve Memcached’i açıp kapatır; <b>php.ini Dosyasını Düzenle</b> kendi satırlarınız için bir dosya açar.</li>
+<li>Bunların altındaki <b>Ayarlar</b> her PHP sürümü için geçerlidir: <b>Karşıya yükleme sınırı</b>, <b>Bellek sınırı</b>, <b>En uzun istek</b>, <b>Hataları tarayıcıda göster</b> ve <b>Xdebug</b>. Xdebug, 9003 portunu dinleyen bir düzenleyiciye bağlanır.</li>
+</ul>
+</section>
+</article>
+
+<article id="share" data-group="use">
+<h1>Bir telefon veya başka bir bilgisayar</h1>
+<p class="lede">Bir site, siz paylaşana kadar yalnızca bu Mac’e yanıt verir.</p>
+<section id="share-steps">
+<h2>Yerel ağda paylaşma</h2>
+<ol>
+<li>Sitenin sayfasında, <b>Adres</b> altında <b>Yerel ağda paylaş</b> anahtarını açın.</li>
+<li>Aynı ağdaki bir aygıtta sitenin adresini açın veya telefonun kamerasını <b>Telefonda aç</b> altındaki koda tutun.</li>
+</ol>
+<figure>
+<div class="mock mid" role="img" aria-label="Bir site sayfasının Adres bölümü: Kopyala ve Değiştir düğmeleriyle https://shop.local adresi, açık durumdaki Yerel ağda paylaş anahtarı ve Telefonda aç altında bir kod.">
+<div class="pane part" aria-hidden="true">
+<div class="sect">Adres</div>
+<div class="card">
+<div class="r"><span class="l">Adres</span><span class="val mono link">https://shop.local</span><span class="btn">Kopyala</span><span class="btn">Değiştir…</span></div>
+<div class="r"><span class="l">Yerel ağda paylaş<small>Aynı ağdaki diğer aygıtlar https://shop.local adresini açar.</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Telefonda aç</span><i class="qr"></i></div>
+</div>
+</div>
+</div>
+</figure>
+</section>
+<section id="share-certificate">
+<h2>Bir aygıttaki sertifika uyarısını sona erdirme</h2>
+<p>Aygıt ilk seferde sertifika hakkında uyarır, çünkü {name} uygulamasının sertifikasını henüz tanımıyordur. Paylaşılan her site için o aygıttaki uyarıları sona erdirmek üzere sertifikayı <b>Ayarlar &gt; Ağ</b> bölümünden aygıta gönderin ve aygıtın ona güvenmesini sağlayın. Bu, her aygıt için bir kez yapılır; <a href="#device">Bir aygıtta sertifika</a> her adımı resimlerle gösterir.</p>
+<p><b>Siteler</b> sayfasındaki <b>Yerel Ağda Paylaşılan</b> bölümü paylaşılanları, her site için bir anahtarla listeler. Birden fazla ağa bağlı bir Mac’te hangi ağın kullanılacağını <b>Ayarlar &gt; Ağ</b> bölümündeki <b>Paylaşılacak ağ</b> seçer.</p>
+</section>
+</article>
+
+<article id="device" data-group="use">
+<h1>Bir aygıtta sertifika</h1>
+<p class="lede">Her telefonda veya bilgisayarda bir kez yapılır. Ondan sonra paylaştığınız her site, sonradan paylaşacaklarınız da, orada uyarı olmadan HTTPS üzerinden açılır.</p>
+<p><a href="#device-iphone">iPhone ve iPad</a>, <a href="#device-android">Android</a>, <a href="#device-windows">Windows</a>, <a href="#device-linux">Linux</a>, <a href="#device-mac">başka bir Mac</a> ve <a href="#device-firefox">Firefox</a> için adımlar.</p>
+<section id="device-send">
+<h2>Sertifikayı gönderme</h2>
+<p>{name}, her siteyi <strong>{name} Local Authority</strong> adlı kendine ait tek bir sertifikayla imzalar. Ona güvenen bir aygıt bu Mac’in her sitesine güvenir. Sertifikayı bir aygıta aktarmanın iki yolu da <b>Ayarlar &gt; Ağ</b> bölümünde, <b>Diğer aygıtlarda</b> altındadır:</p>
+<ul>
+<li>Aygıtın kamerasını koda tutun. Kod, paylaşılan bir site çalışırken gösterilir ve aygıt sertifikayı o siteden indirir.</li>
+<li><b>Sertifikayı Gönder</b> düğmesine tıklayın ve AirDrop’u, Mail’i veya dosya aktarmanın başka bir yolunu seçin.</li>
+</ul>
+<p class="note">Dosyada gizli bir şey yoktur: sertifikanın özel anahtarı bu Mac’ten hiç çıkmaz ve sertifika yalnızca <code>.local</code> ile biten adreslere kefil olabilir, internetteki bir siteye asla. Her aygıt yine de yol boyunca, elle eklenen her sertifika için kullandığı sözcüklerle uyarır.</p>
+</section>
+<section id="device-iphone">
+<h2>iPhone ve iPad</h2>
+<p>Ayarlar’ın iki yerinde iki bölüm: profili yükleyin, sonra sertifikayı web siteleri için açın. İkinci bölüm yapılana kadar tarayıcı "Güvenli Değil" demeyi sürdürür.</p>
+<ol>
+<li>Kodu kamerayla tarayın ve <strong>Allow</strong>, ardından <strong>Close</strong> öğesine dokunun. AirDrop ile ise dosyayı kabul edin.</li>
+<li>Ayarlar’ı açın ve en üste yakın olan <strong>Profil İndirildi</strong> öğesine dokunun.</li>
+<li><strong>Yükle</strong> öğesine dokunun ve istenirse parolayı girin. <strong>Warning</strong> sayfasında yeniden <strong>Yükle</strong> öğesine, altındaki soruda bir kez daha dokunun.</li>
+<li>Ayarlar &gt; Genel &gt; Hakkında bölümüne gidin, sona kaydırın ve <strong>Sertifika Güven Ayarları</strong> öğesine dokunun.</li>
+<li><strong>Kök sertifikalar için Tam Güven'i etkinleştir</strong> altında <strong>{name} Local Authority</strong> anahtarını açın ve <strong>Continue</strong> öğesine dokunun.</li>
+<li>Siteyi yeniden yükleyin.</li>
+</ol>
+<div class="shots">
+<figure>
+<div class="mock phone dim" role="img" aria-label="iPhone’daki Safari shop.local adresinde, web sitesinin bir yapılandırma profili indirmeye çalıştığını söyleyip buna izin verilip verilmeyeceğini sorar; Ignore ve Allow düğmeleri.">
+<div aria-hidden="true">
+<div class="nb"><span class="rnd">✕</span><span class="grow">shop.local</span><span class="rnd none"></span></div>
+<div class="ask">This website is trying to download a configuration profile. Do you want to allow this?<div class="acts"><span class="go plain">Ignore</span><span class="go">Allow</span></div></div>
+</div>
+</div>
+<figcaption>1. Kod tarayıcıyı açar; tarayıcı indirmeden önce sorar.</figcaption>
+</figure>
+<figure>
+<div class="mock phone dim" role="img" aria-label="iPhone, Profil İndirildi der ve profili yüklemek için Ayarlar uygulamasında incelemenizi söyler; Kapat düğmesi.">
+<div aria-hidden="true">
+<div class="nb"><span class="rnd">✕</span><span class="grow">shop.local</span><span class="rnd none"></span></div>
+<div class="ask"><strong>Profil İndirildi</strong><span>Review the profile in the Settings app if you want to install it.</span><div class="acts"><span class="btn pri pill fill">Close</span></div></div>
+</div>
+</div>
+<figcaption>2. Henüz hiçbir şey yüklenmedi.</figcaption>
+</figure>
+<figure>
+<div class="mock phone" role="img" aria-label="iPhone’un Ayarlar’ı, en üste yakın yeni bir satırla: Uçak Modu, Wi-Fi ve Bluetooth’un üstünde Profil İndirildi.">
+<div aria-hidden="true">
+<div class="big">Ayarlar</div>
+<div class="card"><div class="r"><span class="rnd"></span><span class="l">Apple Account<small>iCloud, and more</small></span><span class="chev">›</span></div></div>
+<div class="card"><div class="r"><span class="l">Profil İndirildi</span><span class="chev">›</span></div></div>
+<div class="card">
+<div class="r"><span class="l">Uçak Modu</span><i class="sw"></i></div>
+<div class="r"><span class="l">Wi-Fi</span><span class="chev">›</span></div>
+<div class="r"><span class="l">Bluetooth</span><span class="val">Açık</span><span class="chev">›</span></div>
+</div>
+</div>
+</div>
+<figcaption>3. Ayarlar, indirilen profili en üste yakın gösterir.</figcaption>
+</figure>
+<figure>
+<div class="mock phone" role="img" aria-label="Profili Yükle sayfası: {name} Local Authority, {name} Local Authority tarafından imzalanmış, doğrulanmamış, bir sertifika içeriyor; More Details ve Remove Downloaded Profile satırları; en üstte Yükle düğmesi.">
+<div aria-hidden="true">
+<div class="nb"><span class="rnd">✕</span><span class="grow">Profili Yükle</span><span class="btn pri pill">Yükle</span></div>
+<div class="card">
+<div class="r"><span class="l">{name} Local Authority</span></div>
+<div class="r"><span class="val">Signed by</span><span class="l">{name} Local Authority<small class="red">Not Verified</small></span></div>
+<div class="r"><span class="val">Contains</span><span class="l">Certificate</span></div>
+<div class="r"><span class="l">More Details</span><span class="chev">›</span></div>
+</div>
+<div class="card"><div class="r"><span class="l mid red">Remove Downloaded Profile</span></div></div>
+</div>
+</div>
+<figcaption>4. "Not Verified", bilinen hiçbir yetkilinin imzalamadığı her profil için söylenir. Bu profil sizin Mac’inizde oluşturuldu.</figcaption>
+</figure>
+<figure>
+<div class="mock phone dim" role="img" aria-label="Uyarı sayfası. Yönetilmeyen kök sertifika: {name} Local Authority sertifikasının yüklenmesi onu iPhone’daki güvenilen sertifikalar listesine ekler; sertifika, Sertifika Güven Ayarları’nda etkinleştirilene kadar web siteleri için güvenilir sayılmaz. Doğrulanmamış profil: {name} Local Authority’nin özgünlüğü doğrulanamaz. Ardından Profili Yükle sorusu: bu profilin yüklenmesi iPhone’daki ayarları değiştirir; Vazgeç ve Yükle düğmeleri.">
+<div aria-hidden="true">
+<div class="nb"><span class="rnd">✕</span><span class="grow">Warning</span><span class="btn pri pill">Yükle</span></div>
+<div class="cap">Unmanaged Root Certificate</div>
+<div class="card"><div class="r"><span class="l">Installing the certificate “{name} Local Authority” will add it to the list of trusted certificates on your iPhone. This certificate will not be trusted for websites until you enable it in Certificate Trust Settings.</span></div></div>
+<div class="cap">Unverified Profile</div>
+<div class="card"><div class="r"><span class="l">The authenticity of “{name} Local Authority” cannot be verified.</span></div></div>
+<div class="ask"><strong>Install Profile</strong><span>Installing this profile will change settings on your iPhone.</span><div class="acts"><span class="btn pill">Cancel</span><span class="btn pill red">Yükle</span></div></div>
+</div>
+</div>
+<figcaption>5. Uyarı ikinci bölümü belirtir: sertifikaya web siteleri için henüz güvenilmiyor.</figcaption>
+</figure>
+<figure>
+<div class="mock phone" role="img" aria-label="Ayarlar, Genel, Hakkında, sona kaydırılmış: son satır Sertifika Güven Ayarları.">
+<div aria-hidden="true">
+<div class="nb"><span class="rnd">‹</span><span class="grow">Hakkında</span><span class="rnd none"></span></div>
+<div class="card">
+<div class="r"><span class="l">Network</span></div>
+<div class="r"><span class="l">Carrier</span></div>
+<div class="r"><span class="l">IMEI</span></div>
+<div class="r"><span class="l">ICCID</span></div>
+</div>
+<div class="card"><div class="r"><span class="l">Sertifika Güven Ayarları</span><span class="chev">›</span></div></div>
+</div>
+</div>
+<figcaption>6. Anahtar Ayarlar’ın başka bir bölümündedir: Genel, Hakkında, son satır.</figcaption>
+</figure>
+<figure>
+<div class="mock phone dim" role="img" aria-label="Sertifika Güven Ayarları: Enable full trust for root certificates altında {name} Local Authority açık ve iPhone, Kök Sertifika başlığı altında bu sertifikanın web siteleri için etkinleştirilmesinin üçüncü tarafların web sitelerine gönderilen özel verileri görmesine olanak tanıyacağı uyarısıyla sorar; Vazgeç ve Devam düğmeleri.">
+<div aria-hidden="true">
+<div class="nb"><span class="rnd">‹</span><span class="grow">Sertifika Güven Ayarları</span><span class="rnd none"></span></div>
+<div class="cap">Enable full trust for root certificates</div>
+<div class="card"><div class="r"><span class="l">{name} Local Authority</span><i class="sw on"></i></div></div>
+<div class="ask"><strong>Root Certificate</strong><span>Warning: enabling this certificate for websites will allow third parties to view any private data sent to websites.</span><div class="acts"><span class="btn pill">Cancel</span><span class="btn pill">Continue</span></div></div>
+</div>
+</div>
+<figcaption>7. iOS bunu her sertifika için söyler. Bu sertifika yalnızca <code>.local</code> adreslerine kefil olabilir.</figcaption>
+</figure>
+</div>
+<ul>
+<li>İndirilen bir profil 8 dakika içinde yüklenmezse iOS onu siler: kodu yeniden tarayın.</li>
+<li>Çalınan Aygıt Koruması açıkken iOS bir profili yalnızca ev gibi tanıdık bir yerde ya da korumayı kapattıktan sonra yükler.</li>
+<li>Brave ve bazı diğer tarayıcılar ilk seferde yerel ağdaki aygıtları bulmak için izin ister. <strong>Allow</strong> olmadan bir <code>.local</code> adresini açamazlar; Safari sormaz.</li>
+<li>Sertifikayı yeniden kaldırmak için: Ayarlar &gt; Genel &gt; VPN ve Aygıt Yönetimi, <strong>{name} Local Authority</strong> profili, <strong>Remove Profile</strong>.</li>
+</ul>
+</section>
+<section id="device-android">
+<h2>Android</h2>
+<p>Android bu türden bir sertifikayı dosyaya dokunarak değil, yalnızca Ayarlar’dan yükler. Aşağıdaki adlar bir Pixel’deki Android 14-17 sürümlerinin adlarıdır. Diğer üreticiler öğeleri farklı adlandırır: Ayarlar’da "CA sertifikası" araması doğru yeri bulur.</p>
+<ol>
+<li>Kodu kamerayla tarayın. Tarayıcı <code>local-authority.crt</code> dosyasını indirir.</li>
+<li>Ayarlar &gt; <strong>Güvenlik ve gizlilik</strong> &gt; <strong>Diğer güvenlik ayarları</strong> &gt; <strong>Şifreleme ve kimlik bilgileri</strong> bölümünü açın.</li>
+<li><strong>Sertifika yükle</strong>, ardından <strong>CA certificate</strong> öğesine dokunun.</li>
+<li><strong>Your data won’t be private</strong> sayfasında <strong>Install anyway</strong> öğesine dokunun ve telefonun kilidini PIN, desen veya şifresiyle açın.</li>
+<li>İndirilen dosyayı seçin. Android <strong>CA certificate installed</strong> yanıtını verir.</li>
+<li>Siteyi yeniden yükleyin.</li>
+</ol>
+<div class="shots">
+<figure>
+<div class="mock phone droid dim" role="img" aria-label="Android, Chrome’dan gelen bu CA sertifikasının Ayarlar’dan yüklenmesi gerektiğini ve yalnızca güvendiğiniz kuruluşların CA sertifikalarını yüklemenizi söyler; Close düğmesi.">
+<div aria-hidden="true">
+<div class="ask"><strong>Install CA certificates in Settings</strong><span>This certificate from Chrome must be installed in Settings. Only install CA certificates from organizations you trust.</span><div class="acts"><span class="go">Close</span></div></div>
+</div>
+</div>
+<figcaption>1. İndirilen dosyaya dokunmak yalnızca nereye gidileceğini söyleyebilir.</figcaption>
+</figure>
+<figure>
+<div class="mock phone droid" role="img" aria-label="Android Ayarlar’ı, Encryption &amp; credentials: Trusted credentials, User credentials, Install a certificate ve Clear credentials.">
+<div aria-hidden="true">
+<div class="nb"><span class="flip">←</span></div>
+<div class="big">Encryption &amp; credentials</div>
+<div class="r"><span class="l">Trusted credentials<small>Display trusted CA certificates</small></span></div>
+<div class="r"><span class="l">User credentials</span></div>
+<div class="r"><span class="l">Sertifika yükle</span></div>
+<div class="r"><span class="l">Clear credentials</span></div>
+</div>
+</div>
+<figcaption>2. Ayarlar, Security &amp; privacy, More security &amp; privacy, Encryption &amp; credentials.</figcaption>
+</figure>
+<figure>
+<div class="mock phone droid" role="img" aria-label="Install a certificate, üç türle: CA certificate, VPN &amp; app user certificate ve Wi-Fi certificate.">
+<div aria-hidden="true">
+<div class="nb"><span class="flip">←</span></div>
+<div class="big">Install a certificate</div>
+<div class="r"><span class="l">CA certificate</span></div>
+<div class="r"><span class="l">VPN &amp; app user certificate</span></div>
+<div class="r"><span class="l">Wi‑Fi certificate</span></div>
+</div>
+</div>
+<figcaption>3. Doğru olan ilk türdür.</figcaption>
+</figure>
+<figure>
+<div class="mock phone droid" role="img" aria-label="Your data won’t be private uyarısı: CA sertifikaları web siteleri, uygulamalar ve VPN’ler tarafından şifreleme için kullanılır; yalnızca güvendiğiniz kuruluşların CA sertifikalarını yükleyin. Bir CA sertifikası yüklerseniz sertifikanın sahibi, verileriniz şifreli olsa bile, ziyaret ettiğiniz web sitelerinden veya kullandığınız uygulamalardan parolalar ya da kredi kartı bilgileri gibi verilerinize erişebilir. Don’t install ve Install anyway düğmeleri.">
+<div aria-hidden="true">
+<div class="big">Your data won’t be private</div>
+<div class="r"><span class="l">CA certificates are used by websites, apps, and VPNs for encryption. Only install CA certificates from organizations you trust.</span></div>
+<div class="r"><span class="l">If you install a CA certificate, the certificate owner could access your data, such as passwords or credit card details, from websites you visit or apps you use – even if your data is encrypted.</span></div>
+<div class="acts last"><span class="btn pill">Don’t install</span><span class="btn pill">Install anyway</span></div>
+</div>
+</div>
+<figcaption>4. Android bunu her sertifika için söyler. Bu sertifika yalnızca <code>.local</code> adreslerine kefil olabilir.</figcaption>
+</figure>
+</div>
+<ul>
+<li>Bundan sonra Chrome sertifikaya güvenir. Android için Firefox, gizli <strong>Use third party CA certificates</strong> ayarı açık değilse eklediğiniz sertifikaları okumaz; diğer uygulamalar ise yalnızca kendi seçtiklerine güvenir.</li>
+<li>Bir <code>.local</code> adresi Wi-Fi üzerinden açılır, VPN veya mobil veri üzerinden açılmaz.</li>
+<li>Yeniden kaldırmak için: <strong>Şifreleme ve kimlik bilgileri</strong> &gt; <strong>Trusted credentials</strong> &gt; <strong>User</strong>, sertifika, <strong>Uninstall</strong>.</li>
+</ul>
+</section>
+<section id="device-windows">
+<h2>Windows</h2>
+<p>Windows 10 ve 11 <code>.local</code> adreslerini kendiliğinden açar. Dosyayı bilgisayara aktarın: orada <code>http://shop.local/.well-known/local-authority.crt</code> adresini, <code>shop</code> yerine paylaştığınız sitenin adını yazarak açın ya da dosyayı <b>Sertifikayı Gönder</b> ile aktarın.</p>
+<ol>
+<li>Dosyayı açın ve <strong>Certificate Import Wizard</strong> sihirbazını başlatmak için <strong>Install Certificate…</strong> düğmesine tıklayın.</li>
+<li><strong>Store Location</strong> altında <strong>Current User</strong> seçili kalsın ve <strong>Next</strong> düğmesine tıklayın. <strong>Local Machine</strong> aynısını bilgisayarın her kullanıcısı için yapar ve bir yönetici gerektirir.</li>
+<li><strong>Place all certificates in the following store</strong> seçeneğini seçin, <strong>Browse</strong> düğmesine tıklayın, <strong>Trusted Root Certification Authorities</strong> öğesini seçip <strong>OK</strong>, ardından <strong>Next</strong> ve <strong>Finish</strong> düğmelerine tıklayın.</li>
+<li>Windows, sertifikanın adını içeren bir <strong>Security Warning</strong> gösterir. <strong>Yes</strong> düğmesine tıklayın.</li>
+<li>Tarayıcıyı kapatın ve siteyi yeniden açın.</li>
+</ol>
+<div class="shots wide">
+<figure>
+<div class="mock small win" role="img" aria-label="Windows’taki Certificate Import Wizard: Store Location altında Current User seçili, Local Machine seçili değil; Next düğmesi.">
+<div aria-hidden="true">
+<div class="bar"><span class="grow">Certificate Import Wizard</span><span>✕</span></div>
+<div class="sheet">
+<strong>Store Location</strong>
+<div class="card">
+<div class="r"><i class="radio on"></i><span class="l">Current User</span></div>
+<div class="r"><i class="radio"></i><span class="l">Local Machine</span></div>
+</div>
+<div class="acts"><span class="btn pri">Next</span><span class="btn">Cancel</span></div>
+</div>
+</div>
+</div>
+<figcaption>1. Yalnızca kendiniz için ya da bilgisayarın her kullanıcısı için.</figcaption>
+</figure>
+<figure>
+<div class="mock small win" role="img" aria-label="Sihirbazın Certificate Store sayfası: Place all certificates in the following store seçili, depo Trusted Root Certification Authorities, yanında Browse düğmesi; Next düğmesi.">
+<div aria-hidden="true">
+<div class="bar"><span class="grow">Certificate Import Wizard</span><span>✕</span></div>
+<div class="sheet">
+<strong>Certificate Store</strong>
+<div class="card">
+<div class="r"><i class="radio on"></i><span class="l">Place all certificates in the following store</span></div>
+<div class="r"><span class="l val">Trusted Root Certification Authorities</span><span class="btn">Browse…</span></div>
+</div>
+<div class="acts"><span class="btn pri">Next</span><span class="btn">Cancel</span></div>
+</div>
+</div>
+</div>
+<figcaption>2. Sertifikanın ne yapabileceğini depo belirler: bu depo, Windows’un sertifikanın imzaladığı sitelere güvenmesini sağlar.</figcaption>
+</figure>
+<figure>
+<div class="mock small win" role="img" aria-label="Windows’un Security Warning penceresi: {name} Local Authority’yi temsil ettiğini söyleyen bir sertifika yetkilisinden (CA) sertifika yüklemek üzeresiniz. Uyarı: bu kök sertifikayı yüklerseniz Windows bu CA’nın verdiği her sertifikaya otomatik olarak güvenir. Yes ve No düğmeleri.">
+<div aria-hidden="true">
+<div class="bar"><span class="grow">Security Warning</span><span>✕</span></div>
+<div class="sheet">
+<p>You are about to install a certificate from a certification authority (CA) claiming to represent:</p>
+<p>{name} Local Authority</p>
+<p>Warning: If you install this root certificate, Windows will automatically trust any certificate issued by this CA.</p>
+<div class="acts"><span class="btn">Yes</span><span class="btn">No</span></div>
+</div>
+</div>
+</div>
+<figcaption>3. Windows burada sertifikanın parmak izini de gösterir. Bu sertifika yalnızca <code>.local</code> adreslerine kefil olabilir.</figcaption>
+</figure>
+</div>
+<p>Aynısı, geçerli kullanıcı için bir komut isteminden:</p>
+<pre><code>certutil -user -addstore Root local-authority.crt</code></pre>
+<ul>
+<li>Bundan sonra Edge, Chrome ve Firefox’un hepsi ona güvenir.</li>
+<li>Yeniden kaldırmak için: <code>certmgr.msc</code> çalıştırın ve <strong>Trusted Root Certification Authorities</strong> &gt; <strong>Certificates</strong> altına bakın.</li>
+</ul>
+</section>
+<section id="device-linux">
+<h2>Linux</h2>
+<p>Sertifikayı iki yer ister: <code>curl</code> ve diğer programlar için sistem ve çoğunlukla kendi listesini tutan tarayıcı. Önce dosyayı, <code>shop</code> yerine paylaştığınız sitenin adını yazarak indirin:</p>
+<pre><code>curl -O http://shop.local/.well-known/local-authority.crt</code></pre>
+<h3>Sistem</h3>
+<p>Debian ve Ubuntu dosyanın metin biçimindeki kopyasını alır, bu yüzden dosya önce dönüştürülür:</p>
+<pre><code>openssl x509 -inform der -in local-authority.crt -out {command}-local-authority.crt
+sudo cp {command}-local-authority.crt /usr/local/share/ca-certificates/
+sudo update-ca-certificates</code></pre>
+<p>Fedora ve Arch dosyayı olduğu gibi alır:</p>
+<pre><code>sudo trust anchor local-authority.crt</code></pre>
+<h3>Tarayıcı</h3>
+<ul>
+<li>Chrome ve Chromium: <code>chrome://certificate-manager</code> adresini açın, ardından <strong>Local certificates</strong> &gt; <strong>Installed by you</strong> bölümüne gidin ve <strong>Trusted Certificates</strong> yanındaki <strong>Import</strong> düğmesine tıklayın.</li>
+<li>Firefox: Fedora’da sisteme uyar. Ubuntu ve Debian’da <a href="#device-firefox">Firefox</a> altında anlatıldığı gibi elle içe aktarın.</li>
+</ul>
+<figure>
+<div class="mock mid" role="img" aria-label="Linux’ta Chrome’un Certificate Manager’ı: Local certificates, Your certificates ve Chrome Root Store arasından Local certificates seçili; Installed by you altında Trusted Certificates listesinde Import düğmesi var ve liste {name} Local Authority’yi içeriyor.">
+<div aria-hidden="true">
+<div class="bar"><span class="lights"><i></i><i></i><i></i></span><span class="title">Certificate Manager</span></div>
+<div class="cols">
+<div class="side"><div class="sr on">Local certificates</div><div class="sr">Your certificates</div><div class="sr">Chrome Root Store</div></div>
+<div class="pane top">
+<div class="sect">Installed by you</div>
+<div class="card">
+<div class="r"><span class="l">Trusted Certificates</span><span class="btn">Import</span></div>
+<div class="r"><span class="l val">{name} Local Authority</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<figcaption>Chrome 134 ve sonrası. Chrome, Linux’ta kendi listesini tutar.</figcaption>
+</figure>
+<p class="note">Bir <code>.local</code> adresi <code>nss-mdns</code> ile birlikte Avahi gerektirir. Ubuntu’nun masaüstünde ikisi de vardır; başka bir sistemde adres açılmazsa ikisini yükleyin.</p>
+</section>
+<section id="device-mac">
+<h2>Başka bir Mac</h2>
+<ol>
+<li>Sertifikayı AirDrop ile gönderip dosyayı açın ya da Anahtar Zinciri Erişimi’ne sürükleyin. <strong>login</strong> anahtar zincirine ekleyin.</li>
+<li>Anahtar Zinciri Erişimi’nde <strong>{name} Local Authority</strong> öğesini çift tıklayın ve <strong>Güven</strong> bölümünü açın.</li>
+<li><strong>Bu sertifikayı kullanırken:</strong> ayarını <strong>Her Zaman Güven</strong> yapın, pencereyi kapatın ve parolanızla onaylayın.</li>
+</ol>
+<figure>
+<div class="mock small" role="img" aria-label="Başka bir Mac’te Anahtar Zinciri Erişimi, {name} Local Authority sertifikası: Güven altında Bu sertifikayı kullanırken ayarı Her Zaman Güven.">
+<div aria-hidden="true">
+<div class="bar"><span class="lights"><i></i><i></i><i></i></span><span class="title">{name} Local Authority</span></div>
+<div class="pane">
+<div class="sect">Güven</div>
+<div class="card">
+<div class="r"><span class="l">Bu sertifikayı kullanırken:</span><span class="pop">Her Zaman Güven</span></div>
+</div>
+</div>
+</div>
+</div>
+<figcaption>Anahtar Zinciri Erişimi Spotlight ile bulunur. O Mac’teki Safari, Chrome, Edge ve Firefox bu ayara uyar.</figcaption>
+</figure>
+</section>
+<section id="device-firefox">
+<h2>Firefox</h2>
+<p>Windows’ta ve Mac’te Firefox sistemin güvendiğine güvenir, bu yüzden yukarıdaki adımlar yeterlidir. Ubuntu’daki gibi güvenmediği yerlerde sertifikayı Firefox’un kendisinde içe aktarın:</p>
+<ol>
+<li>Settings &gt; <strong>Privacy and security</strong> bölümünü açın ve <strong>Certificates</strong> altında <strong>Manage certificates</strong> düğmesine tıklayın (Firefox 149’dan önce <strong>View Certificates…</strong>).</li>
+<li><strong>Authorities</strong> sekmesinde <strong>Import…</strong> düğmesine tıklayın ve dosyayı seçin.</li>
+<li><strong>Trust this CA to identify websites.</strong> kutusunu işaretleyin ve onaylayın.</li>
+</ol>
+<figure>
+<div class="mock small win" role="img" aria-label="Firefox’un Downloading Certificate sorusu: yeni bir sertifika yetkilisine (CA) güvenmeniz istendiğini söyler ve {name} Local Authority’ye hangi amaçlar için güvenmek istediğinizi sorar. Trust this CA to identify websites işaretli, Trust this CA to identify email users işaretli değil.">
+<div aria-hidden="true">
+<div class="bar"><span class="grow">Downloading Certificate</span></div>
+<div class="sheet">
+<p>You have been asked to trust a new Certificate Authority (CA).</p>
+<p>Do you want to trust “{name} Local Authority” for the following purposes?</p>
+<div class="card">
+<div class="r"><i class="radio box on"></i><span class="l">Trust this CA to identify websites.</span></div>
+<div class="r"><i class="radio box"></i><span class="l">Trust this CA to identify email users.</span></div>
+</div>
+<div class="acts"><span class="btn">View</span><span class="grow"></span><span class="btn">Cancel</span><span class="btn pri">OK</span></div>
+</div>
+</div>
+</div>
+<figcaption>Yalnızca ilk kutu gerekir.</figcaption>
+</figure>
+</section>
+<section id="device-again">
+<h2>Ne zaman yeniden yapılır</h2>
+<ul>
+<li>Her Mac’in kendine ait bir sertifikası vardır. İki Mac’in sitelerini açan bir aygıt ikisini de alır.</li>
+<li><b>Her Şeyi Kaldır</b> sonrasında {name} yeni bir sertifika oluşturur ve aygıtlar yenisini alır.</li>
+<li>Sertifika on yıl geçerlidir.</li>
+</ul>
+</section>
+</article>
+
+<article id="public" data-group="use">
+<h1>Herkese açık bağlantı</h1>
+<p class="lede">Bir süreliğine internette bir adres: bir müşterinin bakması ya da sitenizi geri çağırması gereken bir servis için.</p>
+<section id="public-steps">
+<h2>Bağlantı açma</h2>
+<p>Herkese açık bağlantı, Cloudflare’in kendiniz yüklediğiniz <code>cloudflared</code> programını kullanır, örneğin:</p>
+<pre><code>brew install cloudflared</code></pre>
+<ol>
+<li>Sitenin sayfasında, <b>Adres</b> altında <b>Herkese açık bağlantı</b> anahtarını açın.</li>
+<li><b>Herkese açık adres</b> değerini kopyalayın. Bağlantı her açıldığında yenidir.</li>
+</ol>
+<p class="note care"><b>Dikkat.</b> Adrese sahip olan herkes, siz bağlantıyı kapatana, siteyi durdurana veya {name} uygulamasından çıkana kadar siteye erişir. {name} hiçbir zaman kendiliğinden herkese açık bağlantı açmaz.</p>
+</section>
+</article>
+
+<article id="logs" data-group="use">
+<h1>Günlükler ve yavaş istekler</h1>
+<p class="lede">Sunucuların, sitelerin ve komutların yazdıkları ve zamanın nereye gittiği.</p>
+<section id="logs-page">
+<h2>Günlükler sayfası</h2>
+<p>Kenar çubuğunda Araçlar altındaki <b>Günlükler</b>, sunucuların, sitelerin ve komutların yazdıklarını gösterir. Bir günlük ya da <b>Tüm Günlükler</b> seçeneğini seçin, <b>Filtrele</b> alanına yazın ve <b>Uyarılar ve Hatalar</b> ya da <b>Hatalar</b> ile daraltın.</p>
+<figure>
+<div class="mock" role="img" aria-label="Günlükler sayfası: Tüm Günlükler seçili bir günlük seçici, bir filtre alanı, Tüm Satırlar, Uyarılar ve Hatalar ve Hatalar seçenekleri, bir sayılar satırı ve biri hata olan beş günlük satırı.">
+<div class="pane top" aria-hidden="true">
+<div class="bar" style="padding: 0"><span class="pop">Tüm Günlükler</span><span class="grow"></span><span class="fld ph">Filtrele</span><span class="btn">Finder’da Göster</span></div>
+<div class="bar" style="padding: 0; height: 30px; gap: 2px; margin-bottom: 8px"><span class="btn picked">Tüm Satırlar</span><span class="btn flat">Uyarılar ve Hatalar</span><span class="btn flat">Hatalar</span><span class="grow"></span><span class="val">5 / 5 satır · 1 hata · 0 uyarı · 48 KB</span></div>
+<div class="card logs">
+<div class="logline"><u>site-shop-access.log</u> 127.0.0.1 "GET /products HTTP/2.0" 200 18422</div>
+<div class="logline"><u>shop-worker.log</u> Processing: App\Jobs\SendReceipt</div>
+<div class="logline"><u>site-shop-error.log</u> <i>[proxy_fcgi:error] PHP Fatal error: Uncaught PDOException: SQLSTATE[HY000] [2002]</i></div>
+<div class="logline"><u>mysql-8.4.log</u> [System] ready for connections. port: 3306</div>
+<div class="logline"><u>site-shop-access.log</u> 127.0.0.1 "GET /cart HTTP/2.0" 200 9120</div>
+</div>
+</div>
+</div>
+</figure>
+<p>Bir sitenin sayfasının sonundaki <b>Günlükler</b> bölümü, o sitenin her günlük dosyasını açar. Terminal’den: <code>{command} logs shop -f</code> bir sitenin günlüğünü izler.</p>
+</section>
+<section id="logs-slow">
+<h2>Yavaş istekler, sorgular ve çağrılar</h2>
+<ul>
+<li>Bir sitenin sayfasındaki <b>En Yavaş İstekler</b>, en uzun süren istekleri sitenin erişim günlüğünden okuyarak listeler.</li>
+<li>Apache ile sunulan ve PHP’sinde Xdebug olan bir PHP sitesinde <b>Sorgular ve Çağrılar</b> altındaki <b>Sorguları ve çağrıları kaydet</b>, son 20 isteği veritabanı sorguları ve diğer sunuculara yaptıkları çağrılarla birlikte saklar. Siteyi birkaç kat yavaşlatır; bu yüzden ihtiyacınız olanı aldığınızda kapatın. {name} kapandığında da kapanır.</li>
+</ul>
+</section>
+</article>
+
+<article id="updates" data-group="use">
+<h1>Güncellemeler</h1>
+<p class="lede">{name} uygulamasının kendisinin ve yüklediklerinin.</p>
+<section id="updates-how">
+<h2>Uygulama ve programları</h2>
+<ul>
+<li><b>{name} &gt; Güncellemeleri Denetle</b>, {name} uygulamasının yeni bir sürümünü arar. Bu kılavuz yalnızca yeni bir sürümle değişir.</li>
+<li>Bir dilin veya servisin daha yeni bir sürümü ya da derlemesi, sayfasında <b>Sürüm</b> altında, yeni sürümün numarasını taşıyan <b>Sürümüne Güncelle</b> düğmesiyle ya da <b>Daha Yeni Derlemeyi Yükle</b> ile görünür. Ana Sayfa’daki <b>Tümünü Güncelle</b> hepsini yükler. Güncelleme verileri korur; çalışan bir servis yeniden başlar.</li>
+<li><b>Ayarlar &gt; Genel</b> içindeki <b>Dillerin ve servislerin güncellemelerini otomatik olarak yükle</b>, bunu bir sürüm serisi içinde sizin yerinize yapar. Bir veritabanı hiçbir zaman kendiliğinden yeni bir ana sürüme geçmez.</li>
+<li>Terminal’den: her şey için <code>{command} update</code>, tek bir program için <code>{command} update php</code>.</li>
+</ul>
+</section>
+</article>
+
+<article id="storage" data-group="use">
+<h1>Veriler, yedekler ve kaldırma</h1>
+<p class="lede">{name} uygulamasının her şeyi nerede sakladığı ve kaldırmanın ne yaptığı.</p>
+<section id="storage-where">
+<h2>Her şey nerede</h2>
+<ul>
+<li><b>Ayarlar &gt; Saklama Alanı</b>, {name} uygulamasının ne kadar yer kullandığını ve her şeyi nerede sakladığını gösterir: yüklediği her şey, veritabanlarınız ve yedekleriniz için bir klasör, günlükler için bir klasör. Programlar yeniden yüklenebildiği için Time Machine onları dışarıda bırakır.</li>
+<li>Projeleriniz oldukları yerde kalır. {name} bir sitenin klasörünü hiçbir zaman kendiliğinden taşımaz veya silmez: <b>Siteyi Kaldır</b> yalnızca siteyi sunmayı bırakır ve <a href="#maintenance">Bakım</a>, kaldırılan bir sitenin geride bıraktıklarını listeler.</li>
+</ul>
+</section>
+<section id="storage-remove">
+<h2>Kaldırma</h2>
+<ul>
+<li>Bir veritabanı sunucusunu kaldırmak önce her veritabanının bir kopyasını yedeklerine kaydeder; verileri de yeniden yüklediğinizde hazır olarak kalır.</li>
+<li><b>Ayarlar &gt; Saklama Alanı</b> içindeki <b>Her Şeyi Kaldır</b>, veritabanlarını dışa aktarmayı önerdikten sonra {name} uygulamasının programlarını, verilerini ve ayarlarını bu Mac’ten kaldırır. Proje klasörlerine dokunulmaz.</li>
+</ul>
+</section>
+</article>
+
+<article id="maintenance" data-group="use">
+<h1>Bakım</h1>
+<p class="lede">Derlemelerin, dillerin ve kaldırılan sitelerin bu Mac’te bıraktıkları ve bunların nasıl temizleneceği.</p>
+<section id="maintenance-page">
+<h2>Bakım sayfası</h2>
+<p>Kenar çubuğunda Araçlar altındaki <b>Bakım</b>, üç şeyi ölçer ve her birini boyutuyla gösterir. Siz tıklamadıkça hiçbir şey temizlenmez; <b>Yeniden Ölç</b> boyutları yeniden okur.</p>
+<table>
+<tr><th>Bölüm</th><th>Neyi listeler</th><th>Temizlemenin bedeli</th></tr>
+<tr><td><b>Sitelerinizin Derleme Dosyaları</b></td><td>Bir derlemenin sitenin klasörüne yazdığı klasörler: <code>node_modules</code>, <code>vendor</code>, <code>vendor/bundle</code>, <code>.venv</code>, <code>target</code>, <code>_build</code>, <code>deps</code> ve <code>.next</code>.</td><td>Satır, klasörü neyin geri getireceğini söyler. Bir Rust sitesinin <code>target</code> klasörü 1 GB’tan fazla yer tutabilir ve bir sonraki başlatmada yeniden derlenir.</td></tr>
+<tr><td><b>Dillerin Önbellekleri</b></td><td>Go, Cargo, npm, pnpm, Bun, Deno, pip, uv, Composer, Hex ve NuGet’in ana klasörünüzde sakladıkları.</td><td>Bunlar bu Mac’teki her projeye, {name} tarafından sunulmayanlara da hizmet eder. Bir proje ihtiyaç duyduğunu yeniden indirir veya derler.</td></tr>
+<tr><td><b>Kaldırılan Siteler</b></td><td>Kaldırdığınız her site: ne zaman kaldırıldığı, klasörünün nerede olduğu, ne kadar büyük olduğu ve varsa veritabanı.</td><td>Sonraki bölüme bakın.</td></tr>
+</table>
+<p class="note"><b>Temizle</b> önce sorar ve klasörü boyutuyla birlikte adlandırır. Ardından klasörü Çöp Sepeti’ne değil, hemen siler; bu yüzden oradan geri alınamaz. Çalışan bir site önce durdurulur. Kendi kodunuza dokunulmaz: bir derleme klasörü yalnızca onu oluşturan aracın dosyasının yanında olduğunda listelenir, örneğin <code>package.json</code> dosyası <code>node_modules</code> klasörünün yanında.</p>
+<p class="note">Bir önbellek temizlendikten sonra, onu kullanan her projenin bir sonraki derlemesi yeniden indirir; bu internet gerektirir ve her zamankinden uzun sürer. Bir derleme çalışırken önbelleği temizlemeyin.</p>
+</section>
+<section id="maintenance-removed">
+<h2>Kaldırılan bir sitenin bıraktıkları</h2>
+<p><b>Siteyi Kaldır</b> yalnızca bir siteyi sunmayı bırakır. Klasörü, derleme dosyaları ve veritabanı kalır ve site <b>Kaldırılan Siteler</b> altında listelenir.</p>
+<ul>
+<li><b>Çöp Sepeti’ne Taşı</b>, kodunuz dahil bütün proje klasörünü Çöp Sepeti’ne taşır. Çöp Sepeti’ni boşaltana kadar oradan geri alabilirsiniz.</li>
+<li>Bir derleme klasöründeki <b>Temizle</b>, yerini boşaltır ve kodunuzu korur.</li>
+<li>Veritabanındaki <b>Sil</b>, önce bir yedek kaydeder, sonra veritabanını bütün tabloları ve verileriyle siler; sunucunun çalışıyor olması gerekir ve yedekleme başarısız olursa hiçbir şey silinmez. Veritabanını geri getirmek için o sunucuda aynı adla bir veritabanı oluşturun ve yedeği geri yükleyin. Veritabanını hâlâ kullanan başka her şey çalışmaz hâle gelir.</li>
+<li><b>Unut</b>, siteyi listeden çıkarır ve hiçbir şey silmez.</li>
+</ul>
+<p>Aynı klasörden yeniden eklediğiniz bir site listeden kendiliğinden çıkar. Liste son 30 siteyi saklar.</p>
+</section>
+</article>
+
+<article id="terminal" data-group="cli">
+<h1>Terminal’deki araçlarınız</h1>
+<p class="lede">{name} uygulamasının yüklediği programlar, sitelerinizin kullandığı sürümlerle Terminal’de de çalışır.</p>
+<section id="terminal-on">
+<h2>Açın</h2>
+<ol>
+<li><b>Ayarlar &gt; Terminal ve Ajanlar</b> bölümünü açın.</li>
+<li><b>{name} uygulamasının araçlarını Terminal’de kullan</b> anahtarını açın. Bu, <code>~/.zshrc</code> dosyasına, üstünde {name} adını anan bir yorumla birlikte bir satır ekler ve anahtarı kapattığınızda ikisini de yeniden çıkarır. <b>bash içinde de</b> aynısını bash için, bu Mac’te fish kuruluysa gösterilen <b>fish içinde de</b> ise fish için yapar.</li>
+<li>Yeni bir Terminal penceresi açın.</li>
+</ol>
+<figure>
+<div class="mock mid" role="img" aria-label="Ayarlar, Terminal ve Ajanlar: açık durumdaki {name} uygulamasının araçlarını Terminal’de kullan anahtarı, bash içinde de ve fish içinde de anahtarları, komutların listesi ve {name} uygulamasının kendi komutu.">
+<div class="pane top" aria-hidden="true">
+<div class="card">
+<div class="r"><span class="l">{name} uygulamasının araçlarını Terminal’de kullan<small>~/.zshrc dosyasına iki satır ekler veya bunları yeniden çıkarır. Ardından yeni bir Terminal penceresi açın.</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">bash içinde de</span><i class="sw"></i></div>
+<div class="r"><span class="l">fish içinde de</span><i class="sw"></i></div>
+</div>
+<div class="sect">Komutlar</div>
+<div class="card">
+<div class="r"><span class="l val">composer, composer8.5, mysql, mysql8.4, mysqladmin, mysqldump, node, npm, npx, php, php8.5, {command}, valkey-cli ve valkey-cli9</span></div>
+<div class="r"><span class="l">{name} uygulamasının kendi komutu<small>{name} açıkken status, start, stop, site add, db create, logs ve daha fazlası.</small></span><span class="val mono">{command} help</span></div>
+<div class="r"><span class="l">Klasör</span><span class="btn">Finder’da Göster</span></div>
+</div>
+</div>
+</div>
+</figure>
+</section>
+<section id="terminal-what">
+<h2>Neler yazabilirsiniz</h2>
+<p>Artık <code>php</code>, <code>composer</code>, <code>node</code>, <code>npm</code>, <code>python3</code>, <code>ruby</code>, <code>mysql</code>, <code>psql</code> ve diğerleri, {name} uygulamasının yüklediği programlardır.</p>
+<figure>
+<div class="mock term" role="img" aria-label="Bir Terminal penceresi: php -v PHP 8.5 yanıtını, php8.4 -v PHP 8.4 yanıtını verir, composer bir projenin paketlerini yükler ve mysql shop veritabanını açar.">
+<div class="bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="title">shop — zsh</span></div>
+<pre aria-hidden="true"><span class="p">shop %</span> <span class="c">php -v</span>
+PHP 8.5.1 (cli)
+<span class="p">shop %</span> <span class="c">php8.4 -v</span>
+PHP 8.4.16 (cli)
+<span class="p">shop %</span> <span class="c">composer install</span>
+Installing dependencies from lock file
+<span class="p">shop %</span> <span class="c">mysql shop</span>
+mysql&gt; </pre>
+</div>
+<figcaption>Parola sorulmaz: veritabanı komutları sunucunun kendi kullanıcısıyla oturum açar.</figcaption>
+</figure>
+<table>
+<thead><tr><th>Yazdığınız</th><th>Aldığınız</th></tr></thead>
+<tbody>
+<tr><td><code>php</code>, <code>composer</code></td><td>İçinde bulunduğunuz klasörün sitesinin PHP’si; yoksa bir <code>.php-version</code> dosyasındaki sürüm; o da yoksa en yenisi</td></tr>
+<tr><td><code>php8.4</code>, <code>composer8.4</code></td><td>Doğrudan o sürüm</td></tr>
+<tr><td><code>mysql</code>, <code>mysqldump</code>, <code>psql</code>, <code>pg_dump</code></td><td>Yüklü sunucuların istemcileri, portlarına zaten yönlendirilmiş olarak</td></tr>
+<tr><td><code>mysql8.0</code>, <code>mariadb</code></td><td>Birkaç sunucudan biri</td></tr>
+<tr><td><code>node</code>, <code>npm</code>, <code>npx</code></td><td>Projenin <code>.nvmrc</code> veya <code>.node-version</code> dosyasının belirttiği sürüm, yoksa en yenisi; doğrudan tek bir sürüm için <code>node26</code> ve benzerleri</td></tr>
+<tr><td><code>python3</code>, <code>pip</code>, <code>ruby</code>, <code>gem</code>, <code>bundle</code></td><td>Projenin <code>.python-version</code> veya <code>.ruby-version</code> dosyasının belirttiği sürüm</td></tr>
+<tr><td><code>valkey-cli</code>, <code>redis-cli</code>, <code>mongosh</code></td><td>Önbelleklerin ve MongoDB’nin istemcileri</td></tr>
+<tr><td><code>go</code>, <code>cargo</code>, <code>rustc</code>, <code>bun</code>, <code>deno</code>, <code>pnpm</code>, <code>uv</code>, <code>java</code>, <code>dotnet</code>, <code>elixir</code>, <code>mix</code>, <code>laravel</code></td><td>Yüklediğiniz diğer diller, her biri kendisiyle gelen komutlarla</td></tr>
+<tr><td><code>tsc</code>, <code>vite</code>, <code>rails</code> ve benzerleri</td><td><code>npm install -g</code> veya <code>gem install</code> ile yükledikleriniz</td></tr>
+<tr><td><code>{command}</code></td><td>{name} uygulamasının kendi komutu: <a href="#command">{command} komutu</a></td></tr>
+</tbody>
+</table>
+</section>
+</article>
+
+<article id="command" data-group="cli">
+<h1>{command} komutu</h1>
+<p class="lede">{name} uygulamasının, Terminal’de kalan kişiler ve betikler için kendi komutu vardır.</p>
+<section id="command-first">
+<h2>Etrafa bakın</h2>
+<figure>
+<div class="mock term" role="img" aria-label="Bir Terminal penceresi: {command} status, iki siteyi ve üç servisi adresleriyle ve çalışıp çalışmadıklarıyla listeler.">
+<div class="bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="title">~ — zsh</span></div>
+<pre aria-hidden="true"><span class="p">~ %</span> <span class="c">{command} status</span>
+site     shop   https://shop.local   /Users/you/Sites/shop   PHP 8.5   <span class="ok">Running</span>
+site     blog   https://blog.local   /Users/you/Sites/blog   PHP 8.4   Stopped
+service  httpd-2.4   Apache 2.4   127.0.0.1:80     <span class="ok">Running on port 80</span>
+service  mysql-8.4   MySQL 8.4    127.0.0.1:3306   <span class="ok">Running on port 3306</span>
+service  valkey-9    Valkey 9     127.0.0.1:6379   Stopped</pre>
+</div>
+<figcaption>Sütunlar sekmelerle ayrılır, bu yüzden <code>cut</code> ve <code>awk</code> onları okuyabilir. İkinci sütundaki adlar, diğer komutların aldığı adlardır.</figcaption>
+</figure>
+<p>Komutların çoğu çalışan uygulama tarafından yanıtlanır. <code>{command} check</code>, <code>{command} list</code> ve <code>{command} help</code> uygulama kapalıyken de çalışır; diğerleri {name} uygulamasını açıp yeniden denemenizi söyler.</p>
+</section>
+<section id="command-daily">
+<h2>En çok kullanılanlar</h2>
+<table>
+<thead><tr><th>Komut</th><th>Ne yapar</th></tr></thead>
+<tbody>
+<tr><td><code>{command} site add . shop</code></td><td>Bu klasörü <code>https://shop.local</code> adresinde sunar</td></tr>
+<tr><td><code>{command} start shop</code></td><td>Bir siteyi kullandıklarıyla birlikte başlatır; <code>mysql-8.4</code> gibi bir servisi ya da <code>all</code> ile hepsini de</td></tr>
+<tr><td><code>{command} stop shop</code></td><td>Bir siteyi ve yalnızca onun başlattığı servisleri durdurur</td></tr>
+<tr><td><code>{command} open shop</code></td><td>Bir siteyi tarayıcıda açar; çalışmıyorsa önce başlatır</td></tr>
+<tr><td><code>{command} use php 8.4</code></td><td>Bu klasörün ve sitesinin PHP sürümünü ayarlar</td></tr>
+<tr><td><code>{command} db create shop</code></td><td>Boş bir veritabanı oluşturur</td></tr>
+<tr><td><code>{command} logs shop -f</code></td><td>Bir günlüğün son 50 satırı; <code>-f</code> izlemeyi sürdürür, <code>--lines 200</code> daha fazlasını gösterir</td></tr>
+<tr><td><code>{command} check</code></td><td>Bu Mac’in kurulumunu denetler</td></tr>
+</tbody>
+</table>
+<p>Hepsi: <a href="#reference">Bütün komutlar</a>.</p>
+</section>
+<section id="command-check">
+<h2>Kurulumu denetleyin</h2>
+<figure>
+<div class="mock term" role="img" aria-label="Bir Terminal penceresi: {command} check; 80 ve 443 portları, HTTPS sertifikası ve site adları için ok, Terminal’deki komutlar için off, sonra bildirimler için ok yazdırır; her birinin altında onu açıklayan bir satır vardır.">
+<div class="bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="title">~ — zsh</span></div>
+<pre aria-hidden="true"><span class="p">~ %</span> <span class="c">{command} check</span>
+<span class="ok">ok</span>   Ports 80 and 443: Used by {name}
+     {name}'s web server is running on them.
+<span class="ok">ok</span>   HTTPS certificate: Trusted
+     Made on this Mac and kept in your login keychain.
+<span class="ok">ok</span>   Site names: Announced
+     Every site name answers on this Mac.
+<span class="off">off</span>  Commands in Terminal: Not set up
+     Switch on "Use {name}'s tools in Terminal" in Settings, then open a
+     new Terminal window. By hand: add this line to ~/.zshrc: export PATH=…
+<span class="ok">ok</span>   Notifications: Allowed
+     {name} tells you when a server, a site's command or a public link
+     stops by itself, and when a daily backup fails.</pre>
+</div>
+<figcaption>Dikkat gerektiren bir denetim <code>FAIL</code>, isteğe bağlı olup ayarlanmamış bir denetim <code>off</code> ile işaretlenir. Rust, Ruby veya Python yüklüyse Apple’ın Command Line Tools’u için bir satır daha vardır: Developer tools. Disk görüntüsünden veya İndirilenler klasöründen çalışan bir {name} kopyasında, uygulamayı taşımanızı söyleyen Uygulamalar klasörü satırı da görünür.</figcaption>
+</figure>
+</section>
+</article>
+
+<article id="recipes" data-group="cli">
+<h1>Terminal için tarifler</h1>
+<p class="lede">Pencere olmadan baştan sona işler. Her blok olduğu gibi yapıştırılabilir; <code>shop</code> sitenizin adının yerine geçer.</p>
+<section id="recipe-new">
+<h2>Bir proje site olur</h2>
+<pre><code>cd ~/Sites/shop
+{command} site add . shop
+{command} db create shop
+{command} site setup shop
+{command} open shop</code></pre>
+<figure>
+<div class="mock term" role="img" aria-label="Bir Terminal penceresi: {command} site add https://shop.local adresiyle, db create shop on MySQL 8.4 ile, site setup çalıştırdığı her adım için ok ile, open ise shop.local ile yanıt verir.">
+<div class="bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="title">shop — zsh</span></div>
+<pre aria-hidden="true"><span class="p">shop %</span> <span class="c">{command} site add . shop</span>
+https://shop.local
+<span class="p">shop %</span> <span class="c">{command} db create shop</span>
+shop on MySQL 8.4
+<span class="p">shop %</span> <span class="c">{command} site setup shop</span>
+<span class="ok">ok</span>	cp .env.example .env
+<span class="ok">ok</span>	composer install
+<span class="ok">ok</span>	php artisan key:generate
+<span class="ok">ok</span>	php artisan migrate
+<span class="p">shop %</span> <span class="c">{command} open shop</span>
+shop.local</pre>
+</div>
+<figcaption>Komutların verdiği yanıtlar.</figcaption>
+</figure>
+</section>
+<section id="recipe-php">
+<h2>Bir proje için başka bir PHP sürümü veya web sunucusu</h2>
+<pre><code>cd ~/Sites/shop
+{command} install php 8.4
+{command} use php 8.4
+{command} install nginx
+{command} use nginx</code></pre>
+<p><code>use php</code> klasörün <code>.php-version</code> dosyasını da yazar; böylece o klasördeki <code>php</code> bundan sonra aynı sürüm olur.</p>
+</section>
+<section id="recipe-day">
+<h2>Güne başlayın ve günü bitirin</h2>
+<pre><code>{command} start shop
+{command} logs shop -f</code></pre>
+<pre><code>{command} stop all
+{command} quit</code></pre>
+</section>
+<section id="recipe-backup">
+<h2>Riskli bir değişiklikten önce veritabanını yedekleyin</h2>
+<pre><code>{command} db backup shop
+{command} db list</code></pre>
+<p><code>db backup</code> kaydettiği dosyayı yazdırır. O adda bir veritabanı tutan birkaç sunucu varsa hangisi olduğunu belirtin: <code>{command} db backup shop mysql-8.4</code>.</p>
+</section>
+<section id="recipe-script">
+<h2>Bir betikte</h2>
+<p>Her komut başarılı olduğunda 0 durumuyla, olmadığında başka bir sayıyla biter; <code>status</code> ise sekmeyle ayrılmış satırlar yazdırır:</p>
+<pre><code>{command} start shop || exit 1
+{command} status | awk -F'\t' '$1 == "site" { print $2, $NF }'</code></pre>
+</section>
+</article>
+
+<article id="reference" data-group="cli">
+<h1>Bütün komutlar</h1>
+<p class="lede"><code>{command} help</code> komutunun yazdırdığı biçimde tam liste.</p>
+<section id="ref-look">
+<h2>Bakma</h2>
+<table>
+<thead><tr><th>Komut</th><th>Ne yapar</th></tr></thead>
+<tbody>
+<tr><td><code>{command} check</code></td><td>Bu Mac’in kurulumunu denetler</td></tr>
+<tr><td><code>{command} list</code></td><td>Siteler, servisler, PHP sürümleri ve diller, dosyalardan okunarak; bir servisin, PHP sürümünün veya dilin satırı tam sürümüyle biter</td></tr>
+<tr><td><code>{command} status</code></td><td>Siteler ve servisler, sekmeyle ayrılmış olarak, nelerin çalıştığıyla birlikte</td></tr>
+<tr><td><code>{command} logs &lt;site|service&gt; [-f]</code></td><td>Bir günlüğün son 50 satırı; <code>-f</code> izlemeyi sürdürür, <code>--lines 200</code> daha fazlasını gösterir</td></tr>
+<tr><td><code>{command} mail</code></td><td>Yakalanan e-postaları açar</td></tr>
+</tbody>
+</table>
+</section>
+<section id="ref-run">
+<h2>Başlatma ve durdurma</h2>
+<table>
+<thead><tr><th>Komut</th><th>Ne yapar</th></tr></thead>
+<tbody>
+<tr><td><code>{command} start &lt;service|site|all&gt;</code></td><td><code>mysql-8.4</code> gibi bir servisi ya da bir siteyi kullandıklarıyla birlikte başlatır</td></tr>
+<tr><td><code>{command} stop &lt;service|site|all&gt;</code></td><td>Bir servisi ya da bir siteyi ve yalnızca onun başlattığı servisleri durdurur</td></tr>
+<tr><td><code>{command} restart &lt;service&gt;</code></td><td>Bir servisi durdurup yeniden başlatır</td></tr>
+<tr><td><code>{command} open &lt;site&gt;</code></td><td>Bir siteyi tarayıcıda açar; çalışmıyorsa önce başlatır</td></tr>
+<tr><td><code>{command} quit</code></td><td>Her servisi durdurur ve uygulamadan çıkar</td></tr>
+</tbody>
+</table>
+</section>
+<section id="ref-sites">
+<h2>Siteler</h2>
+<table>
+<thead><tr><th>Komut</th><th>Ne yapar</th></tr></thead>
+<tbody>
+<tr><td><code>{command} site add &lt;folder&gt; [name]</code></td><td>Bir klasörü <code>https://name.local</code> adresinde sunar</td></tr>
+<tr><td><code>{command} site new &lt;framework&gt; &lt;name&gt;</code></td><td>Yeni bir proje oluşturur ve sunar; tek başına framework’leri ve seçenekleri yazdırır</td></tr>
+<tr><td><code>{command} site remove &lt;name&gt;</code></td><td>Bir siteyi sunmayı bırakır; klasörü kalır</td></tr>
+<tr><td><code>{command} site setup &lt;site&gt;</code></td><td>Klonlanmış bir projenin hâlâ ihtiyaç duyduğu paketleri yükler ve derler</td></tr>
+<tr><td><code>{command} site uses &lt;name&gt; [add|remove &lt;service&gt;]</code></td><td>Bir sitenin Başlat düğmesinin neleri başlattığı ya da bunu değiştirme</td></tr>
+<tr><td><code>{command} site at-open &lt;name&gt; on|off</code></td><td>{name} açıldığında siteyi başlatır</td></tr>
+<tr><td><code>{command} site sleeps &lt;name&gt; on|off</code></td><td>Kullanılmadığında siteyi durdurur, bir istek gelince başlatır</td></tr>
+<tr><td><code>{command} site name &lt;site&gt; [words]</code></td><td>Kenar çubuğunda gösterilen ad; sözcükler verilmezse yazdırılır</td></tr>
+<tr><td><code>{command} site port &lt;site&gt; &lt;port|none&gt;</code></td><td>Bir sitenin kendi sunucusunun portu; dosyalar ve PHP için none</td></tr>
+<tr><td><code>{command} site env &lt;site&gt; [KEY=VALUE…]</code></td><td>Bir sitenin kendi değerleri; <code>KEY=</code> birini kaldırır, tek başına hepsini yazdırır</td></tr>
+<tr><td><code>{command} use php &lt;line&gt;</code></td><td>Bu klasörün ve sitesinin PHP sürümünü ayarlar</td></tr>
+<tr><td><code>{command} use &lt;apache|nginx&gt; [site]</code></td><td>Bir sitenin ya da bu klasörün sitesinin web sunucusunu ayarlar</td></tr>
+</tbody>
+</table>
+</section>
+<section id="ref-db">
+<h2>Veritabanları</h2>
+<table>
+<thead><tr><th>Komut</th><th>Ne yapar</th></tr></thead>
+<tbody>
+<tr><td><code>{command} db list</code></td><td>Çalışan veritabanı sunucularının veritabanları</td></tr>
+<tr><td><code>{command} db create &lt;name&gt; [server]</code></td><td>Boş bir veritabanı oluşturur</td></tr>
+<tr><td><code>{command} db backup &lt;name&gt; [server]</code></td><td>Bir yedek kaydeder ve dosyasını yazdırır</td></tr>
+</tbody>
+</table>
+</section>
+<section id="ref-programs">
+<h2>Programlar</h2>
+<table>
+<thead><tr><th>Komut</th><th>Ne yapar</th></tr></thead>
+<tbody>
+<tr><td><code>{command} install &lt;name&gt; [line]</code></td><td>Listeden yükler, örneğin <code>php 8.4</code></td></tr>
+<tr><td><code>{command} update [name]</code></td><td>Listedeki daha yeni sürümleri ve derlemeleri, yüklü olan her şey ya da tek bir program için yükler</td></tr>
+<tr><td><code>{command} remove &lt;name&gt; [line]</code></td><td>Yüklü bir programı kaldırır, örneğin <code>php 8.3</code>; verileri kalır</td></tr>
+<tr><td><code>{command} mcp</code></td><td>Yapay zekâ ajanlarına standart girdi ve çıktı üzerinden hizmet verir: <a href="#mcp-hand">Elle kurulum</a></td></tr>
+</tbody>
+</table>
+</section>
+</article>
+
+<article id="agents" data-group="mcp">
+<h1>Bir ajan bağlayın</h1>
+<p class="lede">Bir kodlama ajanı, Model Context Protocol (MCP) aracılığıyla {name} uygulamasına nelerin çalıştığını sorabilir, günlükleri okuyabilir, servisleri başlatıp durdurabilir, site ve veritabanı oluşturabilir.</p>
+<section id="agents-steps">
+<h2>Üç adım</h2>
+<ol>
+<li><b>Ayarlar &gt; Terminal ve Ajanlar</b> bölümünü açın ve <b>Yapay zekâ ajanlarının {name} uygulamasını kullanmasına izin ver</b> anahtarını açın. Başlangıçta kapalıdır.</li>
+<li><b>Bir Ajan Bağla</b> düğmesini, ardından ajanın yanındaki <b>Bağla</b> düğmesini tıklayın. Bu Mac’te bulunan ajanlar listelenir.</li>
+<li>Ajanı yeniden başlatın. Artık MCP sunucuları listesinde <code>{command}</code> adlı bir sunucu vardır.</li>
+</ol>
+<figure>
+<div class="mock small" role="img" aria-label="Bir Ajan Bağla sayfası: bu Mac’te bulunan Claude Code ve yanında Bağla düğmesi; bağlı Cursor ve yanında Bağlantıyı Kes düğmesi; Finder’da Göster düğmesiyle Ajanlar İçin Beceri bölümü; Terminal’de çalıştırılacak bir satır ve Kopyala düğmesiyle Elle bölümü.">
+<div class="sheet" aria-hidden="true">
+<div class="sect">Bir Ajan Bağla</div>
+<div class="card">
+<div class="r"><span class="l">Claude Code<small>Bu Mac’te bulundu</small></span><span class="btn">Bağla</span></div>
+<div class="r"><span class="l">Cursor<small>Bağlı</small></span><span class="btn">Bağlantıyı Kes</span></div>
+</div>
+<div class="foot">“Bağla”, ajanın kendi MCP sunucuları listesine {command} adlı tek bir kayıt, Claude Code için de beceriler klasörüne aşağıdaki beceriye giden bir bağlantı yazar; “Bağlantıyı Kes” ikisini de çıkarır. Ardından ajanı yeniden başlatın.</div>
+<div class="sect">Ajanlar İçin Beceri</div>
+<div class="card">
+<div class="r"><span class="l">Bir ajanın {name} {version} hakkında bilmesi gerekenler<small>{name} uygulamasının her dili için bir klasör; uygulama her açıldığında yeniden yazılır. Burada bağlı olmayan bir ajan için birini kopyalayın.</small></span><span class="btn">Finder’da Göster</span></div>
+</div>
+<div class="sect">Elle</div>
+<div class="card">
+<div class="r"><span class="l">Claude Code<small>Bunu Terminal’de bir kez çalıştırın.</small><small class="mono">claude mcp add --scope user {command} -- "…/bin/{command}" mcp</small></span><span class="btn">Kopyala</span></div>
+</div>
+<div class="acts"><span class="btn pri">Bitti</span></div>
+</div>
+</div>
+<figcaption>Bir Ajan Bağla; Claude Code, Cursor, Claude masaüstü uygulaması, Codex, Gemini CLI ve GitHub Copilot bu Mac’te varsa onları listeler.</figcaption>
+</figure>
+<p class="note">“Bağla”, ajanın kendi MCP sunucuları listesine tek bir kayıt, Claude Code için de beceriler klasörüne {name} becerisine giden bir bağlantı yazar. <b>Bağlantıyı Kes</b> ikisini de yeniden çıkarır.</p>
+</section>
+<section id="agents-skill">
+<h2>Ajanlar için beceri</h2>
+<p>{name}, yapay zekâ ajanları için bir beceri yazar: bir ajana {name} uygulamasının ne olduğunu, uyması gereken kuralları ve bu sürümün bütün komutlarını anlatan bir dosya. Bu beceriye sahip bir ajan, isteğiniz yerel bir site, bir sunucu ya da bir veritabanıyla ilgili olduğunda onu okur.</p>
+<ul>
+<li>{name} uygulamasının her dili için, dilin ve sürümün adını taşıyan bir klasör vardır; örneğin Bengalce ve 1.0 sürümü için <code>{command}-bn-v1-0</code>. İçindeki komutlar İngilizce kalır.</li>
+<li><b>Bağla</b>, Claude Code için {name} uygulamasının dilindeki klasörü bağlar. Bir güncellemeden ya da dili değiştirdikten sonra bağlantı yeni klasörü gösterir.</li>
+<li>Başka bir ajan için <b>Ayarlar &gt; Terminal ve Ajanlar &gt; Bir Ajan Bağla</b> bölümünü açın, <b>Finder’da Göster</b> düğmesini (<b>Ajanlar İçin Beceri</b> altında) tıklayın, ardından klasörü o ajanın becerilerini sakladığı yere kopyalayın.</li>
+<li>{name} dosyaları her açılışta yeniden yazar. Bir beceriyi değiştirmek için onun başka bir adla kopyasını değiştirin.</li>
+<li>MCP üzerinden bağlanan bir ajan, ana kuralların kısa bir özetini dosya olmadan da alır.</li>
+</ul>
+</section>
+<section id="agents-ask">
+<h2>Ne sorabilirsiniz</h2>
+<p>Bağlandıktan sonra kendi sözcüklerinizle sorun. Araçları ajan seçer.</p>
+<ul>
+<li>“Bu Mac’te neler çalışıyor ve hangi adreslerde?”</li>
+<li>“shop.local 500 hatası veriyor. Günlüğünü oku ve nedenini söyle.”</li>
+<li>“Bu klasörü site olarak sun ve ona bir veritabanı oluştur.”</li>
+<li>“Bu projenin ihtiyaç duyduklarını başlat, testleri çalıştır, sonra yeniden durdur.”</li>
+</ul>
+</section>
+</article>
+
+<article id="mcp-tools" data-group="mcp">
+<h1>Bir ajan neler yapabilir</h1>
+<p class="lede">Dokuz araç ve bunlardan hangilerinin çalışacağına karar veren dört ayar.</p>
+<section id="mcp-list">
+<h2>Araçlar</h2>
+<table>
+<thead><tr><th>Araç</th><th>Ne yapar</th><th>Aldığı</th></tr></thead>
+<tbody>
+<tr><td><code>status</code></td><td>Siteleri adresleri ve klasörleriyle, servisleri portlarıyla ve her birinin çalışıp çalışmadığıyla listeler</td><td>Hiçbir şey</td></tr>
+<tr><td><code>logs</code></td><td>Bir sitenin veya servisin günlüğünün son 100 satırı</td><td><code>name</code></td></tr>
+<tr><td><code>databases</code></td><td>Çalışan her veritabanı sunucusunun veritabanlarını listeler</td><td>Hiçbir şey</td></tr>
+<tr><td><code>start</code></td><td>Bir servisi, bir siteyi kullandığı servislerle birlikte ya da <code>all</code> adıyla her şeyi başlatır</td><td><code>name</code></td></tr>
+<tr><td><code>stop</code></td><td>Bir servisi, bir siteyi ve yalnızca onun başlattığı servisleri ya da <code>all</code> adıyla her şeyi durdurur</td><td><code>name</code></td></tr>
+<tr><td><code>site_add</code></td><td>Bu Mac’teki bir klasörü <code>https://name.local</code> adresinde site olarak sunar</td><td><code>folder</code> ve klasörün adından farklıysa <code>name</code></td></tr>
+<tr><td><code>site_new</code></td><td>Projeler klasöründe yeni bir proje oluşturur ve <code>https://name.local</code> adresinde sunar. Gerektirdiği bir dil bu Mac’te yoksa önce o yüklenir: <code>install</code> açıksa ve aynı soruyla.</td><td><code>framework</code> ve <code>name</code>; yeni siteler için ayarlarınızdan farklıysa <code>web_server</code> ve <code>database</code></td></tr>
+<tr><td><code>database_create</code></td><td>Boş bir veritabanı oluşturur</td><td><code>name</code> ve birkaç sunucu varsa <code>server</code></td></tr>
+<tr><td><code>install</code></td><td>{name} uygulamasının listesinden <code>php 8.4</code> veya <code>mysql</code> gibi bir program yükler. Her seferinde size sorulur ve hayır diyebilirsiniz.</td><td><code>name</code> ve bir sürüm için <code>line</code></td></tr>
+</tbody>
+</table>
+</section>
+<section id="mcp-allow">
+<h2>Ajanların yapabilecekleri</h2>
+<figure>
+<div class="mock mid" role="img" aria-label="Ayarlar, Terminal ve Ajanlar, yapay zekâ ajanları için ayarlar: açık Yapay zekâ ajanlarının {name} uygulamasını kullanmasına izin ver, açık Ajanlar servisleri başlatıp durdurabilir, açık Ajanlar site ve veritabanı oluşturabilir, Her seferinde bana sor olarak ayarlı Ajanlar program yükleyebilir, Asla olarak Kaldırma işlemleri ve Bir Ajan Bağla düğmesi.">
+<div class="pane top" aria-hidden="true">
+<div class="card">
+<div class="r"><span class="l">Yapay zekâ ajanlarının {name} uygulamasını kullanmasına izin ver<small>Bağladığınız bir ajan siteleri, servisleri ve bunların günlüklerini görür.</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Ajanlar servisleri başlatıp durdurabilir</span><i class="sw on"></i></div>
+<div class="r"><span class="l">Ajanlar site ve veritabanı oluşturabilir</span><i class="sw on"></i></div>
+<div class="r"><span class="l">Ajanlar program yükleyebilir<small>Yalnızca {name} uygulamasının listesinden; her seferinde {name} uygulamasında bir soru görürsünüz.</small></span><span class="pop">Her seferinde bana sor</span></div>
+<div class="r"><span class="l">Kaldırma işlemleri</span><span class="val">Asla: yalnızca siz, pencereden</span></div>
+<div class="r"><span class="l">Model Context Protocol<small>Ajan, ayarlandıktan sonra {command} mcp komutunu kendisi başlatır.</small></span><span class="btn">Bir Ajan Bağla…</span></div>
+</div>
+</div>
+</div>
+</figure>
+<table>
+<thead><tr><th>Ayar</th><th>Başlangıçta</th><th>Karar verdiği araçlar</th></tr></thead>
+<tbody>
+<tr><td><b>Yapay zekâ ajanlarının {name} uygulamasını kullanmasına izin ver</b></td><td>Kapalı</td><td>Hepsi. Açıkken bir ajan <code>status</code>, <code>logs</code> ve <code>databases</code> araçlarını kullanabilir.</td></tr>
+<tr><td><b>Ajanlar servisleri başlatıp durdurabilir</b></td><td>Açık</td><td><code>start</code>, <code>stop</code></td></tr>
+<tr><td><b>Ajanlar site ve veritabanı oluşturabilir</b></td><td>Açık</td><td><code>site_add</code>, <code>site_new</code>, <code>database_create</code></td></tr>
+<tr><td><b>Ajanlar program yükleyebilir</b></td><td>Asla</td><td><code>install</code>. <b>Her seferinde bana sor</b> seçiliyken {name} her yükleme için bir soru gösterir.</td></tr>
+</tbody>
+</table>
+<p class="note care"><b>Bir ajan hiçbir zaman hiçbir şeyi kaldıramaz.</b> Ne site, ne veritabanı, ne program, ne ayar: bunu yalnızca siz, pencereden yapabilirsiniz. Kapalı bir araç ajana nedenini söyleyerek yanıt verir; böylece ajan bunu size aktarabilir.</p>
+</section>
+</article>
+
+<article id="mcp-session" data-group="mcp">
+<h1>Adım adım bir oturum</h1>
+<p class="lede">Sorunuzla yanıt arasında neler olur.</p>
+<section id="mcp-example">
+<h2>Bir örnek</h2>
+<figure>
+<div class="mock mid" role="img" aria-label="Örnek olarak çizilmiş bir ajan oturumu. shop.local’ın neden 500 hatası verdiğini soruyorsunuz. Ajan {command} araçlarından status ve logs’u çağırır, ardından MySQL 8.4’ün durdurulmuş olduğunu yanıtlar; siz onayladıktan sonra start’ı çağırır ve sitenin yeniden yanıt verdiğini bildirir.">
+<div aria-hidden="true">
+<div class="bar"><span class="lights"><i></i><i></i><i></i></span><span class="title">Bir ajan, ~/Sites/shop içinde</span></div>
+<div class="chat">
+<div class="say">shop.local 500 hatası veriyor. Neden?</div>
+<div class="call"><i class="tile tiny t-home"><svg><use href="#g-rack"/></svg></i><b>{command}</b> · status</div>
+<div class="call"><i class="tile tiny t-home"><svg><use href="#g-rack"/></svg></i><b>{command}</b> · logs <span>name: "shop"</span></div>
+<div class="reply">Sitenin günlüğü <span class="mono">SQLSTATE[HY000] [2002] Connection refused</span> ile bitiyor ve status, <b>MySQL 8.4</b> sunucusunu durdurulmuş olarak listeliyor. Sitenin veritabanı o sunucuda. Siteyi kullandıklarıyla birlikte başlatayım mı?</div>
+<div class="say">Evet.</div>
+<div class="call"><i class="tile tiny t-home"><svg><use href="#g-rack"/></svg></i><b>{command}</b> · start <span>name: "shop"</span></div>
+<div class="reply">Başlatıldı: <span class="mono">shop.local: Running</span>, <span class="mono">MySQL 8.4: Running on port 3306</span>. Sayfa yeniden yanıt veriyor.</div>
+</div>
+</div>
+</div>
+<figcaption>Bir örnektir, belirli bir ajanın resmi değildir. Her ajan araç çağrılarını kendi biçiminde gösterir.</figcaption>
+</figure>
+</section>
+<section id="mcp-how">
+<h2>Nasıl çalışır</h2>
+<ol>
+<li>Ajan <code>{command} mcp</code> komutunu kendisi başlatır. Bu küçük program standart girdi ve çıktı üzerinden MCP konuşur ve her araç çağrısını çalışan uygulamaya iletir.</li>
+<li>{name} çağrıyı <a href="#mcp-allow">Ajanların yapabilecekleri</a> ile karşılaştırır, yerine getirir ve düz metinle yanıt verir: <a href="#command">{command} komutunun</a> yazdırdığı satırların aynısıyla.</li>
+<li>{name} üzerinden bu Mac’ten hiçbir şey dışarı çıkmaz. Ajanın yanıtlarla ne yaptığı ajanın kendi işidir: okuduğu bir günlük, konuşmanızın geri kalanı gibi yapımcısına gönderilir.</li>
+</ol>
+<p class="note">Araçların yanıt vermesi için {name} açık olmalıdır. Kapalıysa ajana {name} uygulamasını açıp yeniden denemesi söylenir.</p>
+</section>
+</article>
+
+<article id="mcp-hand" data-group="mcp">
+<h1>Elle kurulum</h1>
+<p class="lede"><b>Bir Ajan Bağla</b> içinde listelenmeyen bir ajan için. Standart girdi ve çıktı üzerinden MCP konuşan her ajan çalışır.</p>
+<section id="mcp-hand-claude">
+<h2>Claude Code</h2>
+<p>Bunu Terminal’de bir kez çalıştırın:</p>
+<pre><code>claude mcp add --scope user {command} -- "{bin}" mcp</code></pre>
+</section>
+<section id="mcp-hand-codex">
+<h2>Codex</h2>
+<p>Bunu Terminal’de bir kez çalıştırın:</p>
+<pre><code>codex mcp add {command} -- "{bin}" mcp</code></pre>
+</section>
+<section id="mcp-hand-json">
+<h2>Cursor ve diğer ajanlar</h2>
+<p>Bunu ajanın MCP sunucuları listesine, yani yerini ajanın kendi kılavuzunun belirttiği bir JSON dosyasına ekleyin:</p>
+<pre><code>{"mcpServers": {"{command}": {"command": "{bin}", "args": ["mcp"]}}}</code></pre>
+<p>Üç satır da <b>Ayarlar &gt; Terminal ve Ajanlar &gt; Bir Ajan Bağla</b> içinde, <b>Elle</b> altında, her biri bir <b>Kopyala</b> düğmesiyle bulunur.</p>
+</section>
+<section id="mcp-hand-test">
+<h2>Ajan olmadan deneyin</h2>
+<p>Aynı komut Terminal’de de yanıt verir; bu, kurulumun yapılıp yapılmadığını gösterir:</p>
+<pre><code>echo '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | "{bin}" mcp</code></pre>
+<p>Dokuz aracı adlandıran tek bir JSON satırı yazdırır. <b>Yapay zekâ ajanlarının {name} uygulamasını kullanmasına izin ver</b> anahtarını açmayı unutmayın: o zamana kadar her araç, ajanların kapalı olduğunu yanıtlar.</p>
+</section>
+</article>
+
+<article id="trouble" data-group="help">
+<h1>Bir şey çalışmadığında</h1>
+<p class="lede"><b>{name} &gt; Kurulumu Denetle</b> ile ya da Terminal’de <code>{command} check</code> ile başlayın. Portları, sertifikayı, site adlarını, Terminal komutlarını ve bildirimleri, Rust, Ruby veya Python yüklüyse Apple’ın geliştirici araçlarını da denetler; her biri için ne yapılacağını söyler.</p>
+<section id="trouble-table">
+<h2>Gördükleriniz ve yapmanız gerekenler</h2>
+<table>
+<thead><tr><th>Gördüğünüz</th><th>Olası neden ve yapmanız gereken</th></tr></thead>
+<tbody>
+<tr><td>“80 portunu başka bir uygulama kullanıyor”</td><td>Bu Mac’te başka bir web sunucusu çalışıyor. Ondan çıkın ya da {name} uygulamasını boş bir porta taşımak için servisin sayfasında <b>… Portunu Kullan</b> düğmesini tıklayın. {name}, kendi başlatmadığı bir uygulamayı hiçbir zaman durdurmaz.</td></tr>
+<tr><td>Tarayıcı sertifika hakkında uyarıyor</td><td>Sertifikaya henüz güvenilmiyor: Ana Sayfa’da ya da <b>Ayarlar &gt; Ağ</b> içinde <b>Güven</b> düğmesini tıklayın. Başka bir aygıtta <a href="#share">Bir telefon veya başka bir bilgisayar</a> bölümüne bakın.</td></tr>
+<tr><td>Adres hiç açılmıyor</td><td>Ad duyurulmamış. Sistem Ayarları’nda Gizlilik ve Güvenlik altında {name} için, ayrıca Chrome, Brave veya Firefox için <b>Yerel Ağ</b> iznini verin.</td></tr>
+<tr><td>Klasörü Masaüstü, Belgeler veya İndirilenler içinde olan bir site sayfalarını göstermiyor</td><td>macOS bu klasörleri siz izin verene kadar uygulamalara kapalı tutar. Sistem Ayarları’nda Gizlilik ve Güvenlik &gt; <b>Dosyalar ve Klasörler</b> altında {name} için klasörü açın ya da siteyi başka bir klasörde tutun. <a href="#permissions">İzinler ve bildirimler</a> bölümüne bakın.</td></tr>
+<tr><td>Bir sunucu durduğunda bildirim gelmiyor</td><td>{name} için bildirimler kapalı ya da henüz izin vermediniz: hangisi olduğunu <b>Kurulumu Denetle</b> söyler; adımlar <a href="#notifications">Bildirimleri açın</a> bölümündedir.</td></tr>
+<tr><td>Sitenin durdurulduğunu söyleyen bir sayfa</td><td>Sitede <b>Başlat</b> ya da <b>Tarayıcıda Aç</b> düğmesini tıklayın.</td></tr>
+<tr><td>“Bu site sunulmuyor”</td><td>Sitenin klasörü taşınmış veya yeniden adlandırılmış. Sitenin sayfasında <b>Klasör Seç</b> düğmesini tıklayın.</td></tr>
+<tr><td>“… kullanıyor; bu program yüklü değil”</td><td>Site bu Mac’te olmayan bir servis kullanıyor: veritabanının sunucusu, <b>Kullandıkları</b> altına eklenmiş bir servis ya da kayıtlı kurulumunun adını verdiği bir servis. Sitenin sayfasında <b>Kullandıkları</b> altında, yanındaki <b>Yükle: …</b> düğmesini tıklayın.</td></tr>
+<tr><td>Bir uygulama sitesi web sunucusundan gelen bir hata gösteriyor</td><td>Uygulama kendi portunu dinlemiyor. <b>Günlükler</b> içinde <b>Server</b> komutunun çıktısını okuyun ve uygulamanın <code>PORT</code> içindeki portu kullandığını denetleyin.</td></tr>
+<tr><td>nginx’e geçtikten sonra yeniden yazma kuralları çalışmıyor</td><td>nginx <code>.htaccess</code> dosyasını okumaz. Kuralları sitenin sayfasında <b>Yeniden yazma kuralları</b> altına yazın ya da Apache’ye geri dönün.</td></tr>
+<tr><td>Terminal’deki <code>php</code>, {name} uygulamasınınki değil</td><td><b>{name} uygulamasının araçlarını Terminal’de kullan</b> anahtarını açın ve yeni bir Terminal penceresi açın.</td></tr>
+<tr><td>“{name} is not running. Open it, then try again.”</td><td><code>{command}</code> komutunu ve ajanların araçlarını uygulama yanıtlar. {name} uygulamasını açın.</td></tr>
+<tr><td>Bir ajan, ajanların kapalı olduğunu söylüyor</td><td><b>Ayarlar &gt; Terminal ve Ajanlar</b> içinde <b>Yapay zekâ ajanlarının {name} uygulamasını kullanmasına izin ver</b> anahtarını açın.</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+
+<article id="permissions" data-group="help">
+<h1>İzinler ve bildirimler</h1>
+<p class="lede">macOS’in {name} adına neler sorduğu, her yanıtın ne işe yaradığı ve bunu daha sonra nerede değiştirebileceğiniz. İlk ikisi gereklidir; diğerleri yalnızca adını verdikleri şey için.</p>
+<section id="permissions-table">
+<h2>macOS neyi ve ne zaman sorar</h2>
+<table>
+<thead><tr><th>macOS’in sorduğu</th><th>Ne zaman</th><th>Ne işe yarar</th><th>Sonradan değiştirme</th></tr></thead>
+<tbody>
+<tr><td>Touch ID veya parolanız</td><td>HTTPS sertifikasında <b>Güven</b> düğmesini tıkladığınızda</td><td>Tarayıcılar her siteyi uyarı olmadan HTTPS üzerinden açar. Bir kez gerekir.</td><td>{name} uygulamasında <b>Ayarlar &gt; Ağ</b>, güvenilip güvenilmediğini gösterir</td></tr>
+<tr><td><b>Yerel Ağ</b>: {name} yerel ağlardaki aygıtları bulabilir mi</td><td>{name} bir sitenin adını ilk kez duyurduğunda</td><td><code>.local</code> ile biten adresler açılır. Chrome, Brave ve Firefox aynısını kendileri için sorar; Safari sormaz.</td><td>Sistem Ayarları &gt; Gizlilik ve Güvenlik &gt; <b>Yerel Ağ</b></td></tr>
+<tr><td><b>Bildirimler</b></td><td><b>Ayarlar &gt; Genel</b> içinde ya da <b>Kurulumu Denetle</b> içinde <b>İzin Ver</b> düğmesini tıkladığınızda, yoksa {name} size ilk kez bir şey söyleyeceği zaman: <a href="#notifications">aşağıya</a> bakın</td><td>Pencere kapalıyken duran bir sunucuyu, komutu veya herkese açık bağlantıyı ve başarısız olan günlük bir yedeklemeyi öğrenirsiniz. İsteğe bağlıdır.</td><td>Sistem Ayarları &gt; Bildirimler &gt; <b>{name}</b></td></tr>
+<tr><td><b>Dosyalar ve Klasörler</b>: {name} Masaüstü, Belgeler veya İndirilenler içindeki ya da başka bir diskteki dosyalara erişebilir mi</td><td>Bir sitenin klasörü ya da yedeklerin klasörü bunlardan birinin içinde olduğunda</td><td>Web sunucusu sitenin dosyalarını okur. <code>~/Sites</code> gibi başka bir klasörünüzdeki bir site hiçbir zaman sormaz.</td><td>Sistem Ayarları &gt; Gizlilik ve Güvenlik &gt; <b>Dosyalar ve Klasörler</b> &gt; {name}</td></tr>
+<tr><td>Bir giriş öğesinin eklendiğine dair bir bildirim</td><td><b>Ayarlar &gt; Genel</b> içinde <b>Girişte {name} uygulamasını aç</b> anahtarını açtığınızda</td><td>{name} ve onunla başlayan siteler yeniden başlatmadan sonra hazır olur. İsteğe bağlıdır.</td><td>Sistem Ayarları &gt; Genel &gt; <b>Oturum Açma Öğeleri ve Genişletmeler</b></td></tr>
+<tr><td>Güvenlik duvarı: web sunucusu gelen bağlantıları kabul edebilir mi</td><td>Yalnızca bu Mac’in güvenlik duvarı açıksa ve <a href="#share">bir site paylaştığınızda</a>; macOS hiç sormayabilir de</td><td>Ağınızdaki bir telefon veya başka bir bilgisayar paylaşılan siteyi açar.</td><td>Sistem Ayarları &gt; Ağ &gt; <b>Güvenlik Duvarı</b> &gt; Seçenekler</td></tr>
+</tbody>
+</table>
+<p class="note">{name}, portları için yönetici parolasına ihtiyaç duymaz ve hiçbir zaman Tam Disk Erişimi, Erişilebilirlik, Otomasyon veya Ekran Kaydı istemez. macOS {name} adına böyle bir istek gösterirse reddetmek güvenlidir.</p>
+</section>
+<section id="notifications">
+<h2>Bildirimleri açın</h2>
+<p>{name} dört durumda, sessiz bir bildirim gönderir. Bildirime tıklamak {name} uygulamasını duran şeyin sayfasında açar. Bir sunucu veya komut için olan bildirimde iki düğme vardır: <b>Yeniden Başlat</b> ve <b>Günlüğü Göster</b>.</p>
+<table>
+<thead><tr><th>Bildirim</th><th>Ne zaman</th></tr></thead>
+<tbody>
+<tr><td><b>MySQL 8.4 beklenmedik şekilde durdu</b><br>{name} onu yeniden başlatmadı. Günlüğündeki son satır: <i>günlüğün son satırı</i></td><td>Beş saniye veya daha uzun süre çalışmış bir sunucu ya da bir sitenin <a href="#commands">komutu</a> kendiliğinden durdu ve {name} onu yeniden başlatmayı denedikten sonra da durmuş durumda</td></tr>
+<tr><td><b>shop sitesinin Worker komutu başlamadı</b><br>Günlüğündeki son satır: <i>günlüğün son satırı</i></td><td>Bir sunucu veya komut, başlatıldıktan sonraki beş saniye içinde sona erdi. Günlükte bir şey yoksa metin şudur: Günlüğü boş.</td></tr>
+<tr><td><b>MySQL 8.4 günlük yedeklemesi başarısız oldu</b><br><i>Neden.</i> {name} bir saat içinde yeniden dener.</td><td>Bir <a href="#databases-signin">günlük yedek</a> alınamadı. Her sunucu için günde bir kez.</td></tr>
+<tr><td><b>shop sitesinin herkese açık bağlantısı sona erdi</b><br>Kendiliğinden sona erdi. Yeni bir adres için sitenin sayfasında yeniden açın.</td><td>Bir sitenin <a href="#public">herkese açık bağlantısı</a>, siz kapatmadan durdu</td></tr>
+</tbody>
+</table>
+<p>Bir saniye içinde duran birkaç şey tek bildirim olarak gelir: adlarıyla ve “Ana Sayfa’da listelenir.” ile birlikte <b>3 öğe beklenmedik şekilde durdu</b>.</p>
+<figure>
+<div class="mock small" role="img" aria-label="{name} uygulamasından bir bildirim: shop sitesinin Worker komutu başlamadı, günlüğünün son satırıyla. Altında {name} Ayarlar, Genel: Bir şey durduğunda bana haber ver, Henüz sorulmadı ve İzin Ver düğmesi. Onun altında Sistem Ayarları’ndaki {name} sayfası, Bildirimler: Bildirimlere izin ver açık ve Uyarı Stili Yok ile Geçici’nin yanında Kalıcı.">
+<div aria-hidden="true">
+<div class="notice"><img src="icon.png" alt=""><div><b>shop sitesinin Worker komutu başlamadı</b>Günlüğündeki son satır: Could not open input file: artisan</div></div>
+<div class="pane top">
+<div class="sect">Bildirimler</div>
+<div class="card">
+<div class="r"><span class="l">Bir şey durduğunda bana haber ver<small>Kendiliğinden duran bir sunucu, site komutu veya herkese açık bağlantı ile başarısız olan günlük yedekleme.</small></span><span class="val">Henüz sorulmadı</span><span class="btn">İzin Ver</span></div>
+</div>
+<div class="sect">Sistem Ayarları &gt; Bildirimler &gt; {name}</div>
+<div class="card">
+<div class="r"><span class="l">Bildirimlere izin ver</span><i class="sw on"></i></div>
+<div class="r"><span class="l">Uyarı Stili</span><span class="seg"><span>Yok</span><span>Geçici</span><span class="on">Kalıcı</span></span></div>
+</div>
+</div>
+</div>
+</div>
+<figcaption>İzin Ver {name} Ayarlar’ındadır; gerisi Sistem Ayarları’ndadır. Kalıcı, bildirimi siz kapatana kadar ekranda tutar; bu, siz yokken duran bir sunucu için uygundur.</figcaption>
+</figure>
+<ol>
+<li><b>Ayarlar &gt; Genel</b> bölümünü açın ve <b>Bir şey durduğunda bana haber ver</b> yanındaki <b>İzin Ver</b> düğmesini tıklayın; aynı düğme <b>Kurulumu Denetle</b> içindeki <b>Bildirimler</b> satırında da vardır. macOS, {name} uygulamasının bildirim gönderip gönderemeyeceğini sorar: <b>İzin Ver</b> seçeneğini seçin. Düğmeyi hiç tıklamazsanız macOS, bir şey ilk kez durduğunda sorar.</li>
+<li>Reddettikten sonra açmak ya da kapatmak için: Sistem Ayarları &gt; <b>Bildirimler</b> bölümünü açın, uygulamalar listesinde <b>{name}</b> seçeneğini seçin ve <b>Bildirimlere izin ver</b> anahtarını değiştirin.</li>
+<li><b>Uyarı Stili</b> altında <b>Geçici</b> (kendiliğinden kaybolur) ya da <b>Kalıcı</b> (siz kapatana kadar kalır) seçeneğini seçin.</li>
+</ol>
+<p class="note">{name}, Sistem Ayarları’ndaki listede ancak macOS bir kez sorduktan sonra yer alır. Bildirimler kapalıyken <a href="#window-menubar">menü çubuğu simgesi</a> aynısını gösterir: bir şey dikkat gerektirdiği sürece bir ünlem işareti taşır. {name} öndeyken de bildirim gösterilir. Rahatsız Etme gibi bir Odak bildirimi bekletir; bildirim Bildirim Merkezi’nde bekler.</p>
+</section>
+</article>
+
+<article id="privacy" data-group="help">
+<h1>Gizlilik</h1>
+<p class="lede">Siteleriniz, verileriniz ve günlükleriniz siz aksini söyleyene kadar bu Mac’te kalır. {name} uygulamasının internetten aldıkları burada listelenir.</p>
+<section id="privacy-list">
+<h2>{name} neleri yapar, neleri yapmaz</h2>
+<ul>
+<li>{name} uygulamasının hesabı yoktur ve hiçbir şeyi izlemez.</li>
+<li>Her sunucu yalnızca bu Mac’te dinler. Web sunucusu diğer aygıtlara yalnızca paylaştığınız siteler için yanıt verir ve bir site internete yalnızca <b>Herkese açık bağlantı</b> açıkken ulaşır.</li>
+<li>Sertifika yalnızca <code>.local</code> adreslerine kefil olur ve özel anahtarı bu Mac’ten asla çıkmaz.</li>
+<li>Yapay zekâ ajanları siz açana kadar kapalıdır ve hiçbir zaman hiçbir şeyi kaldıramaz.</li>
+<li>Bu kılavuz bu Mac’teki tek bir sayfadır. Başka bir yerden hiçbir şey yüklemez ve araması sayfanın içinde çalışır.</li>
+<li>{name} ücretsiz ve açık kaynaklıdır. <b>Yardım &gt; Lisans</b> lisansını gösterir.</li>
+</ul>
+</section>
+<section id="privacy-internet">
+<h2>İnternete neler ulaşır</h2>
+<p>Bunların hiçbiri sizinle, sitelerinizle veya bu Mac’le ilgili bir şey taşımaz. Her indirmede olduğu gibi, karşı taraf Mac’inizin internetteki adresini görür.</p>
+<table>
+<thead><tr><th>Ne</th><th>Ne zaman</th><th>Nereden</th></tr></thead>
+<tbody>
+<tr><td>Yüklenebilecek programların listesi, imzasıyla birlikte</td><td>{name} açıkken, altı saatte bir</td><td>{name} uygulamasının güncelleme adresi</td></tr>
+<tr><td>Yüklediğiniz veya güncellediğiniz bir program</td><td>Sizin tıklamanızla; kendiliğinden yalnızca <b>Dillerin ve servislerin güncellemelerini otomatik olarak yükle</b> açıkken</td><td>Programın yapımcısı ya da {name} uygulamasının derledikleri için {name} sürümleri. Her dosya açılmadan önce listeyle karşılaştırılarak denetlenir.</td></tr>
+<tr><td>{name} uygulamasının yeni bir sürümü</td><td><b>Güncellemeleri Denetle</b> ile; kendiliğinden yalnızca {name} sorduğunda kabul ettiyseniz</td><td>{name} uygulamasının güncelleme adresi</td></tr>
+<tr><td>Laravel ve Symfony’nin sürümleri</td><td><b>Yeni Proje</b> içinde bunlardan birini seçtiğinizde</td><td>PHP paketlerinin listesi olan Packagist</td></tr>
+<tr><td>Yeni bir projenin veya <b>Kurulum</b> işleminin indirdikleri</td><td>Bir proje oluşturduğunuzda veya kurulumunu çalıştırdığınızda</td><td>Araçların kendi kaynakları: Packagist, npm, PyPI, hex.pm, crates.io ve diğerleri. Bunlar, herhangi bir Terminal’de olduğu gibi, Composer’ın, npm’in ve diğer araçların istekleridir. Laravel CLI ayrıca en yeni sürümünü yapımcısına sorar.</td></tr>
+<tr><td>Bir sitenin sayfaları, herkese açık bir bağlantı üzerinden</td><td>Yalnızca <b>Herkese açık bağlantı</b> açıkken</td><td>Cloudflare, yüklediğiniz <code>cloudflared</code> aracılığıyla</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+
+</main>
+</div>
+
+<footer>
+<div class="fcols">
+<div><h4>Kılavuz</h4><ul>
+<li><a href="#intro">Başlarken</a></li>
+<li><a href="#kinds">Siteler</a></li>
+<li><a href="#start">Çalıştırma ve Kullanım</a></li>
+<li><a href="#trouble">Yardım</a></li>
+</ul></div>
+<div><h4>Terminal ve ajanlar</h4><ul>
+<li><a href="#terminal">Terminal’deki araçlarınız</a></li>
+<li><a href="#reference">Bütün komutlar</a></li>
+<li><a href="#agents">Bir ajan bağlayın</a></li>
+<li><a href="#mcp-tools">Bir ajan neler yapabilir</a></li>
+</ul></div>
+<div><h4>Uygulamada</h4><ul>
+<li>Yardım &gt; {name} Yardım</li>
+<li>{name} &gt; Kurulumu Denetle</li>
+<li>{name} &gt; Güncellemeleri Denetle</li>
+<li>Yardım &gt; Lisans</li>
+</ul></div>
+<div><h4>Proje</h4><ul>
+<li><a href="{source}">Kaynak kodu</a></li>
+<li>Ücretsiz ve açık kaynak, GPL-3.0</li>
+<li><a href="#permissions">İzinler</a></li>
+<li><a href="#privacy">Gizlilik</a></li>
+</ul></div>
+</div>
+<svg class="wordmark" viewBox="0 0 1000 224" role="img" aria-label="{name}">
+<image href="icon.png" x="0" y="8" width="200" height="200"/>
+<text x="228" y="176" font-size="206" textLength="772" lengthAdjust="spacingAndGlyphs">{name}</text>
+</svg>
+<div class="fine"><span>{name} {version}</span><span>Bu sayfa bu Mac’tedir ve onu yalnızca bu Mac açabilir.</span></div>
+</footer>
+</div>

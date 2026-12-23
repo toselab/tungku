@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+port="${1:-16381}"
+[ $# -gt 0 ] && shift
+if lsof -nP -iTCP:"$port" -sTCP:LISTEN >/dev/null; then
+  echo "port $port is in use"
+  exit 1
+fi
+scripts/install-programs >/dev/null
+app=$(scripts/build-app)
+open -n -g "$app" --args -dataRoot "$PWD/.work/run" -catalogFolder "$PWD/.work/builds/out" -valkeyPort "$port" \
+  -redisPort 16379 -memcachedPort 16311 -postgresqlPort 16432 -mysqlPort 16306 \
+  -httpdPort 16080 -httpsPort 16443 -mariadbPort 16307 -phpPort 16900 -nginxPort 16480 \
+  -mailpitPort 16025 -pgwebPort 16081 -meilisearchPort 16770 -typesensePort 16772 \
+  -mongodbPort 16774 -rustfsPort 16776 "$@"
+sleep 1
+echo "app pid $(pgrep -n -f "$app/Contents/MacOS/") data .work/run valkey port $port web ports 16080 and 16443"

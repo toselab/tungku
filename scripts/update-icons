@@ -1,0 +1,69 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+VERSION=16.41.0
+URL=https://registry.npmjs.org/simple-icons/-/simple-icons-$VERSION.tgz
+SHA256=1c3449241d3069e6cdb778f64477ac7e4ebc5fff3e315a46b06d5386eceb42c1
+MARKS="php node:nodedotjs composer adminer
+phpmyadmin statamic laravel wordpress drupal craftcms codeigniter cakephp joomla
+rails:rubyonrails django nextdotjs rust go python ruby html5 bun deno pnpm uv java:openjdk
+dotnet meilisearch mongodb erlang elixir vite phoenix:phoenixframework
+laravelgo:laravel laravelrust:laravel"
+COLOURS_ONLY="httpd:apache nginx mysql mariadb postgresql redis symfony rustfs"
+
+archive=.work/icons/dl/simple-icons-$VERSION.tgz
+mkdir -p "$(dirname "$archive")"
+[ -f "$archive" ] || curl -fsSL --retry 3 -o "$archive" "$URL"
+[ "$(shasum -a 256 "$archive" | cut -d' ' -f1)" = "$SHA256" ] || { echo "checksum mismatch"; exit 1; }
+catalog=App/Assets.xcassets
+mkdir -p "$catalog"
+echo '{"info":{"author":"xcode","version":1}}' >"$catalog/Contents.json"
+colours=$(tar -xzOf "$archive" package/data/simple-icons.json | python3 -I -c '
+import json, re, sys
+for icon in json.load(sys.stdin):
+  title = icon["title"].lower().replace("+", "plus").replace(".", "dot").replace("&", "and")
+  print(icon.get("slug") or re.sub("[^a-z0-9]", "", title), icon["hex"])
+')
+count=0
+for mark in $MARKS $COLOURS_ONLY; do
+  name=${mark%%:*} slug=${mark#*:}
+  set=$catalog/mark-$name.imageset
+  rm -rf "$set"
+  case " $COLOURS_ONLY " in
+  *" $mark "*) ;;
+  *)
+    mkdir -p "$set"
+    tar -xzOf "$archive" "package/icons/$slug.svg" >"$set/$name.svg"
+    cat >"$set/Contents.json" <<JSON
+{
+  "images": [{"filename": "$name.svg", "idiom": "universal"}],
+  "info": {"author": "xcode", "version": 1},
+  "properties": {"preserves-vector-representation": true, "template-rendering-intent": "template"}
+}
+JSON
+    count=$((count + 1))
+    ;;
+  esac
+  hex=$(echo "$colours" | awk -v slug="$slug" '$1 == slug { print $2 }')
+  [ ${#hex} = 6 ] || { echo "no colour for $slug"; exit 1; }
+  red=$(echo "$hex" | cut -c1-2) green=$(echo "$hex" | cut -c3-4) blue=$(echo "$hex" | cut -c5-6)
+  mkdir -p "$catalog/tint-$name.colorset"
+  cat >"$catalog/tint-$name.colorset/Contents.json" <<JSON
+{
+  "colors": [{
+    "idiom": "universal",
+    "color": {
+      "color-space": "srgb",
+      "components": {"red": "0x$red", "green": "0x$green", "blue": "0x$blue", "alpha": "1.000"}
+    }
+  }],
+  "info": {"author": "xcode", "version": 1}
+}
+JSON
+done
+python3 -I - "$catalog" >App/Marks.json <<'PY'
+import json, pathlib, re, sys
+files = sorted(pathlib.Path(sys.argv[1]).glob("mark-*.imageset/*.svg"))
+print(json.dumps({f.stem: re.search(r' d="([^"]+)"', f.read_text()).group(1) for f in files}, indent=0))
+PY
+echo "$count marks, and the colours of those and of $(echo $COLOURS_ONLY | wc -w | tr -d " ") more, from Simple Icons $VERSION in $catalog and App/Marks.json"

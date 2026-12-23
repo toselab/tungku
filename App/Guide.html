@@ -1,0 +1,2506 @@
+<!doctype html>
+<html lang="{lang}" dir="{dir}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{name} Guide</title>
+<link rel="icon" href="icon.png">
+<style>
+:root { color-scheme: light dark; --bg: #fdfdfc; --panel: #fff; --fg: #1b1917; --text: #45413d;
+  --dim: #6b6763; --line: #e4e2dd; --soft: #f3f2ef; --accent: #b8400e; --flame: #ff5a1f;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  --display: "Avenir Next", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --m-win: #fff; --m-side: #f1f0ef; --m-card: #f5f5f4; --m-fg: #1d1d1f; --m-dim: #77777c;
+  --m-hair: rgba(0, 0, 0, .09); --m-btn: rgba(0, 0, 0, .07); --m-sel: rgba(0, 0, 0, .09);
+  --m-blue: #0a7aff; --m-green: #28a745; --m-orange: #c96a00; --m-red: #d70015; --top: 65px;
+  font: 17px/1.7 var(--sans); }
+@media (prefers-color-scheme: dark) { :root { --bg: #151312; --panel: #1c1a18; --fg: #f4f1ec;
+  --text: #cfcac3; --dim: #a39e97; --line: #34302c; --soft: #24211f; --accent: #ffab2e;
+  --m-win: #1e1e1e; --m-side: #282727; --m-card: #2a2a2a; --m-fg: #f2f2f2; --m-dim: #a0a0a5;
+  --m-hair: rgba(255, 255, 255, .1); --m-btn: rgba(255, 255, 255, .12);
+  --m-sel: rgba(255, 255, 255, .12); --m-blue: #2b8cff; --m-green: #32d058; --m-orange: #ffa51f;
+  --m-red: #ff453a; } }
+* { box-sizing: border-box; }
+html { scroll-padding-top: calc(var(--top) + 24px); }
+body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+[hidden] { display: none !important; }
+.wrap { max-width: 1360px; margin: 0 auto; padding: 0 32px; }
+
+header.top { position: sticky; top: 0; z-index: 5; height: var(--top); background: var(--bg);
+  border-bottom: 1px solid var(--line); }
+header.top .wrap { display: flex; align-items: center; gap: 36px; height: 100%; }
+.brand { display: flex; align-items: center; gap: 12px; color: var(--fg);
+  font: 600 20px/1 var(--display); letter-spacing: -.01em; }
+.brand:hover { text-decoration: none; }
+.brand img { width: 34px; height: 34px; }
+.version { font: 500 12px/1 var(--mono); color: var(--dim); border: 1px solid var(--line);
+  border-radius: 99px; padding: 5px 9px; letter-spacing: 0; }
+header.top nav { display: flex; flex-wrap: wrap; gap: 20px 28px; min-width: 0; max-height: 46px;
+  padding: 4px; margin: -4px; overflow: hidden; font-size: 15px; }
+header.top nav a { color: var(--dim); padding: 6px 0; white-space: nowrap; }
+header.top nav a:hover, header.top nav a.on { color: var(--fg); text-decoration: none; }
+header.top nav a.on { font-weight: 600; }
+.brand, #lang, .cta { flex: none; }
+#lang { margin-inline-start: auto; padding: 6px 0; padding-inline-end: 16px;
+  font: 15px var(--sans); color: var(--dim); border: 0; border-radius: 4px;
+  -webkit-appearance: none; appearance: none; field-sizing: content;
+  background: no-repeat right center / 8px
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 12' fill='none' stroke='%23888' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 4.5 4 2l2.5 2.5M1.5 7.5 4 10l2.5-2.5'/%3E%3C/svg%3E"); }
+#lang:hover { color: var(--fg); }
+[dir=rtl] #lang { background-position: left center; }
+.cta { margin-inline-start: auto; background: var(--fg); color: var(--bg);
+  font: 600 14px/1 var(--sans); padding: 12px 16px; border-radius: 4px; white-space: nowrap; }
+.cta:hover { text-decoration: none; opacity: .88; }
+.js .cta { margin-inline-start: 0; }
+
+.shell { display: grid; grid-template-columns: 296px minmax(0, 1fr); align-items: start; }
+aside { position: sticky; top: var(--top); max-height: calc(100vh - var(--top)); overflow-y: auto;
+  padding: 28px 0 40px; padding-inline-end: 28px; font-size: 15px; }
+.search { position: relative; margin-bottom: 26px; padding-bottom: 26px;
+  border-bottom: 1px solid var(--line); }
+.search svg { position: absolute; inset-inline-start: 12px; top: 11px; width: 16px; height: 16px;
+  color: var(--dim); }
+.search input { width: 100%; height: 38px; padding: 0; padding-inline: 36px 44px;
+  font: 15px var(--sans); color: var(--fg); background: var(--panel);
+  border: 1px solid var(--line); border-radius: 4px; -webkit-appearance: none; }
+.search input::placeholder { color: var(--dim); }
+.search input::-webkit-search-cancel-button { display: none; }
+.search kbd { position: absolute; right: 10px; top: 8px; font: 12px/20px var(--sans);
+  color: var(--dim); }
+[dir=rtl] .search kbd { right: auto; left: 10px; }
+html:not(.js) .search, html:not(.js) #lang { display: none; }
+aside details { margin-bottom: 4px; }
+aside summary { display: flex; justify-content: space-between; align-items: center;
+  list-style: none; cursor: default; padding: 7px 0; color: var(--fg); font-weight: 500; }
+aside summary::-webkit-details-marker { display: none; }
+aside summary::after { content: ""; width: 6px; height: 6px; border: solid var(--dim);
+  border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); margin-inline-end: 4px; }
+[dir=rtl] aside summary::after { transform: rotate(135deg); }
+aside details[open] summary::after { transform: rotate(45deg); }
+aside ul { list-style: none; margin: 4px 0 14px; padding: 0; padding-inline-start: 20px;
+  border-inline-start: 1px solid var(--line); }
+aside li { margin: 0; }
+aside li a { display: block; padding: 5px 0; color: var(--dim); line-height: 1.4; }
+aside li a:hover { color: var(--fg); text-decoration: none; }
+aside li a[aria-current] { color: var(--fg); font-weight: 600; }
+#found a { display: block; padding: 10px 12px; margin: 0 0 6px; margin-inline-start: -12px;
+  border-radius: 6px; color: var(--text); line-height: 1.4; }
+#found a:hover, #found a:focus-visible { background: var(--soft); text-decoration: none; }
+#found b { display: block; color: var(--fg); font-weight: 600; }
+#found span { font-size: 12px; color: var(--dim); }
+#found small { display: block; font-size: 13px; color: var(--dim); margin-top: 2px; }
+#found p { color: var(--dim); margin: 0; }
+mark { background: color-mix(in srgb, var(--flame) 28%, transparent); color: inherit;
+  border-radius: 2px; }
+:lang(ar), :lang(bn) { letter-spacing: 0 !important; }
+:is(th, .pager span, .fcols h4):is(:lang(ar), :lang(bn), :lang(zh)) { font-family: var(--sans); }
+
+main { min-width: 0; min-height: 70vh; padding: 56px 0 72px; padding-inline-start: 72px;
+  border-inline-start: 1px solid var(--line); }
+article { max-width: 780px; }
+h1, h2, h3 { color: var(--fg); font-family: var(--display); }
+h1 { font-size: 46px; line-height: 1.1; font-weight: 600; letter-spacing: -.02em; margin: 0 0 18px; }
+.lede { font-size: 20px; line-height: 1.55; color: var(--dim); margin: 0 0 8px; }
+h2 { font-size: 29px; line-height: 1.2; font-weight: 600; letter-spacing: -.015em;
+  margin: 56px 0 14px; padding-top: 52px; border-top: 1px solid var(--line); }
+h3 { font-size: 20px; line-height: 1.3; font-weight: 600; margin: 36px 0 10px; }
+p, ol, ul, table, pre, figure { margin: 0 0 20px; }
+ol, ul { padding-inline-start: 24px; }
+li { margin-bottom: 8px; }
+li::marker { color: var(--dim); }
+b { font-weight: 600; color: var(--fg); }
+code, kbd { font: 14px/1.4 var(--mono); }
+pre, code, kbd, .mono, .call, .logline, .wordmark { direction: ltr; unicode-bidi: isolate; }
+:not(pre) > code { background: var(--soft); padding: 2px 6px; border-radius: 3px;
+  color: var(--fg); }
+kbd { border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px;
+  background: var(--panel); color: var(--fg); }
+pre { position: relative; background: var(--panel); border: 1px solid var(--line);
+  padding: 20px 22px; overflow-x: auto; font: 14px/1.9 var(--mono); color: var(--fg);
+  counter-reset: line; }
+pre code { font: inherit; }
+pre .ln { display: block; counter-increment: line; }
+pre .ln::before { content: counter(line); display: inline-block; width: 22px;
+  margin-inline-end: 22px; text-align: end; color: var(--dim); opacity: .7; }
+pre button { position: absolute; top: 8px; inset-inline-end: 8px; font: 12px var(--sans);
+  color: var(--dim); background: var(--soft); border: 1px solid var(--line); border-radius: 4px;
+  padding: 3px 9px; opacity: 0; }
+pre:hover button, pre button:focus-visible { opacity: 1; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.55; }
+th, td { text-align: start; vertical-align: top; padding: 11px 0; padding-inline-end: 16px;
+  border-bottom: 1px solid var(--line); }
+th { font: 500 12px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase;
+  color: var(--dim); }
+td code { white-space: nowrap; }
+table.long td code { white-space: normal; overflow-wrap: anywhere; }
+.note { border-inline-start: 2px solid var(--line); padding: 2px 0; padding-inline-start: 18px;
+  color: var(--dim); }
+.care { border-inline-start-color: var(--flame); }
+.care b:first-child { color: var(--accent); }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px;
+  margin: 28px 0 8px; padding: 0; list-style: none; }
+.cards li { margin: 0; }
+.cards a { display: flex; gap: 12px; align-items: flex-start; height: 100%; padding: 16px;
+  border: 1px solid var(--line); background: var(--panel); color: var(--text);
+  line-height: 1.4; }
+.cards a:hover, .cards a:focus-visible { border-color: var(--fg); text-decoration: none; }
+.cards b { display: block; margin-bottom: 2px; }
+.cards span span { font-size: 14px; color: var(--dim); }
+.cards .tile { margin-top: 1px; }
+.kinds { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
+.tile { flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px;
+  border-radius: 26%; background-color: #8e8e93; color: #fff; vertical-align: middle;
+  background-image: linear-gradient(rgba(255, 255, 255, .2), rgba(255, 255, 255, 0));
+  box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .18); }
+.tile svg { width: 62%; height: 62%; fill: currentColor; }
+.tile.big { width: 30px; height: 30px; }
+.tile.huge { width: 44px; height: 44px; }
+.tile.tiny { width: 16px; height: 16px; }
+.t-home { background-color: #0a84ff; } .t-sites { background-color: #30b0c7; }
+.t-services { background-color: #34c759; } .t-languages { background-color: #af52de; }
+.t-tools { background-color: #ff9500; } .t-valkey, .t-memcached { background-color: #ff9500; }
+.t-mailpit, .t-pgweb, .t-phpcacheadmin { background-color: #30b0c7; }
+.t-typesense { background-color: #34c759; } .t-agent { background-color: #5e5ce6; }
+.t-term { background-color: #3a3a3c; }
+
+figure { margin: 30px 0 32px; }
+figcaption { margin-top: 12px; font-size: 14px; line-height: 1.5; color: var(--dim); }
+.mock { font: 13px/1.35 -apple-system, BlinkMacSystemFont, sans-serif; color: var(--m-fg);
+  background: var(--m-win); border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+  box-shadow: 0 24px 48px -28px rgba(0, 0, 0, .35), 0 2px 6px rgba(0, 0, 0, .05);
+  -webkit-user-select: none; user-select: none; cursor: default; }
+.mock.small { max-width: 520px; }
+.mock.mid { max-width: 620px; }
+.mock small { display: block; font-size: 11px; color: var(--m-dim); font-weight: 400; }
+.bar { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; }
+.lights { display: flex; gap: 8px; margin-inline-end: 6px; }
+.lights i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; }
+.lights i:nth-child(2) { background: #febc2e; } .lights i:nth-child(3) { background: #28c840; }
+.bar .title { font-weight: 600; }
+.grow, .r .l, .sr .l { flex: 1; min-width: 0; }
+.cols { display: grid; grid-template-columns: 196px minmax(0, 1fr); }
+.side { background: var(--m-side); padding: 6px 8px 12px;
+  border-inline-end: 1px solid var(--m-hair); }
+.side .bar { padding: 0 6px; }
+.sr { display: flex; align-items: center; gap: 8px; padding: 4px 8px; border-radius: 7px; }
+.sr.sub { padding-inline-start: 24px; }
+.sr.on { background: var(--m-sel); }
+.sr .v { font-size: 11px; color: var(--m-dim); }
+.pane { padding: 0 16px 16px; min-width: 0; }
+.pane.top { padding-top: 14px; }
+.pane.part { padding-top: 4px; }
+.hd { display: grid; justify-items: center; gap: 3px; text-align: center; padding: 14px;
+  background: var(--m-card); border-radius: 10px; margin-bottom: 10px; }
+.hd b { font-size: 15px; color: var(--m-fg); }
+.hd span { color: var(--m-dim); }
+.hd .now { display: flex; gap: 6px; align-items: center; color: var(--m-fg); }
+.sect { display: flex; align-items: center; gap: 8px; font-weight: 600; margin: 14px 2px 6px; }
+.sect .btn { font-weight: 400; }
+.card { background: var(--m-card); border-radius: 10px; padding: 0 12px; margin-bottom: 10px; }
+.r { display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 7px 0;
+  border-top: 1px solid var(--m-hair); }
+.r:first-child { border-top: 0; }
+.r .val { color: var(--m-dim); unicode-bidi: plaintext; }
+.foot { font-size: 11px; color: var(--m-dim); margin: -4px 2px 10px; line-height: 1.4; }
+.btn { flex: none; background: var(--m-btn); border-radius: 6px; padding: 3px 10px;
+  white-space: nowrap; }
+.btn.pri { background: var(--m-blue); color: #fff; }
+.btn.pill { border-radius: 99px; padding: 5px 12px; }
+.btn.flat { background: none; }
+.go { flex: none; color: var(--m-blue); font-weight: 600; padding: 0 2px; }
+.btn.picked { background: var(--m-sel); }
+.sw { flex: none; width: 30px; height: 18px; border-radius: 99px; background: var(--m-btn);
+  position: relative; }
+.sw::after { content: ""; position: absolute; top: 2px; inset-inline-start: 2px; width: 14px;
+  height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .3); }
+.sw.on { background: var(--m-green); } .sw.on::after { inset-inline-start: 14px; }
+.pop { flex: none; display: inline-flex; align-items: center; gap: 4px; color: var(--m-fg); }
+.pop::after { content: ""; width: 14px; height: 14px; border-radius: 4px;
+  background: var(--m-btn) no-repeat center / 8px
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 12' fill='none' stroke='%23888' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 4.5 4 2l2.5 2.5M1.5 7.5 4 10l2.5-2.5'/%3E%3C/svg%3E"); }
+.fld { flex: none; min-width: 150px; text-align: end; padding: 2px 8px; border-radius: 5px;
+  background: var(--m-win); box-shadow: inset 0 0 0 1px var(--m-hair); }
+.fld.ph { color: var(--m-dim); text-align: start; }
+[dir=rtl] .fld.mono { text-align: left; }
+[dir=rtl] small.mono { text-align: right; }
+.fld.short { min-width: 60px; }
+.fld.long { min-width: 250px; }
+.mono { font-family: var(--mono); font-size: 12px; }
+.link { color: var(--m-blue) !important; }
+.st { flex: none; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--m-dim); }
+.st.on { background: var(--m-green); border-color: var(--m-green); }
+.st.dots { border-style: dotted; }
+.st.moon { border: 0; box-shadow: inset 3px -2px 0 0 var(--m-dim); transform: rotate(-20deg); }
+.st.bad { background: var(--m-orange); border-color: var(--m-orange); border-radius: 1px;
+  transform: rotate(45deg); }
+.swatch { display: inline-grid; place-items: center; width: 26px; height: 26px;
+  border-radius: 6px; box-shadow: none; }
+.counts { display: grid; grid-template-columns: repeat(2, 1fr); text-align: center;
+  padding: 10px 0; }
+.counts div + div { border-inline-start: 1px solid var(--m-hair); }
+.counts b { font-size: 20px; color: var(--m-fg); }
+.counts span { color: var(--m-dim); font-size: 11px; }
+.counts span:last-child { display: block; }
+.sheet { padding: 14px 16px 12px; }
+.sheet > b { display: block; font-size: 15px; text-align: center; margin-bottom: 12px;
+  color: var(--m-fg); }
+.sheet > .sect:first-child { margin-top: 0; }
+.acts { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+.qr { width: 64px; height: 64px; border-radius: 4px; background:
+  conic-gradient(var(--m-fg) 25%, transparent 0 50%, var(--m-fg) 0 75%, transparent 0) 0 0 / 16px 16px,
+  var(--m-win); box-shadow: inset 0 0 0 6px var(--m-win), inset 0 0 0 7px var(--m-hair); }
+.term .bar { background: var(--m-side); border-bottom: 1px solid var(--m-hair); height: 36px; }
+.term .bar .title { flex: 1; text-align: center; margin-inline-end: 58px;
+  color: var(--m-dim); font-weight: 500; unicode-bidi: plaintext; }
+.term pre { margin: 0; border: 0; background: none; padding: 14px 16px 18px; color: var(--m-fg);
+  font: 12.5px/1.6 var(--mono); white-space: pre; -webkit-user-select: text; user-select: text; }
+.term .p { color: var(--m-dim); } .term .c { font-weight: 600; }
+.term .ok { color: var(--m-green); } .term .off { color: var(--m-orange); }
+.menu { width: 232px; padding: 5px; border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .25); }
+.menu .mi { display: flex; align-items: center; gap: 8px; padding: 3px 10px; border-radius: 5px; }
+.menu .mi.dim { color: var(--m-dim); }
+.menu .mh { padding: 5px 10px 1px; font-size: 11px; font-weight: 600; color: var(--m-dim); }
+.menu .st.on { background: currentColor; border-color: currentColor; }
+.menu .st.moon { box-shadow: inset 3px -2px 0 0 currentColor; }
+.menu .mi.sel { background: var(--m-blue); color: #fff; }
+.menu hr { border: 0; border-top: 1px solid var(--m-hair); margin: 5px 10px; }
+.menubar { display: flex; justify-content: flex-end; gap: 16px; align-items: center; height: 26px;
+  padding: 0 14px; background: var(--m-side); color: var(--m-fg); font-size: 12px;
+  border-bottom: 1px solid var(--m-hair); }
+.menubar svg { width: 15px; height: 15px; }
+.notice { display: flex; gap: 10px; align-items: center; margin: 14px 16px 4px; padding: 10px 12px;
+  border-radius: 14px; background: var(--m-card); box-shadow: 0 6px 18px rgba(0, 0, 0, .18); }
+.notice img { flex: none; width: 34px; height: 34px; }
+.notice b { display: block; color: var(--m-fg); }
+.seg { flex: none; display: flex; background: var(--m-btn); border-radius: 6px; padding: 2px; }
+.seg span { padding: 1px 9px; border-radius: 5px; }
+.seg .on { background: var(--m-win); box-shadow: 0 1px 2px rgba(0, 0, 0, .2); }
+.sheet > .seg { width: max-content; margin: 0 auto 12px; }
+.pick { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; padding: 8px 0; }
+.pick span { display: grid; justify-items: center; gap: 4px; padding: 6px 0; border-radius: 8px;
+  font-size: 12px; }
+.pick .on { background: var(--m-sel); box-shadow: inset 0 0 0 1.5px var(--m-blue); }
+.btn svg { width: 11px; height: 11px; margin-inline-end: 5px; vertical-align: -1px;
+  fill: currentColor; }
+.flip { display: inline-block; }
+[dir=rtl] .flip, [dir=rtl] svg:has(> use[href="#g-out"]) { transform: scaleX(-1); }
+.desk { display: flex; justify-content: flex-end; align-items: flex-start; gap: 4px;
+  padding: 6px 12px 18px; padding-inline-end: 40px; background: var(--m-side); }
+.desk .menu:first-child { margin-top: 48px; width: 120px; }
+.under { position: relative; padding-bottom: 104px; }
+.under .menu { position: absolute; inset-inline-end: 22px; top: 74px; width: 190px; }
+.chat { padding: 16px; display: grid; gap: 12px; }
+.say { justify-self: end; max-width: 80%; background: var(--m-blue); color: #fff;
+  border-radius: 14px; border-end-end-radius: 4px; padding: 8px 12px; }
+.call { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px;
+  color: var(--m-dim); background: var(--m-card); border-radius: 8px; padding: 6px 10px; }
+.call b { color: var(--m-fg); font-weight: 500; }
+.reply { max-width: 88%; line-height: 1.5; }
+.logs { padding: 8px 12px; }
+.logline { font: 11.5px/1.7 var(--mono); white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; }
+.logline i { font-style: normal; color: var(--m-orange); }
+.logline u { text-decoration: none; color: var(--m-dim); }
+strong { font-weight: 600; color: var(--fg); }
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 4px 18px; margin: 30px 0 12px; }
+.shots figure { margin: 0 0 20px; }
+.mock.phone { display: flex; flex-direction: column; min-width: 0; min-height: 318px;
+  padding: 12px 10px 14px; border-radius: 26px; background: var(--m-side); }
+.mock.phone.dim { background: color-mix(in srgb, var(--m-side) 82%, #000); }
+.mock strong { display: block; color: var(--m-fg); }
+.phone .card { background: var(--m-win); border-radius: 14px; }
+.phone .cap { margin: 8px 8px 5px; font-size: 11px; color: var(--m-dim); }
+.phone .big { margin: 16px 6px 12px; font: 700 21px/1.1 var(--sans); color: var(--m-fg); }
+.nb { display: flex; align-items: center; gap: 8px; min-height: 28px; margin-bottom: 12px;
+  font-weight: 600; }
+.nb .grow { text-align: center; }
+.rnd { flex: none; display: grid; place-items: center; width: 26px; height: 26px;
+  border-radius: 50%; background: var(--m-win); box-shadow: inset 0 0 0 1px var(--m-hair);
+  font-weight: 400; }
+.ask { margin: auto 4px; padding: 13px 14px 11px; border-radius: 16px; background: var(--m-win);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .22); }
+.ask span { display: block; margin-top: 3px; color: var(--m-dim); }
+.ask .acts { margin-top: 12px; }
+.chev { flex: none; color: var(--m-dim); }
+.droid { border-radius: 20px; background: var(--m-win); }
+.droid .r { border-top: 0; min-height: 44px; padding: 6px 8px; }
+.droid .big { font-weight: 400; }
+.droid .ask { border-radius: 22px; background: var(--m-card); box-shadow: none; }
+.win { border-radius: 8px; }
+.win .bar { height: 34px; border-bottom: 1px solid var(--m-hair); font-size: 12px; }
+.win .sheet > strong { margin-bottom: 8px; }
+.win .sheet p { margin: 0 0 10px; }
+.radio { flex: none; width: 12px; height: 12px; border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--m-dim); }
+.radio.on { box-shadow: inset 0 0 0 4px var(--m-blue); }
+.mock.phone > div { flex: 1; display: flex; flex-direction: column; }
+.rnd.none { visibility: hidden; }
+.go.plain { font-weight: 400; }
+.fill { flex: 1; text-align: center; }
+.red { color: var(--m-red) !important; }
+.r .l.mid { text-align: center; }
+.shots.wide { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.droid .nb { margin-bottom: 0; padding: 0 8px; font-weight: 400; }
+.droid .big { margin: 10px 8px 12px; }
+.droid .acts.last { margin-top: auto; padding: 14px 8px 0; align-items: center; justify-content: space-between; }
+.radio.box { border-radius: 3px; }
+
+.pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 72px;
+  padding-top: 28px; border-top: 1px solid var(--line); }
+.pager a { display: grid; gap: 2px; color: var(--fg); font-weight: 600; }
+.pager a.next { text-align: end; margin-inline-start: auto; }
+.pager span { font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase;
+  color: var(--dim); }
+html:not(.js) article + article { margin-top: 96px; padding-top: 72px;
+  border-top: 1px solid var(--line); }
+
+footer { border-top: 1px solid var(--line); padding: 56px 0 40px; }
+.fcols { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px;
+  font-size: 15px; }
+.fcols h4 { font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase;
+  color: var(--dim); margin: 0 0 12px; }
+.fcols ul { list-style: none; margin: 0; padding: 0; }
+.fcols li { margin-bottom: 6px; color: var(--dim); }
+.fcols a { color: var(--text); }
+.wordmark { display: block; width: 100%; height: auto; margin: 64px 0 28px; color: var(--fg);
+  overflow: visible; }
+.wordmark text { font-family: var(--display); font-weight: 700; fill: currentColor; }
+.fine { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+  font-size: 13px; color: var(--dim); }
+
+@media (max-width: 1180px) { header.top nav { column-gap: 20px; } .cta { display: none; } }
+@media (max-width: 1000px) {
+  header.top .wrap { gap: 16px; }
+  header.top nav { display: none; }
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  aside { position: static; max-height: none; padding: 24px 0 8px;
+    border-bottom: 1px solid var(--line); }
+  main { padding: 40px 0 56px; border-inline-start: 0; }
+  h1 { font-size: 36px; }
+  figure { overflow-x: auto; }
+  .mock { min-width: 560px; }
+  .mock.small, .mock.phone, .mock .mock { min-width: 0; }
+}
+@media print { header.top, aside, .pager, pre button { display: none; }
+  .shell { display: block; } main { padding: 0; } article[hidden] { display: block !important; } }
+</style>
+</head>
+<body>
+{marks}
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+<symbol id="g-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="g-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.4 3.4 3.4 14.6 0 18M12 3c-3.4 3.4-3.4 14.6 0 18"/></symbol>
+<symbol id="g-rack" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+<symbol id="g-mark" viewBox="213 221 598 632" fill="currentColor"><rect x="243" y="251" width="538" height="118" rx="59"/><path transform="translate(346 401) scale(3.32)" fill-rule="evenodd" d="M54 2C58 24 76 36 86 56C98 80 84 126 50 127C16 126 3 84 17 58C21 67 27 71 34 73C30 47 41 20 54 2ZM51 64C55 78 70 86 70 103C70 117 61 125 50 125C39 125 30 117 30 103C30 89 47 81 51 64Z"/></symbol>
+<symbol id="g-db" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/></symbol>
+<symbol id="g-bolt" viewBox="0 0 24 24"><path d="M13.5 2 4 13.5h6.5L9.5 22 20 10h-6.8z"/></symbol>
+<symbol id="g-braces" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C6.5 4 6 5 6 7v2.5C6 11 5 12 4 12c1 0 2 1 2 2.5V17c0 2 .5 3 3 3M15 4c2.5 0 3 1 3 3v2.500c0 1.5 1 2.5 2 2.5-1 0-2 1-2 2.500V17c0 2-.5 3-3 3"/></symbol>
+<symbol id="g-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 0 5 5L11 20a2.1 2.1 0 0 1-3-3z"/><path d="M14.5 6.5 17 4"/></symbol>
+<symbol id="g-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
+<symbol id="g-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+<symbol id="g-term" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 4 4-4 4M12 17h7"/></symbol>
+<symbol id="g-play" viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.500a1 1 0 0 0 0-1.800l-12-7.500A1 1 0 0 0 7 4.500z"/></symbol>
+<symbol id="g-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2.5"/></symbol>
+<symbol id="g-compass" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.500a9.500 9.500 0 1 0 0 19 9.500 9.500 0 0 0 0-19zm4.600 4.900-2.700 6.500-6.500 2.700 2.700-6.500z"/></symbol>
+<symbol id="g-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4M14 4h6v6M20 4l-8.500 8.500"/></symbol>
+<symbol id="g-spark" viewBox="0 0 24 24"><path d="M12 2.5 14 9l6.5 2-6.5 2-2 6.5-2-6.5-6.5-2L10 9z"/></symbol>
+<symbol id="g-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+<symbol id="g-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.500h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="g-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 10a12 12 0 0 1 16 0M7 13.5a7.5 7.5 0 0 1 10 0M12 18h.01"/></symbol>
+<symbol id="g-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h.01M12 12h.01M16 12h.01" stroke-width="2.6"/></symbol>
+</svg>
+
+<!--texts-->
+<div id="words" hidden data-title="{name} Guide" data-copy="Copy" data-copied="Copied" data-previous="Previous" data-next="Next" data-pager="Previous and next topic" data-nothing="Nothing found for “{query}”."></div>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="#intro"><img src="icon.png" alt="">{name}<span class="version">{version}</span></a>
+<nav aria-label="Parts of the guide">
+<a href="#intro" data-group="start">Getting Started</a>
+<a href="#kinds" data-group="sites">Sites</a>
+<a href="#start" data-group="use">Run and Use</a>
+<a href="#terminal" data-group="cli">Command Line</a>
+<a href="#agents" data-group="mcp">AI Agents</a>
+<a href="#trouble" data-group="help">Help</a>
+</nav>
+<select id="lang" aria-label="Language">{languages}</select>
+<a class="cta" href="#folder">Add your first site <span class="flip">→</span></a>
+</div>
+</header>
+
+<div class="wrap">
+<div class="shell">
+<aside>
+<div class="search" role="search">
+<svg aria-hidden="true"><use href="#g-search"/></svg>
+<input id="q" type="search" placeholder="Search" aria-label="Search the guide" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">⌘K</kbd>
+</div>
+<div id="found" aria-live="polite" hidden></div>
+<nav id="nav" aria-label="Contents">
+<details open><summary>Getting Started</summary><ul>
+<li><a href="#intro">What {name} does</a></li>
+<li><a href="#first">First steps</a></li>
+<li><a href="#window">The window</a></li>
+</ul></details>
+<details><summary>Sites</summary><ul>
+<li><a href="#kinds">Which type for which project</a></li>
+<li><a href="#folder">A folder on this Mac</a></li>
+<li><a href="#php">A PHP site</a></li>
+<li><a href="#static">Static files</a></li>
+<li><a href="#app">Node.js, Python, Ruby, Go and other apps</a></li>
+<li><a href="#template">A new project</a></li>
+<li><a href="#git">A project from Git</a></li>
+<li><a href="#auto">New folders as sites</a></li>
+<li><a href="#branches">A site for each branch</a></li>
+</ul></details>
+<details><summary>Run and Use</summary><ul>
+<li><a href="#start">Start, stop and open</a></li>
+<li><a href="#commands">Workers and other commands</a></li>
+<li><a href="#databases">Databases</a></li>
+<li><a href="#env">Connect a site to its services</a></li>
+<li><a href="#services">Mail, caches, search and stores</a></li>
+<li><a href="#languages">Languages and versions</a></li>
+<li><a href="#share">A phone or another computer</a></li>
+<li><a href="#device">The certificate on a device</a></li>
+<li><a href="#public">A public link</a></li>
+<li><a href="#logs">Logs and slow requests</a></li>
+<li><a href="#updates">Updates</a></li>
+<li><a href="#storage">Data, backups and removal</a></li>
+<li><a href="#maintenance">Maintenance</a></li>
+</ul></details>
+<details><summary>Command Line</summary><ul>
+<li><a href="#terminal">Your tools in Terminal</a></li>
+<li><a href="#command">The {command} command</a></li>
+<li><a href="#recipes">Recipes for Terminal</a></li>
+<li><a href="#reference">Every command</a></li>
+</ul></details>
+<details><summary>AI Agents</summary><ul>
+<li><a href="#agents">Connect an agent</a></li>
+<li><a href="#mcp-tools">What an agent can do</a></li>
+<li><a href="#mcp-session">A session, step by step</a></li>
+<li><a href="#mcp-hand">Set up by hand</a></li>
+</ul></details>
+<details><summary>Help</summary><ul>
+<li><a href="#trouble">When something does not work</a></li>
+<li><a href="#permissions">Permissions and notifications</a></li>
+<li><a href="#privacy">Privacy</a></li>
+</ul></details>
+</nav>
+</aside>
+
+<main>
+
+<article id="intro" data-group="start">
+<h1>What {name} does</h1>
+<p class="lede">{name} runs the servers a web project needs, on this Mac, for your own work: a web server, language versions, databases, caches and a few tools.</p>
+<ul class="cards">
+<li><a href="#php"><i class="tile big t-php"><svg><use href="#m-php"/></svg></i><span><b>Serve a PHP project</b><span>A folder, a PHP version, an address</span></span></a></li>
+<li><a href="#template"><i class="tile big t-laravel"><svg><use href="#m-laravel"/></svg></i><span><b>Start a new project</b><span>Laravel, Next.js, Vite, Django, Phoenix, Go, Rust and more</span></span></a></li>
+<li><a href="#app"><i class="tile big t-node"><svg><use href="#m-node"/></svg></i><span><b>Run an app with its own server</b><span>Node.js, Python, Ruby, Go, Rust and more</span></span></a></li>
+<li><a href="#git"><i class="tile big t-sites"><svg><use href="#g-folder"/></svg></i><span><b>Clone a project</b><span>From a Git address, then set it up</span></span></a></li>
+<li><a href="#databases"><i class="tile big t-mysql"><svg><use href="#g-db"/></svg></i><span><b>Make a database</b><span>Create, open, import, back up</span></span></a></li>
+<li><a href="#share"><i class="tile big t-home"><svg><use href="#g-phone"/></svg></i><span><b>Open a site on a phone</b><span>Share on the local network</span></span></a></li>
+<li><a href="#terminal"><i class="tile big t-term"><svg><use href="#g-term"/></svg></i><span><b>Work in Terminal</b><span>php, composer and the {command} command</span></span></a></li>
+<li><a href="#agents"><i class="tile big t-agent"><svg><use href="#g-spark"/></svg></i><span><b>Connect an AI agent</b><span>Over the Model Context Protocol</span></span></a></li>
+</ul>
+
+<section id="three-things">
+<h2>Sites, services and languages</h2>
+<p>{name} has three kinds of things.</p>
+<ul>
+<li><b>Sites</b> are your projects. Each is a folder that answers at an address of its own, such as <code>https://shop.local</code>, over HTTPS.</li>
+<li><b>Services</b> run in the background: the web server (Apache, and nginx for the sites that choose it), databases (MySQL, MariaDB, PostgreSQL, MongoDB), caches (Valkey, Redis®, Memcached), search (Meilisearch, Typesense) and a file store (RustFS).</li>
+<li><b>Languages</b> are what your code runs on: PHP in several versions side by side, Composer, Node.js, Python, Ruby, Go, Rust, Bun, Deno, pnpm, uv, Java, .NET, Erlang, Elixir and the Laravel CLI.</li>
+</ul>
+<p>There are also <b>Tools</b>, pages in the browser that look into your work: Adminer, phpMyAdmin and pgweb for databases, Mailpit for mail, phpCacheAdmin for caches, and <a href="#logs">Logs</a> and <a href="#maintenance">Maintenance</a> in the window.</p>
+<figure>
+<div class="mock" role="img" aria-label="The {name} window: a sidebar with Home, Sites, Services, Languages and Tools, and the Home page with the counts of sites and servers running and the sites that run, each with Stop and Open.">
+<div class="cols" aria-hidden="true">
+<div class="side">
+<div class="bar"><span class="lights"><i></i><i></i><i></i></span></div>
+<div class="sr on"><i class="tile t-home"><svg><use href="#g-home"/></svg></i><span class="l">Home</span></div>
+<div class="sr"><i class="tile t-sites"><svg><use href="#g-globe"/></svg></i><span class="l">Sites</span></div>
+<div class="sr sub"><i class="tile t-laravel"><svg><use href="#m-laravel"/></svg></i><span class="l">shop</span><i class="st on"></i></div>
+<div class="sr sub"><i class="tile t-wordpress"><svg><use href="#m-wordpress"/></svg></i><span class="l">blog</span><i class="st"></i></div>
+<div class="sr sub"><i class="tile t-go"><svg><use href="#m-go"/></svg></i><span class="l">api</span><i class="st on"></i></div>
+<div class="sr"><i class="tile t-services"><svg><use href="#g-rack"/></svg></i><span class="l">Services</span></div>
+<div class="sr sub"><i class="tile t-httpd"><svg><use href="#g-globe"/></svg></i><span class="l">Apache 2.4.72</span><i class="st on"></i></div>
+<div class="sr sub"><i class="tile t-mysql"><svg><use href="#g-db"/></svg></i><span class="l">MySQL 8.4.13</span><i class="st on"></i></div>
+<div class="sr sub"><i class="tile t-valkey"><svg><use href="#g-bolt"/></svg></i><span class="l">Valkey 9.2.2</span><i class="st on"></i></div>
+<div class="sr"><i class="tile t-languages"><svg><use href="#g-braces"/></svg></i><span class="l">Languages</span></div>
+<div class="sr sub"><i class="tile t-php"><svg><use href="#m-php"/></svg></i><span class="l">PHP 8.5.1</span></div>
+<div class="sr sub"><i class="tile t-node"><svg><use href="#m-node"/></svg></i><span class="l">Node.js 26.15.0</span></div>
+<div class="sr"><i class="tile t-tools"><svg><use href="#g-wrench"/></svg></i><span class="l">Tools</span></div>
+</div>
+<div class="pane">
+<div class="bar"><span class="grow"></span><span class="btn pill"><svg><use href="#g-play"/></svg>Start All</span><span class="btn pill"><svg><use href="#g-stop"/></svg>Stop All</span></div>
+<div class="hd"><i class="tile huge t-home"><svg><use href="#g-home"/></svg></i><b>{name}</b><span>Nothing needs attention</span></div>
+<div class="card counts"><div><b>2</b> <span>of 3</span><span>sites running</span></div><div><b>3</b><span>servers running</span></div></div>
+<div class="sect">Sites</div>
+<div class="card">
+<div class="r"><i class="tile t-laravel"><svg><use href="#m-laravel"/></svg></i><span class="l">shop<small>shop.local · PHP 8.5 on Apache</small></span><i class="st on"></i><span class="btn">Stop</span><span class="btn">Open</span><span class="go">›</span></div>
+<div class="r"><i class="tile t-go"><svg><use href="#m-go"/></svg></i><span class="l">api<small>api.local · App on port 4100</small></span><i class="st on"></i><span class="btn">Stop</span><span class="btn">Open</span><span class="go">›</span></div>
+<div class="r"><span class="l val">1 more stopped</span><span class="btn">All Sites</span></div>
+</div>
+</div>
+</div>
+</div>
+<figcaption>The window. The sidebar lists everything; Home shows what runs.</figcaption>
+</figure>
+<p class="note">Nothing asks for a password to install. Every program stays inside {name}'s own folder, and every server answers this Mac only until you share a site.</p>
+</section>
+</article>
+
+<article id="first" data-group="start">
+<h1>First steps</h1>
+<p class="lede">Four things, once: install what you start with, trust the certificate, allow the Local Network permission, add a site.</p>
+<section id="first-install">
+<h2>Install what you start with</h2>
+<p>The first window, <b>Welcome to {name}</b>, starts with <b>Language</b>: choose another than this Mac's and {name} opens again in it. Below, it lists a starting set under <b>Start With</b>. Switch off what you do not want and click <b>Install</b>. PostgreSQL, nginx, phpMyAdmin, uv and Python are in the list switched off: switch on those you want as well. You can add or remove any of these later.</p>
+<figure>
+<div class="mock mid" role="img" aria-label="The Welcome page: the language, then a list named Start With with one switch for each program, eight switched on and five switched off, and an Install button.">
+<div class="pane top" aria-hidden="true">
+<div class="hd"><i class="tile huge t-home"><svg><use href="#g-home"/></svg></i><b>Welcome to {name}</b><span>Sites, servers and languages for the work on this Mac</span><span>Nothing is installed yet</span></div>
+<div class="card"><div class="r"><span class="l">Language</span><span class="pop">The System's</span></div></div>
+<div class="sect">Start With</div>
+<div class="card">
+<div class="r"><span class="l">Apache 2.4<small>Web server that answers for every site, over HTTPS</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">MySQL 8.4<small>Database server for the sites on this Mac</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Valkey 9<small>In-memory store for caches and sessions</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Mailpit 1<small>Catches every message your sites send; nothing leaves this Mac</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">PHP 8.5<small>Runs the sites that choose this version, and php in Terminal</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Adminer 6<small>MySQL, MariaDB, PostgreSQL and SQLite databases in the browser</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Composer 2<small>Package manager for PHP projects</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Node.js 26<small>For front-end builds in a site's folder</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">PostgreSQL 19<small>Database server for the sites on this Mac</small></span><i class="sw"></i></div>
+<div class="r"><span class="l">nginx 1.30<small>Web server for the sites that choose it; Apache passes their requests on</small></span><i class="sw"></i></div>
+<div class="r"><span class="l">phpMyAdmin 5<small>MySQL and MariaDB databases in the browser</small></span><i class="sw"></i></div>
+<div class="r"><span class="l">uv 0.13<small>Python package and project manager</small></span><i class="sw"></i></div>
+<div class="r"><span class="l">Python 3.15<small>The Python language with pip, for apps that run their own server</small></span><i class="sw"></i></div>
+</div>
+<div class="foot">180.6 MB to download. Add or remove any of these later.</div>
+<div class="card"><div class="r"><span class="l">Install what is switched on</span><span class="btn pri">Install</span></div></div>
+</div>
+</div>
+<figcaption>Welcome's list: eight programs switched on and five switched off. The versions are the newest when you install.</figcaption>
+</figure>
+</section>
+<section id="first-trust">
+<h2>Trust the certificate</h2>
+<p>{name} makes an HTTPS certificate on this Mac. On <b>Home</b>, a check named <b>HTTPS certificate</b> shows <b>Trust</b>: click it and confirm once with Touch ID or your password. After that browsers open every site without a warning.</p>
+</section>
+<section id="first-network">
+<h2>Allow the Local Network permission</h2>
+<p>Every site's address ends in <code>.local</code>. macOS asks once whether {name} may use the local network: allow it, so the names are announced. Chrome, Brave and Firefox ask for the same permission for themselves; Safari does not need it. Everything else macOS may ask is in <a href="#permissions">Permissions and notifications</a>.</p>
+</section>
+<section id="first-check">
+<h2>Check the setup</h2>
+<p>What this Mac still needs is always listed in <b>{name} &gt; Check Setup</b>. The same checks run in Terminal with <code>{command} check</code>.</p>
+<figure>
+<div class="mock mid" role="img" aria-label="Check Setup: Nothing needs attention, 1 optional not set up, with the button Check Again. Ports 80 and 443, HTTPS certificate and Site names passed; Commands in Terminal is not set up; Notifications are allowed.">
+<div class="pane top" aria-hidden="true">
+<div class="sect"><span class="grow">Nothing needs attention; 1 optional not set up</span><span class="btn">Check Again</span></div>
+<div class="card">
+<div class="r"><i class="st on"></i><span class="l">Ports 80 and 443</span><span class="val">Used by {name}</span></div>
+<div class="r"><i class="st on"></i><span class="l">HTTPS certificate</span><span class="val">Trusted</span></div>
+<div class="r"><i class="st on"></i><span class="l">Site names</span><span class="val">Announced</span></div>
+<div class="r"><i class="st"></i><span class="l">Commands in Terminal<small>Switch on "Use {name}'s tools in Terminal" in Settings, then open a new Terminal window.</small></span><span class="val">Not set up</span></div>
+<div class="r"><i class="st on"></i><span class="l">Notifications</span><span class="val">Allowed</span></div>
+</div>
+</div>
+</div>
+<figcaption>Check Setup, in Settings and in the {name} menu.</figcaption>
+</figure>
+<p>Then add your first site: <a href="#folder">A folder on this Mac</a>.</p>
+</section>
+</article>
+
+<article id="window" data-group="start">
+<h1>The window</h1>
+<p class="lede">Where things are, and what the marks mean.</p>
+<section id="window-parts">
+<h2>Sidebar, Home and Settings</h2>
+<ul>
+<li>The <b>sidebar</b> lists <b>Home</b>, then <b>Sites</b>, <b>Services</b>, <b>Languages</b> and <b>Tools</b>. A service and a language are named with their full version, such as PHP 8.5.1, so you see at once whether a fix is installed.</li>
+<li><b>Home</b> shows what runs, what is wrong and what is open to others: the sites and servers that run, each with <b>Stop</b>, a site also with <b>Open</b>; the sites shared on the network or with a public link; the errors of the last day; newer versions and backups. The arrow at the end of a row shows its page. Stopped sites and servers are on the <b>Sites</b> and <b>Services</b> pages; with ten or more sites, a filter on Home finds any of them.</li>
+<li>The <b>plus button</b> in the toolbar, and the <b>File</b> menu, hold <b>New Site</b> (<kbd>⌘N</kbd>), <b>Add Service</b> and <b>Add Language</b>.</li>
+<li><b>Settings</b> (<kbd>⌘,</kbd>) has six tabs: <b>General</b>, <b>Network</b>, <b>Terminal &amp; Agents</b>, <b>Storage</b>, <b>Check Setup</b> and <b>About</b>. <b>About</b> shows the version of {name} and holds <b>View on GitHub</b>. <b>General</b> starts with <b>Language</b>: {name} follows the language of this Mac until you choose another, and <b>Reopen Now</b> opens {name} again in it.</li>
+<li>This guide opens from <b>Help &gt; {name} Help</b> (<kbd>⌘?</kbd>).</li>
+</ul>
+</section>
+<section id="window-marks">
+<h2>The five states</h2>
+<table>
+<thead><tr><th>Mark</th><th>State</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><span class="mock swatch" role="img" aria-label="A filled circle"><i class="st on"></i></span></td><td>Running</td><td>The site or service answers.</td></tr>
+<tr><td><span class="mock swatch" role="img" aria-label="A dotted circle"><i class="st dots"></i></span></td><td>Starting</td><td>Being started. It answers in a moment.</td></tr>
+<tr><td><span class="mock swatch" role="img" aria-label="A hollow circle"><i class="st"></i></span></td><td>Stopped</td><td>Not started, or stopped by you.</td></tr>
+<tr><td><span class="mock swatch" role="img" aria-label="A moon"><i class="st moon"></i></span></td><td>Sleeping</td><td>A site with <b>Sleep when unused</b> that had no request for a while. It starts by itself at its next request.</td></tr>
+<tr><td><span class="mock swatch" role="img" aria-label="A diamond"><i class="st bad"></i></span></td><td>Needs attention</td><td>Something is wrong: a port is taken, a folder is missing, a command stopped unexpectedly. The row says what.</td></tr>
+</tbody>
+</table>
+</section>
+<section id="window-menubar">
+<h2>The menu bar icon</h2>
+<p>The icon in the menu bar is {name}'s mark. Its flame is filled while any service runs, and a fainter outline while none does; it carries an exclamation mark while something needs attention. Its first line says what runs. Under it, <b>Needs Attention</b> and <b>Open to Others</b> are there only while there is something to list: a server, a site or a setup check that needs a look, and each site that is shared or has a public link, with <b>Stop Sharing</b>, <b>Copy Link</b> and <b>Close Link</b> beside it. Then come up to five sites that run, sleep or need attention, and <b>All Sites</b> when there are more; <b>Services</b> and <b>Tools</b>; <b>Stop All</b> (<b>Start All</b> when nothing runs); <b>Open {name}</b>, <b>Settings</b> and <b>Quit and Stop Everything</b>. <b>Settings &gt; General</b> chooses whether {name} shows in the menu bar, in the Dock, or both.</p>
+<figure>
+<div class="mock small" role="img" aria-label="The menu of the menu bar icon: 2 sites and 3 services running; under Open to Others, shop with a public link, whose submenu is open with Copy Link and Close Link; the sites shop.local and api.local running and blog.local sleeping; then All Sites, Services, Tools, Stop All, Open {name}, Settings and Quit and Stop Everything.">
+<div aria-hidden="true">
+<div class="menubar"><svg><use href="#g-wifi"/></svg><svg><use href="#g-mark"/></svg><span>Tue 9:41</span></div>
+<div class="desk">
+<div class="mock menu">
+<div class="mi sel">Copy Link</div>
+<div class="mi">Close Link</div>
+</div>
+<div class="mock menu">
+<div class="mi dim">2 sites and 3 services running</div>
+<div class="mh">Open to Others</div>
+<div class="mi picked btn flat">shop: public link<span class="grow"></span>›</div>
+<hr>
+<div class="mi"><i class="st on"></i>shop.local</div>
+<div class="mi"><i class="st on"></i>api.local</div>
+<div class="mi"><i class="st moon"></i>blog.local: Sleeping</div>
+<div class="mi">All Sites<span class="grow"></span>›</div>
+<hr>
+<div class="mi">Services<span class="grow"></span>›</div>
+<div class="mi">Tools<span class="grow"></span>›</div>
+<hr>
+<div class="mi">Stop All</div>
+<hr>
+<div class="mi">Open {name}</div>
+<div class="mi">Settings…</div>
+<div class="mi">Quit and Stop Everything</div>
+</div>
+</div>
+</div>
+</div>
+<figcaption>Choosing a site in the menu opens it in the browser, started first when it is not running. A site that needs attention opens its page in the window.</figcaption>
+</figure>
+</section>
+</article>
+
+<article id="kinds" data-group="sites">
+<h1>Which type for which project</h1>
+<p class="lede">A site has one of three types. The type decides who answers the browser.</p>
+<section id="kinds-table">
+<h2>The three types</h2>
+<table>
+<thead><tr><th>Your project</th><th>Type</th><th>What {name} does</th></tr></thead>
+<tbody>
+<tr><td>Laravel, Symfony, WordPress, Drupal, Craft, CodeIgniter, CakePHP, Statamic, Joomla or plain PHP
+<div class="kinds" aria-hidden="true"><i class="tile t-php"><svg><use href="#m-php"/></svg></i><i class="tile t-laravel"><svg><use href="#m-laravel"/></svg></i><i class="tile t-wordpress"><svg><use href="#m-wordpress"/></svg></i><i class="tile t-drupal"><svg><use href="#m-drupal"/></svg></i><i class="tile t-craftcms"><svg><use href="#m-craftcms"/></svg></i><i class="tile t-statamic"><svg><use href="#m-statamic"/></svg></i></div></td><td><a href="#php">PHP</a></td><td>The web server runs your pages on the PHP version you choose.</td></tr>
+<tr><td>HTML, CSS and JavaScript files, or the built output of a front end
+<div class="kinds" aria-hidden="true"><i class="tile t-html5"><svg><use href="#m-html5"/></svg></i></div></td><td><a href="#static">Static files</a></td><td>The web server sends the files as they are.</td></tr>
+<tr><td>Next.js, Express, Django, Flask, Rails, Sinatra, Phoenix, or a Go, Rust, Java, .NET, Bun or Deno server
+<div class="kinds" aria-hidden="true"><i class="tile t-node"><svg><use href="#m-node"/></svg></i><i class="tile t-nextdotjs"><svg><use href="#m-nextdotjs"/></svg></i><i class="tile t-python"><svg><use href="#m-python"/></svg></i><i class="tile t-django"><svg><use href="#m-django"/></svg></i><i class="tile t-ruby"><svg><use href="#m-ruby"/></svg></i><i class="tile t-rails"><svg><use href="#m-rails"/></svg></i><i class="tile t-go"><svg><use href="#m-go"/></svg></i><i class="tile t-rust"><svg><use href="#m-rust"/></svg></i><i class="tile t-elixir"><svg><use href="#m-elixir"/></svg></i><i class="tile t-java"><svg><use href="#m-java"/></svg></i><i class="tile t-dotnet"><svg><use href="#m-dotnet"/></svg></i><i class="tile t-bun"><svg><use href="#m-bun"/></svg></i><i class="tile t-deno"><svg><use href="#m-deno"/></svg></i></div></td><td><a href="#app">App with its own server</a></td><td>Your app listens on a port. {name} starts it, gives it its address and HTTPS, and passes the requests on.</td></tr>
+</tbody>
+</table>
+<p>Every type gets the same things around it: an address that ends in <code>.local</code>, HTTPS, a database if you want one, commands that run beside it, and logs.</p>
+</section>
+<section id="kinds-ways">
+<h2>Three ways to begin</h2>
+<table>
+<thead><tr><th>At the top of Add New Site</th><th>When</th><th>Guide</th></tr></thead>
+<tbody>
+<tr><td><b>Existing Project</b></td><td>The project is already on your Mac. {name} serves it from where it is.</td><td><a href="#folder">A folder on this Mac</a></td></tr>
+<tr><td><b>New Project</b></td><td>You start a new project. {name} makes Laravel, Symfony, WordPress, empty PHP, static HTML, Next.js, Vite, Django, Phoenix, ASP.NET Core, Deno, Go and Rust projects, and installs the language first if this Mac lacks it.</td><td><a href="#template">A new project</a></td></tr>
+<tr><td><b>From Git</b></td><td>The project is in a repository.</td><td><a href="#git">A project from Git</a></td></tr>
+</tbody>
+</table>
+</section>
+</article>
+
+<article id="folder" data-group="sites">
+<h1>A folder on this Mac</h1>
+<p class="lede">The usual way: the project is already on your Mac, and you give it an address.</p>
+<section id="folder-steps">
+<h2>Add the site</h2>
+<ol>
+<li>Choose <b>File &gt; New Site</b> (<kbd>⌘N</kbd>).</li>
+<li>Leave <b>Existing Project</b> chosen at the top and click <b>Choose</b> beside <b>Folder</b>.</li>
+<li>{name} reads the folder and fills in the rest: the type, the public folder, the PHP version from a <code>.php-version</code> file, or a start command for an app. A framework it knows is named beside <b>Found</b>. Change what does not fit.</li>
+<li>Check the <b>Name</b>. It becomes the address: the name <code>shop</code> answers at <code>https://shop.local</code>. A name has small letters, digits and hyphens.</li>
+<li>If you want one, choose <b>New database on …</b> under <b>Database</b>. When the folder has a <code>.env</code> file, <b>Write the connection to .env</b> puts the database, mail and cache lines into it, and the file as it was is kept beside it.</li>
+<li>Click <b>Add Site</b>. The site is started right away, and <b>Open in Browser</b> opens it.</li>
+</ol>
+<p><b>New Site</b> needs the web server, so it waits until Apache is installed. <b>Web server for new sites</b> and <b>Database for new sites</b>, in <b>Settings &gt; General</b>, set what the sheet starts with.</p>
+<figure>
+<div class="mock small" role="img" aria-label="The Add New Site sheet with Existing Project chosen: the folder shop, the name shop with the address shop.local, found Laravel, type PHP, public folder public, PHP 8.5, web server Apache, a new database on MySQL 8.4, and the buttons Cancel and Add Site.">
+<div class="sheet" aria-hidden="true">
+<b>Add New Site</b>
+<span class="seg"><span class="on">Existing Project</span><span>New Project</span><span>From Git</span></span>
+<div class="card">
+<div class="r"><span class="l">Folder</span><span class="val">~/Sites/shop</span><span class="btn">Choose…</span></div>
+<div class="r"><span class="l">Name</span><span class="fld">shop</span></div>
+<div class="r"><span class="l">Address</span><span class="val">shop.local</span></div>
+<div class="r"><span class="l">Found</span><i class="tile tiny t-laravel"><svg><use href="#m-laravel"/></svg></i><span class="val">Laravel</span></div>
+</div>
+<div class="card">
+<div class="r"><span class="l">Type</span><span class="pop">PHP</span></div>
+<div class="r"><span class="l">Public folder</span><span class="fld">public</span></div>
+<div class="r"><span class="l">PHP</span><span class="pop">8.5.1</span></div>
+<div class="r"><span class="l">Web server</span><span class="pop">Apache</span></div>
+</div>
+<div class="card"><div class="r"><span class="l">Database</span><span class="pop">New database on MySQL 8.4</span></div></div>
+<div class="foot">Named shop. The server is started if it is not running.</div>
+<div class="acts"><span class="btn">Cancel</span><span class="btn pri">Add Site</span></div>
+</div>
+</div>
+<figcaption>Add New Site, filled in from a Laravel project's folder.</figcaption>
+</figure>
+<p class="note">The names <code>adminer</code>, <code>mailpit</code>, <code>pgweb</code>, <code>phpcacheadmin</code>, <code>phpmyadmin</code> and <code>{command}</code> are kept for the tools and for this guide.</p>
+</section>
+<section id="folder-later">
+<h2>Change it later</h2>
+<p>Everything you chose is on the site's page: the name shown in the sidebar, the address, the folder and public folder, the PHP version, the web server and the database. <b>Change</b> beside <b>Address</b> gives the site a new address; <b>More addresses</b> adds names that open the same site.</p>
+<p><b>Duplicate</b>, at the end of the page, makes a copy of the site under another name, and <b>Remove Site</b> stops serving it. The site's folder, its files and its database are not touched; <a href="#maintenance">Maintenance</a> lists what the site leaves behind.</p>
+</section>
+</article>
+
+<article id="php" data-group="sites">
+<h1>A PHP site</h1>
+<p class="lede">Laravel, Symfony, WordPress and every other PHP project, each on the PHP version it needs.</p>
+<section id="php-steps">
+<h2>Add it</h2>
+<ol>
+<li>In <b>Add New Site</b>, choose the folder and set <b>Type</b> to <b>PHP</b>.</li>
+<li><b>Public folder</b> is the folder inside the project that the browser sees. Laravel and Symfony use <code>public</code>; WordPress uses the whole folder, so leave the field empty.</li>
+<li>Choose the version under <b>PHP</b>. Each site has its own, and several versions run side by side.</li>
+<li>If nginx is installed, <b>Web server</b> offers <b>Apache</b> or <b>nginx</b>.</li>
+</ol>
+<p>A PHP version that is not installed yet comes from <b>File &gt; Add Language</b>.</p>
+</section>
+<section id="php-server">
+<h2>PHP version and web server</h2>
+<p>On the site's page, under <b>Language and Web Server</b>, you change the PHP version or the web server at any time.</p>
+<figure>
+<div class="mock mid" role="img" aria-label="The section Language and Web Server of a site's page: PHP 8.5, PHP values for this site with the button Edit .user.ini, and web server Apache.">
+<div class="pane part" aria-hidden="true">
+<div class="sect">Language and Web Server</div>
+<div class="card">
+<div class="r"><span class="l">PHP</span><span class="pop">8.5.1</span></div>
+<div class="r"><span class="l">PHP values for this site</span><span class="btn">Edit .user.ini…</span></div>
+<div class="r"><span class="l">Web server</span><span class="pop">Apache</span></div>
+</div>
+</div>
+</div>
+</figure>
+<ul>
+<li><b>Edit .user.ini</b> sets PHP values for this site alone, such as a memory limit.</li>
+<li>Apache reads <code>.htaccess</code> files. nginx does not, and has <b>Rewrite rules</b> on the site's page in their place.</li>
+<li>Extensions and the settings for every site are on the PHP version's page: <a href="#languages">Languages and versions</a>.</li>
+</ul>
+</section>
+</article>
+
+<article id="static" data-group="sites">
+<h1>Static files</h1>
+<p class="lede">HTML, CSS and JavaScript, sent as they are.</p>
+<section id="static-steps">
+<h2>Add it</h2>
+<ol>
+<li>In <b>Add New Site</b>, choose the folder and set <b>Type</b> to <b>Static files</b>.</li>
+<li>If the pages are in a folder inside the project, such as <code>dist</code> or <code>public</code>, name it under <b>Public folder</b>.</li>
+</ol>
+<p>To start a new one, choose <b>New Project</b> and the tile <b>Static HTML</b>: <a href="#template">A new project</a>.</p>
+</section>
+<section id="static-build">
+<h2>A front end that needs a build</h2>
+<p>Build it with the Node.js that {name} installs: add Node.js under <b>Add Language</b>, then in the project's folder:</p>
+<pre><code>npm install
+npm run build</code></pre>
+<p>Point <b>Public folder</b> at the output. To rebuild while you work, add the build as a command of the site: <a href="#commands">Workers and other commands</a>.</p>
+</section>
+</article>
+
+<article id="app" data-group="sites">
+<h1>Node.js, Python, Ruby, Go and other apps</h1>
+<p class="lede">An app that brings its own server runs on a port. {name} starts it and puts an address and HTTPS in front of it.</p>
+<section id="app-steps">
+<h2>Add it</h2>
+<ol>
+<li>Install the language under <b>File &gt; Add Language</b>.</li>
+<li>In <b>Add New Site</b>, choose the folder. For a project {name} knows, <b>Type</b> is already <b>App with its own server</b>; set it yourself otherwise.</li>
+<li><b>Port of the app</b> is filled in with a free port. Keep it, or type the port your app listens on.</li>
+<li>Check the <b>Start command</b>, or type one. It runs in the project's folder with <code>PORT</code> set to the port, each time the site is started. Leave it empty if you start the app yourself.</li>
+<li>Click <b>Add Site</b>.</li>
+</ol>
+<figure>
+<div class="mock small" role="img" aria-label="The Add New Site sheet for an app, with Existing Project chosen and Node.js found: type App with its own server, port of the app 4100, and the start command npm run dev with the port.">
+<div class="sheet" aria-hidden="true">
+<b>Add New Site</b>
+<span class="seg"><span class="on">Existing Project</span><span>New Project</span><span>From Git</span></span>
+<div class="card">
+<div class="r"><span class="l">Folder</span><span class="val">~/Sites/dashboard</span><span class="btn">Choose…</span></div>
+<div class="r"><span class="l">Name</span><span class="fld">dashboard</span></div>
+<div class="r"><span class="l">Address</span><span class="val">dashboard.local</span></div>
+<div class="r"><span class="l">Found</span><i class="tile tiny t-node"><svg><use href="#m-node"/></svg></i><span class="val">Node.js</span></div>
+</div>
+<div class="card">
+<div class="r"><span class="l">Type</span><span class="pop">App with its own server</span></div>
+<div class="r"><span class="l">Port of the app</span><span class="fld short mono">4100</span></div>
+<div class="r"><span class="l">Start command</span><span class="fld long mono">npm run dev -- --port $PORT</span></div>
+</div>
+<div class="acts"><span class="btn">Cancel</span><span class="btn pri">Add Site</span></div>
+</div>
+</div>
+<figcaption>A Node.js project. The start command was filled in from its package.json.</figcaption>
+</figure>
+</section>
+<section id="app-commands">
+<h2>Start commands</h2>
+<p>For a folder with one of these files, the start command is filled in for you:</p>
+<table>
+<thead><tr><th>File in the folder</th><th>For</th><th>Start command</th></tr></thead>
+<tbody>
+<tr><td><code>next.config.ts</code>, <code>.mjs</code> or <code>.js</code></td><td>Next.js</td><td><code>npm run dev -- --hostname 127.0.0.1 --port $PORT</code></td></tr>
+<tr><td><code>vite.config.ts</code>, <code>.mjs</code> or <code>.js</code></td><td>Vite</td><td><code>npm run dev -- --host 127.0.0.1 --port $PORT</code></td></tr>
+<tr><td><code>package.json</code></td><td>Node.js: Express and others</td><td><code>npm run dev -- --port $PORT</code></td></tr>
+<tr><td><code>manage.py</code></td><td>Python: Django</td><td><code>python3 manage.py runserver 127.0.0.1:$PORT</code>, with <code>.venv/bin/python</code> when the folder has one</td></tr>
+<tr><td><code>bin/rails</code></td><td>Ruby: Rails</td><td><code>bin/rails server -b 127.0.0.1 -p $PORT</code></td></tr>
+<tr><td><code>config.ru</code></td><td>Ruby: Sinatra and other Rack apps</td><td><code>bundle exec rackup --port $PORT</code></td></tr>
+<tr><td><code>go.mod</code> that names <code>go.laravel.com</code></td><td>Laravel Go</td><td rowspan="2"><code>env SERVER_PORT=$PORT npm run dev:server</code>, with the commands <b>Queue</b> and <b>Assets</b> beside it</td></tr>
+<tr><td><code>Cargo.toml</code> that names <code>laravel-rust</code></td><td>Laravel Rust</td></tr>
+<tr><td><code>go.mod</code></td><td>Go</td><td><code>go run .</code></td></tr>
+<tr><td><code>Cargo.toml</code></td><td>Rust</td><td><code>cargo run</code></td></tr>
+<tr><td><code>mix.exs</code> that names Phoenix</td><td>Elixir: Phoenix</td><td><code>mix phx.server</code></td></tr>
+<tr><td><code>mix.exs</code></td><td>Elixir</td><td><code>mix run --no-halt</code></td></tr>
+<tr><td>A <code>.csproj</code> or <code>.fsproj</code> file</td><td>.NET: ASP.NET Core</td><td><code>dotnet run --urls http://127.0.0.1:$PORT</code></td></tr>
+<tr><td><code>deno.json</code> or <code>deno.jsonc</code></td><td>Deno</td><td><code>deno serve --watch -R --host 127.0.0.1 --port $PORT main.ts</code></td></tr>
+</tbody>
+</table>
+<p>For anything else, type the command you would type in Terminal, for example <code>.venv/bin/flask run --port $PORT</code>, <code>bun run dev</code> or <code>java -jar app.jar</code>.</p>
+<p class="note">Your app must listen on the port in <code>PORT</code>, on this Mac's own address, 127.0.0.1. The start command is the first entry under <b>Commands</b> on the site's page, named <b>Server</b>, and what it prints is in <b>Logs</b>. If the browser shows an error, look there first.</p>
+</section>
+<section id="app-address">
+<h2>What a framework needs for its address</h2>
+<p>Some frameworks answer only at names they know, and <code>shop.local</code> is not one of them at first. {name} gives the site the values that settle it where a value is enough; where the framework reads a file of its own, you add the line, and the site's page says so under <b>App Server</b> until the file holds it.</p>
+<table class="long">
+<thead><tr><th>Framework</th><th>{name} sets for the site</th><th>You add</th></tr></thead>
+<tbody>
+<tr><td>Rails</td><td><code>RAILS_DEVELOPMENT_HOSTS=.local</code></td><td>Nothing</td></tr>
+<tr><td>Vite, and what is built on it</td><td><code>__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS=.local</code></td><td>Nothing</td></tr>
+<tr><td>Next.js</td><td><code>NEXT_TELEMETRY_DISABLED=1</code>, so no usage reports are sent</td><td><code>allowedDevOrigins: ["shop.local"]</code> in <code>next.config.ts</code></td></tr>
+<tr><td>Django</td><td>Nothing</td><td>In <code>settings.py</code>: <code>ALLOWED_HOSTS = [".local", "localhost", "127.0.0.1"]</code> and <code>SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")</code></td></tr>
+</tbody>
+</table>
+<p>A project made under <b>New Project</b> has these lines already.</p>
+</section>
+</article>
+
+<article id="template" data-group="sites">
+<h1>A new project</h1>
+<p class="lede">Laravel in PHP, Go or Rust, Symfony, WordPress, Next.js, Vite, Django, Phoenix, ASP.NET Core, Deno, Go or Rust: made, given an address and started in one step.</p>
+<section id="template-steps">
+<h2>Create the site</h2>
+<ol>
+<li>Choose <b>File &gt; New Site</b> and click <b>New Project</b>.</li>
+<li>Under <b>Make it in</b>, choose the folder that will hold the new project. It starts as the projects folder of <b>Settings &gt; General</b>, if you chose one there.</li>
+<li>Type the <b>Name</b>. The project is made in a new folder with that name.</li>
+<li>Click a <b>Framework</b>. The line below the tiles says how it is made.</li>
+<li>A language the framework needs and this Mac lacks is listed with its size, and the button reads <b>Install and Create</b>: the language is installed first.</li>
+<li>For Laravel, choose its <b>Language</b>: PHP, Go or Rust.</li>
+<li>For Laravel and Symfony, choose the version, or leave <b>Newest</b>. For every PHP framework, choose the <b>PHP</b> version, the <b>Web server</b> if nginx is installed, and a <b>Database</b> if the project needs one. Static HTML has only the <b>Web server</b> to choose.</li>
+<li>For Vite, choose its template: React, Vue, Svelte or another.</li>
+<li>Click <b>Create Site</b>.</li>
+</ol>
+<p>In Terminal the same is one line, <code>{command} site new static shop</code>: the project is made in the projects folder of <b>Settings &gt; General</b> with the newest version, and its address is printed. <code>{command} site new</code> alone prints the frameworks' names; <code>--nginx</code> or <code>--apache</code> chooses the web server and <code>--database</code> the database server.</p>
+<figure>
+<div class="mock small" role="img" aria-label="The Add New Site sheet with New Project chosen: made in the Sites folder, name shop, fourteen tiles under Framework with Rust chosen, the start command cargo run, Rust 1.100 not installed and installed first, and the button Install and Create.">
+<div class="sheet" aria-hidden="true">
+<b>Add New Site</b>
+<span class="seg"><span>Existing Project</span><span class="on">New Project</span><span>From Git</span></span>
+<div class="card">
+<div class="r"><span class="l">Make it in</span><span class="val">~/Sites</span><span class="btn">Choose…</span></div>
+<div class="r"><span class="l">Name</span><span class="fld">shop</span></div>
+<div class="r"><span class="l">Address</span><span class="val">shop.local</span></div>
+</div>
+<div class="sect">Framework</div>
+<div class="card"><div class="pick">
+<span><i class="tile big t-laravel"><svg><use href="#m-laravel"/></svg></i>Laravel</span>
+<span><i class="tile big t-symfony"><svg><use href="#g-globe"/></svg></i>Symfony</span>
+<span><i class="tile big t-wordpress"><svg><use href="#m-wordpress"/></svg></i>WordPress</span>
+<span><i class="tile big t-php"><svg><use href="#m-php"/></svg></i>Empty PHP</span>
+<span><i class="tile big t-html5"><svg><use href="#m-html5"/></svg></i>Static HTML</span>
+<span><i class="tile big t-nextdotjs"><svg><use href="#m-nextdotjs"/></svg></i>Next.js</span>
+<span><i class="tile big t-vite"><svg><use href="#m-vite"/></svg></i>Vite</span>
+<span><i class="tile big t-django"><svg><use href="#m-django"/></svg></i>Django</span>
+<span><i class="tile big t-phoenix"><svg><use href="#m-phoenix"/></svg></i>Phoenix</span>
+<span><i class="tile big t-dotnet"><svg><use href="#m-dotnet"/></svg></i>ASP.NET Core</span>
+<span><i class="tile big t-deno"><svg><use href="#m-deno"/></svg></i>Deno</span>
+<span><i class="tile big t-go"><svg><use href="#m-go"/></svg></i>Go</span>
+<span class="on"><i class="tile big t-rust"><svg><use href="#m-rust"/></svg></i>Rust</span>
+<span><i class="tile big"><svg><use href="#g-term"/></svg></i>Other</span>
+</div></div>
+<div class="foot">Rust. A Cargo project that answers through Axum; its first start compiles it.</div>
+<div class="card">
+<div class="r"><span class="l">Start command</span><span class="val mono">cargo run</span></div>
+<div class="r"><span class="l">Rust 1.100</span><span class="val">Not installed: 156.1 MB, installed first</span></div>
+</div>
+<div class="acts"><span class="btn">Cancel</span><span class="btn pri">Install and Create</span></div>
+</div>
+</div>
+<figcaption>A new Rust project on a Mac that has no Rust yet.</figcaption>
+</figure>
+</section>
+<section id="template-what">
+<h2>What you get</h2>
+<table>
+<thead><tr><th>Framework</th><th>How it is made</th><th>Needs</th></tr></thead>
+<tbody>
+<tr><td>Laravel</td><td>By Composer, from Laravel's own starter project</td><td>PHP and Composer</td></tr>
+<tr><td>Laravel, with Go as its language</td><td>By the Laravel CLI (<code>laravel new --go</code>), with React pages that Vite builds. In beta at its maker</td><td>Go, Node.js and the Laravel CLI</td></tr>
+<tr><td>Laravel, with Rust as its language</td><td>By the Laravel CLI (<code>laravel new --rust</code>), with the same pages. In beta; it compiles for a minute or two and its folder takes 1.7 GB</td><td>Rust, Node.js, the Laravel CLI, and Apple's Command Line Tools to link it</td></tr>
+<tr><td>Symfony</td><td>By Composer, from Symfony's skeleton</td><td>PHP and Composer</td></tr>
+<tr><td>WordPress</td><td>Downloaded from wordpress.org and checked</td><td>PHP</td></tr>
+<tr><td>Empty PHP</td><td>A <code>public/index.php</code> that says it works</td><td>PHP</td></tr>
+<tr><td>Static HTML</td><td>An <code>index.html</code> that the web server sends as it is</td><td>No language</td></tr>
+<tr><td>Next.js</td><td>By <code>create-next-app</code> with its own choices: TypeScript, Tailwind CSS and the App Router</td><td>Node.js</td></tr>
+<tr><td>Vite</td><td>By <code>create-vite</code> from the template you choose: React, Vue, Svelte, Solid, Preact, Lit, Qwik or Vanilla, each in TypeScript</td><td>Node.js</td></tr>
+<tr><td>Django</td><td>Django in the folder's own <code>.venv</code>, with a project named <code>config</code>. Its data is in PostgreSQL when you choose a server under <b>Database</b>, and otherwise in SQLite in the folder</td><td>Python</td></tr>
+<tr><td>Phoenix</td><td>By <code>mix phx.new</code> with its own choices. Its data is in PostgreSQL when you choose a server under <b>Database</b>, and otherwise in SQLite in the folder</td><td>Erlang and Elixir, and with SQLite Apple's Command Line Tools for the database's driver</td></tr>
+<tr><td>ASP.NET Core</td><td>By <code>dotnet new web</code>: one <code>Program.cs</code> that answers "Hello World!"</td><td>.NET</td></tr>
+<tr><td>Deno</td><td>By <code>deno init --serve</code>: one <code>main.ts</code> that <code>deno serve</code> answers with</td><td>Deno</td></tr>
+<tr><td>Go</td><td>One file, <code>main.go</code>, that answers with Go's own <code>net/http</code> and no packages</td><td>Go</td></tr>
+<tr><td>Rust</td><td>A Cargo project that answers through Axum; its first start compiles it</td><td>Rust, and Apple's Command Line Tools to link it</td></tr>
+</tbody>
+</table>
+<p>The four PHP frameworks run on the web server with the PHP version you choose. With a database chosen, the connection is written into the project's <code>.env</code> file, or into <code>wp-config.php</code> for WordPress, so the new site opens ready.</p>
+<p>Static HTML runs on the web server alone, Apache or nginx, with no PHP and no other language: a site of <a href="#static">static files</a>.</p>
+<p>The other eight, and Laravel in Go or Rust, are <a href="#app">apps with their own server</a>: {name} gives each a free port and its start command, and the project already holds what its framework needs to answer at the site's address. The packages come from the framework's own sources: npm, PyPI, hex.pm, jsr.io, crates.io and Go's module proxy.</p>
+</section>
+<section id="template-laravel">
+<h2>Laravel in Go or Rust</h2>
+<p>Laravel Go and Laravel Rust are Laravel's own frameworks for those two languages. Their maker calls both a beta. {name} installs the Laravel CLI, the program that makes them, with the language and Node.js, and lists it among the languages.</p>
+<ul>
+<li>The site gets three entries under <b>Commands</b>: <b>Server</b> is the app, compiled again when a file changes; <b>Queue</b> works through its jobs; <b>Assets</b> builds the pages again when one of them changes. Reload the browser to see a change.</li>
+<li>Both keep sessions, cache and queue in PostgreSQL. Choose a PostgreSQL server under <b>Database</b>, and the database is made, its address is written into <code>.env</code> as <code>DATABASE_URL</code>, and the tables are made by <code>laravel migrate</code>.</li>
+<li>With <b>None</b> the site opens without a database: <code>.env</code> gets <code>SESSION_DRIVER=cookie</code>, <code>CACHE_STORE=memory</code> and <code>QUEUE_CONNECTION=sync</code>. What stores rows needs a database: make one, write its address into <code>DATABASE_URL</code>, set the three values back to <code>database</code> and run <code>laravel migrate</code> in the folder.</li>
+<li><code>APP_URL</code> in <code>.env</code> is the site's address. Change it when you change the site's name.</li>
+</ul>
+<p class="note">Vite's own development server, <code>npm run dev:vite</code>, is not started: it sends its scripts from <code>localhost:5173</code>, which Safari does not load into a page that came over HTTPS. The built pages come from the site's own address.</p>
+</section>
+<section id="template-other">
+<h2>Another framework</h2>
+<p>A framework that is not among the tiles is made in Terminal by its maker's own command. Click <b>Other</b>, and the sheet shows the steps:</p>
+<ol>
+<li><b>Open Terminal</b> opens it in the folder under <b>Make it in</b>.</li>
+<li>Run the framework's command there: the one its maker gives for a new project. Let it make a folder of its own.</li>
+<li><b>Choose Folder</b> adds the folder the command made, as an existing project.</li>
+</ol>
+<p class="note">With <b>Use {name}'s tools in Terminal</b> switched on, <code>npm</code>, <code>mix</code>, <code>dotnet</code> and the others in Terminal are the ones {name} installed. Open a new Terminal window after switching it on.</p>
+<p class="note">Rails has no tile, and <code>rails new</code> does not finish with {name}'s Ruby: Rails' generator fails where Ruby's own folder has a space in its path, as {name}'s has. A Rails project that exists runs: add its folder under <b>Existing Project</b>.</p>
+</section>
+</article>
+
+<article id="git" data-group="sites">
+<h1>A project from Git</h1>
+<p class="lede">Clone, add and set up a project that someone else started.</p>
+<section id="git-steps">
+<h2>Clone and add</h2>
+<ol>
+<li>Choose <b>File &gt; New Site</b> and click <b>From Git</b>.</li>
+<li>Paste the address under <b>Git address</b>, for example <code>https://github.com/example/shop.git</code>.</li>
+<li>Choose the folder under <b>Make it in</b>, type the <b>Name</b>, and choose a <b>Database</b> if the project needs one. The type, the PHP version and the start command are read from the cloned folder, as for a folder that is already on this Mac; change them on the site's page.</li>
+<li>Click <b>Clone and Add</b>. The project is cloned with the git on this Mac.</li>
+</ol>
+</section>
+<section id="git-setup">
+<h2>Set it up</h2>
+<p>A fresh clone has no packages, no <code>.env</code> and no build. On the site's page, under <b>Commands</b>, click <b>Set Up</b>. The sheet lists what the project still needs, each step with a switch. Click <b>Run</b>.</p>
+<figure>
+<div class="mock small" role="img" aria-label="The Set Up sheet for the site shop: switches for Copy .env.example to .env, Install the PHP packages, Make the app's key, Run the database migrations, Install the Node packages and Build the front end, with the buttons Cancel and Run.">
+<div class="sheet" aria-hidden="true">
+<b>Set Up shop</b>
+<div class="card">
+<div class="r"><span class="l">Copy .env.example to .env<small class="mono">cp .env.example .env</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Install the PHP packages<small class="mono">composer install</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Make the app's key<small class="mono">php artisan key:generate</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Run the database migrations<small class="mono">php artisan migrate --no-interaction</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Install the Node packages<small class="mono">npm install</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Build the front end<small class="mono">npm run build</small></span><i class="sw on"></i></div>
+</div>
+<div class="acts"><span class="btn">Cancel</span><span class="btn pri">Run</span></div>
+</div>
+</div>
+<figcaption>Each step names the command it runs. The steps offered depend on what is in the folder: Ruby gems, a Python environment, Elixir packages and Go modules have steps too. The migrations are switched on when the site has a database.</figcaption>
+</figure>
+<p>The same from Terminal: <code>{command} site setup shop</code>.</p>
+</section>
+<section id="git-save">
+<h2>Keep the setup with the project</h2>
+<p>Click <b>Save Setup</b> at the end of the site's page. It writes a small file, <code>.{command}.json</code>, into the folder. Anyone who adds that folder to {name} gets the same type, PHP version, web server, public folder, rewrite rules, commands and services, and the names of its environment values without their values.</p>
+</section>
+</article>
+
+<article id="auto" data-group="sites">
+<h1>New folders as sites</h1>
+<p class="lede">If you keep your projects in one folder, {name} can add each new one by itself.</p>
+<section id="auto-steps">
+<h2>Switch it on</h2>
+<ol>
+<li>Open <b>Settings &gt; General</b>. Under <b>Projects</b>, click <b>Choose</b> beside <b>Projects folder</b>.</li>
+<li>Switch on <b>Add new folders as sites</b>.</li>
+</ol>
+<figure>
+<div class="mock mid" role="img" aria-label="Settings, General, the section Projects: the projects folder Sites and the switch Add new folders as sites, switched on.">
+<div class="pane part" aria-hidden="true">
+<div class="sect">Projects</div>
+<div class="card">
+<div class="r"><span class="l">Projects folder</span><span class="val">~/Sites</span><span class="btn">Choose…</span></div>
+<div class="r"><span class="l">Add new folders as sites</span><i class="sw on"></i></div>
+</div>
+</div>
+</div>
+</figure>
+<p>From then on, a project that appears in that folder (PHP, an app with its own server, or a folder with an <code>index.html</code>) is served at its folder's name: <code>my_shop</code> answers at <code>https://my-shop.local</code>. Folders that were already there are left alone, and a site you remove does not come back.</p>
+<p class="note">An app with its own server is added but not started: click <b>Start</b> on it when you want it.</p>
+</section>
+</article>
+
+<article id="branches" data-group="sites">
+<h1>A site for each branch</h1>
+<p class="lede">Work on several branches at once, each at its own address.</p>
+<section id="branches-how">
+<h2>Git worktrees answer by themselves</h2>
+<p>Each git worktree of a site's folder answers at its branch's name while the site is started: the branch <code>checkout</code> of the site <code>shop</code> is at <code>https://checkout.shop.local</code>. There is nothing to switch on. The site's page lists them under <b>Branches</b>.</p>
+<pre><code>cd ~/Sites/shop
+git worktree add -b checkout ../shop-checkout</code></pre>
+<p class="note">This works for PHP sites and static files. An app with its own server has one port and so one address.</p>
+</section>
+</article>
+
+<article id="start" data-group="use">
+<h1>Start, stop and open</h1>
+<p class="lede">A site starts with what it uses, and stops without taking the rest down.</p>
+<section id="start-how">
+<h2>Start and stop</h2>
+<ul>
+<li><b>Start</b> on a site starts the web server, the services the site uses and the site's commands, and nothing else. <b>Stop</b> stops the site's commands and the services only it started.</li>
+<li><b>Open in Browser</b> (<kbd>⌘O</kbd>) starts the site if it is not running, then opens it.</li>
+<li>A site that is not started is marked <b>Stopped</b> and answers with a page that says so.</li>
+<li><b>Start All</b> and <b>Stop All</b> on Home start and stop every site and service. <b>Stop All</b> also closes every public link.</li>
+<li>Quitting {name} stops every site and service, and {name} asks first while <b>Ask before quitting</b> is on. <b>Settings &gt; General</b> has that switch and <b>Open {name} at login</b>.</li>
+</ul>
+<figure>
+<div class="mock" role="img" aria-label="A site's page: the toolbar with Open In, Stop and Open in Browser, the header for the site shop, served by the web server, and the section Uses with MySQL 8.4, the site's database, and Valkey 9, each with Stop, and the switches Start when {name} opens and Sleep when unused.">
+<div class="pane" aria-hidden="true">
+<div class="bar"><span class="lights"><i></i><i></i><i></i></span><span class="grow"></span><span class="btn pill"><svg><use href="#g-out"/></svg>Open In ⌄</span><span class="btn pill"><svg><use href="#g-stop"/></svg>Stop</span><span class="btn pill"><svg><use href="#g-compass"/></svg>Open in Browser</span></div>
+<div class="hd"><i class="tile huge t-laravel"><svg><use href="#m-laravel"/></svg></i><b>shop</b><span>PHP 8.5 site in ~/Sites/shop</span><span class="now"><i class="st on"></i>Served by the web server</span></div>
+<div class="sect">Uses</div>
+<div class="card">
+<div class="r"><i class="tile t-mysql"><svg><use href="#g-db"/></svg></i><span class="l">MySQL 8.4<small>The site's database</small></span><i class="st on"></i><span class="btn">Stop</span></div>
+<div class="r"><i class="tile t-valkey"><svg><use href="#g-bolt"/></svg></i><span class="l">Valkey 9<small>The site's .env file or values name port 6379</small></span><i class="st on"></i><span class="btn">Stop</span><span class="btn">Remove</span></div>
+<div class="r"><span class="l">Another service</span><span class="btn">Add ⌄</span></div>
+<div class="r"><span class="l">Start when {name} opens</span><i class="sw"></i></div>
+<div class="r"><span class="l">Sleep when unused<small>After 30 minutes without a request this site is stopped, with its commands and the services only it started. The next request starts it again and is answered a moment later.</small></span><i class="sw on"></i></div>
+</div>
+</div>
+</div>
+<figcaption>A site's page. Start and Stop are in the toolbar, in the Site menu and on the Sites page.</figcaption>
+</figure>
+</section>
+<section id="uses">
+<h2>What a site uses</h2>
+<p>The section <b>Uses</b> lists the services that start with the site. {name} finds them by itself: the site's database, and every cache, database, store or mail server whose port the site's <code>.env</code> file or its <b>Environment</b> values name. Each row has <b>Stop</b> or <b>Start</b>; a service that is not installed has <b>Install</b> with its name. <b>Add</b> beside <b>Another service</b> adds one by hand.</p>
+<ul>
+<li><b>Start when {name} opens</b> starts this site each time you open {name}.</li>
+<li><b>Sleep when unused</b> stops the site after 30 minutes without a request and starts it again at the next request. Its commands stop with it, a queue worker or a scheduler too, so leave it off for a site that works without requests. The first page after a sleep takes a moment longer. A sleeping site is marked with a moon.</li>
+</ul>
+</section>
+<section id="open-in">
+<h2>Open the project elsewhere</h2>
+<p>The <b>Open In</b> menu on a site's page opens the folder in your editor, in Terminal or in Finder, and opens the site's database and its caught mail. Editor, terminal and browser are chosen in <b>Settings &gt; General</b>.</p>
+</section>
+</article>
+
+<article id="commands" data-group="use">
+<h1>Workers and other commands</h1>
+<p class="lede">A command runs in the site's folder while the site is started: a queue worker, a scheduler, a build that watches for changes.</p>
+<section id="commands-add">
+<h2>Add a command</h2>
+<ol>
+<li>On the site's page, under <b>Commands</b>, open <b>Add Command</b> beside <b>Another command</b>.</li>
+<li>Choose a suggestion, such as <b>Queue worker</b>, <b>Scheduler</b>, <b>Horizon</b>, <b>Messenger worker</b> or <b>Front-end build</b>, or <b>Other</b> to type your own.</li>
+</ol>
+<p>Each command has <b>Start</b>, <b>Stop</b> and <b>Remove</b>. A command that ends with an error is started again a few times before it is marked <b>Stopped unexpectedly</b>. What it prints is in <b>Logs</b>.</p>
+</section>
+<section id="commands-env">
+<h2>Values for a site</h2>
+<p>Values a site's commands and pages should see are set under <b>Environment</b> with <b>Add Value</b>. A value there wins over the <code>.env</code> file. From Terminal:</p>
+<pre><code>{command} site env shop APP_DEBUG=true
+{command} site env shop</code></pre>
+</section>
+</article>
+
+<article id="databases" data-group="use">
+<h1>Databases</h1>
+<p class="lede">Make one, look into it, load and save dumps, back up and restore.</p>
+<section id="databases-install">
+<h2>Install a server</h2>
+<p>Choose <b>File &gt; Add Service</b>, then <b>Get</b> beside MySQL, MariaDB, PostgreSQL or MongoDB. Several servers, and several versions of MySQL, run side by side, each on its own port.</p>
+</section>
+<section id="databases-tasks">
+<h2>Everyday tasks</h2>
+<figure>
+<div class="mock mid" role="img" aria-label="The section Databases of the MySQL 8.4 page: the buttons Open in Adminer and New Database, the databases shop and blog, and the menu of the database shop with Open in Adminer, Import Dump, Backups, Export Dump and Add User.">
+<div class="pane part under" aria-hidden="true">
+<div class="sect">Databases<span class="grow"></span><span class="btn">Open in Adminer</span><span class="btn">New Database…</span></div>
+<div class="card">
+<div class="r"><span class="l">shop</span><svg width="18" height="18"><use href="#g-more"/></svg></div>
+<div class="r"><span class="l">blog</span><svg width="18" height="18"><use href="#g-more"/></svg></div>
+</div>
+<div class="mock menu">
+<div class="mi">Open in Adminer</div>
+<div class="mi sel">Import Dump…</div>
+<div class="mi">Backups…</div>
+<div class="mi">Export Dump…</div>
+<div class="mi">Add User…</div>
+</div>
+</div>
+</div>
+<figcaption>Each database has a menu with its tasks.</figcaption>
+</figure>
+<table>
+<thead><tr><th>To</th><th>Do this on the server's page, under Databases</th></tr></thead>
+<tbody>
+<tr><td>Make a database</td><td><b>New Database</b>. Or choose <b>New database on …</b> when you add a site.</td></tr>
+<tr><td>Look into it</td><td><b>Open in Adminer</b>, <b>phpMyAdmin</b> or <b>pgweb</b>. No sign-in is asked. With both Adminer and phpMyAdmin installed, <b>Open MySQL and MariaDB databases in phpMyAdmin</b> on phpMyAdmin's page chooses between them.</td></tr>
+<tr><td>Load a dump</td><td>The database's menu, <b>Import Dump</b></td></tr>
+<tr><td>Save a dump</td><td>The database's menu, <b>Export Dump</b></td></tr>
+<tr><td>Back up and restore</td><td>The database's menu, <b>Backups</b>, then <b>Back Up Now</b> or <b>Restore</b>. A restore saves what is there now as a backup first. Each backup also has <b>Show in Finder</b> and <b>Delete</b>.</td></tr>
+<tr><td>Add a user with a password</td><td>The database's menu, <b>Add User</b></td></tr>
+</tbody>
+</table>
+</section>
+<section id="databases-signin">
+<h2>How your code signs in</h2>
+<p>As the server's own user with no password: <code>root</code> for MySQL and MariaDB, <code>postgres</code> for PostgreSQL, at <code>127.0.0.1</code> and the port on the server's page. The section <b>Connection</b> there shows host, port, user and a connection URL to copy.</p>
+<p><b>Back up every database once a day</b>, in <b>Settings &gt; General</b>, keeps the newest 7 daily backups of each database.</p>
+</section>
+</article>
+
+<article id="env" data-group="use">
+<h1>Connect a site to its services</h1>
+<p class="lede">{name} does not change how your code connects: the site's own settings do. It hands you the right values.</p>
+<section id="env-write">
+<h2>Write the values into .env</h2>
+<ol>
+<li>On the site's page, under <b>Database and Connections</b>, choose the site's <b>Database</b>. When the project's <code>.env</code> file already names one, the row <b>Named in the site's .env file</b> offers <b>Use This</b>, or <b>Create</b> if that database is not made yet.</li>
+<li>Click <b>Write to .env</b>, which is there when the project has a <code>.env</code> file. The sheet shows the lines for the database, the cache, mail and the other installed services, one switch per group. A search, document or file store starts switched off, since its lines can replace the keys of a real account.</li>
+<li>Click <b>Write</b>. The file as it was is kept beside it as <code>.env.before-{command}</code>.</li>
+</ol>
+<figure>
+<div class="mock small" role="img" aria-label="The sheet Write to shop/.env: a switch for the database shop on MySQL 8.4, a switch for Mailpit and a switch for Valkey 9, each with the keys it changes or adds, and the buttons Cancel and Write.">
+<div class="sheet" aria-hidden="true">
+<div class="sect">Write to shop/.env</div>
+<div class="card">
+<div class="r"><span class="l">shop on MySQL 8.4<small>Changes DB_DATABASE and DB_USERNAME. Adds DATABASE_URL.</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Mailpit<small>Changes MAIL_MAILER, MAIL_HOST and MAIL_PORT. Adds MAILER_DSN.</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Valkey 9<small>The file already has these values.</small></span><i class="sw on"></i></div>
+</div>
+<div class="foot">A line that names one of these keys, also as a comment, gets the new value; the other keys go to the end. Nothing else in the file changes.</div>
+<div class="acts"><span class="btn">Cancel</span><span class="btn pri">Write</span></div>
+</div>
+</div>
+</figure>
+<p><b>Copy</b> puts the same lines on the clipboard, for a project that keeps its settings somewhere else. A WordPress site has <b>Write to wp-config.php</b> in the same section.</p>
+</section>
+</article>
+
+<article id="services" data-group="use">
+<h1>Mail, caches, search and stores</h1>
+<p class="lede">The services beside the web server and the databases.</p>
+<section id="services-which">
+<h2>What to install for what</h2>
+<table>
+<thead><tr><th>For</th><th>Install</th><th>Good to know</th></tr></thead>
+<tbody>
+<tr><td>Mail your sites send</td><td>Mailpit, under Tools</td><td>Catches every mail, so none leaves this Mac. Read it at <a href="https://mailpit.local{port}">mailpit.local</a>, or with <b>Open Mail in Browser</b> on Mailpit's page. PHP's <code>mail()</code> is caught by itself; other code sends to <code>127.0.0.1</code> at the port on Mailpit's page, 1025 unless you changed it.</td></tr>
+<tr><td>Caches, sessions, queues</td><td>Valkey, Redis® or Memcached</td><td>Look inside with phpCacheAdmin at <a href="https://phpcacheadmin.local{port}">phpcacheadmin.local</a>.</td></tr>
+<tr><td>Search</td><td>Meilisearch or Typesense</td><td>Typesense's page shows its API key; Meilisearch asks for none.</td></tr>
+<tr><td>Documents</td><td>MongoDB</td><td>Backups work as for the other databases.</td></tr>
+<tr><td>Files, as on S3</td><td>RustFS</td><td>The server's page shows its access key.</td></tr>
+</tbody>
+</table>
+</section>
+<section id="services-page">
+<h2>A service's page</h2>
+<p>Every service has a page with its <b>Connection</b> and, under <b>Version and Startup</b>, its <b>Log</b> and the switch <b>Start when {name} opens</b>. The databases, the caches and Mailpit also have a few <b>Settings</b>, such as a memory limit, and <b>Storage</b> shows where a service's data and backups are. Type another number under <b>Host and port</b> and press Return to move a service to another port.</p>
+<figure>
+<div class="mock mid" role="img" aria-label="The section Connection of the MySQL 8.4 page: host and port 127.0.0.1 and 3306, the user root with no password, reachable from this Mac only, and the connection URL.">
+<div class="pane part" aria-hidden="true">
+<div class="sect">Connection</div>
+<div class="card">
+<div class="r"><span class="l">Host and port</span><span class="val mono">127.0.0.1:</span><span class="fld short mono">3306</span></div>
+<div class="r"><span class="l">User</span><span class="val">root, no password</span></div>
+<div class="r"><span class="l">Reachable from</span><span class="val">This Mac only</span></div>
+<div class="r"><span class="l">Connection URL</span><span class="val mono">mysql://root@127.0.0.1:3306</span></div>
+</div>
+</div>
+</div>
+</figure>
+<p>The tools open from the sidebar, from Home, and at their own addresses: <a href="https://adminer.local{port}">adminer.local</a>, <a href="https://phpmyadmin.local{port}">phpmyadmin.local</a>, <a href="https://pgweb.local{port}">pgweb.local</a>, <a href="https://mailpit.local{port}">mailpit.local</a> and <a href="https://phpcacheadmin.local{port}">phpcacheadmin.local</a>, each once it is installed.</p>
+</section>
+</article>
+
+<article id="languages" data-group="use">
+<h1>Languages and versions</h1>
+<p class="lede">Several versions side by side, each with its own page.</p>
+<section id="languages-add">
+<h2>Add and remove</h2>
+<ul>
+<li><b>File &gt; Add Language</b> lists what can be installed. Click <b>Get</b>; the row shows how much has been downloaded. Elixir brings Erlang with it.</li>
+<li>Each version's page has a <b>Remove</b> button for that version.</li>
+<li>A site chooses a line, such as PHP 8.5, and runs on the version of that line that is installed; the sidebar and the choice show which one that is, such as 8.5.1. <a href="#updates">Updates</a> stay inside the line.</li>
+<li><b>Python</b> and <b>Ruby</b> follow a project's <code>.python-version</code> or <code>.ruby-version</code> file. Keep a Python project's packages in its own environment: <code>python3 -m venv .venv</code>.</li>
+</ul>
+</section>
+<section id="languages-php">
+<h2>PHP extensions and settings</h2>
+<figure>
+<div class="mock mid" role="img" aria-label="The page of PHP 8.5: switches for the extensions OPcache, APCu, Imagick and Redis, and the button Edit php.ini.">
+<div class="pane top" aria-hidden="true">
+<div class="hd"><i class="tile huge t-php"><svg><use href="#m-php"/></svg></i><b>PHP 8.5</b><span>Runs the sites that choose this version, and php in Terminal</span></div>
+<div class="sect">Extensions and Settings of PHP 8.5</div>
+<div class="card">
+<div class="r"><span class="l">OPcache</span><i class="sw on"></i></div>
+<div class="r"><span class="l">APCu</span><i class="sw"></i></div>
+<div class="r"><span class="l">Imagick</span><i class="sw on"></i></div>
+<div class="r"><span class="l">Redis</span><i class="sw on"></i></div>
+<div class="r"><span class="l">Your own settings</span><span class="btn">Edit php.ini…</span></div>
+</div>
+</div>
+</div>
+<figcaption>Four of the five extension switches. Memcached is the fifth.</figcaption>
+</figure>
+<ul>
+<li><b>Extensions and Settings</b> switches OPcache, APCu, Imagick, Redis and Memcached on and off for that version, and <b>Edit php.ini</b> opens a file for your own lines.</li>
+<li>The <b>Settings</b> below them apply to every PHP version: <b>Upload limit</b>, <b>Memory limit</b>, <b>Longest request</b>, <b>Show errors in the browser</b> and <b>Xdebug</b>. Xdebug connects to an editor that listens on port 9003.</li>
+</ul>
+</section>
+</article>
+
+<article id="share" data-group="use">
+<h1>A phone or another computer</h1>
+<p class="lede">A site answers this Mac only until you share it.</p>
+<section id="share-steps">
+<h2>Share on the local network</h2>
+<ol>
+<li>On the site's page, under <b>Address</b>, switch on <b>Share on the local network</b>.</li>
+<li>On a device on the same network, open the site's address, or point the phone's camera at the code under <b>Open on a phone</b>.</li>
+</ol>
+<figure>
+<div class="mock mid" role="img" aria-label="The section Address of a site's page: the address https://shop.local with Copy and Change, the switch Share on the local network switched on, and a code under Open on a phone.">
+<div class="pane part" aria-hidden="true">
+<div class="sect">Address</div>
+<div class="card">
+<div class="r"><span class="l">Address</span><span class="val mono link">https://shop.local</span><span class="btn">Copy</span><span class="btn">Change…</span></div>
+<div class="r"><span class="l">Share on the local network<small>Other devices on the same network open https://shop.local.</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Open on a phone</span><i class="qr"></i></div>
+</div>
+</div>
+</div>
+</figure>
+</section>
+<section id="share-certificate">
+<h2>End the certificate warning on a device</h2>
+<p>The device warns about the certificate the first time, because it does not know {name}'s certificate yet. To end the warnings on that device for every shared site, send it the certificate from <b>Settings &gt; Network</b> and make the device trust it. This is done once for each device, and <a href="#device">The certificate on a device</a> shows each step with pictures.</p>
+<p>The section <b>Shared on the Local Network</b> on the <b>Sites</b> page lists what is shared, with a switch for each site. On a Mac with more than one network, <b>Share on</b> in <b>Settings &gt; Network</b> chooses which one.</p>
+</section>
+</article>
+
+<article id="device" data-group="use">
+<h1>The certificate on a device</h1>
+<p class="lede">Done once on each phone or computer. After that every site you share opens there over HTTPS without a warning, also the sites you share later.</p>
+<p>The steps for <a href="#device-iphone">iPhone and iPad</a>, <a href="#device-android">Android</a>, <a href="#device-windows">Windows</a>, <a href="#device-linux">Linux</a>, <a href="#device-mac">another Mac</a> and <a href="#device-firefox">Firefox</a>.</p>
+<section id="device-send">
+<h2>Send the certificate</h2>
+<p>{name} signs every site with one certificate of its own, named <strong>{name} Local Authority</strong>. A device that trusts it trusts every site of this Mac. Both ways to get it onto a device are in <b>Settings &gt; Network</b>, under <b>On other devices</b>:</p>
+<ul>
+<li>Point the device's camera at the code. It is shown while a shared site runs, and the device downloads the certificate from that site.</li>
+<li>Click <b>Send Certificate</b> and choose AirDrop, Mail or any other way to pass a file.</li>
+</ul>
+<p class="note">The file holds no secret: the certificate's private key never leaves this Mac, and the certificate can vouch only for addresses that end in <code>.local</code>, never for a site on the internet. Every device still warns on the way, in the same words it uses for any certificate added by hand.</p>
+</section>
+<section id="device-iphone">
+<h2>iPhone and iPad</h2>
+<p>Two parts, in two places of Settings: install the profile, then switch the certificate on for websites. Until the second part is done, the browser keeps saying "Not Secure".</p>
+<ol>
+<li>Scan the code with the camera and tap <strong>Allow</strong>, then <strong>Close</strong>. With AirDrop, accept the file instead.</li>
+<li>Open Settings and tap <strong>Profile Downloaded</strong>, near the top.</li>
+<li>Tap <strong>Install</strong> and enter the passcode if asked. On the page <strong>Warning</strong> tap <strong>Install</strong> again, and once more in the question under it.</li>
+<li>Go to Settings &gt; General &gt; About, scroll to the end and tap <strong>Certificate Trust Settings</strong>.</li>
+<li>Under <strong>Enable full trust for root certificates</strong>, switch on <strong>{name} Local Authority</strong> and tap <strong>Continue</strong>.</li>
+<li>Load the site again.</li>
+</ol>
+<div class="shots">
+<figure>
+<div class="mock phone dim" role="img" aria-label="Safari on an iPhone at shop.local asks: This website is trying to download a configuration profile. Do you want to allow this? With the buttons Ignore and Allow.">
+<div aria-hidden="true">
+<div class="nb"><span class="rnd">✕</span><span class="grow">shop.local</span><span class="rnd none"></span></div>
+<div class="ask">This website is trying to download a configuration profile. Do you want to allow this?<div class="acts"><span class="go plain">Ignore</span><span class="go">Allow</span></div></div>
+</div>
+</div>
+<figcaption>1. The code opens the browser, which asks before it downloads.</figcaption>
+</figure>
+<figure>
+<div class="mock phone dim" role="img" aria-label="The iPhone says: Profile Downloaded. Review the profile in the Settings app if you want to install it. With the button Close.">
+<div aria-hidden="true">
+<div class="nb"><span class="rnd">✕</span><span class="grow">shop.local</span><span class="rnd none"></span></div>
+<div class="ask"><strong>Profile Downloaded</strong><span>Review the profile in the Settings app if you want to install it.</span><div class="acts"><span class="btn pri pill fill">Close</span></div></div>
+</div>
+</div>
+<figcaption>2. Nothing is installed yet.</figcaption>
+</figure>
+<figure>
+<div class="mock phone" role="img" aria-label="The iPhone's Settings with a new row near the top, Profile Downloaded, above Airplane Mode, Wi-Fi and Bluetooth.">
+<div aria-hidden="true">
+<div class="big">Settings</div>
+<div class="card"><div class="r"><span class="rnd"></span><span class="l">Apple Account<small>iCloud, and more</small></span><span class="chev">›</span></div></div>
+<div class="card"><div class="r"><span class="l">Profile Downloaded</span><span class="chev">›</span></div></div>
+<div class="card">
+<div class="r"><span class="l">Airplane Mode</span><i class="sw"></i></div>
+<div class="r"><span class="l">Wi-Fi</span><span class="chev">›</span></div>
+<div class="r"><span class="l">Bluetooth</span><span class="val">On</span><span class="chev">›</span></div>
+</div>
+</div>
+</div>
+<figcaption>3. Settings shows the downloaded profile near the top.</figcaption>
+</figure>
+<figure>
+<div class="mock phone" role="img" aria-label="The page Install Profile: {name} Local Authority, signed by {name} Local Authority, Not Verified, contains Certificate, More Details, and Remove Downloaded Profile; the button Install at the top.">
+<div aria-hidden="true">
+<div class="nb"><span class="rnd">✕</span><span class="grow">Install Profile</span><span class="btn pri pill">Install</span></div>
+<div class="card">
+<div class="r"><span class="l">{name} Local Authority</span></div>
+<div class="r"><span class="val">Signed by</span><span class="l">{name} Local Authority<small class="red">Not Verified</small></span></div>
+<div class="r"><span class="val">Contains</span><span class="l">Certificate</span></div>
+<div class="r"><span class="l">More Details</span><span class="chev">›</span></div>
+</div>
+<div class="card"><div class="r"><span class="l mid red">Remove Downloaded Profile</span></div></div>
+</div>
+</div>
+<figcaption>4. "Not Verified" is said of every profile that no known authority signed. This one was made on your Mac.</figcaption>
+</figure>
+<figure>
+<div class="mock phone dim" role="img" aria-label="The page Warning. Unmanaged Root Certificate: Installing the certificate {name} Local Authority will add it to the list of trusted certificates on your iPhone. This certificate will not be trusted for websites until you enable it in Certificate Trust Settings. Unverified Profile: The authenticity of {name} Local Authority cannot be verified. Then the question Install Profile: Installing this profile will change settings on your iPhone, with Cancel and Install.">
+<div aria-hidden="true">
+<div class="nb"><span class="rnd">✕</span><span class="grow">Warning</span><span class="btn pri pill">Install</span></div>
+<div class="cap">Unmanaged Root Certificate</div>
+<div class="card"><div class="r"><span class="l">Installing the certificate “{name} Local Authority” will add it to the list of trusted certificates on your iPhone. This certificate will not be trusted for websites until you enable it in Certificate Trust Settings.</span></div></div>
+<div class="cap">Unverified Profile</div>
+<div class="card"><div class="r"><span class="l">The authenticity of “{name} Local Authority” cannot be verified.</span></div></div>
+<div class="ask"><strong>Install Profile</strong><span>Installing this profile will change settings on your iPhone.</span><div class="acts"><span class="btn pill">Cancel</span><span class="btn pill red">Install</span></div></div>
+</div>
+</div>
+<figcaption>5. The warning names the second part: the certificate is not trusted for websites yet.</figcaption>
+</figure>
+<figure>
+<div class="mock phone" role="img" aria-label="Settings, General, About, scrolled to the end: the last row is Certificate Trust Settings.">
+<div aria-hidden="true">
+<div class="nb"><span class="rnd">‹</span><span class="grow">About</span><span class="rnd none"></span></div>
+<div class="card">
+<div class="r"><span class="l">Network</span></div>
+<div class="r"><span class="l">Carrier</span></div>
+<div class="r"><span class="l">IMEI</span></div>
+<div class="r"><span class="l">ICCID</span></div>
+</div>
+<div class="card"><div class="r"><span class="l">Certificate Trust Settings</span><span class="chev">›</span></div></div>
+</div>
+</div>
+<figcaption>6. The switch is in another part of Settings: General, About, the last row.</figcaption>
+</figure>
+<figure>
+<div class="mock phone dim" role="img" aria-label="Certificate Trust Settings: under Enable full trust for root certificates, {name} Local Authority is switched on, and the iPhone asks under the title Root Certificate: Warning: enabling this certificate for websites will allow third parties to view any private data sent to websites. With Cancel and Continue.">
+<div aria-hidden="true">
+<div class="nb"><span class="rnd">‹</span><span class="grow">Certificate Trust Settings</span><span class="rnd none"></span></div>
+<div class="cap">Enable full trust for root certificates</div>
+<div class="card"><div class="r"><span class="l">{name} Local Authority</span><i class="sw on"></i></div></div>
+<div class="ask"><strong>Root Certificate</strong><span>Warning: enabling this certificate for websites will allow third parties to view any private data sent to websites.</span><div class="acts"><span class="btn pill">Cancel</span><span class="btn pill">Continue</span></div></div>
+</div>
+</div>
+<figcaption>7. iOS says this of every certificate. This one can vouch for <code>.local</code> addresses only.</figcaption>
+</figure>
+</div>
+<ul>
+<li>A downloaded profile that is not installed within 8 minutes is deleted by iOS: scan the code again.</li>
+<li>With Stolen Device Protection on, iOS installs a profile only at a familiar place such as home, or after you switch the protection off.</li>
+<li>Brave and some other browsers ask to find devices on the local network the first time. Without <strong>Allow</strong> they cannot open a <code>.local</code> address; Safari does not ask.</li>
+<li>To take the certificate off again: Settings &gt; General &gt; VPN &amp; Device Management, the profile <strong>{name} Local Authority</strong>, <strong>Remove Profile</strong>.</li>
+</ul>
+</section>
+<section id="device-android">
+<h2>Android</h2>
+<p>Android installs a certificate of this kind from its Settings only, not by a tap on the file. The names below are those of Android 14 to 17 on a Pixel. Other makers name the entries differently: searching Settings for "CA certificate" finds the place.</p>
+<ol>
+<li>Scan the code with the camera. The browser downloads the file <code>local-authority.crt</code>.</li>
+<li>Open Settings &gt; <strong>Security &amp; privacy</strong> &gt; <strong>More security &amp; privacy</strong> &gt; <strong>Encryption &amp; credentials</strong>.</li>
+<li>Tap <strong>Install a certificate</strong>, then <strong>CA certificate</strong>.</li>
+<li>On the page <strong>Your data won’t be private</strong>, tap <strong>Install anyway</strong> and unlock the phone with its PIN, pattern or password.</li>
+<li>Choose the downloaded file. Android answers <strong>CA certificate installed</strong>.</li>
+<li>Load the site again.</li>
+</ol>
+<div class="shots">
+<figure>
+<div class="mock phone droid dim" role="img" aria-label="Android says: Install CA certificates in Settings. This certificate from Chrome must be installed in Settings. Only install CA certificates from organizations you trust. With the button Close.">
+<div aria-hidden="true">
+<div class="ask"><strong>Install CA certificates in Settings</strong><span>This certificate from Chrome must be installed in Settings. Only install CA certificates from organizations you trust.</span><div class="acts"><span class="go">Close</span></div></div>
+</div>
+</div>
+<figcaption>1. A tap on the downloaded file may only say where to go.</figcaption>
+</figure>
+<figure>
+<div class="mock phone droid" role="img" aria-label="Android's Settings, Encryption and credentials: Trusted credentials, User credentials, Install a certificate and Clear credentials.">
+<div aria-hidden="true">
+<div class="nb"><span class="flip">←</span></div>
+<div class="big">Encryption &amp; credentials</div>
+<div class="r"><span class="l">Trusted credentials<small>Display trusted CA certificates</small></span></div>
+<div class="r"><span class="l">User credentials</span></div>
+<div class="r"><span class="l">Install a certificate</span></div>
+<div class="r"><span class="l">Clear credentials</span></div>
+</div>
+</div>
+<figcaption>2. Settings, Security &amp; privacy, More security &amp; privacy, Encryption &amp; credentials.</figcaption>
+</figure>
+<figure>
+<div class="mock phone droid" role="img" aria-label="Install a certificate, with the three kinds CA certificate, VPN and app user certificate and Wi-Fi certificate.">
+<div aria-hidden="true">
+<div class="nb"><span class="flip">←</span></div>
+<div class="big">Install a certificate</div>
+<div class="r"><span class="l">CA certificate</span></div>
+<div class="r"><span class="l">VPN &amp; app user certificate</span></div>
+<div class="r"><span class="l">Wi‑Fi certificate</span></div>
+</div>
+</div>
+<figcaption>3. The first kind is the right one.</figcaption>
+</figure>
+<figure>
+<div class="mock phone droid" role="img" aria-label="The warning Your data won’t be private: CA certificates are used by websites, apps, and VPNs for encryption. Only install CA certificates from organizations you trust. If you install a CA certificate, the certificate owner could access your data, such as passwords or credit card details, from websites you visit or apps you use, even if your data is encrypted. With the buttons Don’t install and Install anyway.">
+<div aria-hidden="true">
+<div class="big">Your data won’t be private</div>
+<div class="r"><span class="l">CA certificates are used by websites, apps, and VPNs for encryption. Only install CA certificates from organizations you trust.</span></div>
+<div class="r"><span class="l">If you install a CA certificate, the certificate owner could access your data, such as passwords or credit card details, from websites you visit or apps you use – even if your data is encrypted.</span></div>
+<div class="acts last"><span class="btn pill">Don’t install</span><span class="btn pill">Install anyway</span></div>
+</div>
+</div>
+<figcaption>4. Android says this of every certificate. This one can vouch for <code>.local</code> addresses only.</figcaption>
+</figure>
+</div>
+<ul>
+<li>Chrome trusts the certificate after that. Firefox for Android does not read certificates you add unless its hidden setting <strong>Use third party CA certificates</strong> is switched on, and other apps trust only what they chose to.</li>
+<li>A <code>.local</code> address opens on Wi-Fi, not through a VPN or mobile data.</li>
+<li>To take it off again: <strong>Encryption &amp; credentials</strong> &gt; <strong>Trusted credentials</strong> &gt; <strong>User</strong>, the certificate, <strong>Uninstall</strong>.</li>
+</ul>
+</section>
+<section id="device-windows">
+<h2>Windows</h2>
+<p>Windows 10 and 11 open <code>.local</code> addresses by themselves. Get the file onto the PC: open <code>http://shop.local/.well-known/local-authority.crt</code> there, with your shared site's name in place of <code>shop</code>, or pass the file on from <b>Send Certificate</b>.</p>
+<ol>
+<li>Open the file and click <strong>Install Certificate…</strong> to start the <strong>Certificate Import Wizard</strong>.</li>
+<li>Leave <strong>Current User</strong> chosen under <strong>Store Location</strong> and click <strong>Next</strong>. <strong>Local Machine</strong> does the same for every user of the PC and needs an administrator.</li>
+<li>Choose <strong>Place all certificates in the following store</strong>, click <strong>Browse</strong>, choose <strong>Trusted Root Certification Authorities</strong> and click <strong>OK</strong>, then <strong>Next</strong> and <strong>Finish</strong>.</li>
+<li>Windows shows a <strong>Security Warning</strong> that names the certificate. Click <strong>Yes</strong>.</li>
+<li>Close the browser and open the site again.</li>
+</ol>
+<div class="shots wide">
+<figure>
+<div class="mock small win" role="img" aria-label="The Certificate Import Wizard on Windows: under Store Location, Current User is chosen and Local Machine is not; the button Next.">
+<div aria-hidden="true">
+<div class="bar"><span class="grow">Certificate Import Wizard</span><span>✕</span></div>
+<div class="sheet">
+<strong>Store Location</strong>
+<div class="card">
+<div class="r"><i class="radio on"></i><span class="l">Current User</span></div>
+<div class="r"><i class="radio"></i><span class="l">Local Machine</span></div>
+</div>
+<div class="acts"><span class="btn pri">Next</span><span class="btn">Cancel</span></div>
+</div>
+</div>
+</div>
+<figcaption>1. For yourself, or for every user of the PC.</figcaption>
+</figure>
+<figure>
+<div class="mock small win" role="img" aria-label="The wizard's page Certificate Store: Place all certificates in the following store is chosen, the store is Trusted Root Certification Authorities, with the button Browse; the button Next.">
+<div aria-hidden="true">
+<div class="bar"><span class="grow">Certificate Import Wizard</span><span>✕</span></div>
+<div class="sheet">
+<strong>Certificate Store</strong>
+<div class="card">
+<div class="r"><i class="radio on"></i><span class="l">Place all certificates in the following store</span></div>
+<div class="r"><span class="l val">Trusted Root Certification Authorities</span><span class="btn">Browse…</span></div>
+</div>
+<div class="acts"><span class="btn pri">Next</span><span class="btn">Cancel</span></div>
+</div>
+</div>
+</div>
+<figcaption>2. The store decides what the certificate may do: this one makes Windows trust the sites it signed.</figcaption>
+</figure>
+<figure>
+<div class="mock small win" role="img" aria-label="The Security Warning of Windows: You are about to install a certificate from a certification authority (CA) claiming to represent {name} Local Authority. Warning: If you install this root certificate, Windows will automatically trust any certificate issued by this CA. With the buttons Yes and No.">
+<div aria-hidden="true">
+<div class="bar"><span class="grow">Security Warning</span><span>✕</span></div>
+<div class="sheet">
+<p>You are about to install a certificate from a certification authority (CA) claiming to represent:</p>
+<p>{name} Local Authority</p>
+<p>Warning: If you install this root certificate, Windows will automatically trust any certificate issued by this CA.</p>
+<div class="acts"><span class="btn">Yes</span><span class="btn">No</span></div>
+</div>
+</div>
+</div>
+<figcaption>3. Windows also shows the certificate's thumbprint here. This certificate can vouch for <code>.local</code> addresses only.</figcaption>
+</figure>
+</div>
+<p>The same from a command prompt, for the current user:</p>
+<pre><code>certutil -user -addstore Root local-authority.crt</code></pre>
+<ul>
+<li>Edge, Chrome and Firefox all trust it after that.</li>
+<li>To take it off again: run <code>certmgr.msc</code> and look under <strong>Trusted Root Certification Authorities</strong> &gt; <strong>Certificates</strong>.</li>
+</ul>
+</section>
+<section id="device-linux">
+<h2>Linux</h2>
+<p>Two places want the certificate: the system, for <code>curl</code> and other programs, and the browser, which mostly keeps a list of its own. Download the file first, with your shared site's name in place of <code>shop</code>:</p>
+<pre><code>curl -O http://shop.local/.well-known/local-authority.crt</code></pre>
+<h3>The system</h3>
+<p>Debian and Ubuntu take a text copy of the file, so it is converted first:</p>
+<pre><code>openssl x509 -inform der -in local-authority.crt -out {command}-local-authority.crt
+sudo cp {command}-local-authority.crt /usr/local/share/ca-certificates/
+sudo update-ca-certificates</code></pre>
+<p>Fedora and Arch take the file as it is:</p>
+<pre><code>sudo trust anchor local-authority.crt</code></pre>
+<h3>The browser</h3>
+<ul>
+<li>Chrome and Chromium: open <code>chrome://certificate-manager</code>, then <strong>Local certificates</strong> &gt; <strong>Installed by you</strong>, and click <strong>Import</strong> beside <strong>Trusted Certificates</strong>.</li>
+<li>Firefox: on Fedora it follows the system. On Ubuntu and Debian, import it by hand as under <a href="#device-firefox">Firefox</a>.</li>
+</ul>
+<figure>
+<div class="mock mid" role="img" aria-label="Chrome's Certificate Manager on Linux: Local certificates is chosen among Local certificates, Your certificates and Chrome Root Store; under Installed by you, the list Trusted Certificates has the button Import and holds {name} Local Authority.">
+<div aria-hidden="true">
+<div class="bar"><span class="lights"><i></i><i></i><i></i></span><span class="title">Certificate Manager</span></div>
+<div class="cols">
+<div class="side"><div class="sr on">Local certificates</div><div class="sr">Your certificates</div><div class="sr">Chrome Root Store</div></div>
+<div class="pane top">
+<div class="sect">Installed by you</div>
+<div class="card">
+<div class="r"><span class="l">Trusted Certificates</span><span class="btn">Import</span></div>
+<div class="r"><span class="l val">{name} Local Authority</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<figcaption>Chrome 134 and newer. Chrome keeps its own list on Linux.</figcaption>
+</figure>
+<p class="note">A <code>.local</code> address needs Avahi with <code>nss-mdns</code>. Ubuntu's desktop has both; on another system, install them if the address does not open.</p>
+</section>
+<section id="device-mac">
+<h2>Another Mac</h2>
+<ol>
+<li>Send the certificate with AirDrop and open the file, or drag it onto Keychain Access. Add it to the <strong>login</strong> keychain.</li>
+<li>In Keychain Access, double-click <strong>{name} Local Authority</strong> and open <strong>Trust</strong>.</li>
+<li>Set <strong>When using this certificate:</strong> to <strong>Always Trust</strong>, close the window and confirm with your password.</li>
+</ol>
+<figure>
+<div class="mock small" role="img" aria-label="Keychain Access on another Mac, the certificate {name} Local Authority: under Trust, When using this certificate is set to Always Trust.">
+<div aria-hidden="true">
+<div class="bar"><span class="lights"><i></i><i></i><i></i></span><span class="title">{name} Local Authority</span></div>
+<div class="pane">
+<div class="sect">Trust</div>
+<div class="card">
+<div class="r"><span class="l">When using this certificate:</span><span class="pop">Always Trust</span></div>
+</div>
+</div>
+</div>
+</div>
+<figcaption>Keychain Access is found with Spotlight. Safari, Chrome, Edge and Firefox on that Mac follow this setting.</figcaption>
+</figure>
+</section>
+<section id="device-firefox">
+<h2>Firefox</h2>
+<p>On Windows and on a Mac, Firefox trusts what the system trusts, so the steps above are enough. Where it does not, as on Ubuntu, import the certificate in Firefox itself:</p>
+<ol>
+<li>Open Settings &gt; <strong>Privacy and security</strong>, and under <strong>Certificates</strong> click <strong>Manage certificates</strong> (<strong>View Certificates…</strong> before Firefox 149).</li>
+<li>On the tab <strong>Authorities</strong>, click <strong>Import…</strong> and choose the file.</li>
+<li>Tick <strong>Trust this CA to identify websites.</strong> and confirm.</li>
+</ol>
+<figure>
+<div class="mock small win" role="img" aria-label="Firefox's question Downloading Certificate: You have been asked to trust a new Certificate Authority (CA). Do you want to trust {name} Local Authority for the following purposes? Trust this CA to identify websites is ticked, Trust this CA to identify email users is not.">
+<div aria-hidden="true">
+<div class="bar"><span class="grow">Downloading Certificate</span></div>
+<div class="sheet">
+<p>You have been asked to trust a new Certificate Authority (CA).</p>
+<p>Do you want to trust “{name} Local Authority” for the following purposes?</p>
+<div class="card">
+<div class="r"><i class="radio box on"></i><span class="l">Trust this CA to identify websites.</span></div>
+<div class="r"><i class="radio box"></i><span class="l">Trust this CA to identify email users.</span></div>
+</div>
+<div class="acts"><span class="btn">View</span><span class="grow"></span><span class="btn">Cancel</span><span class="btn pri">OK</span></div>
+</div>
+</div>
+</div>
+<figcaption>Only the first box is needed.</figcaption>
+</figure>
+</section>
+<section id="device-again">
+<h2>When it is done again</h2>
+<ul>
+<li>Each Mac has a certificate of its own. A device that opens the sites of two Macs takes both.</li>
+<li>After <b>Remove Everything</b> {name} makes a new certificate, and the devices take the new one.</li>
+<li>The certificate lasts ten years.</li>
+</ul>
+</section>
+</article>
+
+<article id="public" data-group="use">
+<h1>A public link</h1>
+<p class="lede">An address on the internet for a while, for a client to look at or for a service that must call your site back.</p>
+<section id="public-steps">
+<h2>Open a link</h2>
+<p>A public link uses Cloudflare's <code>cloudflared</code>, which you install yourself, for example:</p>
+<pre><code>brew install cloudflared</code></pre>
+<ol>
+<li>On the site's page, under <b>Address</b>, switch on <b>Public link</b>.</li>
+<li>Copy the <b>Public address</b>. It is new each time the link is switched on.</li>
+</ol>
+<p class="note care"><b>Take care.</b> Anyone who has the address reaches the site until you switch the link off, stop the site or quit {name}. {name} never opens a public link by itself.</p>
+</section>
+</article>
+
+<article id="logs" data-group="use">
+<h1>Logs and slow requests</h1>
+<p class="lede">What the servers, sites and commands wrote, and where the time goes.</p>
+<section id="logs-page">
+<h2>The Logs page</h2>
+<p><b>Logs</b>, under Tools in the sidebar, shows what the servers, sites and commands wrote. Choose one log or <b>All Logs</b>, type under <b>Filter</b>, and narrow to <b>Warnings and Errors</b> or <b>Errors</b>.</p>
+<figure>
+<div class="mock" role="img" aria-label="The Logs page: a log picker on All Logs, a filter field, the choices All Lines, Warnings and Errors, and Errors, a line of counts, and five log lines, one of them an error.">
+<div class="pane top" aria-hidden="true">
+<div class="bar" style="padding: 0"><span class="pop">All Logs</span><span class="grow"></span><span class="fld ph">Filter</span><span class="btn">Show in Finder</span></div>
+<div class="bar" style="padding: 0; height: 30px; gap: 2px; margin-bottom: 8px"><span class="btn picked">All Lines</span><span class="btn flat">Warnings and Errors</span><span class="btn flat">Errors</span><span class="grow"></span><span class="val">5 of 5 lines · 1 error · 0 warnings · 48 KB</span></div>
+<div class="card logs">
+<div class="logline"><u>site-shop-access.log</u> 127.0.0.1 "GET /products HTTP/2.0" 200 18422</div>
+<div class="logline"><u>shop-worker.log</u> Processing: App\Jobs\SendReceipt</div>
+<div class="logline"><u>site-shop-error.log</u> <i>[proxy_fcgi:error] PHP Fatal error: Uncaught PDOException: SQLSTATE[HY000] [2002]</i></div>
+<div class="logline"><u>mysql-8.4.log</u> [System] ready for connections. port: 3306</div>
+<div class="logline"><u>site-shop-access.log</u> 127.0.0.1 "GET /cart HTTP/2.0" 200 9120</div>
+</div>
+</div>
+</div>
+</figure>
+<p>The section <b>Logs</b> at the end of a site's page opens each of that site's log files. From Terminal: <code>{command} logs shop -f</code> follows a site's log.</p>
+</section>
+<section id="logs-slow">
+<h2>Slow requests, queries and calls</h2>
+<ul>
+<li><b>Slowest Requests</b> on a site's page lists the requests that took longest, read from the site's access log.</li>
+<li><b>Record queries and calls</b>, under <b>Queries and Calls</b> on a PHP site served by Apache whose PHP has Xdebug, keeps the last 20 requests with their database queries and their calls to other servers. It makes the site several times slower, so switch it off when you have what you need; it also goes off when {name} quits.</li>
+</ul>
+</section>
+</article>
+
+<article id="updates" data-group="use">
+<h1>Updates</h1>
+<p class="lede">Of {name} itself, and of what it installs.</p>
+<section id="updates-how">
+<h2>The app and its programs</h2>
+<ul>
+<li><b>{name} &gt; Check for Updates</b> looks for a new version of {name}. This guide changes only with a new version.</li>
+<li>A newer version or build of a language or service shows on its page under <b>Version</b>, with the button <b>Update to</b> and the version, or <b>Install Newer Build</b>. <b>Update All</b> on Home installs all of them. An update keeps the data; a running service restarts.</li>
+<li><b>Install updates of languages and services by themselves</b>, in <b>Settings &gt; General</b>, does this for you inside a version line. A database never moves to a new major version by itself.</li>
+<li>From Terminal: <code>{command} update</code> for everything, <code>{command} update php</code> for one program.</li>
+</ul>
+</section>
+</article>
+
+<article id="storage" data-group="use">
+<h1>Data, backups and removal</h1>
+<p class="lede">Where {name} keeps things, and what removing does.</p>
+<section id="storage-where">
+<h2>Where things are</h2>
+<ul>
+<li><b>Settings &gt; Storage</b> shows how much {name} uses and where it keeps things: one folder for everything it installs, your databases and backups, and one for logs. Time Machine leaves the programs out, since they can be installed again.</li>
+<li>Your projects stay where they are. {name} never moves or deletes a site's folder by itself: <b>Remove Site</b> only stops serving it, and <a href="#maintenance">Maintenance</a> lists what a removed site left.</li>
+</ul>
+</section>
+<section id="storage-remove">
+<h2>Removing</h2>
+<ul>
+<li>Removing a database server saves a copy of each database in its backups first, and its data stays, ready for when you install it again.</li>
+<li><b>Remove Everything</b>, in <b>Settings &gt; Storage</b>, takes {name}'s programs, data and settings off this Mac, after offering to export the databases. Project folders are not touched.</li>
+</ul>
+</section>
+</article>
+
+<article id="maintenance" data-group="use">
+<h1>Maintenance</h1>
+<p class="lede">What builds, languages and removed sites left on this Mac, and how to clear it.</p>
+<section id="maintenance-page">
+<h2>The Maintenance page</h2>
+<p><b>Maintenance</b>, under Tools in the sidebar, measures three things and shows each with its size. Nothing is cleared until you click, and <b>Measure Again</b> reads the sizes again.</p>
+<table>
+<tr><th>Section</th><th>What it lists</th><th>What clearing costs</th></tr>
+<tr><td><b>Build Files of Your Sites</b></td><td>Folders a build wrote into a site's folder: <code>node_modules</code>, <code>vendor</code>, <code>vendor/bundle</code>, <code>.venv</code>, <code>target</code>, <code>_build</code>, <code>deps</code> and <code>.next</code>.</td><td>The row names what brings the folder back. A Rust site's <code>target</code> can take more than 1 GB and is built again at the next start.</td></tr>
+<tr><td><b>Caches of the Languages</b></td><td>What Go, Cargo, npm, pnpm, Bun, Deno, pip, uv, Composer, Hex and NuGet keep in your home folder.</td><td>They serve every project on this Mac, also those {name} does not serve. A project downloads or builds again what it needs.</td></tr>
+<tr><td><b>Removed Sites</b></td><td>Each site you removed: when, where its folder is, how large it is, and its database if it had one.</td><td>See the next section.</td></tr>
+</table>
+<p class="note"><b>Clear</b> asks first and names the folder and its size. It then deletes the folder at once, not into the Trash, so it cannot be put back from there; a running site is stopped first. Your own code is not touched: a build folder is listed only beside the file of the tool that made it, such as <code>package.json</code> beside <code>node_modules</code>.</p>
+<p class="note">After a cache is cleared, the next build of each project that used it downloads again, which needs the internet and takes longer than usual. Do not clear a cache while a build is running.</p>
+</section>
+<section id="maintenance-removed">
+<h2>What a removed site leaves</h2>
+<p><b>Remove Site</b> only stops serving a site. Its folder, its build files and its database stay, and the site is listed under <b>Removed Sites</b>.</p>
+<ul>
+<li><b>Move to Trash</b> puts the whole project folder into the Trash, your code included. You can put it back from there until you empty the Trash.</li>
+<li><b>Clear</b> on a build folder frees its space and keeps your code.</li>
+<li><b>Delete</b> on the database saves a backup first, then deletes the database with all its tables and data; the server must be running, and if the backup fails nothing is deleted. To bring the database back, create one of the same name on that server and restore the backup. Anything else that still uses the database stops working.</li>
+<li><b>Forget</b> takes the site off the list and deletes nothing.</li>
+</ul>
+<p>A site you add again from the same folder leaves the list by itself. The list keeps the last 30 sites.</p>
+</section>
+</article>
+
+<article id="terminal" data-group="cli">
+<h1>Your tools in Terminal</h1>
+<p class="lede">The programs {name} installs work in Terminal too, in the same versions your sites use.</p>
+<section id="terminal-on">
+<h2>Switch them on</h2>
+<ol>
+<li>Open <b>Settings &gt; Terminal &amp; Agents</b>.</li>
+<li>Switch on <b>Use {name}'s tools in Terminal</b>. It adds a line to <code>~/.zshrc</code>, with a comment above it that names {name}, and takes both out again when you switch it off. <b>Also in bash</b> does the same for bash, and <b>Also in fish</b>, shown when fish is set up on this Mac, for fish.</li>
+<li>Open a new Terminal window.</li>
+</ol>
+<figure>
+<div class="mock mid" role="img" aria-label="Settings, Terminal and Agents: the switch Use {name}'s tools in Terminal switched on, the switches Also in bash and Also in fish, the list of commands, and {name}'s own command.">
+<div class="pane top" aria-hidden="true">
+<div class="card">
+<div class="r"><span class="l">Use {name}'s tools in Terminal<small>Adds two lines to ~/.zshrc, or takes them out again. Open a new Terminal window afterwards.</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Also in bash</span><i class="sw"></i></div>
+<div class="r"><span class="l">Also in fish</span><i class="sw"></i></div>
+</div>
+<div class="sect">Commands</div>
+<div class="card">
+<div class="r"><span class="l val">composer, composer8.5, mysql, mysql8.4, mysqladmin, mysqldump, node, npm, npx, php, php8.5, {command}, valkey-cli and valkey-cli9</span></div>
+<div class="r"><span class="l">{name}'s own command<small>status, start, stop, site add, db create, logs and more, while {name} is open.</small></span><span class="val mono">{command} help</span></div>
+<div class="r"><span class="l">Folder</span><span class="btn">Show in Finder</span></div>
+</div>
+</div>
+</div>
+</figure>
+</section>
+<section id="terminal-what">
+<h2>What you can type</h2>
+<p>Now <code>php</code>, <code>composer</code>, <code>node</code>, <code>npm</code>, <code>python3</code>, <code>ruby</code>, <code>mysql</code>, <code>psql</code> and the others are the ones {name} installed.</p>
+<figure>
+<div class="mock term" role="img" aria-label="A Terminal window: php -v answers PHP 8.5, php8.4 -v answers PHP 8.4, composer installs a project's packages and mysql opens the database shop.">
+<div class="bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="title">shop — zsh</span></div>
+<pre aria-hidden="true"><span class="p">shop %</span> <span class="c">php -v</span>
+PHP 8.5.1 (cli)
+<span class="p">shop %</span> <span class="c">php8.4 -v</span>
+PHP 8.4.16 (cli)
+<span class="p">shop %</span> <span class="c">composer install</span>
+Installing dependencies from lock file
+<span class="p">shop %</span> <span class="c">mysql shop</span>
+mysql&gt; </pre>
+</div>
+<figcaption>No password is asked: the database commands sign in as the server's own user.</figcaption>
+</figure>
+<table>
+<thead><tr><th>You type</th><th>You get</th></tr></thead>
+<tbody>
+<tr><td><code>php</code>, <code>composer</code></td><td>The PHP of the site whose folder you are in, else the version in a <code>.php-version</code> file, else the newest</td></tr>
+<tr><td><code>php8.4</code>, <code>composer8.4</code></td><td>That version outright</td></tr>
+<tr><td><code>mysql</code>, <code>mysqldump</code>, <code>psql</code>, <code>pg_dump</code></td><td>The clients of the installed servers, already pointed at their ports</td></tr>
+<tr><td><code>mysql8.0</code>, <code>mariadb</code></td><td>One server among several</td></tr>
+<tr><td><code>node</code>, <code>npm</code>, <code>npx</code></td><td>The version a project's <code>.nvmrc</code> or <code>.node-version</code> names, else the newest; <code>node26</code> and the like for one version outright</td></tr>
+<tr><td><code>python3</code>, <code>pip</code>, <code>ruby</code>, <code>gem</code>, <code>bundle</code></td><td>The version a project's <code>.python-version</code> or <code>.ruby-version</code> names</td></tr>
+<tr><td><code>valkey-cli</code>, <code>redis-cli</code>, <code>mongosh</code></td><td>The clients of the caches and of MongoDB</td></tr>
+<tr><td><code>go</code>, <code>cargo</code>, <code>rustc</code>, <code>bun</code>, <code>deno</code>, <code>pnpm</code>, <code>uv</code>, <code>java</code>, <code>dotnet</code>, <code>elixir</code>, <code>mix</code>, <code>laravel</code></td><td>The other languages you installed, each with the commands that come with it</td></tr>
+<tr><td><code>tsc</code>, <code>vite</code>, <code>rails</code> and the like</td><td>What you installed with <code>npm install -g</code> or <code>gem install</code></td></tr>
+<tr><td><code>{command}</code></td><td>{name}'s own command: <a href="#command">The {command} command</a></td></tr>
+</tbody>
+</table>
+</section>
+</article>
+
+<article id="command" data-group="cli">
+<h1>The {command} command</h1>
+<p class="lede">{name} has a command of its own, for people who stay in Terminal and for scripts.</p>
+<section id="command-first">
+<h2>Look around</h2>
+<figure>
+<div class="mock term" role="img" aria-label="A Terminal window: {command} status lists two sites and three services with their addresses and whether they run.">
+<div class="bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="title">~ — zsh</span></div>
+<pre aria-hidden="true"><span class="p">~ %</span> <span class="c">{command} status</span>
+site     shop   https://shop.local   /Users/you/Sites/shop   PHP 8.5   <span class="ok">Running</span>
+site     blog   https://blog.local   /Users/you/Sites/blog   PHP 8.4   Stopped
+service  httpd-2.4   Apache 2.4   127.0.0.1:80     <span class="ok">Running on port 80</span>
+service  mysql-8.4   MySQL 8.4    127.0.0.1:3306   <span class="ok">Running on port 3306</span>
+service  valkey-9    Valkey 9     127.0.0.1:6379   Stopped</pre>
+</div>
+<figcaption>The columns are separated by tabs, so <code>cut</code> and <code>awk</code> read them. The names in the second column are the ones the other commands take.</figcaption>
+</figure>
+<p>Most commands are answered by the running app. <code>{command} check</code>, <code>{command} list</code> and <code>{command} help</code> work while it is closed; the others say: open {name}, then try again.</p>
+</section>
+<section id="command-daily">
+<h2>The ones used most</h2>
+<table>
+<thead><tr><th>Command</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>{command} site add . shop</code></td><td>Serve this folder at <code>https://shop.local</code></td></tr>
+<tr><td><code>{command} start shop</code></td><td>Start a site with what it uses; also a service, such as <code>mysql-8.4</code>, or <code>all</code></td></tr>
+<tr><td><code>{command} stop shop</code></td><td>Stop a site and the services only it started</td></tr>
+<tr><td><code>{command} open shop</code></td><td>Open a site in the browser, started first when it is not running</td></tr>
+<tr><td><code>{command} use php 8.4</code></td><td>Set the PHP version of this folder and its site</td></tr>
+<tr><td><code>{command} db create shop</code></td><td>Make an empty database</td></tr>
+<tr><td><code>{command} logs shop -f</code></td><td>The last 50 lines of a log; <code>-f</code> keeps following it, <code>--lines 200</code> shows more</td></tr>
+<tr><td><code>{command} check</code></td><td>Check the setup of this Mac</td></tr>
+</tbody>
+</table>
+<p>All of them: <a href="#reference">Every command</a>.</p>
+</section>
+<section id="command-check">
+<h2>Check the setup</h2>
+<figure>
+<div class="mock term" role="img" aria-label="A Terminal window: {command} check prints ok for Ports 80 and 443, HTTPS certificate and Site names, and off for Commands in Terminal, then ok for Notifications, each with a line that explains it.">
+<div class="bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="title">~ — zsh</span></div>
+<pre aria-hidden="true"><span class="p">~ %</span> <span class="c">{command} check</span>
+<span class="ok">ok</span>   Ports 80 and 443: Used by {name}
+     {name}'s web server is running on them.
+<span class="ok">ok</span>   HTTPS certificate: Trusted
+     Made on this Mac and kept in your login keychain.
+<span class="ok">ok</span>   Site names: Announced
+     Every site name answers on this Mac.
+<span class="off">off</span>  Commands in Terminal: Not set up
+     Switch on "Use {name}'s tools in Terminal" in Settings, then open a
+     new Terminal window. By hand: add this line to ~/.zshrc: export PATH=…
+<span class="ok">ok</span>   Notifications: Allowed
+     {name} tells you when a server, a site's command or a public link
+     stops by itself, and when a daily backup fails.</pre>
+</div>
+<figcaption>A check that needs attention is marked <code>FAIL</code>, one that is optional and not set up <code>off</code>. With Rust, Ruby or Python installed there is one more line, Developer tools, for Apple's Command Line Tools. A copy of {name} that runs from its disk image or from Downloads gets the line Applications folder, which says to move it.</figcaption>
+</figure>
+</section>
+</article>
+
+<article id="recipes" data-group="cli">
+<h1>Recipes for Terminal</h1>
+<p class="lede">Whole tasks without the window. Each block can be pasted as it is; <code>shop</code> stands for your site's name.</p>
+<section id="recipe-new">
+<h2>A project becomes a site</h2>
+<pre><code>cd ~/Sites/shop
+{command} site add . shop
+{command} db create shop
+{command} site setup shop
+{command} open shop</code></pre>
+<figure>
+<div class="mock term" role="img" aria-label="A Terminal window: {command} site add answers with the address https://shop.local, db create answers shop on MySQL 8.4, site setup answers ok for each step it ran, and open answers shop.local.">
+<div class="bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="title">shop — zsh</span></div>
+<pre aria-hidden="true"><span class="p">shop %</span> <span class="c">{command} site add . shop</span>
+https://shop.local
+<span class="p">shop %</span> <span class="c">{command} db create shop</span>
+shop on MySQL 8.4
+<span class="p">shop %</span> <span class="c">{command} site setup shop</span>
+<span class="ok">ok</span>	cp .env.example .env
+<span class="ok">ok</span>	composer install
+<span class="ok">ok</span>	php artisan key:generate
+<span class="ok">ok</span>	php artisan migrate
+<span class="p">shop %</span> <span class="c">{command} open shop</span>
+shop.local</pre>
+</div>
+<figcaption>What the commands answer.</figcaption>
+</figure>
+</section>
+<section id="recipe-php">
+<h2>Another PHP version or web server for a project</h2>
+<pre><code>cd ~/Sites/shop
+{command} install php 8.4
+{command} use php 8.4
+{command} install nginx
+{command} use nginx</code></pre>
+<p><code>use php</code> also writes the folder's <code>.php-version</code> file, so <code>php</code> in that folder is the same version from then on.</p>
+</section>
+<section id="recipe-day">
+<h2>Start and end the day</h2>
+<pre><code>{command} start shop
+{command} logs shop -f</code></pre>
+<pre><code>{command} stop all
+{command} quit</code></pre>
+</section>
+<section id="recipe-backup">
+<h2>Back up a database before a risky change</h2>
+<pre><code>{command} db backup shop
+{command} db list</code></pre>
+<p><code>db backup</code> prints the file it saved. With several servers that hold a database of that name, say which: <code>{command} db backup shop mysql-8.4</code>.</p>
+</section>
+<section id="recipe-script">
+<h2>In a script</h2>
+<p>Every command ends with status 0 when it worked and another number when it did not, and <code>status</code> prints tab-separated lines:</p>
+<pre><code>{command} start shop || exit 1
+{command} status | awk -F'\t' '$1 == "site" { print $2, $NF }'</code></pre>
+</section>
+</article>
+
+<article id="reference" data-group="cli">
+<h1>Every command</h1>
+<p class="lede">The whole list, as <code>{command} help</code> prints it.</p>
+<section id="ref-look">
+<h2>Look</h2>
+<table>
+<thead><tr><th>Command</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>{command} check</code></td><td>Check the setup of this Mac</td></tr>
+<tr><td><code>{command} list</code></td><td>Sites, services, PHP versions and languages, read from the files; a line of a service, a PHP version or a language ends with its full version</td></tr>
+<tr><td><code>{command} status</code></td><td>Sites and services, tab-separated, with what runs</td></tr>
+<tr><td><code>{command} logs &lt;site|service&gt; [-f]</code></td><td>The last 50 lines of a log; <code>-f</code> keeps following it, <code>--lines 200</code> shows more</td></tr>
+<tr><td><code>{command} mail</code></td><td>Open the caught mail</td></tr>
+</tbody>
+</table>
+</section>
+<section id="ref-run">
+<h2>Start and stop</h2>
+<table>
+<thead><tr><th>Command</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>{command} start &lt;service|site|all&gt;</code></td><td>Start a service, such as <code>mysql-8.4</code>, or a site with what it uses</td></tr>
+<tr><td><code>{command} stop &lt;service|site|all&gt;</code></td><td>Stop a service, or a site and the services only it started</td></tr>
+<tr><td><code>{command} restart &lt;service&gt;</code></td><td>Stop and start a service</td></tr>
+<tr><td><code>{command} open &lt;site&gt;</code></td><td>Open a site in the browser, started first when it is not running</td></tr>
+<tr><td><code>{command} quit</code></td><td>Stop every service and quit</td></tr>
+</tbody>
+</table>
+</section>
+<section id="ref-sites">
+<h2>Sites</h2>
+<table>
+<thead><tr><th>Command</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>{command} site add &lt;folder&gt; [name]</code></td><td>Serve a folder at <code>https://name.local</code></td></tr>
+<tr><td><code>{command} site new &lt;framework&gt; &lt;name&gt;</code></td><td>Make a new project and serve it; alone it prints the frameworks and the options</td></tr>
+<tr><td><code>{command} site remove &lt;name&gt;</code></td><td>Stop serving a site; its folder stays</td></tr>
+<tr><td><code>{command} site setup &lt;site&gt;</code></td><td>Install the packages and build what a cloned project still needs</td></tr>
+<tr><td><code>{command} site uses &lt;name&gt; [add|remove &lt;service&gt;]</code></td><td>What a site's Start starts, or change it</td></tr>
+<tr><td><code>{command} site at-open &lt;name&gt; on|off</code></td><td>Start the site when {name} opens</td></tr>
+<tr><td><code>{command} site sleeps &lt;name&gt; on|off</code></td><td>Stop the site when unused, start it at a request</td></tr>
+<tr><td><code>{command} site name &lt;site&gt; [words]</code></td><td>The name shown in the sidebar; without words it is printed</td></tr>
+<tr><td><code>{command} site port &lt;site&gt; &lt;port|none&gt;</code></td><td>The port of a site's own server, or none for files and PHP</td></tr>
+<tr><td><code>{command} site env &lt;site&gt; [KEY=VALUE…]</code></td><td>A site's own values; <code>KEY=</code> removes one, alone it prints them</td></tr>
+<tr><td><code>{command} use php &lt;line&gt;</code></td><td>Set the PHP version of this folder and its site</td></tr>
+<tr><td><code>{command} use &lt;apache|nginx&gt; [site]</code></td><td>Set the web server of a site, or of this folder's site</td></tr>
+</tbody>
+</table>
+</section>
+<section id="ref-db">
+<h2>Databases</h2>
+<table>
+<thead><tr><th>Command</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>{command} db list</code></td><td>Databases of the running database servers</td></tr>
+<tr><td><code>{command} db create &lt;name&gt; [server]</code></td><td>Make an empty database</td></tr>
+<tr><td><code>{command} db backup &lt;name&gt; [server]</code></td><td>Save a backup and print its file</td></tr>
+</tbody>
+</table>
+</section>
+<section id="ref-programs">
+<h2>Programs</h2>
+<table>
+<thead><tr><th>Command</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>{command} install &lt;name&gt; [line]</code></td><td>Install from the list, such as <code>php 8.4</code></td></tr>
+<tr><td><code>{command} update [name]</code></td><td>Install the newer versions and builds the list has, for all that is installed or for one</td></tr>
+<tr><td><code>{command} remove &lt;name&gt; [line]</code></td><td>Remove an installed program, such as <code>php 8.3</code>; its data stays</td></tr>
+<tr><td><code>{command} mcp</code></td><td>Serve AI agents over standard input and output: <a href="#mcp-hand">Set up by hand</a></td></tr>
+</tbody>
+</table>
+</section>
+</article>
+
+<article id="agents" data-group="mcp">
+<h1>Connect an agent</h1>
+<p class="lede">A coding agent can ask {name} what runs, read logs, start and stop services, and make sites and databases, through the Model Context Protocol (MCP).</p>
+<section id="agents-steps">
+<h2>Three steps</h2>
+<ol>
+<li>Open <b>Settings &gt; Terminal &amp; Agents</b> and switch on <b>Let AI agents use {name}</b>. It is off at first.</li>
+<li>Click <b>Connect an Agent</b> and then <b>Connect</b> beside the agent. Agents found on this Mac are listed.</li>
+<li>Start the agent again. It now has a server named <code>{command}</code> in its list of MCP servers.</li>
+</ol>
+<figure>
+<div class="mock small" role="img" aria-label="The sheet Connect an Agent: Claude Code, found on this Mac, with a Connect button; Cursor, connected, with a Disconnect button; the section Skill for Agents with a Show in Finder button; and the section By Hand with a line to run in Terminal and a Copy button.">
+<div class="sheet" aria-hidden="true">
+<div class="sect">Connect an Agent</div>
+<div class="card">
+<div class="r"><span class="l">Claude Code<small>Found on this Mac</small></span><span class="btn">Connect</span></div>
+<div class="r"><span class="l">Cursor<small>Connected</small></span><span class="btn">Disconnect</span></div>
+</div>
+<div class="foot">Connect writes one entry named {command} into the agent's own list of MCP servers and, for Claude Code, a link to the skill below into its folder of skills; Disconnect takes both out. Start the agent again afterwards.</div>
+<div class="sect">Skill for Agents</div>
+<div class="card">
+<div class="r"><span class="l">What an agent should know about {name} {version}<small>One folder for each language of {name}, written again each time it opens. Copy one for an agent that is not connected here.</small></span><span class="btn">Show in Finder</span></div>
+</div>
+<div class="sect">By Hand</div>
+<div class="card">
+<div class="r"><span class="l">Claude Code<small>Run this once in Terminal.</small><small class="mono">claude mcp add --scope user {command} -- "…/bin/{command}" mcp</small></span><span class="btn">Copy</span></div>
+</div>
+<div class="acts"><span class="btn pri">Done</span></div>
+</div>
+</div>
+<figcaption>Connect an Agent lists Claude Code, Cursor, the Claude desktop app, Codex, Gemini CLI and GitHub Copilot when they are on this Mac.</figcaption>
+</figure>
+<p class="note">Connect writes one entry into the agent's own list of MCP servers and, for Claude Code, a link to the skill of {name} into its folder of skills. <b>Disconnect</b> takes both out again.</p>
+</section>
+<section id="agents-skill">
+<h2>The skill for agents</h2>
+<p>{name} writes a skill for AI agents: a file that tells an agent what {name} is, the rules it must keep and every command of this version. An agent that has it reads it when your request has to do with a local site, a server or a database.</p>
+<ul>
+<li>There is one folder for each language of {name}, named after the language and the version, such as <code>{command}-bn-v1-0</code> for Bangla and version 1.0. The commands inside stay in English.</li>
+<li><b>Connect</b> links the folder in the language of {name} for Claude Code. After an update, or after you change the language, the link points at the new folder.</li>
+<li>For another agent, open <b>Settings &gt; Terminal &amp; Agents &gt; Connect an Agent</b> and click <b>Show in Finder</b> under <b>Skill for Agents</b>, then copy the folder to where that agent keeps its skills.</li>
+<li>{name} writes the files again each time it opens. To change a skill, change a copy under another name.</li>
+<li>An agent connected over MCP also gets the main rules in short, without any file.</li>
+</ul>
+</section>
+<section id="agents-ask">
+<h2>What to ask</h2>
+<p>Once connected, ask in your own words. The agent chooses the tools.</p>
+<ul>
+<li>"What is running on this Mac, and at which addresses?"</li>
+<li>"shop.local shows a 500. Read its log and tell me why."</li>
+<li>"Serve this folder as a site and make it a database."</li>
+<li>"Start what this project needs, run the tests, then stop it again."</li>
+</ul>
+</section>
+</article>
+
+<article id="mcp-tools" data-group="mcp">
+<h1>What an agent can do</h1>
+<p class="lede">Nine tools, and four settings that decide which of them work.</p>
+<section id="mcp-list">
+<h2>The tools</h2>
+<table>
+<thead><tr><th>Tool</th><th>What it does</th><th>Takes</th></tr></thead>
+<tbody>
+<tr><td><code>status</code></td><td>Lists the sites with their addresses and folders, and the services with their ports and whether each one runs</td><td>Nothing</td></tr>
+<tr><td><code>logs</code></td><td>The last 100 lines of a site's or a service's log</td><td><code>name</code></td></tr>
+<tr><td><code>databases</code></td><td>Lists the databases of every running database server</td><td>Nothing</td></tr>
+<tr><td><code>start</code></td><td>Starts a service, a site with the services it uses, or everything with the name <code>all</code></td><td><code>name</code></td></tr>
+<tr><td><code>stop</code></td><td>Stops a service, a site and the services only it started, or everything with the name <code>all</code></td><td><code>name</code></td></tr>
+<tr><td><code>site_add</code></td><td>Serves a folder of this Mac as a site at <code>https://name.local</code></td><td><code>folder</code>, and <code>name</code> if it differs from the folder's</td></tr>
+<tr><td><code>site_new</code></td><td>Makes a new project in the projects folder and serves it at <code>https://name.local</code>. A language it needs and this Mac lacks is installed first, if <code>install</code> is allowed, with the same question.</td><td><code>framework</code> and <code>name</code>; <code>web_server</code> and <code>database</code> if they differ from your settings for new sites</td></tr>
+<tr><td><code>database_create</code></td><td>Creates an empty database</td><td><code>name</code>, and <code>server</code> when there are several</td></tr>
+<tr><td><code>install</code></td><td>Installs a program from {name}'s list, such as <code>php 8.4</code> or <code>mysql</code>. You are asked each time and may say no.</td><td><code>name</code>, and <code>line</code> for a version</td></tr>
+</tbody>
+</table>
+</section>
+<section id="mcp-allow">
+<h2>What agents may do</h2>
+<figure>
+<div class="mock mid" role="img" aria-label="Settings, Terminal and Agents, the settings for AI agents: Let AI agents use {name} switched on, Agents may start and stop services switched on, Agents may create sites and databases switched on, Agents may install programs set to Ask me each time, Remove anything set to Never, and the button Connect an Agent.">
+<div class="pane top" aria-hidden="true">
+<div class="card">
+<div class="r"><span class="l">Let AI agents use {name}<small>An agent you connect sees the sites, the services and their logs.</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Agents may start and stop services</span><i class="sw on"></i></div>
+<div class="r"><span class="l">Agents may create sites and databases</span><i class="sw on"></i></div>
+<div class="r"><span class="l">Agents may install programs<small>From {name}'s list only; you see a question in {name} each time.</small></span><span class="pop">Ask me each time</span></div>
+<div class="r"><span class="l">Remove anything</span><span class="val">Never: only you, in the window</span></div>
+<div class="r"><span class="l">Model Context Protocol<small>The agent starts {command} mcp by itself once it is set up.</small></span><span class="btn">Connect an Agent…</span></div>
+</div>
+</div>
+</div>
+</figure>
+<table>
+<thead><tr><th>Setting</th><th>At first</th><th>Tools it decides</th></tr></thead>
+<tbody>
+<tr><td><b>Let AI agents use {name}</b></td><td>Off</td><td>All of them. On, an agent may use <code>status</code>, <code>logs</code> and <code>databases</code>.</td></tr>
+<tr><td><b>Agents may start and stop services</b></td><td>On</td><td><code>start</code>, <code>stop</code></td></tr>
+<tr><td><b>Agents may create sites and databases</b></td><td>On</td><td><code>site_add</code>, <code>site_new</code>, <code>database_create</code></td></tr>
+<tr><td><b>Agents may install programs</b></td><td>Never</td><td><code>install</code>. With <b>Ask me each time</b>, {name} shows a question for every install.</td></tr>
+</tbody>
+</table>
+<p class="note care"><b>An agent can never remove anything.</b> No site, database, program or setting: only you can, in the window. A tool that is switched off answers the agent with the reason, so it can tell you.</p>
+</section>
+</article>
+
+<article id="mcp-session" data-group="mcp">
+<h1>A session, step by step</h1>
+<p class="lede">What happens between your question and the answer.</p>
+<section id="mcp-example">
+<h2>An example</h2>
+<figure>
+<div class="mock mid" role="img" aria-label="An agent's session, drawn as an example. You ask why shop.local shows a 500. The agent calls the tools status and logs of {command}, then answers that MySQL 8.4 is stopped, and after you agree it calls start and reports that the site answers again.">
+<div aria-hidden="true">
+<div class="bar"><span class="lights"><i></i><i></i><i></i></span><span class="title">An agent, in ~/Sites/shop</span></div>
+<div class="chat">
+<div class="say">shop.local shows a 500. Why?</div>
+<div class="call"><i class="tile tiny t-home"><svg><use href="#g-rack"/></svg></i><b>{command}</b> · status</div>
+<div class="call"><i class="tile tiny t-home"><svg><use href="#g-rack"/></svg></i><b>{command}</b> · logs <span>name: "shop"</span></div>
+<div class="reply">The site's log ends with <span class="mono">SQLSTATE[HY000] [2002] Connection refused</span>, and status lists <b>MySQL 8.4</b> as stopped. The site's database is on that server. Shall I start the site with what it uses?</div>
+<div class="say">Yes.</div>
+<div class="call"><i class="tile tiny t-home"><svg><use href="#g-rack"/></svg></i><b>{command}</b> · start <span>name: "shop"</span></div>
+<div class="reply">Started: <span class="mono">shop.local: Running</span>, <span class="mono">MySQL 8.4: Running on port 3306</span>. The page answers again.</div>
+</div>
+</div>
+</div>
+<figcaption>An example, not a picture of one agent. Every agent draws its tool calls in its own way.</figcaption>
+</figure>
+</section>
+<section id="mcp-how">
+<h2>How it works</h2>
+<ol>
+<li>The agent starts <code>{command} mcp</code> by itself. That small program speaks MCP over standard input and output and passes each tool call on to the running app.</li>
+<li>{name} checks the call against <a href="#mcp-allow">What agents may do</a>, does it, and answers in plain text: the same lines the <a href="#command">{command} command</a> prints.</li>
+<li>Nothing leaves this Mac through {name}. What the agent does with the answers is the agent's own matter: a log it reads is sent to its maker like the rest of your conversation.</li>
+</ol>
+<p class="note">{name} must be open for the tools to answer. If it is closed, the agent is told: open {name}, then try again.</p>
+</section>
+</article>
+
+<article id="mcp-hand" data-group="mcp">
+<h1>Set up by hand</h1>
+<p class="lede">For an agent that <b>Connect an Agent</b> does not list. Any agent that speaks MCP over standard input and output works.</p>
+<section id="mcp-hand-claude">
+<h2>Claude Code</h2>
+<p>Run this once in Terminal:</p>
+<pre><code>claude mcp add --scope user {command} -- "{bin}" mcp</code></pre>
+</section>
+<section id="mcp-hand-codex">
+<h2>Codex</h2>
+<p>Run this once in Terminal:</p>
+<pre><code>codex mcp add {command} -- "{bin}" mcp</code></pre>
+</section>
+<section id="mcp-hand-json">
+<h2>Cursor and other agents</h2>
+<p>Add this to the agent's list of MCP servers, a JSON file whose place the agent's own guide names:</p>
+<pre><code>{"mcpServers": {"{command}": {"command": "{bin}", "args": ["mcp"]}}}</code></pre>
+<p>The three lines are also in <b>Settings &gt; Terminal &amp; Agents &gt; Connect an Agent</b>, under <b>By Hand</b>, each with a <b>Copy</b> button.</p>
+</section>
+<section id="mcp-hand-test">
+<h2>Try it without an agent</h2>
+<p>The same command answers in Terminal, which shows whether it is set up:</p>
+<pre><code>echo '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | "{bin}" mcp</code></pre>
+<p>It prints one line of JSON that names the nine tools. Remember to switch on <b>Let AI agents use {name}</b>: until then every tool answers that agents are switched off.</p>
+</section>
+</article>
+
+<article id="trouble" data-group="help">
+<h1>When something does not work</h1>
+<p class="lede">Start with <b>{name} &gt; Check Setup</b>, or <code>{command} check</code> in Terminal. It checks the ports, the certificate, the site names, the Terminal commands and the notifications, and, when Rust, Ruby or Python is installed, Apple's developer tools; it says what to do for each.</p>
+<section id="trouble-table">
+<h2>What you see, and what to do</h2>
+<table>
+<thead><tr><th>What you see</th><th>Likely cause and what to do</th></tr></thead>
+<tbody>
+<tr><td>"Port 80 is used by another app"</td><td>Another web server runs on this Mac. Quit it, or click <b>Use Port …</b> on the service's page to move {name} to a free port. {name} never stops an app it did not start.</td></tr>
+<tr><td>The browser warns about the certificate</td><td>The certificate is not trusted yet: click <b>Trust</b> on Home or in <b>Settings &gt; Network</b>. On another device, see <a href="#share">A phone or another computer</a>.</td></tr>
+<tr><td>The address does not open at all</td><td>The name is not announced. Allow <b>Local Network</b> for {name}, and for Chrome, Brave or Firefox, in System Settings under Privacy &amp; Security.</td></tr>
+<tr><td>A site whose folder is in Desktop, Documents or Downloads does not show its pages</td><td>macOS keeps those folders closed to apps until you allow it. Switch the folder on for {name} in System Settings under Privacy &amp; Security &gt; <b>Files &amp; Folders</b>, or keep the site in another folder. See <a href="#permissions">Permissions and notifications</a>.</td></tr>
+<tr><td>No notification when a server stopped</td><td>Notifications are off for {name}, or you have not allowed them yet: <b>Check Setup</b> says which, and <a href="#notifications">Switch the notifications on</a> has the steps.</td></tr>
+<tr><td>A page that says the site is stopped</td><td>Click <b>Start</b> on the site, or <b>Open in Browser</b>.</td></tr>
+<tr><td>"This site is not served"</td><td>The site's folder was moved or renamed. Click <b>Choose Folder</b> on the site's page.</td></tr>
+<tr><td>"Uses …, which is not installed"</td><td>The site uses a service this Mac lacks: its database's server, one added under <b>Uses</b>, or one its saved setup names. Click <b>Install …</b> beside it under <b>Uses</b> on the site's page.</td></tr>
+<tr><td>An app site shows an error from the web server</td><td>The app is not listening on its port. Read the <b>Server</b> command's output in <b>Logs</b>, and check that the app uses the port in <code>PORT</code>.</td></tr>
+<tr><td>Rewrites stopped working after a move to nginx</td><td>nginx does not read <code>.htaccess</code>. Put the rules under <b>Rewrite rules</b> on the site's page, or go back to Apache.</td></tr>
+<tr><td><code>php</code> in Terminal is not {name}'s</td><td>Switch on <b>Use {name}'s tools in Terminal</b> and open a new Terminal window.</td></tr>
+<tr><td>"{name} is not running. Open it, then try again."</td><td>The <code>{command}</code> command and the agents' tools are answered by the app. Open {name}.</td></tr>
+<tr><td>An agent says agents are switched off</td><td>Switch on <b>Let AI agents use {name}</b> in <b>Settings &gt; Terminal &amp; Agents</b>.</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+
+<article id="permissions" data-group="help">
+<h1>Permissions and notifications</h1>
+<p class="lede">What macOS asks on {name}'s behalf, what each answer is for, and where to change it later. The first two are needed; the rest only for what they name.</p>
+<section id="permissions-table">
+<h2>What macOS asks, and when</h2>
+<table>
+<thead><tr><th>macOS asks</th><th>When</th><th>What it is for</th><th>Change it later</th></tr></thead>
+<tbody>
+<tr><td>Touch ID or your password</td><td>When you click <b>Trust</b> on the HTTPS certificate</td><td>Browsers open every site over HTTPS without a warning. Needed once.</td><td><b>Settings &gt; Network</b> in {name} shows whether it is trusted</td></tr>
+<tr><td><b>Local Network</b>: may {name} find devices on local networks</td><td>The first time {name} announces a site's name</td><td>Addresses that end in <code>.local</code> open. Chrome, Brave and Firefox ask the same for themselves; Safari does not.</td><td>System Settings &gt; Privacy &amp; Security &gt; <b>Local Network</b></td></tr>
+<tr><td><b>Notifications</b></td><td>When you click <b>Allow</b> in <b>Settings &gt; General</b> or in <b>Check Setup</b>, or else the first time {name} has something to tell: see <a href="#notifications">below</a></td><td>You hear of a server, a command or a public link that stopped, and of a daily backup that failed, while the window is closed. Optional.</td><td>System Settings &gt; Notifications &gt; <b>{name}</b></td></tr>
+<tr><td><b>Files &amp; Folders</b>: may {name} reach files in Desktop, Documents or Downloads, or on another disk</td><td>When a site's folder, or the backups' folder, is in one of them</td><td>The web server reads the site's files. A site in another folder of yours, such as <code>~/Sites</code>, never asks.</td><td>System Settings &gt; Privacy &amp; Security &gt; <b>Files &amp; Folders</b> &gt; {name}</td></tr>
+<tr><td>A notice that a login item was added</td><td>When you switch on <b>Open {name} at login</b> in <b>Settings &gt; General</b></td><td>{name} and the sites that start with it are there after a restart. Optional.</td><td>System Settings &gt; General &gt; <b>Login Items &amp; Extensions</b></td></tr>
+<tr><td>The firewall: may the web server accept incoming connections</td><td>Only when this Mac's firewall is on and you <a href="#share">share a site</a>; macOS may also not ask at all</td><td>A phone or another computer on your network opens the shared site.</td><td>System Settings &gt; Network &gt; <b>Firewall</b> &gt; Options</td></tr>
+</tbody>
+</table>
+<p class="note">{name} needs no administrator's password for its ports, and never asks for Full Disk Access, Accessibility, Automation or Screen Recording. If macOS shows such a request in {name}'s name, it is safe to refuse.</p>
+</section>
+<section id="notifications">
+<h2>Switch the notifications on</h2>
+<p>{name} sends a notification in four cases, without a sound. A click on it opens {name} at the page of what stopped. One for a server or a command has two buttons, <b>Start Again</b> and <b>Show Log</b>.</p>
+<table>
+<thead><tr><th>The notification</th><th>When</th></tr></thead>
+<tbody>
+<tr><td><b>MySQL 8.4 stopped unexpectedly</b><br>{name} did not start it again. Last in its log: <i>the log's last line</i></td><td>A server, or a site's <a href="#commands">command</a>, that ran for five seconds or more stopped by itself and is still stopped after {name} tried to start it again</td></tr>
+<tr><td><b>Worker of shop did not start</b><br>Last in its log: <i>the log's last line</i></td><td>A server or a command ended within five seconds of its start. With nothing in the log, the text is: Its log is empty.</td></tr>
+<tr><td><b>The daily backup of MySQL 8.4 failed</b><br><i>The reason.</i> {name} tries again within the hour.</td><td>A <a href="#databases-signin">daily backup</a> could not be made. Once a day for each server.</td></tr>
+<tr><td><b>The public link of shop ended</b><br>It ended by itself. Switch it on again on the site's page for a new address.</td><td>A site's <a href="#public">public link</a> stopped without you switching it off</td></tr>
+</tbody>
+</table>
+<p>Several that stop within a second arrive as one: <b>3 stopped unexpectedly</b>, with their names and "Home lists them."</p>
+<figure>
+<div class="mock small" role="img" aria-label="A notification from {name}: Worker of shop did not start, with the last line of its log. Under it, {name}'s Settings, General: Tell me when something stops, Not asked yet, and the button Allow. Under that, {name}'s page in System Settings, Notifications: Allow notifications is on, and the alert style is Persistent, beside None and Temporary.">
+<div aria-hidden="true">
+<div class="notice"><img src="icon.png" alt=""><div><b>Worker of shop did not start</b>Last in its log: Could not open input file: artisan</div></div>
+<div class="pane top">
+<div class="sect">Notifications</div>
+<div class="card">
+<div class="r"><span class="l">Tell me when something stops<small>A server, a site's command or a public link that stopped by itself, and a daily backup that failed.</small></span><span class="val">Not asked yet</span><span class="btn">Allow</span></div>
+</div>
+<div class="sect">System Settings &gt; Notifications &gt; {name}</div>
+<div class="card">
+<div class="r"><span class="l">Allow notifications</span><i class="sw on"></i></div>
+<div class="r"><span class="l">Alert Style</span><span class="seg"><span>None</span><span>Temporary</span><span class="on">Persistent</span></span></div>
+</div>
+</div>
+</div>
+</div>
+<figcaption>Allow in {name}'s Settings; the rest is in System Settings. Persistent keeps the notification on the screen until you close it, which suits a server that stopped while you were away.</figcaption>
+</figure>
+<ol>
+<li>Open <b>Settings &gt; General</b> and click <b>Allow</b> beside <b>Tell me when something stops</b>; the same button is on the <b>Notifications</b> line of <b>Check Setup</b>. macOS asks whether {name} may send notifications: choose <b>Allow</b>. If you never click it, macOS asks the first time something stops.</li>
+<li>To switch them on after a refusal, or off: open System Settings &gt; <b>Notifications</b>, choose <b>{name}</b> in the list of apps, and switch <b>Allow notifications</b>.</li>
+<li>Under <b>Alert Style</b>, choose <b>Temporary</b> (it leaves by itself) or <b>Persistent</b> (it stays until you close it).</li>
+</ol>
+<p class="note">{name} is in System Settings' list only after macOS has asked once. With notifications off, <a href="#window-menubar">the menu bar icon</a> shows the same: it carries an exclamation mark while something needs attention. A notification is shown while {name} is in front too. A Focus such as Do Not Disturb holds it back; it waits in Notification Center.</p>
+</section>
+</article>
+
+<article id="privacy" data-group="help">
+<h1>Privacy</h1>
+<p class="lede">Your sites, your data and your logs stay on this Mac until you say otherwise. What {name} fetches from the internet is listed here.</p>
+<section id="privacy-list">
+<h2>What {name} does and does not do</h2>
+<ul>
+<li>{name} has no account and tracks nothing.</li>
+<li>Every server listens on this Mac only. The web server answers other devices only for the sites you share, and a site reaches the internet only while its <b>Public link</b> is on.</li>
+<li>The certificate vouches for <code>.local</code> addresses only, and its private key never leaves this Mac.</li>
+<li>AI agents are off until you switch them on, and can never remove anything.</li>
+<li>This guide is one page on this Mac. It loads nothing from elsewhere, and its search runs in the page.</li>
+<li>{name} is free and open source. <b>Help &gt; Licence</b> shows its licence.</li>
+</ul>
+</section>
+<section id="privacy-internet">
+<h2>What reaches the internet</h2>
+<p>None of this carries anything about you, your sites or this Mac. As with every download, the other side sees the address your Mac has on the internet.</p>
+<table>
+<thead><tr><th>What</th><th>When</th><th>From where</th></tr></thead>
+<tbody>
+<tr><td>The list of programs that can be installed, with its signature</td><td>While {name} is open, every six hours</td><td>{name}'s address for updates</td></tr>
+<tr><td>A program you install or update</td><td>On your click; by itself only with <b>Install updates of languages and services by themselves</b> switched on</td><td>The program's maker, or {name}'s releases for what {name} builds. Each file is checked against the list before it is unpacked.</td></tr>
+<tr><td>A new version of {name}</td><td>On <b>Check for Updates</b>; by itself only if you agreed when {name} asked</td><td>{name}'s address for updates</td></tr>
+<tr><td>The versions of Laravel and Symfony</td><td>When you choose one of them in <b>New Project</b></td><td>Packagist, the list of PHP's packages</td></tr>
+<tr><td>What a new project or <b>Set Up</b> downloads</td><td>When you make a project or run its setup</td><td>The tools' own sources: Packagist, npm, PyPI, hex.pm, crates.io and others. These are Composer's, npm's and the other tools' requests, as in any Terminal. The Laravel CLI also asks its maker for its newest version.</td></tr>
+<tr><td>A site's pages, through a public link</td><td>Only while <b>Public link</b> is on</td><td>Cloudflare, by the <code>cloudflared</code> you installed</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+
+</main>
+</div>
+
+<footer>
+<div class="fcols">
+<div><h4>Guide</h4><ul>
+<li><a href="#intro">Getting started</a></li>
+<li><a href="#kinds">Sites</a></li>
+<li><a href="#start">Run and use</a></li>
+<li><a href="#trouble">Help</a></li>
+</ul></div>
+<div><h4>Terminal and agents</h4><ul>
+<li><a href="#terminal">Your tools in Terminal</a></li>
+<li><a href="#reference">Every command</a></li>
+<li><a href="#agents">Connect an agent</a></li>
+<li><a href="#mcp-tools">What an agent can do</a></li>
+</ul></div>
+<div><h4>In the app</h4><ul>
+<li>Help &gt; {name} Help</li>
+<li>{name} &gt; Check Setup</li>
+<li>{name} &gt; Check for Updates</li>
+<li>Help &gt; Licence</li>
+</ul></div>
+<div><h4>Project</h4><ul>
+<li><a href="{source}">Source code</a></li>
+<li>Free and open source, GPL-3.0</li>
+<li><a href="#permissions">Permissions</a></li>
+<li><a href="#privacy">Privacy</a></li>
+</ul></div>
+</div>
+<svg class="wordmark" viewBox="0 0 1000 224" role="img" aria-label="{name}">
+<image href="icon.png" x="0" y="8" width="200" height="200"/>
+<text x="228" y="176" font-size="206" textLength="772" lengthAdjust="spacingAndGlyphs">{name}</text>
+</svg>
+<div class="fine"><span>{name} {version}</span><span>This page is on this Mac, and only this Mac can open it.</span></div>
+</footer>
+</div>
+<!--/texts-->
+
+<script>
+(() => {
+  const all = (query, inside = document) => [...inside.querySelectorAll(query)]
+  const pages = all("main article")
+  const links = all("#nav a")
+  const field = document.getElementById("q")
+  const nav = document.getElementById("nav")
+  const found = document.getElementById("found")
+  const words = document.getElementById("words").dataset
+  const lang = document.documentElement.lang
+  const pick = document.getElementById("lang")
+  document.documentElement.classList.add("js")
+
+  function show(jump = true) {
+    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)))
+    const page = target?.closest("article") ?? pages[0]
+    pages.forEach(each => (each.hidden = each !== page))
+    links.forEach(link => {
+      const on = link.hash === "#" + page.id
+      link.toggleAttribute("aria-current", on)
+      if (on) link.closest("details").open = true
+    })
+    all("header.top nav a").forEach(link =>
+      link.classList.toggle("on", link.dataset.group === page.dataset.group))
+    document.title = page.querySelector("h1").textContent + " · " + words.title
+    if (!jump) return
+    if (target && target !== page) target.scrollIntoView()
+    else scrollTo(0, 0)
+  }
+  addEventListener("hashchange", () => show())
+  show(location.hash !== "")
+  addEventListener("pageshow", () => (pick.value = lang + ".html"))
+  pick.addEventListener("change", () => (location.href = pick.value + location.hash))
+
+  pages.forEach((page, at) => {
+    const pager = document.createElement("nav")
+    pager.className = "pager"
+    pager.setAttribute("aria-label", words.pager)
+    for (const [to, key] of [[pages[at - 1], "previous"], [pages[at + 1], "next"]]) {
+      if (!to) continue
+      const link = document.createElement("a")
+      link.href = "#" + to.id
+      link.className = key
+      link.append(document.createElement("span"), to.querySelector("h1").textContent)
+      link.firstChild.textContent = words[key]
+      pager.append(link)
+    }
+    page.append(pager)
+  })
+
+  const plain = text => text.normalize("NFC").replace(/\s+/g, " ").trim()
+  const lower = text => text.toLocaleLowerCase(lang).replace(/ı|i\u0307/g, "i")
+  const letters = new Intl.Segmenter(lang, { granularity: "grapheme" })
+  const safe = text => text.replace(/[&<>"]/g, sign => "&#" + sign.charCodeAt(0) + ";")
+  const index = pages.flatMap(page =>
+    [page, ...all("section[id]", page)].map(part => {
+      const copy = part.cloneNode(true)
+      all(part === page ? "section[id], figure, .pager, h1" : "figure, h2", copy)
+        .forEach(node => node.remove())
+      all("p, li, td, th, pre", copy).forEach(node => node.append(" "))
+      const name = plain(page.querySelector("h1").textContent)
+      const head = part === page ? name : plain(part.querySelector("h2").textContent)
+      return { id: part.id, head, name, text: plain(copy.textContent) }
+    }))
+
+  all("main pre > code").forEach(code => {
+    const text = code.textContent
+    code.innerHTML = code.innerHTML.split("\n").map(line => '<span class="ln">' + line + "</span>").join("")
+    const copy = document.createElement("button")
+    copy.textContent = words.copy
+    copy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(text)
+        copy.textContent = words.copied
+      } catch {
+        getSelection().selectAllChildren(code)
+      }
+      setTimeout(() => (copy.textContent = words.copy), 1500)
+    })
+    code.parentElement.append(copy)
+  })
+
+  function search() {
+    const asked = lower(plain(field.value)).split(" ").filter(Boolean)
+    nav.hidden = asked.length > 0
+    found.hidden = asked.length === 0
+    if (!asked.length) return
+    const pattern = new RegExp(asked.map(word =>
+      word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/i/g, "[iıİI]")).join("|"), "giu")
+    const lit = text => {
+      const hits = [...text.matchAll(pattern)].map(hit => [hit.index, hit.index + hit[0].length])
+      let html = ""
+      let open = false
+      for (const { segment, index } of letters.segment(text)) {
+        const on = hits.some(([from, to]) => from < index + segment.length && index < to)
+        if (on !== open) html += on ? "<mark>" : "</mark>"
+        html += safe(segment)
+        open = on
+      }
+      return html + (open ? "</mark>" : "")
+    }
+    const hits = index
+      .map(entry => {
+        const head = lower(entry.head)
+        const text = lower(entry.text)
+        if (!asked.every(word => head.includes(word) || text.includes(word))) return null
+        const score = asked.reduce(
+          (sum, word) => sum + (head.includes(word) ? 10 : 0) + text.split(word).length - 1, 0)
+        const first = asked.find(word => text.includes(word))
+        return { entry, score, at: first ? text.indexOf(first) : 0 }
+      })
+      .filter(Boolean)
+      .sort((one, other) => other.score - one.score)
+      .slice(0, 12)
+    found.innerHTML = hits.length
+      ? hits.map(({ entry, at }) => {
+          const from = Math.max(0, at - 40)
+          const cut = entry.text.slice(from, from + 110)
+            .replace(/^[\p{M}\u200c\u200d\udc00-\udfff]+|[\ud800-\udbff]$/gu, "")
+          const piece = (from ? "…" : "") + cut + "…"
+          return '<a href="#' + entry.id + '"><b>' + lit(entry.head) + "</b>"
+            + (entry.head === entry.name ? "" : "<span>" + safe(entry.name) + "</span>")
+            + "<small>" + lit(piece) + "</small></a>"
+        }).join("")
+      : "<p>" + safe(words.nothing).replace("{query}", () => safe(field.value)) + "</p>"
+  }
+  field.addEventListener("input", search)
+  field.addEventListener("keydown", event => {
+    const first = found.querySelector("a")
+    if (event.key === "Escape") {
+      field.value = ""
+      search()
+    } else if (event.key === "Enter" && first) {
+      location.hash = first.hash
+    } else if (event.key === "ArrowDown" && first) {
+      event.preventDefault()
+      first.focus()
+    }
+  })
+  found.addEventListener("keydown", event => {
+    const step = { ArrowDown: "nextElementSibling", ArrowUp: "previousElementSibling" }[event.key]
+    if (!step) return
+    event.preventDefault()
+    ;(document.activeElement[step] ?? field).focus()
+  })
+  addEventListener("keydown", event => {
+    const typing = /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)
+    if ((event.key === "k" && (event.metaKey || event.ctrlKey)) || (event.key === "/" && !typing)) {
+      event.preventDefault()
+      field.focus()
+      field.select()
+    }
+  })
+})()
+</script>
+</body>
+</html>

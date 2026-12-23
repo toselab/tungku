@@ -1,0 +1,32 @@
+#!/bin/sh
+set -u
+cd "$(dirname "$0")/.."
+export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}"
+scripts/install-programs >/dev/null 2>&1
+mkdir -p .work/build .work/run-tests
+ln -sfn ../run/programs .work/run-tests/programs
+ln -sfn "$(cd "${PROGRAMS_FROM:-.work/builds/out}" && pwd)" .work/run-tests/catalog
+rm -f .work/run-tests/frameworks
+[ -n "${FRAMEWORKS:-}" ] && echo "$FRAMEWORKS" >.work/run-tests/frameworks
+log=.work/build/app-test.log
+suite="$(sed -n 's/^PRODUCT_BUNDLE_IDENTIFIER = //p' Config/Product.xcconfig).development.run-tests"
+defaults delete "$suite" language 2>/dev/null
+if [ -n "${TEXTS_LANGUAGE:-}" ]; then
+  defaults write "$suite" language "$TEXTS_LANGUAGE"
+  rm -rf .work/build/snapshots
+  xcodebuild test -project App.xcodeproj -scheme App \
+    -derivedDataPath .work/build/DerivedData "$@" >"$log" 2>&1
+  defaults delete "$suite" language
+  rm -rf ".work/build/snapshots-$TEXTS_LANGUAGE"
+  cp -R .work/build/snapshots ".work/build/snapshots-$TEXTS_LANGUAGE"
+  echo "pictures in $TEXTS_LANGUAGE: .work/build/snapshots-$TEXTS_LANGUAGE"
+  exit 0
+fi
+if xcodebuild test -project App.xcodeproj -scheme App \
+  -derivedDataPath .work/build/DerivedData "$@" >"$log" 2>&1; then
+  grep -E "Test run with" "$log" | tail -1
+else
+  grep -E "error:|recorded an issue|failed|Test run with" "$log" | head -40
+  echo "app tests failed, log: $log"
+  exit 1
+fi

@@ -1,0 +1,7 @@
+{
+    "name": "example/composer",
+    "description": "example_php_composer: classes found through Composer's autoloader",
+    "autoload": {
+        "psr-4": {"Example\\": "src/"}
+    }
+}

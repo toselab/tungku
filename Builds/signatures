@@ -1,0 +1,101 @@
+# The makers' PGP signatures of the archives the recipes pin by SHA-256.
+# One line per archive: its name in the dl folder, the address of the detached signature,
+# the fingerprint of the primary key that signed it (the key is keys/<fingerprint>.asc).
+# Checked by Builds/verify-sources. The line above each group says where the fingerprint was read.
+
+# https://mariadb.com/kb/en/gpg/
+mariadb-11.8.10.tar.gz https://archive.mariadb.org/mariadb-11.8.10/source/mariadb-11.8.10.tar.gz.asc 177F4010FE56CA3336300305F1656F24C74CD1D8
+
+# https://www.php.net/gpg-keys.php
+php-7.4.33.tar.xz https://www.php.net/distributions/php-7.4.33.tar.xz.asc 5A52880781F755608BF815FC910DEB46F53EA312
+php-8.3.38.tar.xz https://www.php.net/distributions/php-8.3.38.tar.xz.asc AFD8691FDAEDF03BDF6E460563F15A9B715376CA
+php-8.4.29.tar.xz https://www.php.net/distributions/php-8.4.29.tar.xz.asc 9D7F99A0CB8F05C8A6958D6256A97AF7600A39A6
+php-8.5.14.tar.xz https://www.php.net/distributions/php-8.5.14.tar.xz.asc D95C03BC702BE9515344AE3374E44BC9067701A5
+php-8.6.1.tar.xz https://www.php.net/distributions/php-8.6.1.tar.xz.asc 5CFF17B64DC1C244F5D0EAC3E43535E2EB19010E
+
+# https://downloads.apache.org/httpd/KEYS and https://downloads.apache.org/apr/KEYS
+httpd-2.4.72.tar.bz2 https://archive.apache.org/dist/httpd/httpd-2.4.72.tar.bz2.asc 65B2D44FE74BD5E3DE3AC3F082781DE46D5954FA
+apr-1.7.6.tar.bz2 https://archive.apache.org/dist/apr/apr-1.7.6.tar.bz2.asc CBA1525BAA7A47BE28FF23DDD3B13FCA2CE60BED
+apr-util-1.6.6.tar.bz2 https://archive.apache.org/dist/apr/apr-util-1.6.6.tar.bz2.asc 65B2D44FE74BD5E3DE3AC3F082781DE46D5954FA
+
+# https://nginx.org/en/pgp_keys.html (the key files it links; the page prints no fingerprint)
+nginx-1.30.9.tar.gz https://nginx.org/download/nginx-1.30.9.tar.gz.asc 43387825DDB1BB97EC36BA5D007C8D7C15D87369
+
+# https://docs.phpmyadmin.net/en/latest/setup.html
+phpMyAdmin-5.2.3-all-languages.tar.xz https://files.phpmyadmin.net/phpMyAdmin/5.2.3/phpMyAdmin-5.2.3-all-languages.tar.xz.asc 3D06A59ECE730EB71B511C17CE752F178259BD92
+
+# https://gmplib.org/ (GMP), taken from GNU's server, since gmplib.org does not answer GitHub's runners; the same key signs Nettle and is in https://ftp.gnu.org/gnu/gnu-keyring.gpg
+gmp-6.3.0.tar.xz https://ftp.gnu.org/gnu/gmp/gmp-6.3.0.tar.xz.sig 343C2FF0FBEE5EC2EDBEF399F3599FF828C67298
+nettle-4.0.tar.gz https://ftp.gnu.org/gnu/nettle/nettle-4.0.tar.gz.sig 343C2FF0FBEE5EC2EDBEF399F3599FF828C67298
+
+# https://ftp.gnu.org/gnu/gnu-keyring.gpg
+libtasn1-4.21.0.tar.gz https://ftp.gnu.org/gnu/libtasn1/libtasn1-4.21.0.tar.gz.sig B1D2BD1375BECB784CF4F8C4D73CF638C53C06BE
+
+# https://www.gnutls.org/download.html (the keyring it links; the page prints no fingerprint)
+gnutls-3.8.14.tar.xz https://www.gnupg.org/ftp/gcrypt/gnutls/v3.8/gnutls-3.8.14.tar.xz.sig E987AB7F7E89667776D05B3BB0E9DD20B29F1432
+
+# https://openssl-library.org/source/
+# (1.1.1w was signed on 2023-09-11 with a key its maker retired on 2024-06-19: "Key is no
+# longer used", "Key roll-over"; the signature is older than that and is accepted.)
+openssl-1.1.1w.tar.gz https://github.com/openssl/openssl/releases/download/OpenSSL_1_1_1w/openssl-1.1.1w.tar.gz.asc EFC0A467D613CB83C7ED6D30D894E2CE8B3D79F5
+openssl-3.5.10.tar.gz https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz.asc B146647E45A7B33947AB226B2A2C87D161692D40
+
+# https://doc.libsodium.org/installation (the key printed there; the page prints no fingerprint)
+libsodium-1.0.22.tar.gz https://github.com/jedisct1/libsodium/releases/download/1.0.22-RELEASE/libsodium-1.0.22.tar.gz.sig 54A2B8892CC3D6A597B92B6C210627AABA709FE1
+
+# https://github.com/PCRE2Project/pcre2/blob/master/SECURITY.md
+pcre2-10.49.tar.bz2 https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.49/pcre2-10.49.tar.bz2.sig A95536204A3BB489715231282A98E77EB6F24CA8
+
+# https://github.com/unicode-org/icu/blob/main/KEYS
+icu4c-79.1-sources.tgz https://github.com/unicode-org/icu/releases/download/release-79.1/icu4c-79.1-sources.tgz.asc E52F07877A5805F9AF4AB0ACD46C5610D06E7001
+
+# https://legacy.imagemagick.org/script/download.php ("Public Key" names the last 16 digits only)
+ImageMagick-7.1.2-38.tar.xz https://download.imagemagick.org/archive/ImageMagick-7.1.2-38.tar.xz.asc D8272EF51DA223E4D05B466989AB63D48277377A
+
+# No page of the maker prints these three: each is the key that signs the release's tag in the
+# maker's own repository (nghttp2's is also the key of the maintainer's GitHub account).
+nghttp2-1.71.0.tar.xz https://github.com/nghttp2/nghttp2/releases/download/v1.71.0/nghttp2-1.71.0.tar.xz.asc F4F3B91474D1EB29889BD0EF7E8403D5D673C366
+zstd-1.6.0.tar.gz https://github.com/meta/zstd/releases/download/v1.6.0/zstd-1.6.0.tar.gz.sig 4EF4AC63455FC9F4545D9B7DEF8FE99528B52FFD
+libevent-2.1.13-stable.tar.gz https://github.com/libevent/libevent/releases/download/release-2.1.13-stable/libevent-2.1.13-stable.tar.gz.asc 2133BC600AB133E1D826D173FE43009C4607B1FB
+
+# The makers' ready releases whose makers sign the file itself.
+# https://www.google.com/linuxrepositories/
+go1.27.5.darwin-arm64.tar.gz https://go.dev/dl/go1.27.5.darwin-arm64.tar.gz.asc EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796
+# https://static.rust-lang.org/rust-key.gpg.ascii
+rust-1.100.1-aarch64-apple-darwin.tar.xz https://static.rust-lang.org/dist/2026-11-27/rust-1.100.1-aarch64-apple-darwin.tar.xz.asc 108F66205EAEB0AAA8DD5E1C85AB96E6FA1BE5FE
+# https://github.com/composer/composer/blob/main/.github/workflows/release.yml
+composer-2.11.4.phar https://getcomposer.org/download/2.11.4/composer.phar.asc 161DFBE342889F01DDAC4E61CBB3D576F2A0946F
+# https://adoptium.net/blog/2022/07/gpg-signed-releases/
+OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5.1_2.tar.gz https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5.1_2.tar.gz.sig 3B04D753C9050D9A5D343F39843C48A565F8F04B
+# https://pgp.mongodb.com/server-9.asc
+mongodb-macos-arm64-9.0.9.tgz https://fastdl.mongodb.org/osx/mongodb-macos-arm64-9.0.9.tgz.sig B3B42B6C39E5CDDEC0A27E3CF366D55B602E502D
+# https://dev.mysql.com/doc/refman/8.4/en/checking-gpg-signature.html
+mysql-8.0.46-macos15-arm64.tar.gz https://cdn.mysql.com/Downloads/MySQL-8.0/mysql-8.0.46-macos15-arm64.tar.gz.asc BCA43417C3B485DD128EC6D4B7B3B788A8D3785C
+mysql-8.4.13.1-macos15-arm64.tar.gz https://cdn.mysql.com/Downloads/MySQL-8.4/mysql-8.4.13.1-macos15-arm64.tar.gz.asc BCA43417C3B485DD128EC6D4B7B3B788A8D3785C
+mysql-9.7.4.1-macos15-arm64.tar.gz https://cdn.mysql.com/Downloads/MySQL-9.7/mysql-9.7.4.1-macos15-arm64.tar.gz.asc BCA43417C3B485DD128EC6D4B7B3B788A8D3785C
+
+# Sources we compile or pack that have no PGP signature of their maker (the SHA-256 pin stands alone):
+# postgresql-19.0.tar.bz2: the maker publishes MD5 and SHA-256 files only
+# redis-8.12.2.tar.gz: no signature beside the archive
+# valkey-9.2.2.tar.gz: GitHub tag archive, no signature
+# memcached-1.6.47.tar.gz: the maker publishes a SHA-1 file only
+# fmt-12.2.0.zip: GitHub release with a build attestation, no PGP signature
+# adminer-6.3.2.zip: GitHub release, no signature
+# phpCacheAdmin-2.7.3.tar.gz: GitHub tag archive, no signature
+# xdebug-3.1.6.tgz, xdebug-3.5.3.tgz, xdebug-3.6.0alpha1.tgz: no signature beside the archive
+# imagick-3.8.1.tgz, apcu-5.1.28.tgz, memcached-3.4.0.tgz: PECL publishes no signatures
+# redis-6.0.2.tgz, redis-6.3.0.tgz, redis-6.4.0RC3.tgz: PECL publishes no signatures
+# libpng-1.6.59.tar.xz: no signature among the release's files
+# lz4-1.11.1.tar.gz: GitHub release, no signature
+# onig-6.9.10.tar.gz: GitHub release, no signature
+# libzip-1.12.1.tar.xz: GitHub release, no signature
+# libmemcached-1.2.0.tar.gz: GitHub tag archive, no signature
+# jpegsrc.v10.tar.gz: no signature beside the archive
+# wxWidgets-3.2.10.tar.bz2: GitHub release, no signature (read for its licence texts only)
+# IPC-Run-20260402.0.tar.gz: CPAN signs its list of checksums, not the archive (used for tests only)
+#
+# The makers' ready releases with no PGP signature of the file itself:
+# node-v26.15.0-darwin-arm64.tar.xz, bun-1.4.5-darwin-aarch64.zip: the signature is on the list of checksums
+# dotnet-sdk-10.0.405-osx-arm64.tar.gz, typesense-server-30.2-darwin-arm64.tar.gz: no signature
+# mongosh-2.14.4-darwin-arm64.zip, mongodb-database-tools-macos-arm64-100.20.1.zip: no signature for the macOS files
+# deno, pnpm, uv, mailpit, pgweb, meilisearch, rustfs, elixir, otp (Erlang), cpython, ruby, laravel-cli: GitHub releases, no PGP signature

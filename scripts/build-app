@@ -1,0 +1,15 @@
+#!/bin/sh
+set -u
+cd "$(dirname "$0")/.."
+export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}"
+configuration="${1:-Debug}"
+mkdir -p .work/build
+log=.work/build/app-build.log
+if xcodebuild -project App.xcodeproj -scheme App -configuration "$configuration" \
+  -derivedDataPath .work/build/DerivedData -quiet build >"$log" 2>&1; then
+  ls -d ".work/build/DerivedData/Build/Products/$configuration"/*.app
+else
+  grep -E "error:|BUILD FAILED" "$log" | head -40
+  echo "build failed, log: $log"
+  exit 1
+fi

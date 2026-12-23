@@ -1,0 +1,1926 @@
+<div id="words" hidden data-title="{name} গাইড" data-copy="কপি করুন" data-copied="কপি হয়েছে" data-previous="আগের" data-next="পরের" data-pager="আগের ও পরের বিষয়" data-nothing="“{query}”-এর জন্য কিছু পাওয়া যায়নি।"></div>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="#intro"><img src="icon.png" alt="">{name}<span class="version">{version}</span></a>
+<nav aria-label="গাইডের অংশ">
+<a href="#intro" data-group="start">শুরু করা</a>
+<a href="#kinds" data-group="sites">সাইট</a>
+<a href="#start" data-group="use">চালানো ও ব্যবহার</a>
+<a href="#terminal" data-group="cli">কমান্ড লাইন</a>
+<a href="#agents" data-group="mcp">AI এজেন্ট</a>
+<a href="#trouble" data-group="help">সহায়তা</a>
+</nav>
+<select id="lang" aria-label="ভাষা">{languages}</select>
+<a class="cta" href="#folder">আপনার প্রথম সাইট যোগ করুন <span class="flip">→</span></a>
+</div>
+</header>
+
+<div class="wrap">
+<div class="shell">
+<aside>
+<div class="search" role="search">
+<svg aria-hidden="true"><use href="#g-search"/></svg>
+<input id="q" type="search" placeholder="খুঁজুন" aria-label="গাইডে খুঁজুন" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">⌘K</kbd>
+</div>
+<div id="found" aria-live="polite" hidden></div>
+<nav id="nav" aria-label="বিষয়সূচি">
+<details open><summary>শুরু করা</summary><ul>
+<li><a href="#intro">{name} কী করে</a></li>
+<li><a href="#first">প্রথম ধাপগুলো</a></li>
+<li><a href="#window">উইন্ডো</a></li>
+</ul></details>
+<details><summary>সাইট</summary><ul>
+<li><a href="#kinds">কোন প্রজেক্টের জন্য কোন ধরন</a></li>
+<li><a href="#folder">এই Mac-এর একটি ফোল্ডার</a></li>
+<li><a href="#php">একটি PHP সাইট</a></li>
+<li><a href="#static">স্ট্যাটিক ফাইল</a></li>
+<li><a href="#app">Node.js, Python, Ruby, Go ও অন্যান্য অ্যাপ</a></li>
+<li><a href="#template">একটি নতুন প্রজেক্ট</a></li>
+<li><a href="#git">Git থেকে একটি প্রজেক্ট</a></li>
+<li><a href="#auto">নতুন ফোল্ডার সাইট হিসেবে</a></li>
+<li><a href="#branches">প্রতিটি ব্রাঞ্চের জন্য একটি সাইট</a></li>
+</ul></details>
+<details><summary>চালানো ও ব্যবহার</summary><ul>
+<li><a href="#start">চালু, বন্ধ ও খোলা</a></li>
+<li><a href="#commands">Worker ও অন্যান্য কমান্ড</a></li>
+<li><a href="#databases">ডেটাবেস</a></li>
+<li><a href="#env">একটি সাইটকে এর সার্ভিসগুলোর সঙ্গে কানেক্ট করুন</a></li>
+<li><a href="#services">মেইল, ক্যাশ, সার্চ ও স্টোর</a></li>
+<li><a href="#languages">ল্যাঙ্গুয়েজ ও ভার্সন</a></li>
+<li><a href="#share">একটি ফোন বা অন্য কম্পিউটার</a></li>
+<li><a href="#device">ডিভাইসে সার্টিফিকেট</a></li>
+<li><a href="#public">পাবলিক লিংক</a></li>
+<li><a href="#logs">লগ ও ধীর রিকোয়েস্ট</a></li>
+<li><a href="#updates">আপডেট</a></li>
+<li><a href="#storage">ডেটা, ব্যাকআপ ও সরিয়ে ফেলা</a></li>
+<li><a href="#maintenance">মেইনটেন্যান্স</a></li>
+</ul></details>
+<details><summary>কমান্ড লাইন</summary><ul>
+<li><a href="#terminal">Terminal-এ আপনার টুল</a></li>
+<li><a href="#command">{command} কমান্ড</a></li>
+<li><a href="#recipes">Terminal-এর রেসিপি</a></li>
+<li><a href="#reference">সব কমান্ড</a></li>
+</ul></details>
+<details><summary>AI এজেন্ট</summary><ul>
+<li><a href="#agents">একটি এজেন্ট কানেক্ট করুন</a></li>
+<li><a href="#mcp-tools">একটি এজেন্ট কী করতে পারে</a></li>
+<li><a href="#mcp-session">একটি সেশন, ধাপে ধাপে</a></li>
+<li><a href="#mcp-hand">ম্যানুয়ালি সেট আপ</a></li>
+</ul></details>
+<details><summary>সহায়তা</summary><ul>
+<li><a href="#trouble">কিছু কাজ না করলে</a></li>
+<li><a href="#permissions">অনুমতি ও নোটিফিকেশন</a></li>
+<li><a href="#privacy">গোপনীয়তা</a></li>
+</ul></details>
+</nav>
+</aside>
+
+<main>
+
+<article id="intro" data-group="start">
+<h1>{name} কী করে</h1>
+<p class="lede">একটি ওয়েব প্রজেক্টের যেসব সার্ভার দরকার, {name} সেগুলো এই Mac-এ, আপনার নিজের কাজের জন্য চালায়: একটি ওয়েব সার্ভার, ল্যাঙ্গুয়েজের বিভিন্ন ভার্সন, ডেটাবেস, ক্যাশ এবং কয়েকটি টুল।</p>
+<ul class="cards">
+<li><a href="#php"><i class="tile big t-php"><svg><use href="#m-php"/></svg></i><span><b>একটি PHP প্রজেক্ট সার্ভ করুন</b><span>একটি ফোল্ডার, একটি PHP ভার্সন, একটি ঠিকানা</span></span></a></li>
+<li><a href="#template"><i class="tile big t-laravel"><svg><use href="#m-laravel"/></svg></i><span><b>নতুন প্রজেক্ট শুরু করুন</b><span>Laravel, Next.js, Vite, Django, Phoenix, Go, Rust এবং আরও</span></span></a></li>
+<li><a href="#app"><i class="tile big t-node"><svg><use href="#m-node"/></svg></i><span><b>নিজস্ব সার্ভারসহ একটি অ্যাপ চালান</b><span>Node.js, Python, Ruby, Go, Rust এবং আরও</span></span></a></li>
+<li><a href="#git"><i class="tile big t-sites"><svg><use href="#g-folder"/></svg></i><span><b>একটি প্রজেক্ট ক্লোন করুন</b><span>একটি Git ঠিকানা থেকে, তারপর সেট আপ করুন</span></span></a></li>
+<li><a href="#databases"><i class="tile big t-mysql"><svg><use href="#g-db"/></svg></i><span><b>একটি ডেটাবেস তৈরি করুন</b><span>তৈরি, খোলা, ইমপোর্ট, ব্যাকআপ</span></span></a></li>
+<li><a href="#share"><i class="tile big t-home"><svg><use href="#g-phone"/></svg></i><span><b>ফোনে একটি সাইট খুলুন</b><span>লোকাল নেটওয়ার্কে শেয়ার করুন</span></span></a></li>
+<li><a href="#terminal"><i class="tile big t-term"><svg><use href="#g-term"/></svg></i><span><b>Terminal-এ কাজ করুন</b><span>php, composer এবং {command} কমান্ড</span></span></a></li>
+<li><a href="#agents"><i class="tile big t-agent"><svg><use href="#g-spark"/></svg></i><span><b>একটি AI এজেন্ট কানেক্ট করুন</b><span>Model Context Protocol-এর মাধ্যমে</span></span></a></li>
+</ul>
+
+<section id="three-things">
+<h2>সাইট, সার্ভিস ও ল্যাঙ্গুয়েজ</h2>
+<p>{name}-এ তিন ধরনের জিনিস আছে।</p>
+<ul>
+<li><b>সাইট</b> হলো আপনার প্রজেক্ট। প্রতিটি একটি ফোল্ডার, যা HTTPS-এ নিজের একটি ঠিকানায় খোলে, যেমন <code>https://shop.local</code>।</li>
+<li><b>সার্ভিস</b> ব্যাকগ্রাউন্ডে চলে: ওয়েব সার্ভার (Apache, এবং যে সাইটগুলো nginx বেছে নেয় সেগুলোর জন্য nginx), ডেটাবেস (MySQL, MariaDB, PostgreSQL, MongoDB), ক্যাশ (Valkey, Redis®, Memcached), সার্চ (Meilisearch, Typesense) এবং একটি ফাইল স্টোর (RustFS)।</li>
+<li><b>ল্যাঙ্গুয়েজ</b> হলো যার ওপর আপনার কোড চলে: পাশাপাশি কয়েকটি ভার্সনে PHP, Composer, Node.js, Python, Ruby, Go, Rust, Bun, Deno, pnpm, uv, Java, .NET, Erlang, Elixir এবং Laravel CLI।</li>
+</ul>
+<p>এছাড়া আছে <b>টুল</b>: ব্রাউজারের কিছু পেজ, যা দিয়ে আপনার কাজের ভেতরটা দেখা যায়: ডেটাবেসের জন্য Adminer, phpMyAdmin ও pgweb, মেইলের জন্য Mailpit, ক্যাশের জন্য phpCacheAdmin, আর উইন্ডোতে <a href="#logs">লগ</a> ও <a href="#maintenance">মেইনটেন্যান্স</a>।</p>
+<figure>
+<div class="mock" role="img" aria-label="{name}-এর উইন্ডো: হোম, সাইট, সার্ভিস, ল্যাঙ্গুয়েজ ও টুলসহ একটি সাইডবার, আর হোম পেজে কয়টি সাইট ও সার্ভার চলছে তার সংখ্যা এবং চালু থাকা সাইটগুলো, প্রতিটির সঙ্গে বন্ধ করুন ও খুলুন।">
+<div class="cols" aria-hidden="true">
+<div class="side">
+<div class="bar"><span class="lights"><i></i><i></i><i></i></span></div>
+<div class="sr on"><i class="tile t-home"><svg><use href="#g-home"/></svg></i><span class="l">হোম</span></div>
+<div class="sr"><i class="tile t-sites"><svg><use href="#g-globe"/></svg></i><span class="l">সাইট</span></div>
+<div class="sr sub"><i class="tile t-laravel"><svg><use href="#m-laravel"/></svg></i><span class="l">shop</span><i class="st on"></i></div>
+<div class="sr sub"><i class="tile t-wordpress"><svg><use href="#m-wordpress"/></svg></i><span class="l">blog</span><i class="st"></i></div>
+<div class="sr sub"><i class="tile t-go"><svg><use href="#m-go"/></svg></i><span class="l">api</span><i class="st on"></i></div>
+<div class="sr"><i class="tile t-services"><svg><use href="#g-rack"/></svg></i><span class="l">সার্ভিস</span></div>
+<div class="sr sub"><i class="tile t-httpd"><svg><use href="#g-globe"/></svg></i><span class="l">Apache 2.4.72</span><i class="st on"></i></div>
+<div class="sr sub"><i class="tile t-mysql"><svg><use href="#g-db"/></svg></i><span class="l">MySQL 8.4.13</span><i class="st on"></i></div>
+<div class="sr sub"><i class="tile t-valkey"><svg><use href="#g-bolt"/></svg></i><span class="l">Valkey 9.2.2</span><i class="st on"></i></div>
+<div class="sr"><i class="tile t-languages"><svg><use href="#g-braces"/></svg></i><span class="l">ল্যাঙ্গুয়েজ</span></div>
+<div class="sr sub"><i class="tile t-php"><svg><use href="#m-php"/></svg></i><span class="l">PHP 8.5.1</span></div>
+<div class="sr sub"><i class="tile t-node"><svg><use href="#m-node"/></svg></i><span class="l">Node.js 26.15.0</span></div>
+<div class="sr"><i class="tile t-tools"><svg><use href="#g-wrench"/></svg></i><span class="l">টুল</span></div>
+</div>
+<div class="pane">
+<div class="bar"><span class="grow"></span><span class="btn pill"><svg><use href="#g-play"/></svg>সব চালু করুন</span><span class="btn pill"><svg><use href="#g-stop"/></svg>সব বন্ধ করুন</span></div>
+<div class="hd"><i class="tile huge t-home"><svg><use href="#g-home"/></svg></i><b>{name}</b><span>কোনো সমস্যা নেই</span></div>
+<div class="card counts"><div><b>2</b> <span>/ 3</span><span>সাইট চলছে</span></div><div><b>3</b><span>সার্ভার চলছে</span></div></div>
+<div class="sect">সাইট</div>
+<div class="card">
+<div class="r"><i class="tile t-laravel"><svg><use href="#m-laravel"/></svg></i><span class="l">shop<small>shop.local · Apache-এ PHP 8.5</small></span><i class="st on"></i><span class="btn">বন্ধ করুন</span><span class="btn">খুলুন</span><span class="go">›</span></div>
+<div class="r"><i class="tile t-go"><svg><use href="#m-go"/></svg></i><span class="l">api<small>api.local · পোর্ট 4100-এ অ্যাপ</small></span><i class="st on"></i><span class="btn">বন্ধ করুন</span><span class="btn">খুলুন</span><span class="go">›</span></div>
+<div class="r"><span class="l val">আরও 1টি বন্ধ</span><span class="btn">সব সাইট</span></div>
+</div>
+</div>
+</div>
+</div>
+<figcaption>উইন্ডো। সাইডবারে সবকিছুর তালিকা থাকে; হোম দেখায় কী চলছে।</figcaption>
+</figure>
+<p class="note">ইনস্টল করতে কোনো পাসওয়ার্ড লাগে না। প্রতিটি প্রোগ্রাম {name}-এর নিজের ফোল্ডারেই থাকে, আর আপনি কোনো সাইট শেয়ার না করা পর্যন্ত প্রতিটি সার্ভার শুধু এই Mac থেকেই খোলা যায়।</p>
+</section>
+</article>
+
+<article id="first" data-group="start">
+<h1>প্রথম ধাপগুলো</h1>
+<p class="lede">চারটি কাজ, একবারই: যা দিয়ে শুরু করবেন তা ইনস্টল করুন, সার্টিফিকেটকে বিশ্বাস করুন, লোকাল নেটওয়ার্কের অনুমতি দিন, একটি সাইট যোগ করুন।</p>
+<section id="first-install">
+<h2>যা দিয়ে শুরু করবেন তা ইনস্টল করুন</h2>
+<p>প্রথম উইন্ডো, <b>{name}-এ স্বাগতম</b>, শুরু হয় <b>ভাষা</b> দিয়ে: এই Mac-এর ভাষা ছাড়া অন্য কোনো ভাষা বেছে নিলে {name} সেই ভাষায় আবার খোলে। এর নিচে <b>শুরুতে যা থাকবে</b> অংশে শুরুর প্রোগ্রামগুলোর একটি তালিকা থাকে। যা চান না তা বন্ধ করুন এবং <b>ইনস্টল</b> ক্লিক করুন। PostgreSQL, nginx, phpMyAdmin, uv ও Python তালিকায় বন্ধ অবস্থায় থাকে: এগুলোর মধ্যে যেগুলো চান সেগুলোও চালু করুন। এর যেকোনোটি পরে যোগ করতে বা সরিয়ে ফেলতে পারবেন।</p>
+<figure>
+<div class="mock mid" role="img" aria-label="স্বাগতম পেজ: ভাষা, তারপর শুরুতে যা থাকবে নামে একটি তালিকা, প্রতিটি প্রোগ্রামের জন্য একটি সুইচ, আটটি চালু ও পাঁচটি বন্ধ, এবং একটি ইনস্টল বাটন।">
+<div class="pane top" aria-hidden="true">
+<div class="hd"><i class="tile huge t-home"><svg><use href="#g-home"/></svg></i><b>{name}-এ স্বাগতম</b><span>এই Mac-এ কাজের জন্য সাইট, সার্ভার ও ল্যাঙ্গুয়েজ</span><span>এখনো কিছুই ইনস্টল করা হয়নি</span></div>
+<div class="card"><div class="r"><span class="l">ভাষা</span><span class="pop">সিস্টেমের ভাষা</span></div></div>
+<div class="sect">শুরুতে যা থাকবে</div>
+<div class="card">
+<div class="r"><span class="l">Apache 2.4<small>সব সাইটের জন্য HTTPS-এ চলা ওয়েব সার্ভার</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">MySQL 8.4<small>এই Mac-এর সাইটগুলোর জন্য ডেটাবেস সার্ভার</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Valkey 9<small>ক্যাশ ও সেশনের জন্য ইন-মেমোরি স্টোর</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Mailpit 1<small>আপনার সাইটগুলোর পাঠানো প্রতিটি মেসেজ ধরে রাখে; কিছুই এই Mac-এর বাইরে যায় না</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">PHP 8.5<small>যে সাইটগুলো এই ভার্সন বেছে নেয় সেগুলো চালায়, এবং Terminal-এ php</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Adminer 6<small>ব্রাউজারে MySQL, MariaDB, PostgreSQL ও SQLite ডেটাবেস</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Composer 2<small>PHP প্রজেক্টের জন্য প্যাকেজ ম্যানেজার</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Node.js 26<small>সাইটের ফোল্ডারে ফ্রন্ট এন্ড বিল্ডের জন্য</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">PostgreSQL 19<small>এই Mac-এর সাইটগুলোর জন্য ডেটাবেস সার্ভার</small></span><i class="sw"></i></div>
+<div class="r"><span class="l">nginx 1.30<small>যে সাইটগুলো এটি বেছে নেয় সেগুলোর ওয়েব সার্ভার; Apache সেগুলোর রিকোয়েস্ট এর কাছে পাঠিয়ে দেয়</small></span><i class="sw"></i></div>
+<div class="r"><span class="l">phpMyAdmin 5<small>ব্রাউজারে MySQL ও MariaDB ডেটাবেস</small></span><i class="sw"></i></div>
+<div class="r"><span class="l">uv 0.13<small>Python প্যাকেজ ও প্রজেক্ট ম্যানেজার</small></span><i class="sw"></i></div>
+<div class="r"><span class="l">Python 3.15<small>pip-সহ Python ল্যাঙ্গুয়েজ, যেসব অ্যাপ নিজের সার্ভার চালায় সেগুলোর জন্য</small></span><i class="sw"></i></div>
+</div>
+<div class="foot">180.6 MB ডাউনলোড করতে হবে। এগুলোর যেকোনোটি পরে যোগ করা বা সরিয়ে ফেলা যায়।</div>
+<div class="card"><div class="r"><span class="l">যেগুলো চালু করা আছে সেগুলো ইনস্টল করুন</span><span class="btn pri">ইনস্টল</span></div></div>
+</div>
+</div>
+<figcaption>স্বাগতম পেজের তালিকা: আটটি প্রোগ্রাম চালু ও পাঁচটি বন্ধ। ইনস্টল করার সময় যে ভার্সন সবচেয়ে নতুন, সেটিই আসে।</figcaption>
+</figure>
+</section>
+<section id="first-trust">
+<h2>সার্টিফিকেটকে বিশ্বাস করুন</h2>
+<p>{name} এই Mac-এ একটি HTTPS সার্টিফিকেট তৈরি করে। <b>হোম</b>-এ <b>HTTPS সার্টিফিকেট</b> নামের একটি পরীক্ষা <b>বিশ্বাস করুন</b> দেখায়: এটি ক্লিক করুন এবং Touch ID বা আপনার পাসওয়ার্ড দিয়ে একবার নিশ্চিত করুন। এরপর ব্রাউজার কোনো সতর্কবার্তা ছাড়াই প্রতিটি সাইট খোলে।</p>
+</section>
+<section id="first-network">
+<h2>লোকাল নেটওয়ার্কের অনুমতি দিন</h2>
+<p>প্রতিটি সাইটের ঠিকানা <code>.local</code> দিয়ে শেষ হয়। macOS একবার জানতে চায় {name} লোকাল নেটওয়ার্ক ব্যবহার করতে পারবে কি না: অনুমতি দিন, যাতে নামগুলো নেটওয়ার্কে জানানো যায়। Chrome, Brave ও Firefox নিজেদের জন্যও একই অনুমতি চায়; Safari-র এটি লাগে না। macOS আর যা যা জানতে চাইতে পারে, তা আছে <a href="#permissions">অনুমতি ও নোটিফিকেশন</a>-এ।</p>
+</section>
+<section id="first-check">
+<h2>সেটআপ পরীক্ষা করুন</h2>
+<p>এই Mac-এ এখনো কী দরকার, তা সবসময় <b>{name} &gt; সেটআপ পরীক্ষা</b>-এ দেখা যায়। একই পরীক্ষাগুলো Terminal-এ <code>{command} check</code> দিয়ে চলে।</p>
+<figure>
+<div class="mock mid" role="img" aria-label="সেটআপ পরীক্ষা: কোনো সমস্যা নেই, 1টি ঐচ্ছিক জিনিস সেট আপ করা নেই, সঙ্গে আবার পরীক্ষা করুন বাটন। পোর্ট 80 ও 443, HTTPS সার্টিফিকেট ও সাইটের নাম ঠিক আছে; Terminal-এ কমান্ড সেট আপ করা নেই; নোটিফিকেশনের অনুমতি দেওয়া আছে।">
+<div class="pane top" aria-hidden="true">
+<div class="sect"><span class="grow">কোনো সমস্যা নেই; 1টি ঐচ্ছিক জিনিস সেট আপ করা নেই</span><span class="btn">আবার পরীক্ষা করুন</span></div>
+<div class="card">
+<div class="r"><i class="st on"></i><span class="l">পোর্ট 80 ও 443</span><span class="val">{name} ব্যবহার করছে</span></div>
+<div class="r"><i class="st on"></i><span class="l">HTTPS সার্টিফিকেট</span><span class="val">বিশ্বস্ত</span></div>
+<div class="r"><i class="st on"></i><span class="l">সাইটের নাম</span><span class="val">জানানো হয়েছে</span></div>
+<div class="r"><i class="st"></i><span class="l">Terminal-এ কমান্ড<small>সেটিংসে “Terminal-এ {name}-এর টুল ব্যবহার করুন” চালু করুন, তারপর একটি নতুন Terminal উইন্ডো খুলুন।</small></span><span class="val">সেট আপ করা নেই</span></div>
+<div class="r"><i class="st on"></i><span class="l">নোটিফিকেশন</span><span class="val">অনুমতি দেওয়া আছে</span></div>
+</div>
+</div>
+</div>
+<figcaption>সেটআপ পরীক্ষা, সেটিংসে এবং {name} মেনুতে।</figcaption>
+</figure>
+<p>তারপর আপনার প্রথম সাইট যোগ করুন: <a href="#folder">এই Mac-এর একটি ফোল্ডার</a>।</p>
+</section>
+</article>
+
+<article id="window" data-group="start">
+<h1>উইন্ডো</h1>
+<p class="lede">কোন জিনিস কোথায়, আর চিহ্নগুলোর অর্থ কী।</p>
+<section id="window-parts">
+<h2>সাইডবার, হোম ও সেটিংস</h2>
+<ul>
+<li><b>সাইডবারে</b> প্রথমে <b>হোম</b>, তারপর <b>সাইট</b>, <b>সার্ভিস</b>, <b>ল্যাঙ্গুয়েজ</b> ও <b>টুল</b> থাকে। প্রতিটি সার্ভিস ও ল্যাঙ্গুয়েজের নামের সঙ্গে তার পূর্ণ ভার্সন থাকে, যেমন PHP 8.5.1, যাতে কোনো ফিক্স ইনস্টল হয়েছে কি না তা আপনি সাথে সাথে দেখতে পান।</li>
+<li><b>হোম</b> দেখায় কী চলছে, কী ঠিক নেই এবং কী অন্যদের জন্য খোলা: যে সাইট ও সার্ভারগুলো চলছে, প্রতিটির সঙ্গে <b>বন্ধ করুন</b>, সাইটের সাথে <b>খুলুন</b>-ও; নেটওয়ার্কে বা পাবলিক লিংকে শেয়ার করা সাইট; গত এক দিনের এরর; নতুন ভার্সন ও ব্যাকআপ। সারির শেষের তীরচিহ্নে ক্লিক করলে তার পেজ খোলে। বন্ধ সাইট ও সার্ভারগুলো থাকে <b>সাইট</b> ও <b>সার্ভিস</b> পেজে; দশ বা তার বেশি সাইট থাকলে হোমের একটি ফিল্টার যেকোনোটি খুঁজে দেয়।</li>
+<li>টুলবারের <b>প্লাস বাটন</b> এবং <b>File</b> মেনুতে আছে <b>নতুন সাইট</b> (<kbd>⌘N</kbd>), <b>সার্ভিস যোগ করুন</b> ও <b>ল্যাঙ্গুয়েজ যোগ করুন</b>।</li>
+<li><b>সেটিংস</b>-এ (<kbd>⌘,</kbd>) ছয়টি ট্যাব আছে: <b>সাধারণ</b>, <b>নেটওয়ার্ক</b>, <b>Terminal ও এজেন্ট</b>, <b>স্টোরেজ</b>, <b>সেটআপ পরীক্ষা</b> ও <b>পরিচিতি</b>। <b>পরিচিতি</b>-তে {name}-এর ভার্সন দেখা যায়, আর আছে <b>GitHub-এ দেখুন</b>। <b>সাধারণ</b>-এর শুরুতেই আছে <b>ভাষা</b>: আপনি অন্য কোনো ভাষা বেছে না নেওয়া পর্যন্ত {name} এই Mac-এর ভাষাতেই চলে, আর <b>এখনই আবার খুলুন</b> {name}-কে সেই ভাষায় আবার খোলে।</li>
+<li>এই গাইড খোলে <b>Help &gt; {name} সহায়তা</b> থেকে (<kbd>⌘?</kbd>)।</li>
+</ul>
+</section>
+<section id="window-marks">
+<h2>পাঁচটি অবস্থা</h2>
+<table>
+<thead><tr><th>চিহ্ন</th><th>অবস্থা</th><th>অর্থ</th></tr></thead>
+<tbody>
+<tr><td><span class="mock swatch" role="img" aria-label="একটি ভরাট বৃত্ত"><i class="st on"></i></span></td><td>চলছে</td><td>সাইট বা সার্ভিস কাজ করছে।</td></tr>
+<tr><td><span class="mock swatch" role="img" aria-label="একটি ডট দেওয়া বৃত্ত"><i class="st dots"></i></span></td><td>চালু হচ্ছে</td><td>চালু হচ্ছে। একটু পরেই কাজ করবে।</td></tr>
+<tr><td><span class="mock swatch" role="img" aria-label="একটি ফাঁপা বৃত্ত"><i class="st"></i></span></td><td>বন্ধ</td><td>চালু করা হয়নি, বা আপনি বন্ধ করেছেন।</td></tr>
+<tr><td><span class="mock swatch" role="img" aria-label="একটি চাঁদ"><i class="st moon"></i></span></td><td>স্লিপে আছে</td><td><b>ব্যবহার না হলে স্লিপ</b> চালু থাকা একটি সাইট, যেটিতে কিছুক্ষণ কোনো রিকোয়েস্ট আসেনি। পরের রিকোয়েস্টে এটি নিজে থেকেই চালু হয়।</td></tr>
+<tr><td><span class="mock swatch" role="img" aria-label="একটি ডায়মন্ড"><i class="st bad"></i></span></td><td>সমস্যা আছে</td><td>কিছু একটা ঠিক নেই: কোনো পোর্ট দখল হয়ে আছে, কোনো ফোল্ডার নেই, কোনো কমান্ড হঠাৎ বন্ধ হয়ে গেছে। সারিতেই লেখা থাকে কী হয়েছে।</td></tr>
+</tbody>
+</table>
+</section>
+<section id="window-menubar">
+<h2>মেনু বারের আইকন</h2>
+<p>মেনু বারের আইকনটি {name}-এর চিহ্ন। কোনো সার্ভিস চললে এর শিখা ভরাট থাকে, আর কোনোটি না চললে থাকে একটি হালকা রেখা; কোনো সমস্যা থাকলে এতে একটি ! চিহ্ন থাকে। মেনুর প্রথম লাইনে লেখা থাকে কী চলছে। তার নিচে <b>সমস্যা আছে</b> ও <b>অন্যদের জন্য খোলা</b> থাকে শুধু তখনই, যখন তালিকায় দেখানোর মতো কিছু থাকে: যে সার্ভার, সাইট বা সেটআপ পরীক্ষা একবার দেখা দরকার, এবং শেয়ার করা বা পাবলিক লিংকওয়ালা প্রতিটি সাইট, পাশে <b>শেয়ার করা বন্ধ করুন</b>, <b>লিংক কপি করুন</b> ও <b>লিংক বন্ধ করুন</b>। এরপর আসে চালু থাকা, স্লিপে থাকা বা সমস্যা আছে এমন সর্বোচ্চ পাঁচটি সাইট, আর এর বেশি থাকলে <b>সব সাইট</b>; <b>সার্ভিস</b> ও <b>টুল</b>; <b>সব বন্ধ করুন</b> (কিছু না চললে <b>সব চালু করুন</b>); <b>{name} খুলুন</b>, <b>সেটিংস</b> ও <b>প্রস্থান করে সবকিছু বন্ধ করুন</b>। {name} মেনু বারে, Dock-এ, নাকি দুই জায়গাতেই দেখাবে, তা বেছে নেওয়া হয় <b>সেটিংস &gt; সাধারণ</b>-এ।</p>
+<figure>
+<div class="mock small" role="img" aria-label="মেনু বারের আইকনের মেনু: 2টি সাইট ও 3টি সার্ভিস চলছে; অন্যদের জন্য খোলা-এর নিচে পাবলিক লিংকসহ shop, যার সাবমেনু খোলা, তাতে লিংক কপি করুন ও লিংক বন্ধ করুন; shop.local ও api.local সাইট চলছে এবং blog.local স্লিপে আছে; তারপর সব সাইট, সার্ভিস, টুল, সব বন্ধ করুন, {name} খুলুন, সেটিংস এবং প্রস্থান করে সবকিছু বন্ধ করুন।">
+<div aria-hidden="true">
+<div class="menubar"><svg><use href="#g-wifi"/></svg><svg><use href="#g-mark"/></svg><span>মঙ্গল 9:41</span></div>
+<div class="desk">
+<div class="mock menu">
+<div class="mi sel">লিংক কপি করুন</div>
+<div class="mi">লিংক বন্ধ করুন</div>
+</div>
+<div class="mock menu">
+<div class="mi dim">2টি সাইট ও 3টি সার্ভিস চলছে</div>
+<div class="mh">অন্যদের জন্য খোলা</div>
+<div class="mi picked btn flat">shop: পাবলিক লিংক<span class="grow"></span>›</div>
+<hr>
+<div class="mi"><i class="st on"></i>shop.local</div>
+<div class="mi"><i class="st on"></i>api.local</div>
+<div class="mi"><i class="st moon"></i>blog.local: স্লিপে আছে</div>
+<div class="mi">সব সাইট<span class="grow"></span>›</div>
+<hr>
+<div class="mi">সার্ভিস<span class="grow"></span>›</div>
+<div class="mi">টুল<span class="grow"></span>›</div>
+<hr>
+<div class="mi">সব বন্ধ করুন</div>
+<hr>
+<div class="mi">{name} খুলুন</div>
+<div class="mi">সেটিংস…</div>
+<div class="mi">প্রস্থান করে সবকিছু বন্ধ করুন</div>
+</div>
+</div>
+</div>
+</div>
+<figcaption>মেনুতে কোনো সাইট বেছে নিলে সেটি ব্রাউজারে খোলে, না চললে আগে চালু করা হয়। সমস্যা আছে এমন সাইট বেছে নিলে উইন্ডোতে তার পেজ খোলে।</figcaption>
+</figure>
+</section>
+</article>
+
+<article id="kinds" data-group="sites">
+<h1>কোন প্রজেক্টের জন্য কোন ধরন</h1>
+<p class="lede">একটি সাইটের তিনটি ধরনের যেকোনো একটি থাকে। ব্রাউজারের রিকোয়েস্টের জবাব কে দেবে, তা ঠিক হয় ধরন দিয়ে।</p>
+<section id="kinds-table">
+<h2>তিনটি ধরন</h2>
+<table>
+<thead><tr><th>আপনার প্রজেক্ট</th><th>ধরন</th><th>{name} যা করে</th></tr></thead>
+<tbody>
+<tr><td>Laravel, Symfony, WordPress, Drupal, Craft, CodeIgniter, CakePHP, Statamic, Joomla বা সাধারণ PHP
+<div class="kinds" aria-hidden="true"><i class="tile t-php"><svg><use href="#m-php"/></svg></i><i class="tile t-laravel"><svg><use href="#m-laravel"/></svg></i><i class="tile t-wordpress"><svg><use href="#m-wordpress"/></svg></i><i class="tile t-drupal"><svg><use href="#m-drupal"/></svg></i><i class="tile t-craftcms"><svg><use href="#m-craftcms"/></svg></i><i class="tile t-statamic"><svg><use href="#m-statamic"/></svg></i></div></td><td><a href="#php">PHP</a></td><td>ওয়েব সার্ভার আপনার বেছে নেওয়া PHP ভার্সনে আপনার পেজগুলো চালায়।</td></tr>
+<tr><td>HTML, CSS ও JavaScript ফাইল, বা কোনো ফ্রন্ট এন্ডের বিল্ড করা আউটপুট
+<div class="kinds" aria-hidden="true"><i class="tile t-html5"><svg><use href="#m-html5"/></svg></i></div></td><td><a href="#static">স্ট্যাটিক ফাইল</a></td><td>ওয়েব সার্ভার ফাইলগুলো যেমন আছে তেমনই পাঠায়।</td></tr>
+<tr><td>Next.js, Express, Django, Flask, Rails, Sinatra, Phoenix, বা একটি Go, Rust, Java, .NET, Bun বা Deno সার্ভার
+<div class="kinds" aria-hidden="true"><i class="tile t-node"><svg><use href="#m-node"/></svg></i><i class="tile t-nextdotjs"><svg><use href="#m-nextdotjs"/></svg></i><i class="tile t-python"><svg><use href="#m-python"/></svg></i><i class="tile t-django"><svg><use href="#m-django"/></svg></i><i class="tile t-ruby"><svg><use href="#m-ruby"/></svg></i><i class="tile t-rails"><svg><use href="#m-rails"/></svg></i><i class="tile t-go"><svg><use href="#m-go"/></svg></i><i class="tile t-rust"><svg><use href="#m-rust"/></svg></i><i class="tile t-elixir"><svg><use href="#m-elixir"/></svg></i><i class="tile t-java"><svg><use href="#m-java"/></svg></i><i class="tile t-dotnet"><svg><use href="#m-dotnet"/></svg></i><i class="tile t-bun"><svg><use href="#m-bun"/></svg></i><i class="tile t-deno"><svg><use href="#m-deno"/></svg></i></div></td><td><a href="#app">নিজস্ব সার্ভারসহ অ্যাপ</a></td><td>আপনার অ্যাপ একটি পোর্টে শোনে। {name} এটি চালু করে, এটিকে ঠিকানা ও HTTPS দেয় এবং রিকোয়েস্টগুলো এর কাছে পাঠিয়ে দেয়।</td></tr>
+</tbody>
+</table>
+<p>প্রতিটি ধরনই একই সুবিধাগুলো পায়: <code>.local</code> দিয়ে শেষ হওয়া একটি ঠিকানা, HTTPS, চাইলে একটি ডেটাবেস, পাশাপাশি চলা কমান্ড এবং লগ।</p>
+</section>
+<section id="kinds-ways">
+<h2>শুরু করার তিনটি উপায়</h2>
+<table>
+<thead><tr><th>নতুন সাইট যোগ করুন-এর ওপরে</th><th>কখন</th><th>গাইড</th></tr></thead>
+<tbody>
+<tr><td><b>বিদ্যমান প্রজেক্ট</b></td><td>প্রজেক্টটি আগে থেকেই আপনার Mac-এ আছে। {name} যেখানে আছে সেখান থেকেই এটি সার্ভ করে।</td><td><a href="#folder">এই Mac-এর একটি ফোল্ডার</a></td></tr>
+<tr><td><b>নতুন প্রজেক্ট</b></td><td>আপনি একটি নতুন প্রজেক্ট শুরু করছেন। {name} Laravel, Symfony, WordPress, খালি PHP, স্ট্যাটিক HTML, Next.js, Vite, Django, Phoenix, ASP.NET Core, Deno, Go ও Rust প্রজেক্ট তৈরি করে, এবং এই Mac-এ ল্যাঙ্গুয়েজটি না থাকলে আগে সেটি ইনস্টল করে।</td><td><a href="#template">একটি নতুন প্রজেক্ট</a></td></tr>
+<tr><td><b>Git থেকে</b></td><td>প্রজেক্টটি একটি রিপোজিটরিতে আছে।</td><td><a href="#git">Git থেকে একটি প্রজেক্ট</a></td></tr>
+</tbody>
+</table>
+</section>
+</article>
+
+<article id="folder" data-group="sites">
+<h1>এই Mac-এর একটি ফোল্ডার</h1>
+<p class="lede">সাধারণ উপায়: প্রজেক্টটি আগে থেকেই আপনার Mac-এ আছে, আর আপনি এটিকে একটি ঠিকানা দেন।</p>
+<section id="folder-steps">
+<h2>সাইট যোগ করুন</h2>
+<ol>
+<li><b>File &gt; নতুন সাইট</b> বেছে নিন (<kbd>⌘N</kbd>)।</li>
+<li>ওপরে <b>বিদ্যমান প্রজেক্ট</b> বেছে নেওয়া অবস্থায় রাখুন এবং <b>ফোল্ডার</b>-এর পাশে <b>বেছে নিন</b> ক্লিক করুন।</li>
+<li>{name} ফোল্ডারটি পড়ে বাকিটা পূরণ করে: ধরন, পাবলিক ফোল্ডার, <code>.php-version</code> ফাইল থেকে PHP ভার্সন, বা অ্যাপের জন্য চালু করার কমান্ড। পরিচিত কোনো ফ্রেমওয়ার্ক পেলে তার নাম <b>পাওয়া গেছে</b>-এর পাশে দেখায়। যা মেলে না তা বদলে দিন।</li>
+<li><b>নাম</b> দেখে নিন। এটিই ঠিকানা হয়: <code>shop</code> নামটি <code>https://shop.local</code>-এ খোলে। নামে থাকে ছোট হাতের অক্ষর, অঙ্ক ও হাইফেন।</li>
+<li>চাইলে <b>ডেটাবেস</b>-এর নিচে <b>…-এ নতুন ডেটাবেস</b> বেছে নিন। ফোল্ডারে <code>.env</code> ফাইল থাকলে <b>কানেকশনটি .env-এ লিখুন</b> তাতে ডেটাবেস, মেইল ও ক্যাশের লাইনগুলো যোগ করে, আর আগের ফাইলটির একটি কপি পাশেই রাখা হয়।</li>
+<li><b>সাইট যোগ করুন</b> ক্লিক করুন। সাইটটি সাথে সাথে চালু হয়, এবং <b>ব্রাউজারে খুলুন</b> এটি খোলে।</li>
+</ol>
+<p><b>নতুন সাইট</b>-এর জন্য ওয়েব সার্ভার লাগে, তাই Apache ইনস্টল না হওয়া পর্যন্ত এটি অপেক্ষা করে। <b>সেটিংস &gt; সাধারণ</b>-এর <b>নতুন সাইটের জন্য ওয়েব সার্ভার</b> ও <b>নতুন সাইটের জন্য ডেটাবেস</b> ঠিক করে শিটটি কী দিয়ে শুরু হবে।</p>
+<figure>
+<div class="mock small" role="img" aria-label="বিদ্যমান প্রজেক্ট বেছে নেওয়া নতুন সাইট যোগ করুন শিট: ফোল্ডার shop, নাম shop ও ঠিকানা shop.local, পাওয়া গেছে Laravel, ধরন PHP, পাবলিক ফোল্ডার public, PHP 8.5, ওয়েব সার্ভার Apache, MySQL 8.4-এ নতুন ডেটাবেস, এবং বাতিল ও সাইট যোগ করুন বাটন।">
+<div class="sheet" aria-hidden="true">
+<b>নতুন সাইট যোগ করুন</b>
+<span class="seg"><span class="on">বিদ্যমান প্রজেক্ট</span><span>নতুন প্রজেক্ট</span><span>Git থেকে</span></span>
+<div class="card">
+<div class="r"><span class="l">ফোল্ডার</span><span class="val">~/Sites/shop</span><span class="btn">বেছে নিন…</span></div>
+<div class="r"><span class="l">নাম</span><span class="fld">shop</span></div>
+<div class="r"><span class="l">ঠিকানা</span><span class="val">shop.local</span></div>
+<div class="r"><span class="l">পাওয়া গেছে</span><i class="tile tiny t-laravel"><svg><use href="#m-laravel"/></svg></i><span class="val">Laravel</span></div>
+</div>
+<div class="card">
+<div class="r"><span class="l">ধরন</span><span class="pop">PHP</span></div>
+<div class="r"><span class="l">পাবলিক ফোল্ডার</span><span class="fld">public</span></div>
+<div class="r"><span class="l">PHP</span><span class="pop">8.5.1</span></div>
+<div class="r"><span class="l">ওয়েব সার্ভার</span><span class="pop">Apache</span></div>
+</div>
+<div class="card"><div class="r"><span class="l">ডেটাবেস</span><span class="pop">MySQL 8.4-এ নতুন ডেটাবেস</span></div></div>
+<div class="foot">নাম হবে shop। সার্ভার না চললে সেটি চালু করা হয়।</div>
+<div class="acts"><span class="btn">বাতিল</span><span class="btn pri">সাইট যোগ করুন</span></div>
+</div>
+</div>
+<figcaption>নতুন সাইট যোগ করুন, একটি Laravel প্রজেক্টের ফোল্ডার থেকে পূরণ করা।</figcaption>
+</figure>
+<p class="note"><code>adminer</code>, <code>mailpit</code>, <code>pgweb</code>, <code>phpcacheadmin</code>, <code>phpmyadmin</code> ও <code>{command}</code> নামগুলো টুল ও এই গাইডের জন্য রাখা আছে।</p>
+</section>
+<section id="folder-later">
+<h2>পরে বদলান</h2>
+<p>আপনি যা যা বেছে নিয়েছেন সবই সাইটের পেজে আছে: সাইডবারে দেখানো নাম, ঠিকানা, ফোল্ডার ও পাবলিক ফোল্ডার, PHP ভার্সন, ওয়েব সার্ভার এবং ডেটাবেস। <b>ঠিকানা</b>-র পাশের <b>বদলান</b> সাইটকে নতুন ঠিকানা দেয়; <b>আরও ঠিকানা</b> এমন নাম যোগ করে, যা একই সাইট খোলে।</p>
+<p>পেজের শেষে থাকা <b>ডুপ্লিকেট করুন</b> অন্য নামে সাইটটির একটি কপি তৈরি করে, আর <b>সাইট সরিয়ে ফেলুন</b> এটি সার্ভ করা বন্ধ করে। সাইটের ফোল্ডার, তার ফাইল ও তার ডেটাবেসে হাত দেওয়া হয় না; সাইটটি কী কী রেখে যায়, তা <a href="#maintenance">মেইনটেন্যান্স</a>-এ দেখা যায়।</p>
+</section>
+</article>
+
+<article id="php" data-group="sites">
+<h1>একটি PHP সাইট</h1>
+<p class="lede">Laravel, Symfony, WordPress ও অন্য সব PHP প্রজেক্ট, প্রতিটি তার দরকারি PHP ভার্সনে।</p>
+<section id="php-steps">
+<h2>যোগ করুন</h2>
+<ol>
+<li><b>নতুন সাইট যোগ করুন</b>-এ ফোল্ডারটি বেছে নিন এবং <b>ধরন</b>-কে <b>PHP</b> করুন।</li>
+<li><b>পাবলিক ফোল্ডার</b> হলো প্রজেক্টের ভেতরের সেই ফোল্ডার, যা ব্রাউজার দেখে। Laravel ও Symfony <code>public</code> ব্যবহার করে; WordPress পুরো ফোল্ডারটি ব্যবহার করে, তাই ঘরটি খালি রাখুন।</li>
+<li><b>PHP</b>-এর নিচে ভার্সন বেছে নিন। প্রতিটি সাইটের নিজস্ব ভার্সন থাকে, এবং কয়েকটি ভার্সন পাশাপাশি চলে।</li>
+<li>nginx ইনস্টল করা থাকলে <b>ওয়েব সার্ভার</b> <b>Apache</b> বা <b>nginx</b> বেছে নিতে দেয়।</li>
+</ol>
+<p>এখনো ইনস্টল না করা PHP ভার্সন আসে <b>File &gt; ল্যাঙ্গুয়েজ যোগ করুন</b> থেকে।</p>
+</section>
+<section id="php-server">
+<h2>PHP ভার্সন ও ওয়েব সার্ভার</h2>
+<p>সাইটের পেজে, <b>ল্যাঙ্গুয়েজ ও ওয়েব সার্ভার</b>-এর নিচে, আপনি যেকোনো সময় PHP ভার্সন বা ওয়েব সার্ভার বদলাতে পারেন।</p>
+<figure>
+<div class="mock mid" role="img" aria-label="সাইটের পেজের ল্যাঙ্গুয়েজ ও ওয়েব সার্ভার অংশ: PHP 8.5, এই সাইটের জন্য PHP-এর মান ও .user.ini এডিট করুন বাটন, এবং ওয়েব সার্ভার Apache।">
+<div class="pane part" aria-hidden="true">
+<div class="sect">ল্যাঙ্গুয়েজ ও ওয়েব সার্ভার</div>
+<div class="card">
+<div class="r"><span class="l">PHP</span><span class="pop">8.5.1</span></div>
+<div class="r"><span class="l">এই সাইটের জন্য PHP-এর মান</span><span class="btn">.user.ini এডিট করুন…</span></div>
+<div class="r"><span class="l">ওয়েব সার্ভার</span><span class="pop">Apache</span></div>
+</div>
+</div>
+</div>
+</figure>
+<ul>
+<li><b>.user.ini এডিট করুন</b> দিয়ে শুধু এই সাইটের জন্য PHP-এর মান ঠিক করা যায়, যেমন মেমোরি লিমিট।</li>
+<li>Apache <code>.htaccess</code> ফাইল পড়ে। nginx পড়ে না, তার বদলে সাইটের পেজে এর জন্য আছে <b>রিরাইট রুল</b>।</li>
+<li>এক্সটেনশন ও সব সাইটের জন্য সেটিংস থাকে PHP ভার্সনের পেজে: <a href="#languages">ল্যাঙ্গুয়েজ ও ভার্সন</a>।</li>
+</ul>
+</section>
+</article>
+
+<article id="static" data-group="sites">
+<h1>স্ট্যাটিক ফাইল</h1>
+<p class="lede">HTML, CSS ও JavaScript, যেমন আছে তেমনই পাঠানো হয়।</p>
+<section id="static-steps">
+<h2>যোগ করুন</h2>
+<ol>
+<li><b>নতুন সাইট যোগ করুন</b>-এ ফোল্ডারটি বেছে নিন এবং <b>ধরন</b>-কে <b>স্ট্যাটিক ফাইল</b> করুন।</li>
+<li>পেজগুলো প্রজেক্টের ভেতরের কোনো ফোল্ডারে থাকলে, যেমন <code>dist</code> বা <code>public</code>, <b>পাবলিক ফোল্ডার</b>-এ তার নাম দিন।</li>
+</ol>
+<p>নতুন একটি শুরু করতে <b>নতুন প্রজেক্ট</b> এবং <b>স্ট্যাটিক HTML</b> টাইলটি বেছে নিন: <a href="#template">একটি নতুন প্রজেক্ট</a>।</p>
+</section>
+<section id="static-build">
+<h2>বিল্ড লাগে এমন ফ্রন্ট এন্ড</h2>
+<p>{name} যে Node.js ইনস্টল করে, তা দিয়ে বিল্ড করুন: <b>ল্যাঙ্গুয়েজ যোগ করুন</b>-এ Node.js যোগ করুন, তারপর প্রজেক্টের ফোল্ডারে:</p>
+<pre><code>npm install
+npm run build</code></pre>
+<p><b>পাবলিক ফোল্ডার</b>-এ আউটপুটের ফোল্ডারটি দিন। কাজের মাঝে বারবার বিল্ড করতে চাইলে বিল্ডটিকে সাইটের একটি কমান্ড হিসেবে যোগ করুন: <a href="#commands">Worker ও অন্যান্য কমান্ড</a>।</p>
+</section>
+</article>
+
+<article id="app" data-group="sites">
+<h1>Node.js, Python, Ruby, Go ও অন্যান্য অ্যাপ</h1>
+<p class="lede">যে অ্যাপ নিজের সার্ভার নিয়ে আসে, সেটি একটি পোর্টে চলে। {name} এটি চালু করে এবং এর সামনে একটি ঠিকানা ও HTTPS বসায়।</p>
+<section id="app-steps">
+<h2>যোগ করুন</h2>
+<ol>
+<li><b>File &gt; ল্যাঙ্গুয়েজ যোগ করুন</b>-এ ল্যাঙ্গুয়েজটি ইনস্টল করুন।</li>
+<li><b>নতুন সাইট যোগ করুন</b>-এ ফোল্ডারটি বেছে নিন। {name}-এর পরিচিত প্রজেক্ট হলে <b>ধরন</b> আগে থেকেই <b>নিজস্ব সার্ভারসহ অ্যাপ</b>; না হলে নিজে ঠিক করুন।</li>
+<li><b>অ্যাপের পোর্ট</b>-এ একটি খালি পোর্ট বসানো থাকে। সেটিই রাখুন, বা আপনার অ্যাপ যে পোর্টে শোনে তা লিখুন।</li>
+<li><b>চালু করার কমান্ড</b> দেখে নিন, বা একটি লিখুন। সাইট যতবার চালু হয়, এটি প্রজেক্টের ফোল্ডারে চলে, আর <code>PORT</code>-এ থাকে পোর্টটি। অ্যাপ নিজে চালু করলে এটি খালি রাখুন।</li>
+<li><b>সাইট যোগ করুন</b> ক্লিক করুন।</li>
+</ol>
+<figure>
+<div class="mock small" role="img" aria-label="একটি অ্যাপের জন্য নতুন সাইট যোগ করুন শিট, বিদ্যমান প্রজেক্ট বেছে নেওয়া এবং Node.js পাওয়া গেছে: ধরন নিজস্ব সার্ভারসহ অ্যাপ, অ্যাপের পোর্ট 4100, এবং পোর্টসহ চালু করার কমান্ড npm run dev।">
+<div class="sheet" aria-hidden="true">
+<b>নতুন সাইট যোগ করুন</b>
+<span class="seg"><span class="on">বিদ্যমান প্রজেক্ট</span><span>নতুন প্রজেক্ট</span><span>Git থেকে</span></span>
+<div class="card">
+<div class="r"><span class="l">ফোল্ডার</span><span class="val">~/Sites/dashboard</span><span class="btn">বেছে নিন…</span></div>
+<div class="r"><span class="l">নাম</span><span class="fld">dashboard</span></div>
+<div class="r"><span class="l">ঠিকানা</span><span class="val">dashboard.local</span></div>
+<div class="r"><span class="l">পাওয়া গেছে</span><i class="tile tiny t-node"><svg><use href="#m-node"/></svg></i><span class="val">Node.js</span></div>
+</div>
+<div class="card">
+<div class="r"><span class="l">ধরন</span><span class="pop">নিজস্ব সার্ভারসহ অ্যাপ</span></div>
+<div class="r"><span class="l">অ্যাপের পোর্ট</span><span class="fld short mono">4100</span></div>
+<div class="r"><span class="l">চালু করার কমান্ড</span><span class="fld long mono">npm run dev -- --port $PORT</span></div>
+</div>
+<div class="acts"><span class="btn">বাতিল</span><span class="btn pri">সাইট যোগ করুন</span></div>
+</div>
+</div>
+<figcaption>একটি Node.js প্রজেক্ট। চালু করার কমান্ডটি এর package.json থেকে পূরণ করা হয়েছে।</figcaption>
+</figure>
+</section>
+<section id="app-commands">
+<h2>চালু করার কমান্ড</h2>
+<p>ফোল্ডারে এই ফাইলগুলোর কোনোটি থাকলে চালু করার কমান্ড নিজে থেকেই পূরণ হয়ে যায়:</p>
+<table>
+<thead><tr><th>ফোল্ডারের ফাইল</th><th>যার জন্য</th><th>চালু করার কমান্ড</th></tr></thead>
+<tbody>
+<tr><td><code>next.config.ts</code>, <code>.mjs</code> বা <code>.js</code></td><td>Next.js</td><td><code>npm run dev -- --hostname 127.0.0.1 --port $PORT</code></td></tr>
+<tr><td><code>vite.config.ts</code>, <code>.mjs</code> বা <code>.js</code></td><td>Vite</td><td><code>npm run dev -- --host 127.0.0.1 --port $PORT</code></td></tr>
+<tr><td><code>package.json</code></td><td>Node.js: Express ও অন্যান্য</td><td><code>npm run dev -- --port $PORT</code></td></tr>
+<tr><td><code>manage.py</code></td><td>Python: Django</td><td><code>python3 manage.py runserver 127.0.0.1:$PORT</code>, ফোল্ডারে <code>.venv/bin/python</code> থাকলে সেটি দিয়ে</td></tr>
+<tr><td><code>bin/rails</code></td><td>Ruby: Rails</td><td><code>bin/rails server -b 127.0.0.1 -p $PORT</code></td></tr>
+<tr><td><code>config.ru</code></td><td>Ruby: Sinatra ও অন্যান্য Rack অ্যাপ</td><td><code>bundle exec rackup --port $PORT</code></td></tr>
+<tr><td>যে <code>go.mod</code>-এ <code>go.laravel.com</code> উল্লেখ আছে</td><td>Laravel Go</td><td rowspan="2"><code>env SERVER_PORT=$PORT npm run dev:server</code>, পাশে <b>Queue</b> ও <b>Assets</b> কমান্ডসহ</td></tr>
+<tr><td>যে <code>Cargo.toml</code>-এ <code>laravel-rust</code> উল্লেখ আছে</td><td>Laravel Rust</td></tr>
+<tr><td><code>go.mod</code></td><td>Go</td><td><code>go run .</code></td></tr>
+<tr><td><code>Cargo.toml</code></td><td>Rust</td><td><code>cargo run</code></td></tr>
+<tr><td>যে <code>mix.exs</code>-এ Phoenix উল্লেখ আছে</td><td>Elixir: Phoenix</td><td><code>mix phx.server</code></td></tr>
+<tr><td><code>mix.exs</code></td><td>Elixir</td><td><code>mix run --no-halt</code></td></tr>
+<tr><td>একটি <code>.csproj</code> বা <code>.fsproj</code> ফাইল</td><td>.NET: ASP.NET Core</td><td><code>dotnet run --urls http://127.0.0.1:$PORT</code></td></tr>
+<tr><td><code>deno.json</code> বা <code>deno.jsonc</code></td><td>Deno</td><td><code>deno serve --watch -R --host 127.0.0.1 --port $PORT main.ts</code></td></tr>
+</tbody>
+</table>
+<p>অন্য যেকোনো কিছুর জন্য সেই কমান্ডটি লিখুন, যা আপনি Terminal-এ লিখতেন, যেমন <code>.venv/bin/flask run --port $PORT</code>, <code>bun run dev</code> বা <code>java -jar app.jar</code>।</p>
+<p class="note">আপনার অ্যাপকে <code>PORT</code>-এ থাকা পোর্টে, এই Mac-এর নিজস্ব ঠিকানা 127.0.0.1-এ শুনতে হবে। চালু করার কমান্ডটি সাইটের পেজে <b>কমান্ড</b>-এর নিচে প্রথম এন্ট্রি, যার নাম <b>Server</b>, আর এটি যা প্রিন্ট করে তা থাকে <b>লগ</b>-এ। ব্রাউজার কোনো এরর দেখালে আগে সেখানে দেখুন।</p>
+</section>
+<section id="app-address">
+<h2>ঠিকানার জন্য ফ্রেমওয়ার্কের যা লাগে</h2>
+<p>কিছু ফ্রেমওয়ার্ক শুধু পরিচিত নামেই সাড়া দেয়, আর শুরুতে <code>shop.local</code> সেগুলোর মধ্যে নেই। যেখানে একটি মান সেট করলেই হয়, সেখানে {name} নিজেই সাইটে সেই মান সেট করে দেয়; যেখানে ফ্রেমওয়ার্ক তার নিজস্ব একটি ফাইল পড়ে, সেখানে লাইনটি আপনি যোগ করবেন, এবং ফাইলে লাইনটি না আসা পর্যন্ত সাইটের পেজে <b>অ্যাপ সার্ভার</b>-এর নিচে তা বলা থাকে।</p>
+<table class="long">
+<thead><tr><th>ফ্রেমওয়ার্ক</th><th>সাইটের জন্য {name} যা সেট করে</th><th>আপনি যা যোগ করবেন</th></tr></thead>
+<tbody>
+<tr><td>Rails</td><td><code>RAILS_DEVELOPMENT_HOSTS=.local</code></td><td>কিছু না</td></tr>
+<tr><td>Vite, এবং এর ওপর তৈরি যা কিছু</td><td><code>__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS=.local</code></td><td>কিছু না</td></tr>
+<tr><td>Next.js</td><td><code>NEXT_TELEMETRY_DISABLED=1</code>, যাতে কোনো ব্যবহারের রিপোর্ট পাঠানো না হয়</td><td><code>next.config.ts</code>-এ <code>allowedDevOrigins: ["shop.local"]</code></td></tr>
+<tr><td>Django</td><td>কিছু না</td><td><code>settings.py</code>-এ: <code>ALLOWED_HOSTS = [".local", "localhost", "127.0.0.1"]</code> ও <code>SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")</code></td></tr>
+</tbody>
+</table>
+<p><b>নতুন প্রজেক্ট</b>-এ তৈরি প্রজেক্টে এই লাইনগুলো আগে থেকেই থাকে।</p>
+</section>
+</article>
+
+<article id="template" data-group="sites">
+<h1>একটি নতুন প্রজেক্ট</h1>
+<p class="lede">PHP, Go বা Rust-এ Laravel, Symfony, WordPress, Next.js, Vite, Django, Phoenix, ASP.NET Core, Deno, Go বা Rust: এক ধাপেই তৈরি, ঠিকানা দেওয়া ও চালু।</p>
+<section id="template-steps">
+<h2>সাইট তৈরি করুন</h2>
+<ol>
+<li><b>File &gt; নতুন সাইট</b> বেছে নিন এবং <b>নতুন প্রজেক্ট</b> ক্লিক করুন।</li>
+<li><b>যেখানে তৈরি হবে</b>-এর নিচে সেই ফোল্ডার বেছে নিন, যেখানে নতুন প্রজেক্টটি থাকবে। <b>সেটিংস &gt; সাধারণ</b>-এ প্রজেক্ট ফোল্ডার বেছে নিয়ে থাকলে এটি সেটি দিয়েই শুরু হয়।</li>
+<li><b>নাম</b> লিখুন। প্রজেক্টটি সেই নামের একটি নতুন ফোল্ডারে তৈরি হয়।</li>
+<li>একটি <b>ফ্রেমওয়ার্ক</b> ক্লিক করুন। টাইলগুলোর নিচের লাইনে লেখা থাকে এটি কীভাবে তৈরি হয়।</li>
+<li>ফ্রেমওয়ার্কের দরকারি কোনো ল্যাঙ্গুয়েজ এই Mac-এ না থাকলে সেটি তার সাইজসহ তালিকায় দেখা যায়, আর বাটনে লেখা থাকে <b>ইনস্টল করে তৈরি করুন</b>: ল্যাঙ্গুয়েজটি আগে ইনস্টল হয়।</li>
+<li>Laravel-এর জন্য এর <b>ভাষা</b> বেছে নিন: PHP, Go বা Rust।</li>
+<li>Laravel ও Symfony-এর জন্য ভার্সন বেছে নিন, বা <b>সবচেয়ে নতুন</b> রেখে দিন। প্রতিটি PHP ফ্রেমওয়ার্কের জন্য <b>PHP</b> ভার্সন, nginx ইনস্টল করা থাকলে <b>ওয়েব সার্ভার</b>, এবং প্রজেক্টের দরকার হলে একটি <b>ডেটাবেস</b> বেছে নিন। স্ট্যাটিক HTML-এর জন্য শুধু <b>ওয়েব সার্ভার</b> বেছে নিতে হয়।</li>
+<li>Vite-এর জন্য এর টেমপ্লেট বেছে নিন: React, Vue, Svelte বা অন্য কোনোটি।</li>
+<li><b>সাইট তৈরি করুন</b> ক্লিক করুন।</li>
+</ol>
+<p>Terminal-এ একই কাজ এক লাইনে হয়, <code>{command} site new static shop</code>: প্রজেক্টটি <b>সেটিংস &gt; সাধারণ</b>-এর প্রজেক্ট ফোল্ডারে সবচেয়ে নতুন ভার্সন দিয়ে তৈরি হয়, আর এর অ্যাড্রেস দেখানো হয়। শুধু <code>{command} site new</code> লিখলে ফ্রেমওয়ার্কগুলোর নাম দেখায়; <code>--nginx</code> বা <code>--apache</code> ওয়েব সার্ভার বেছে নেয়, আর <code>--database</code> ডেটাবেস সার্ভার।</p>
+<figure>
+<div class="mock small" role="img" aria-label="নতুন প্রজেক্ট বেছে নেওয়া নতুন সাইট যোগ করুন শিট: Sites ফোল্ডারে তৈরি হবে, নাম shop, ফ্রেমওয়ার্ক-এর নিচে চৌদ্দটি টাইল ও তাতে Rust বেছে নেওয়া, চালু করার কমান্ড cargo run, Rust 1.100 ইনস্টল করা নেই ও আগে ইনস্টল করা হবে, এবং ইনস্টল করে তৈরি করুন বাটন।">
+<div class="sheet" aria-hidden="true">
+<b>নতুন সাইট যোগ করুন</b>
+<span class="seg"><span>বিদ্যমান প্রজেক্ট</span><span class="on">নতুন প্রজেক্ট</span><span>Git থেকে</span></span>
+<div class="card">
+<div class="r"><span class="l">যেখানে তৈরি হবে</span><span class="val">~/Sites</span><span class="btn">বেছে নিন…</span></div>
+<div class="r"><span class="l">নাম</span><span class="fld">shop</span></div>
+<div class="r"><span class="l">ঠিকানা</span><span class="val">shop.local</span></div>
+</div>
+<div class="sect">ফ্রেমওয়ার্ক</div>
+<div class="card"><div class="pick">
+<span><i class="tile big t-laravel"><svg><use href="#m-laravel"/></svg></i>Laravel</span>
+<span><i class="tile big t-symfony"><svg><use href="#g-globe"/></svg></i>Symfony</span>
+<span><i class="tile big t-wordpress"><svg><use href="#m-wordpress"/></svg></i>WordPress</span>
+<span><i class="tile big t-php"><svg><use href="#m-php"/></svg></i>খালি PHP</span>
+<span><i class="tile big t-html5"><svg><use href="#m-html5"/></svg></i>স্ট্যাটিক HTML</span>
+<span><i class="tile big t-nextdotjs"><svg><use href="#m-nextdotjs"/></svg></i>Next.js</span>
+<span><i class="tile big t-vite"><svg><use href="#m-vite"/></svg></i>Vite</span>
+<span><i class="tile big t-django"><svg><use href="#m-django"/></svg></i>Django</span>
+<span><i class="tile big t-phoenix"><svg><use href="#m-phoenix"/></svg></i>Phoenix</span>
+<span><i class="tile big t-dotnet"><svg><use href="#m-dotnet"/></svg></i>ASP.NET Core</span>
+<span><i class="tile big t-deno"><svg><use href="#m-deno"/></svg></i>Deno</span>
+<span><i class="tile big t-go"><svg><use href="#m-go"/></svg></i>Go</span>
+<span class="on"><i class="tile big t-rust"><svg><use href="#m-rust"/></svg></i>Rust</span>
+<span><i class="tile big"><svg><use href="#g-term"/></svg></i>অন্যান্য</span>
+</div></div>
+<div class="foot">Rust। Axum দিয়ে চলা একটি Cargo প্রজেক্ট; প্রথমবার চালু করার সময় এটি কম্পাইল হয়।</div>
+<div class="card">
+<div class="r"><span class="l">চালু করার কমান্ড</span><span class="val mono">cargo run</span></div>
+<div class="r"><span class="l">Rust 1.100</span><span class="val">ইনস্টল করা নেই: 156.1 MB, আগে ইনস্টল করা হবে</span></div>
+</div>
+<div class="acts"><span class="btn">বাতিল</span><span class="btn pri">ইনস্টল করে তৈরি করুন</span></div>
+</div>
+</div>
+<figcaption>এমন একটি Mac-এ নতুন Rust প্রজেক্ট, যেখানে এখনো Rust নেই।</figcaption>
+</figure>
+</section>
+<section id="template-what">
+<h2>আপনি যা পান</h2>
+<table>
+<thead><tr><th>ফ্রেমওয়ার্ক</th><th>কীভাবে তৈরি হয়</th><th>যা লাগে</th></tr></thead>
+<tbody>
+<tr><td>Laravel</td><td>Composer দিয়ে, Laravel-এর নিজস্ব স্টার্টার প্রজেক্ট থেকে</td><td>PHP ও Composer</td></tr>
+<tr><td>Laravel, Go ল্যাঙ্গুয়েজে</td><td>Laravel CLI দিয়ে (<code>laravel new --go</code>), Vite-এ বিল্ড করা React পেজসহ। নির্মাতার কাছে এটি বেটা পর্যায়ে</td><td>Go, Node.js ও Laravel CLI</td></tr>
+<tr><td>Laravel, Rust ল্যাঙ্গুয়েজে</td><td>Laravel CLI দিয়ে (<code>laravel new --rust</code>), একই পেজসহ। বেটা পর্যায়ে; এটি এক-দুই মিনিট ধরে কম্পাইল হয় এবং এর ফোল্ডার 1.7 GB জায়গা নেয়</td><td>Rust, Node.js, Laravel CLI, এবং লিংক করার জন্য Apple-এর Command Line Tools</td></tr>
+<tr><td>Symfony</td><td>Composer দিয়ে, Symfony-র skeleton থেকে</td><td>PHP ও Composer</td></tr>
+<tr><td>WordPress</td><td>wordpress.org থেকে ডাউনলোড ও যাচাই করা</td><td>PHP</td></tr>
+<tr><td>খালি PHP</td><td>একটি <code>public/index.php</code>, যা জানায় যে এটি কাজ করছে</td><td>PHP</td></tr>
+<tr><td>স্ট্যাটিক HTML</td><td>একটি <code>index.html</code>, যা ওয়েব সার্ভার যেমন আছে তেমনই পাঠায়</td><td>কোনো ল্যাঙ্গুয়েজ লাগে না</td></tr>
+<tr><td>Next.js</td><td><code>create-next-app</code> দিয়ে, এর নিজস্ব পছন্দে: TypeScript, Tailwind CSS ও App Router</td><td>Node.js</td></tr>
+<tr><td>Vite</td><td><code>create-vite</code> দিয়ে, আপনার বেছে নেওয়া টেমপ্লেট থেকে: React, Vue, Svelte, Solid, Preact, Lit, Qwik বা Vanilla, প্রতিটি TypeScript-এ</td><td>Node.js</td></tr>
+<tr><td>Django</td><td>ফোল্ডারের নিজস্ব <code>.venv</code>-এ Django, <code>config</code> নামের একটি প্রজেক্টসহ। <b>ডেটাবেস</b>-এ একটি সার্ভার বেছে নিলে এর ডেটা থাকে PostgreSQL-এ, না হলে ফোল্ডারের SQLite-এ</td><td>Python</td></tr>
+<tr><td>Phoenix</td><td><code>mix phx.new</code> দিয়ে, এর নিজস্ব পছন্দে। <b>ডেটাবেস</b>-এ একটি সার্ভার বেছে নিলে এর ডেটা থাকে PostgreSQL-এ, না হলে ফোল্ডারের SQLite-এ</td><td>Erlang ও Elixir, এবং SQLite-এর ক্ষেত্রে ডেটাবেসের ড্রাইভারের জন্য Apple-এর Command Line Tools</td></tr>
+<tr><td>ASP.NET Core</td><td><code>dotnet new web</code> দিয়ে: একটি <code>Program.cs</code>, যা "Hello World!" দেখায়</td><td>.NET</td></tr>
+<tr><td>Deno</td><td><code>deno init --serve</code> দিয়ে: একটি <code>main.ts</code>, যা <code>deno serve</code> দিয়ে চলে</td><td>Deno</td></tr>
+<tr><td>Go</td><td>একটি ফাইল, <code>main.go</code>, যা Go-র নিজস্ব <code>net/http</code> দিয়ে, কোনো প্যাকেজ ছাড়াই চলে</td><td>Go</td></tr>
+<tr><td>Rust</td><td>একটি Cargo প্রজেক্ট, যা Axum দিয়ে চলে; প্রথমবার চালু করার সময় এটি কম্পাইল হয়</td><td>Rust, এবং লিংক করার জন্য Apple-এর Command Line Tools</td></tr>
+</tbody>
+</table>
+<p>চারটি PHP ফ্রেমওয়ার্ক ওয়েব সার্ভারে আপনার বেছে নেওয়া PHP ভার্সনে চলে। ডেটাবেস বেছে নেওয়া থাকলে কানেকশনটি প্রজেক্টের <code>.env</code> ফাইলে, বা WordPress-এর জন্য <code>wp-config.php</code>-তে লেখা হয়, তাই নতুন সাইটটি খুলেই কাজ শুরু করা যায়।</p>
+<p>স্ট্যাটিক HTML শুধু ওয়েব সার্ভারেই চলে, Apache বা nginx-এ; PHP বা অন্য কোনো ল্যাঙ্গুয়েজ লাগে না: এটি <a href="#static">স্ট্যাটিক ফাইল</a>-এর একটি সাইট।</p>
+<p>বাকি আটটি, এবং Go বা Rust-এ Laravel, হলো <a href="#app">নিজস্ব সার্ভারসহ অ্যাপ</a>: {name} প্রতিটিকে একটি খালি পোর্ট ও তার চালু করার কমান্ড দেয়, আর সাইটের ঠিকানায় উত্তর দিতে ফ্রেমওয়ার্কের যা লাগে, প্রজেক্টে তা আগে থেকেই থাকে। প্যাকেজগুলো আসে ফ্রেমওয়ার্কের নিজস্ব সোর্স থেকে: npm, PyPI, hex.pm, jsr.io, crates.io ও Go-র module proxy।</p>
+</section>
+<section id="template-laravel">
+<h2>Go বা Rust-এ Laravel</h2>
+<p>Laravel Go ও Laravel Rust হলো ওই দুই ল্যাঙ্গুয়েজের জন্য Laravel-এর নিজস্ব ফ্রেমওয়ার্ক। এদের নির্মাতা দুটিকেই বেটা বলেন। {name} ল্যাঙ্গুয়েজ ও Node.js-এর সঙ্গে Laravel CLI, অর্থাৎ যে প্রোগ্রাম এগুলো তৈরি করে, তাও ইনস্টল করে এবং ল্যাঙ্গুয়েজের তালিকায় দেখায়।</p>
+<ul>
+<li>সাইটটি <b>কমান্ড</b>-এর নিচে তিনটি এন্ট্রি পায়: <b>Server</b> হলো অ্যাপটি, কোনো ফাইল বদলালে আবার কম্পাইল হয়; <b>Queue</b> এর জবগুলো একে একে চালায়; <b>Assets</b> কোনো পেজ বদলালে পেজগুলো আবার বিল্ড করে। পরিবর্তন দেখতে ব্রাউজার রিলোড করুন।</li>
+<li>দুটিই সেশন, ক্যাশ ও কিউ PostgreSQL-এ রাখে। <b>ডেটাবেস</b>-এর নিচে একটি PostgreSQL সার্ভার বেছে নিন, তাহলে ডেটাবেস তৈরি হয়, এর ঠিকানা <code>.env</code>-এ <code>DATABASE_URL</code> হিসেবে লেখা হয়, এবং <code>laravel migrate</code> টেবিলগুলো তৈরি করে।</li>
+<li><b>নেই</b> বেছে নিলে সাইটটি ডেটাবেস ছাড়াই খোলে: <code>.env</code>-এ থাকে <code>SESSION_DRIVER=cookie</code>, <code>CACHE_STORE=memory</code> ও <code>QUEUE_CONNECTION=sync</code>। যে ফিচার টেবিলে ডেটা সেভ করে, তার জন্য ডেটাবেস লাগে: একটি তৈরি করুন, এর ঠিকানা <code>DATABASE_URL</code>-এ লিখুন, তিনটি মান আবার <code>database</code> করুন এবং ফোল্ডারে <code>laravel migrate</code> চালান।</li>
+<li><code>.env</code>-এর <code>APP_URL</code> হলো সাইটের ঠিকানা। সাইটের নাম বদলালে এটিও বদলান।</li>
+</ul>
+<p class="note">Vite-এর নিজস্ব ডেভেলপমেন্ট সার্ভার, <code>npm run dev:vite</code>, চালু করা হয় না: এটি <code>localhost:5173</code> থেকে স্ক্রিপ্ট পাঠায়, যা Safari HTTPS-এ আসা পেজে লোড করে না। বিল্ড করা পেজগুলো আসে সাইটের নিজস্ব ঠিকানা থেকে।</p>
+</section>
+<section id="template-other">
+<h2>অন্য কোনো ফ্রেমওয়ার্ক</h2>
+<p>যে ফ্রেমওয়ার্ক টাইলগুলোর মধ্যে নেই, তা Terminal-এ তার নির্মাতার নিজস্ব কমান্ড দিয়ে তৈরি হয়। <b>অন্যান্য</b> ক্লিক করুন, শিটটি ধাপগুলো দেখাবে:</p>
+<ol>
+<li><b>Terminal খুলুন</b> <b>যেখানে তৈরি হবে</b>-এর ফোল্ডারে Terminal খোলে।</li>
+<li>সেখানে ফ্রেমওয়ার্কের কমান্ড চালান: নতুন প্রজেক্টের জন্য এর নির্মাতা যেটি দেন। এটিকে নিজস্ব একটি ফোল্ডার তৈরি করতে দিন।</li>
+<li><b>ফোল্ডার বেছে নিন</b> কমান্ডটির তৈরি করা ফোল্ডারটি বিদ্যমান প্রজেক্ট হিসেবে যোগ করে।</li>
+</ol>
+<p class="note"><b>Terminal-এ {name}-এর টুল ব্যবহার করুন</b> চালু থাকলে Terminal-এর <code>npm</code>, <code>mix</code>, <code>dotnet</code> ও অন্যগুলো হলো {name}-এর ইনস্টল করা প্রোগ্রাম। এটি চালু করার পর একটি নতুন Terminal উইন্ডো খুলুন।</p>
+<p class="note">Rails-এর কোনো টাইল নেই, এবং {name}-এর Ruby দিয়ে <code>rails new</code> শেষ হয় না: Ruby-র নিজের ফোল্ডারের পাথে স্পেস থাকলে Rails-এর generator কাজ করে না, আর {name}-এর পাথে স্পেস আছে। তবে আগে থেকে থাকা Rails প্রজেক্ট ঠিকই চলে: এর ফোল্ডারটি <b>বিদ্যমান প্রজেক্ট</b>-এ যোগ করুন।</p>
+</section>
+</article>
+
+<article id="git" data-group="sites">
+<h1>Git থেকে একটি প্রজেক্ট</h1>
+<p class="lede">অন্য কারো শুরু করা একটি প্রজেক্ট ক্লোন করুন, যোগ করুন ও সেট আপ করুন।</p>
+<section id="git-steps">
+<h2>ক্লোন করে যোগ করুন</h2>
+<ol>
+<li><b>File &gt; নতুন সাইট</b> বেছে নিন এবং <b>Git থেকে</b> ক্লিক করুন।</li>
+<li><b>Git ঠিকানা</b>-র নিচে ঠিকানাটি পেস্ট করুন, যেমন <code>https://github.com/example/shop.git</code>।</li>
+<li><b>যেখানে তৈরি হবে</b>-এর নিচে ফোল্ডার বেছে নিন, <b>নাম</b> লিখুন, এবং প্রজেক্টের দরকার হলে একটি <b>ডেটাবেস</b> বেছে নিন। ধরন, PHP ভার্সন ও চালু করার কমান্ড ক্লোন করা ফোল্ডার থেকে পড়া হয়, এই Mac-এ আগে থেকে থাকা ফোল্ডারের মতোই; সেগুলো সাইটের পেজে বদলান।</li>
+<li><b>ক্লোন করে যোগ করুন</b> ক্লিক করুন। প্রজেক্টটি এই Mac-এর git দিয়ে ক্লোন করা হয়।</li>
+</ol>
+</section>
+<section id="git-setup">
+<h2>সেট আপ করুন</h2>
+<p>সদ্য ক্লোন করা প্রজেক্টে কোনো প্যাকেজ, <code>.env</code> বা বিল্ড থাকে না। সাইটের পেজে, <b>কমান্ড</b>-এর নিচে, <b>সেট আপ করুন</b> ক্লিক করুন। শিটটি প্রজেক্টের এখনো যা যা দরকার তার তালিকা দেখায়, প্রতিটি ধাপের সঙ্গে একটি সুইচ। <b>চালান</b> ক্লিক করুন।</p>
+<figure>
+<div class="mock small" role="img" aria-label="shop সাইটের সেট আপ শিট: .env.example-কে .env নামে কপি করুন, PHP প্যাকেজগুলো ইনস্টল করুন, অ্যাপের কী তৈরি করুন, ডেটাবেস মাইগ্রেশন চালান, Node প্যাকেজগুলো ইনস্টল করুন ও ফ্রন্ট এন্ড বিল্ড করুন-এর সুইচ, এবং বাতিল ও চালান বাটন।">
+<div class="sheet" aria-hidden="true">
+<b>shop সেট আপ করুন</b>
+<div class="card">
+<div class="r"><span class="l">.env.example-কে .env নামে কপি করুন<small class="mono">cp .env.example .env</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">PHP প্যাকেজগুলো ইনস্টল করুন<small class="mono">composer install</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">অ্যাপের কী তৈরি করুন<small class="mono">php artisan key:generate</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">ডেটাবেস মাইগ্রেশন চালান<small class="mono">php artisan migrate --no-interaction</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Node প্যাকেজগুলো ইনস্টল করুন<small class="mono">npm install</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">ফ্রন্ট এন্ড বিল্ড করুন<small class="mono">npm run build</small></span><i class="sw on"></i></div>
+</div>
+<div class="acts"><span class="btn">বাতিল</span><span class="btn pri">চালান</span></div>
+</div>
+</div>
+<figcaption>প্রতিটি ধাপে লেখা থাকে এটি কোন কমান্ড চালায়। কোন ধাপগুলো দেখানো হবে তা ফোল্ডারে কী আছে তার ওপর নির্ভর করে: Ruby gem, Python এনভায়রনমেন্ট, Elixir প্যাকেজ ও Go module-এরও ধাপ আছে। সাইটের ডেটাবেস থাকলে মাইগ্রেশন চালু থাকে।</figcaption>
+</figure>
+<p>Terminal থেকে একই কাজ: <code>{command} site setup shop</code>।</p>
+</section>
+<section id="git-save">
+<h2>সেটআপটি প্রজেক্টের সাথে রাখুন</h2>
+<p>সাইটের পেজের শেষে <b>সেটআপ সেভ করুন</b> ক্লিক করুন। এটি ফোল্ডারে একটি ছোট ফাইল, <code>.{command}.json</code>, লেখে। যে কেউ ফোল্ডারটি {name}-এ যোগ করলে একই ধরন, PHP ভার্সন, ওয়েব সার্ভার, পাবলিক ফোল্ডার, রিরাইট রুল, কমান্ড ও সার্ভিস পায়, এবং এনভায়রনমেন্টের মানগুলোর নাম পায়, মান ছাড়া।</p>
+</section>
+</article>
+
+<article id="auto" data-group="sites">
+<h1>নতুন ফোল্ডার সাইট হিসেবে</h1>
+<p class="lede">আপনি যদি সব প্রজেক্ট একটি ফোল্ডারে রাখেন, {name} প্রতিটি নতুন প্রজেক্ট নিজে থেকেই যোগ করতে পারে।</p>
+<section id="auto-steps">
+<h2>চালু করুন</h2>
+<ol>
+<li><b>সেটিংস &gt; সাধারণ</b> খুলুন। <b>প্রজেক্ট</b>-এর নিচে <b>প্রজেক্ট ফোল্ডার</b>-এর পাশে <b>বেছে নিন</b> ক্লিক করুন।</li>
+<li><b>নতুন ফোল্ডারগুলো সাইট হিসেবে যোগ করুন</b> চালু করুন।</li>
+</ol>
+<figure>
+<div class="mock mid" role="img" aria-label="সেটিংস, সাধারণ, প্রজেক্ট অংশ: প্রজেক্ট ফোল্ডার Sites এবং নতুন ফোল্ডারগুলো সাইট হিসেবে যোগ করুন সুইচ, চালু অবস্থায়।">
+<div class="pane part" aria-hidden="true">
+<div class="sect">প্রজেক্ট</div>
+<div class="card">
+<div class="r"><span class="l">প্রজেক্ট ফোল্ডার</span><span class="val">~/Sites</span><span class="btn">বেছে নিন…</span></div>
+<div class="r"><span class="l">নতুন ফোল্ডারগুলো সাইট হিসেবে যোগ করুন</span><i class="sw on"></i></div>
+</div>
+</div>
+</div>
+</figure>
+<p>এরপর থেকে ওই ফোল্ডারে কোনো প্রজেক্ট এলে (PHP, নিজস্ব সার্ভারসহ অ্যাপ, বা <code>index.html</code> থাকা ফোল্ডার) সেটি তার ফোল্ডারের নামে সার্ভ হয়: <code>my_shop</code> খোলে <code>https://my-shop.local</code>-এ। আগে থেকে থাকা ফোল্ডারগুলোতে হাত দেওয়া হয় না, আর আপনি যে সাইট সরিয়ে ফেলেন তা আর ফিরে আসে না।</p>
+<p class="note">নিজস্ব সার্ভারসহ অ্যাপ যোগ হয় কিন্তু চালু হয় না: যখন চান, তার ওপর <b>চালু করুন</b> ক্লিক করুন।</p>
+</section>
+</article>
+
+<article id="branches" data-group="sites">
+<h1>প্রতিটি ব্রাঞ্চের জন্য একটি সাইট</h1>
+<p class="lede">একসঙ্গে কয়েকটি ব্রাঞ্চে কাজ করুন, প্রতিটি নিজস্ব ঠিকানায়।</p>
+<section id="branches-how">
+<h2>Git worktree নিজে থেকেই কাজ করে</h2>
+<p>সাইট চালু থাকলে সাইটের ফোল্ডারের প্রতিটি git worktree তার ব্রাঞ্চের নামে খোলা যায়: যেমন <code>checkout</code> ব্রাঞ্চ (<code>shop</code> সাইটের) খুলবে <code>https://checkout.shop.local</code>-এ। আলাদা করে কিছু চালু করতে হয় না। সাইটের পেজে <b>ব্রাঞ্চ</b>-এর নিচে এগুলোর তালিকা থাকে।</p>
+<pre><code>cd ~/Sites/shop
+git worktree add -b checkout ../shop-checkout</code></pre>
+<p class="note">এটি PHP সাইট ও স্ট্যাটিক ফাইলের জন্য কাজ করে। যে অ্যাপের নিজের সার্ভার আছে, তার পোর্ট একটাই, তাই ঠিকানাও একটাই।</p>
+</section>
+</article>
+
+<article id="start" data-group="use">
+<h1>চালু, বন্ধ ও খোলা</h1>
+<p class="lede">সাইট চালু হলে এর দরকারি সবকিছুও চালু হয়; সাইট বন্ধ করলে বাকিগুলো বন্ধ হয় না।</p>
+<section id="start-how">
+<h2>চালু ও বন্ধ</h2>
+<ul>
+<li>সাইটে <b>চালু করুন</b> চাপলে ওয়েব সার্ভার, সাইটের ব্যবহার করা সার্ভিসগুলো আর সাইটের কমান্ডগুলো চালু হয়, এর বেশি কিছু নয়। <b>বন্ধ করুন</b> চাপলে সাইটের কমান্ডগুলো বন্ধ হয়, আর বন্ধ হয় শুধু সেই সার্ভিসগুলো, যেগুলো এই সাইটই চালু করেছিল।</li>
+<li><b>ব্রাউজারে খুলুন</b> (<kbd>⌘O</kbd>) সাইট বন্ধ থাকলে আগে চালু করে, তারপর খোলে।</li>
+<li>যে সাইট চালু করা হয়নি, সেটি <b>বন্ধ</b> দেখায়; ব্রাউজারে খুললে একটি পেজ জানায় যে সাইটটি বন্ধ।</li>
+<li>হোম-এর <b>সব চালু করুন</b> ও <b>সব বন্ধ করুন</b> দিয়ে সব সাইট ও সার্ভিস একসাথে চালু বা বন্ধ হয়। <b>সব বন্ধ করুন</b> সব পাবলিক লিংকও বন্ধ করে।</li>
+<li>{name} বন্ধ করলে সব সাইট ও সার্ভিস বন্ধ হয়ে যায়; <b>প্রস্থানের আগে জিজ্ঞাসা করুন</b> চালু থাকলে {name} আগে জিজ্ঞাসা করে নেয়। এই সুইচ আর <b>লগইনের সময় {name} খুলুন</b> পাবেন <b>সেটিংস &gt; সাধারণ</b>-এ।</li>
+</ul>
+<figure>
+<div class="mock" role="img" aria-label="একটি সাইটের পেজ: টুলবারে এতে খুলুন, বন্ধ করুন ও ব্রাউজারে খুলুন, shop সাইটের হেডার, যা ওয়েব সার্ভার সার্ভ করছে, এবং যা ব্যবহার করে অংশে MySQL 8.4, সাইটের ডেটাবেস, ও Valkey 9, প্রতিটির পাশে বন্ধ করুন, আর {name} খুললে চালু করুন ও ব্যবহার না হলে স্লিপ সুইচ।">
+<div class="pane" aria-hidden="true">
+<div class="bar"><span class="lights"><i></i><i></i><i></i></span><span class="grow"></span><span class="btn pill"><svg><use href="#g-out"/></svg>এতে খুলুন ⌄</span><span class="btn pill"><svg><use href="#g-stop"/></svg>বন্ধ করুন</span><span class="btn pill"><svg><use href="#g-compass"/></svg>ব্রাউজারে খুলুন</span></div>
+<div class="hd"><i class="tile huge t-laravel"><svg><use href="#m-laravel"/></svg></i><b>shop</b><span>~/Sites/shop-এ PHP 8.5 সাইট</span><span class="now"><i class="st on"></i>ওয়েব সার্ভার সার্ভ করছে</span></div>
+<div class="sect">যা ব্যবহার করে</div>
+<div class="card">
+<div class="r"><i class="tile t-mysql"><svg><use href="#g-db"/></svg></i><span class="l">MySQL 8.4<small>সাইটের ডেটাবেস</small></span><i class="st on"></i><span class="btn">বন্ধ করুন</span></div>
+<div class="r"><i class="tile t-valkey"><svg><use href="#g-bolt"/></svg></i><span class="l">Valkey 9<small>সাইটের .env ফাইলে বা মানগুলোতে পোর্ট 6379-এর উল্লেখ আছে</small></span><i class="st on"></i><span class="btn">বন্ধ করুন</span><span class="btn">সরিয়ে ফেলুন</span></div>
+<div class="r"><span class="l">আরেকটি সার্ভিস</span><span class="btn">যোগ করুন ⌄</span></div>
+<div class="r"><span class="l">{name} খুললে চালু করুন</span><i class="sw"></i></div>
+<div class="r"><span class="l">ব্যবহার না হলে স্লিপ<small>30 মিনিট কোনো রিকোয়েস্ট না এলে এই সাইট বন্ধ করা হয়, সঙ্গে এর কমান্ডগুলো এবং যেসব সার্ভিস শুধু এটিই চালু করেছিল। পরের রিকোয়েস্ট এটিকে আবার চালু করে এবং একটু পরে উত্তর পায়।</small></span><i class="sw on"></i></div>
+</div>
+</div>
+</div>
+<figcaption>একটি সাইটের পেজ। চালু করুন ও বন্ধ করুন আছে টুলবারে, সাইট মেনুতে এবং সাইট পেজে।</figcaption>
+</figure>
+</section>
+<section id="uses">
+<h2>একটি সাইট যা ব্যবহার করে</h2>
+<p><b>যা ব্যবহার করে</b> অংশে সেই সার্ভিসগুলো থাকে, যেগুলো সাইটের সঙ্গে চালু হয়। {name} নিজেই এগুলো খুঁজে নেয়: সাইটের ডেটাবেস, আর এমন প্রতিটি ক্যাশ, ডেটাবেস, স্টোর বা মেইল সার্ভার, যার পোর্ট সাইটের <code>.env</code> ফাইলে বা <b>এনভায়রনমেন্ট</b> মানগুলোতে লেখা আছে। প্রতিটি সারিতে <b>বন্ধ করুন</b> বা <b>চালু করুন</b> থাকে; কোনো সার্ভিস ইনস্টল করা না থাকলে তার নামের পাশে থাকে <b>ইনস্টল</b>। নিজে কোনো সার্ভিস যোগ করতে <b>আরেকটি সার্ভিস</b>-এর পাশের <b>যোগ করুন</b> ব্যবহার করুন।</p>
+<ul>
+<li><b>{name} খুললে চালু করুন</b> প্রতিবার {name} খুললে এই সাইটটি চালু করে।</li>
+<li><b>ব্যবহার না হলে স্লিপ</b> চালু থাকলে 30 মিনিট কোনো রিকোয়েস্ট না এলে সাইটটি বন্ধ হয়ে যায়, আর পরের রিকোয়েস্ট এলে আবার চালু হয়। সাইটের কমান্ডগুলোও সঙ্গে বন্ধ হয়, কিউ ওয়ার্কার বা শিডিউলারও। তাই যে সাইট রিকোয়েস্ট ছাড়াও কাজ করে, তার জন্য এটি বন্ধ রাখুন। স্লিপ থেকে জাগার পর প্রথম পেজ আসতে একটু বেশি সময় লাগে। স্লিপে থাকা সাইটের পাশে একটি চাঁদের চিহ্ন থাকে।</li>
+</ul>
+</section>
+<section id="open-in">
+<h2>প্রজেক্টটি অন্য কোথাও খুলুন</h2>
+<p>সাইটের পেজের <b>এতে খুলুন</b> মেনু দিয়ে ফোল্ডারটি আপনার এডিটর, Terminal বা Finder-এ খোলা যায়, আর সাইটের ডেটাবেস ও আটকে রাখা মেইলও খোলা যায়। কোন এডিটর, টার্মিনাল ও ব্রাউজার খুলবে, তা ঠিক করুন <b>সেটিংস &gt; সাধারণ</b>-এ।</p>
+</section>
+</article>
+
+<article id="commands" data-group="use">
+<h1>ওয়ার্কার ও অন্যান্য কমান্ড</h1>
+<p class="lede">সাইট চালু থাকলে কমান্ড সাইটের ফোল্ডারে চলতে থাকে: যেমন কিউ ওয়ার্কার, শিডিউলার, বা এমন বিল্ড যা ফাইল বদলালেই আবার চলে।</p>
+<section id="commands-add">
+<h2>একটি কমান্ড যোগ করুন</h2>
+<ol>
+<li>সাইটের পেজে, <b>কমান্ড</b>-এর নিচে, <b>আরেকটি কমান্ড</b>-এর পাশে <b>কমান্ড যোগ করুন</b> খুলুন।</li>
+<li>একটি প্রস্তাব বেছে নিন, যেমন <b>Queue worker</b>, <b>Scheduler</b>, <b>Horizon</b>, <b>Messenger worker</b> বা <b>Front-end build</b>, অথবা নিজের কমান্ড লিখতে <b>অন্যান্য</b>।</li>
+</ol>
+<p>প্রতিটি কমান্ডে <b>চালু করুন</b>, <b>বন্ধ করুন</b> ও <b>সরিয়ে ফেলুন</b> থাকে। কোনো কমান্ড এরর দিয়ে বন্ধ হলে সেটি কয়েকবার আবার চালু করা হয়; তারপরও না চললে <b>হঠাৎ বন্ধ হয়ে গেছে</b> দেখায়। কমান্ড যা প্রিন্ট করে, তা দেখা যায় <b>লগ</b>-এ।</p>
+</section>
+<section id="commands-env">
+<h2>একটি সাইটের মান</h2>
+<p>সাইটের কমান্ড ও পেজগুলোর জন্য কোনো মান দিতে চাইলে <b>এনভায়রনমেন্ট</b>-এর নিচে <b>মান যোগ করুন</b> ব্যবহার করুন। এখানকার মানই চলবে, <code>.env</code> ফাইলের মান নয়। Terminal থেকে:</p>
+<pre><code>{command} site env shop APP_DEBUG=true
+{command} site env shop</code></pre>
+</section>
+</article>
+
+<article id="databases" data-group="use">
+<h1>ডেটাবেস</h1>
+<p class="lede">একটি তৈরি করুন, ভেতরে দেখুন, ডাম্প লোড ও সেভ করুন, ব্যাকআপ নিন ও রিস্টোর করুন।</p>
+<section id="databases-install">
+<h2>একটি সার্ভার ইনস্টল করুন</h2>
+<p><b>File &gt; সার্ভিস যোগ করুন</b> বেছে নিন, তারপর MySQL, MariaDB, PostgreSQL বা MongoDB-এর পাশে <b>নিন</b>-এ ক্লিক করুন। একাধিক সার্ভার, এমনকি MySQL-এর একাধিক ভার্সনও, একসাথে চলতে পারে, প্রতিটি আলাদা পোর্টে।</p>
+</section>
+<section id="databases-tasks">
+<h2>প্রতিদিনের কাজ</h2>
+<figure>
+<div class="mock mid" role="img" aria-label="MySQL 8.4 পেজের ডেটাবেস অংশ: Adminer-এ খুলুন ও নতুন ডেটাবেস বাটন, shop ও blog ডেটাবেস, এবং shop ডেটাবেসের মেনু, যাতে আছে Adminer-এ খুলুন, ডাম্প ইমপোর্ট করুন, ব্যাকআপ, ডাম্প এক্সপোর্ট করুন ও ইউজার যোগ করুন।">
+<div class="pane part under" aria-hidden="true">
+<div class="sect">ডেটাবেস<span class="grow"></span><span class="btn">Adminer-এ খুলুন</span><span class="btn">নতুন ডেটাবেস…</span></div>
+<div class="card">
+<div class="r"><span class="l">shop</span><svg width="18" height="18"><use href="#g-more"/></svg></div>
+<div class="r"><span class="l">blog</span><svg width="18" height="18"><use href="#g-more"/></svg></div>
+</div>
+<div class="mock menu">
+<div class="mi">Adminer-এ খুলুন</div>
+<div class="mi sel">ডাম্প ইমপোর্ট করুন…</div>
+<div class="mi">ব্যাকআপ…</div>
+<div class="mi">ডাম্প এক্সপোর্ট করুন…</div>
+<div class="mi">ইউজার যোগ করুন…</div>
+</div>
+</div>
+</div>
+<figcaption>প্রতিটি ডেটাবেসের কাজগুলো নিয়ে একটি মেনু আছে।</figcaption>
+</figure>
+<table>
+<thead><tr><th>যা করতে চান</th><th>সার্ভারের পেজে, ডেটাবেস-এর নিচে, যা করবেন</th></tr></thead>
+<tbody>
+<tr><td>ডেটাবেস তৈরি</td><td><b>নতুন ডেটাবেস</b>। অথবা সাইট যোগ করার সময় <b>…-এ নতুন ডেটাবেস</b> বেছে নিন।</td></tr>
+<tr><td>ভেতরে দেখা</td><td><b>Adminer-এ খুলুন</b>, অথবা <b>phpMyAdmin</b> বা <b>pgweb</b>-এ খুলুন। আলাদা করে লগইন করতে হয় না। Adminer ও phpMyAdmin দুটোই ইনস্টল থাকলে কোনটিতে খুলবে, তা ঠিক করে phpMyAdmin-এর পেজের <b>MySQL ও MariaDB ডেটাবেস phpMyAdmin-এ খুলুন</b>।</td></tr>
+<tr><td>ডাম্প লোড</td><td>ডেটাবেসের মেনু, <b>ডাম্প ইমপোর্ট করুন</b></td></tr>
+<tr><td>ডাম্প সেভ</td><td>ডেটাবেসের মেনু, <b>ডাম্প এক্সপোর্ট করুন</b></td></tr>
+<tr><td>ব্যাকআপ ও রিস্টোর</td><td>ডেটাবেসের মেনু, <b>ব্যাকআপ</b>, তারপর <b>এখনই ব্যাকআপ নিন</b> বা <b>রিস্টোর করুন</b>। রিস্টোরের আগে এখন যা আছে, তার একটি ব্যাকআপ সেভ করা হয়। প্রতিটি ব্যাকআপে <b>Finder-এ দেখান</b> ও <b>মুছুন</b>-ও থাকে।</td></tr>
+<tr><td>পাসওয়ার্ডসহ ইউজার যোগ</td><td>ডেটাবেসের মেনু, <b>ইউজার যোগ করুন</b></td></tr>
+</tbody>
+</table>
+</section>
+<section id="databases-signin">
+<h2>আপনার কোড কীভাবে লগইন করে</h2>
+<p>সার্ভারের নিজের ইউজার দিয়ে, কোনো পাসওয়ার্ড ছাড়া: MySQL ও MariaDB-র জন্য <code>root</code>, PostgreSQL-এর জন্য <code>postgres</code>; ঠিকানা <code>127.0.0.1</code>, আর পোর্ট সার্ভারের পেজে যা দেখানো আছে। সেই পেজের <b>কানেকশন</b> অংশে হোস্ট, পোর্ট, ইউজার আর কপি করার জন্য একটি কানেকশন URL দেখানো হয়।</p>
+<p><b>সেটিংস &gt; সাধারণ</b>-এর <b>প্রতিটি ডেটাবেসের ব্যাকআপ দিনে একবার নিন</b> চালু থাকলে প্রতিটি ডেটাবেসের সবচেয়ে নতুন 7টি দৈনিক ব্যাকআপ রাখা হয়।</p>
+</section>
+</article>
+
+<article id="env" data-group="use">
+<h1>একটি সাইটকে এর সার্ভিসগুলোর সঙ্গে কানেক্ট করুন</h1>
+<p class="lede">আপনার কোড কীভাবে কানেক্ট করে, তা {name} বদলায় না: সেটা ঠিক করে সাইটের নিজের সেটিংস। এটি শুধু আপনাকে সঠিক মানগুলো দেয়।</p>
+<section id="env-write">
+<h2>মানগুলো .env-এ লিখুন</h2>
+<ol>
+<li>সাইটের পেজে, <b>ডেটাবেস ও কানেকশন</b>-এর নিচে, সাইটের <b>ডেটাবেস</b> বেছে নিন। প্রজেক্টের <code>.env</code> ফাইলে আগে থেকেই কোনো ডেটাবেসের নাম থাকলে <b>সাইটের .env ফাইলে উল্লেখ করা</b> সারিতে <b>এটি ব্যবহার করুন</b> পাবেন, আর সেই ডেটাবেস এখনো তৈরি না হলে পাবেন <b>তৈরি করুন</b>।</li>
+<li><b>.env-এ লিখুন</b>-এ ক্লিক করুন; প্রজেক্টে <code>.env</code> ফাইল থাকলেই এটি দেখা যায়। শিটে ডেটাবেস, ক্যাশ, মেইল ও অন্য ইনস্টল করা সার্ভিসগুলোর লাইন দেখায়, প্রতিটি গ্রুপের জন্য একটি সুইচ। সার্চ, ডকুমেন্ট বা ফাইল স্টোরের সুইচ শুরুতে বন্ধ থাকে, কারণ এগুলোর লাইন কোনো আসল অ্যাকাউন্টের কী-এর জায়গায় বসে যেতে পারে।</li>
+<li><b>লিখুন</b>-এ ক্লিক করুন। আগের ফাইলটি এর পাশেই <code>.env.before-{command}</code> নামে রেখে দেওয়া হয়।</li>
+</ol>
+<figure>
+<div class="mock small" role="img" aria-label="shop/.env-এ লিখুন শিট: MySQL 8.4-এ shop ডেটাবেসের জন্য একটি সুইচ, Mailpit-এর জন্য একটি সুইচ ও Valkey 9-এর জন্য একটি সুইচ, প্রতিটির সঙ্গে এটি যে কী-গুলো বদলায় বা যোগ করে, এবং বাতিল ও লিখুন বাটন।">
+<div class="sheet" aria-hidden="true">
+<div class="sect">shop/.env-এ লিখুন</div>
+<div class="card">
+<div class="r"><span class="l">MySQL 8.4-এ shop<small>DB_DATABASE ও DB_USERNAME বদলায়। DATABASE_URL যোগ করে।</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Mailpit<small>MAIL_MAILER, MAIL_HOST ও MAIL_PORT বদলায়। MAILER_DSN যোগ করে।</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">Valkey 9<small>ফাইলটিতে এই মানগুলো আগে থেকেই আছে।</small></span><i class="sw on"></i></div>
+</div>
+<div class="foot">যে লাইনে এই কী-গুলোর কোনো একটির নাম আছে, কমেন্ট হিসেবে থাকলেও, সেটি নতুন মান পায়; বাকি কী-গুলো শেষে যোগ হয়। ফাইলের আর কিছুই বদলায় না।</div>
+<div class="acts"><span class="btn">বাতিল</span><span class="btn pri">লিখুন</span></div>
+</div>
+</div>
+</figure>
+<p><b>কপি করুন</b> একই লাইনগুলো ক্লিপবোর্ডে কপি করে; যে প্রজেক্ট তার সেটিংস অন্য কোথাও রাখে, তার জন্য এটি কাজে লাগে। WordPress সাইটে একই অংশে থাকে <b>wp-config.php-তে লিখুন</b>।</p>
+</section>
+</article>
+
+<article id="services" data-group="use">
+<h1>মেইল, ক্যাশ, সার্চ ও স্টোর</h1>
+<p class="lede">ওয়েব সার্ভার ও ডেটাবেসের পাশাপাশি অন্য সার্ভিসগুলো।</p>
+<section id="services-which">
+<h2>কোন কাজে কী ইনস্টল করবেন</h2>
+<table>
+<thead><tr><th>যার জন্য</th><th>ইনস্টল করুন</th><th>জেনে রাখা ভালো</th></tr></thead>
+<tbody>
+<tr><td>আপনার সাইটগুলোর পাঠানো মেইল</td><td>Mailpit, টুল-এর নিচে</td><td>প্রতিটি মেইল আটকে রাখে, তাই কোনো মেইল এই Mac-এর বাইরে যায় না। <a href="https://mailpit.local{port}">mailpit.local</a>-এ পড়ুন, অথবা Mailpit-এর পেজে <b>ব্রাউজারে মেইল খুলুন</b> দিয়ে। PHP-র <code>mail()</code> নিজে থেকেই এখানে আসে; অন্য কোড মেইল পাঠাবে <code>127.0.0.1</code>-এ, Mailpit-এর পেজে দেখানো পোর্টে (আপনি না বদলালে 1025)।</td></tr>
+<tr><td>ক্যাশ, সেশন, কিউ</td><td>Valkey, Redis® বা Memcached</td><td><a href="https://phpcacheadmin.local{port}">phpcacheadmin.local</a>-এ phpCacheAdmin দিয়ে ভেতরে দেখুন।</td></tr>
+<tr><td>সার্চ</td><td>Meilisearch বা Typesense</td><td>Typesense-এর পেজে এর API কী দেখানো হয়; Meilisearch কোনো কী চায় না।</td></tr>
+<tr><td>ডকুমেন্ট</td><td>MongoDB</td><td>ব্যাকআপ অন্য ডেটাবেসের মতোই কাজ করে।</td></tr>
+<tr><td>ফাইল, S3-এর মতো</td><td>RustFS</td><td>সার্ভারের পেজে এর অ্যাক্সেস কী দেখানো হয়।</td></tr>
+</tbody>
+</table>
+</section>
+<section id="services-page">
+<h2>একটি সার্ভিসের পেজ</h2>
+<p>প্রতিটি সার্ভিসের নিজের পেজ আছে। সেখানে আছে এর <b>কানেকশন</b>, আর <b>ভার্সন ও স্টার্টআপ</b>-এর নিচে এর <b>লগ</b> ও <b>{name} খুললে চালু করুন</b> সুইচ। ডেটাবেস, ক্যাশ ও Mailpit-এর কিছু <b>সেটিংস</b>-ও আছে, যেমন মেমোরির সীমা; আর <b>স্টোরেজ</b>-এ দেখায় সার্ভিসের ডেটা ও ব্যাকআপ কোথায় আছে। কোনো সার্ভিসকে অন্য পোর্টে নিতে <b>হোস্ট ও পোর্ট</b>-এ নতুন নম্বর লিখে Return চাপুন।</p>
+<figure>
+<div class="mock mid" role="img" aria-label="MySQL 8.4 পেজের কানেকশন অংশ: হোস্ট ও পোর্ট 127.0.0.1 ও 3306, ইউজার root, পাসওয়ার্ড নেই, শুধু এই Mac থেকে খোলা যায়, এবং কানেকশন URL।">
+<div class="pane part" aria-hidden="true">
+<div class="sect">কানেকশন</div>
+<div class="card">
+<div class="r"><span class="l">হোস্ট ও পোর্ট</span><span class="val mono">127.0.0.1:</span><span class="fld short mono">3306</span></div>
+<div class="r"><span class="l">ইউজার</span><span class="val">root, পাসওয়ার্ড নেই</span></div>
+<div class="r"><span class="l">যেখান থেকে খোলা যায়</span><span class="val">শুধু এই Mac</span></div>
+<div class="r"><span class="l">কানেকশন URL</span><span class="val mono">mysql://root@127.0.0.1:3306</span></div>
+</div>
+</div>
+</div>
+</figure>
+<p>টুলগুলো খোলা যায় সাইডবার থেকে, হোম থেকে, আর এগুলোর নিজের ঠিকানায়: <a href="https://adminer.local{port}">adminer.local</a>, <a href="https://phpmyadmin.local{port}">phpmyadmin.local</a>, <a href="https://pgweb.local{port}">pgweb.local</a>, <a href="https://mailpit.local{port}">mailpit.local</a> ও <a href="https://phpcacheadmin.local{port}">phpcacheadmin.local</a>, প্রতিটি ইনস্টল হওয়ার পর।</p>
+</section>
+</article>
+
+<article id="languages" data-group="use">
+<h1>ল্যাঙ্গুয়েজ ও ভার্সন</h1>
+<p class="lede">একাধিক ভার্সন একসাথে, প্রতিটির আলাদা পেজ।</p>
+<section id="languages-add">
+<h2>যোগ করা ও সরিয়ে ফেলা</h2>
+<ul>
+<li><b>File &gt; ল্যাঙ্গুয়েজ যোগ করুন</b>-এ যা যা ইনস্টল করা যায় তার তালিকা পাবেন। <b>নিন</b>-এ ক্লিক করুন; কতটা ডাউনলোড হয়েছে তা সারিতে দেখা যায়। Elixir নিলে সঙ্গে Erlang-ও আসে।</li>
+<li>প্রতিটি ভার্সনের পেজে সেই ভার্সনের জন্য একটি <b>সরিয়ে ফেলুন</b> বাটন আছে।</li>
+<li>একটি সাইট একটি লাইন বেছে নেয়, যেমন PHP 8.5, আর সেই লাইনের যে ভার্সন ইনস্টল করা আছে সেটিতে চলে; ঠিক কোন ভার্সন, তা সাইডবারে ও বাছাইয়ের জায়গায় দেখা যায়, যেমন 8.5.1। <a href="#updates">আপডেট</a> একই লাইনের ভেতরে হয়।</li>
+<li><b>Python</b> ও <b>Ruby</b> প্রজেক্টের <code>.python-version</code> বা <code>.ruby-version</code> ফাইল অনুযায়ী চলে। Python প্রজেক্টের প্যাকেজগুলো ওই প্রজেক্টের নিজের এনভায়রনমেন্টে রাখুন: <code>python3 -m venv .venv</code>।</li>
+</ul>
+</section>
+<section id="languages-php">
+<h2>PHP এক্সটেনশন ও সেটিংস</h2>
+<figure>
+<div class="mock mid" role="img" aria-label="PHP 8.5-এর পেজ: OPcache, APCu, Imagick ও Redis এক্সটেনশনের সুইচ, এবং php.ini এডিট করুন বাটন।">
+<div class="pane top" aria-hidden="true">
+<div class="hd"><i class="tile huge t-php"><svg><use href="#m-php"/></svg></i><b>PHP 8.5</b><span>যে সাইটগুলো এই ভার্সন বেছে নেয় সেগুলো চালায়, এবং Terminal-এ php</span></div>
+<div class="sect">PHP 8.5-এর এক্সটেনশন ও সেটিংস</div>
+<div class="card">
+<div class="r"><span class="l">OPcache</span><i class="sw on"></i></div>
+<div class="r"><span class="l">APCu</span><i class="sw"></i></div>
+<div class="r"><span class="l">Imagick</span><i class="sw on"></i></div>
+<div class="r"><span class="l">Redis</span><i class="sw on"></i></div>
+<div class="r"><span class="l">আপনার নিজের সেটিংস</span><span class="btn">php.ini এডিট করুন…</span></div>
+</div>
+</div>
+</div>
+<figcaption>পাঁচটি এক্সটেনশন সুইচের চারটি। পঞ্চমটি Memcached।</figcaption>
+</figure>
+<ul>
+<li><b>এক্সটেনশন ও সেটিংস</b> দিয়ে ওই ভার্সনের OPcache, APCu, Imagick, Redis ও Memcached চালু বা বন্ধ করা যায়, আর <b>php.ini এডিট করুন</b> আপনার নিজের লাইন লেখার জন্য একটি ফাইল খোলে।</li>
+<li>এগুলোর নিচের <b>সেটিংস</b> সব PHP ভার্সনে কাজ করে: <b>আপলোডের সীমা</b>, <b>মেমোরির সীমা</b>, <b>সবচেয়ে বেশি সময় নেওয়া রিকোয়েস্ট</b>, <b>ব্রাউজারে এরর দেখান</b> ও <b>Xdebug</b>। Xdebug কানেক্ট করে এমন এডিটরের সঙ্গে, যা পোর্ট 9003-এ লিসেন করে।</li>
+</ul>
+</section>
+</article>
+
+<article id="share" data-group="use">
+<h1>একটি ফোন বা অন্য কম্পিউটার</h1>
+<p class="lede">শেয়ার না করা পর্যন্ত সাইট শুধু এই Mac থেকেই খোলা যায়।</p>
+<section id="share-steps">
+<h2>লোকাল নেটওয়ার্কে শেয়ার করুন</h2>
+<ol>
+<li>সাইটের পেজে, <b>ঠিকানা</b>-এর নিচে, <b>লোকাল নেটওয়ার্কে শেয়ার করুন</b> চালু করুন।</li>
+<li>একই নেটওয়ার্কের কোনো ডিভাইসে সাইটের ঠিকানা খুলুন, অথবা <b>ফোনে খুলুন</b>-এর নিচের কোডটি ফোনের ক্যামেরা দিয়ে স্ক্যান করুন।</li>
+</ol>
+<figure>
+<div class="mock mid" role="img" aria-label="সাইটের পেজের ঠিকানা অংশ: কপি করুন ও বদলান সহ https://shop.local ঠিকানা, চালু করা লোকাল নেটওয়ার্কে শেয়ার করুন সুইচ, এবং ফোনে খুলুন-এর নিচে একটি কোড।">
+<div class="pane part" aria-hidden="true">
+<div class="sect">ঠিকানা</div>
+<div class="card">
+<div class="r"><span class="l">ঠিকানা</span><span class="val mono link">https://shop.local</span><span class="btn">কপি করুন</span><span class="btn">বদলান…</span></div>
+<div class="r"><span class="l">লোকাল নেটওয়ার্কে শেয়ার করুন<small>একই নেটওয়ার্কের অন্য ডিভাইসগুলো https://shop.local খোলে।</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">ফোনে খুলুন</span><i class="qr"></i></div>
+</div>
+</div>
+</div>
+</figure>
+</section>
+<section id="share-certificate">
+<h2>ডিভাইসে সার্টিফিকেটের সতর্কবার্তা বন্ধ করুন</h2>
+<p>প্রথমবার ডিভাইসটি সার্টিফিকেট নিয়ে সতর্কবার্তা দেখায়, কারণ সে এখনো {name}-এর সার্টিফিকেট চেনে না। ওই ডিভাইসে সব শেয়ার করা সাইটের সতর্কবার্তা একবারে বন্ধ করতে, <b>সেটিংস &gt; নেটওয়ার্ক</b> থেকে সার্টিফিকেটটি ডিভাইসে পাঠান এবং ডিভাইসে সেটিকে বিশ্বস্ত হিসেবে সেট করুন। প্রতিটি ডিভাইসে এটি একবারই করতে হয়; <a href="#device">ডিভাইসে সার্টিফিকেট</a>-এ প্রতিটি ধাপ ছবিসহ দেখানো আছে।</p>
+<p><b>সাইট</b> পেজের <b>লোকাল নেটওয়ার্কে শেয়ার করা</b> অংশে দেখা যায় কী কী শেয়ার করা আছে, প্রতিটি সাইটের পাশে একটি সুইচ। Mac একাধিক নেটওয়ার্কে থাকলে কোনটিতে শেয়ার হবে, তা ঠিক করুন <b>সেটিংস &gt; নেটওয়ার্ক</b>-এর <b>যে নেটওয়ার্কে শেয়ার হবে</b>-এ।</p>
+</section>
+</article>
+
+<article id="device" data-group="use">
+<h1>ডিভাইসে সার্টিফিকেট</h1>
+<p class="lede">প্রতিটি ফোন বা কম্পিউটারে একবারই করতে হয়। এরপর আপনার শেয়ার করা সব সাইট সেখানে কোনো সতর্কবার্তা ছাড়াই HTTPS-এ খুলবে, পরে যেগুলো শেয়ার করবেন সেগুলোও।</p>
+<p>যেসব ডিভাইসের ধাপ আছে: <a href="#device-iphone">iPhone ও iPad</a>, <a href="#device-android">Android</a>, <a href="#device-windows">Windows</a>, <a href="#device-linux">Linux</a>, <a href="#device-mac">অন্য একটি Mac</a> ও <a href="#device-firefox">Firefox</a>।</p>
+<section id="device-send">
+<h2>সার্টিফিকেটটি পাঠান</h2>
+<p>{name} প্রতিটি সাইট নিজের একটি সার্টিফিকেট দিয়ে সাইন করে, যার নাম <strong>{name} Local Authority</strong>। যে ডিভাইস এটি বিশ্বাস করে, সেটি এই Mac-এর প্রতিটি সাইট বিশ্বাস করে। এটি ডিভাইসে নেওয়ার দুটি উপায়ই আছে <b>সেটিংস &gt; নেটওয়ার্ক</b>-এ, <b>অন্য ডিভাইসে</b>-এর নিচে:</p>
+<ul>
+<li>ডিভাইসের ক্যামেরা দিয়ে কোডটি স্ক্যান করুন। কোনো শেয়ার করা সাইট চালু থাকলে কোডটি দেখা যায়, আর ডিভাইসটি সেই সাইট থেকে সার্টিফিকেট ডাউনলোড করে।</li>
+<li><b>সার্টিফিকেট পাঠান</b>-এ ক্লিক করে AirDrop, Mail বা ফাইল পাঠানোর অন্য যেকোনো উপায় বেছে নিন।</li>
+</ul>
+<p class="note">ফাইলটিতে গোপন কিছু নেই: সার্টিফিকেটের প্রাইভেট কী কখনো এই Mac-এর বাইরে যায় না, আর সার্টিফিকেটটি শুধু <code>.local</code> দিয়ে শেষ হওয়া ঠিকানার জন্যই কাজ করে, ইন্টারনেটের কোনো সাইটের জন্য নয়। তবু প্রতিটি ডিভাইস মাঝপথে সতর্কবার্তা দেখায়, ঠিক যেমনটা নিজে যোগ করা যেকোনো সার্টিফিকেটের বেলায় দেখায়।</p>
+</section>
+<section id="device-iphone">
+<h2>iPhone ও iPad</h2>
+<p>কাজ দুটি, Settings-এর দুই জায়গায়: আগে প্রোফাইল ইনস্টল করুন, তারপর ওয়েবসাইটের জন্য সার্টিফিকেটটি চালু করুন। দ্বিতীয় কাজটি শেষ না হওয়া পর্যন্ত ব্রাউজার "Not Secure" দেখাতেই থাকবে।</p>
+<ol>
+<li>ক্যামেরা দিয়ে কোডটি স্ক্যান করুন, <strong>Allow</strong>-এ ট্যাপ করুন, তারপর <strong>Close</strong>-এ। AirDrop দিয়ে পাঠালে এর বদলে ফাইলটি গ্রহণ করুন।</li>
+<li>Settings খুলে উপরের দিকে থাকা <strong>Profile Downloaded</strong>-এ ট্যাপ করুন।</li>
+<li><strong>Install</strong>-এ ট্যাপ করুন, পাসকোড চাইলে দিন। <strong>Warning</strong> পেজে আবার <strong>Install</strong>-এ ট্যাপ করুন, আর নিচে আসা প্রশ্নেও আরেকবার।</li>
+<li>Settings &gt; General &gt; About-এ যান, শেষ পর্যন্ত স্ক্রল করুন এবং <strong>Certificate Trust Settings</strong>-এ ট্যাপ করুন।</li>
+<li><strong>Enable full trust for root certificates</strong>-এর নিচে <strong>{name} Local Authority</strong> চালু করে <strong>Continue</strong>-এ ট্যাপ করুন।</li>
+<li>সাইটটি আবার লোড করুন।</li>
+</ol>
+<div class="shots">
+<figure>
+<div class="mock phone dim" role="img" aria-label="shop.local-এ একটি iPhone-এর Safari জিজ্ঞাসা করে: This website is trying to download a configuration profile. Do you want to allow this? সঙ্গে Ignore ও Allow বাটন।">
+<div aria-hidden="true">
+<div class="nb"><span class="rnd">✕</span><span class="grow">shop.local</span><span class="rnd none"></span></div>
+<div class="ask">This website is trying to download a configuration profile. Do you want to allow this?<div class="acts"><span class="go plain">Ignore</span><span class="go">Allow</span></div></div>
+</div>
+</div>
+<figcaption>1. কোডটি ব্রাউজার খোলে, আর ব্রাউজার ডাউনলোডের আগে অনুমতি চায়।</figcaption>
+</figure>
+<figure>
+<div class="mock phone dim" role="img" aria-label="iPhone বলে: Profile Downloaded. Review the profile in the Settings app if you want to install it. সঙ্গে Close বাটন।">
+<div aria-hidden="true">
+<div class="nb"><span class="rnd">✕</span><span class="grow">shop.local</span><span class="rnd none"></span></div>
+<div class="ask"><strong>Profile Downloaded</strong><span>Review the profile in the Settings app if you want to install it.</span><div class="acts"><span class="btn pri pill fill">Close</span></div></div>
+</div>
+</div>
+<figcaption>2. এখনো কিছু ইনস্টল হয়নি।</figcaption>
+</figure>
+<figure>
+<div class="mock phone" role="img" aria-label="iPhone-এর Settings, উপরের দিকে একটি নতুন সারি Profile Downloaded, যা Airplane Mode, Wi-Fi ও Bluetooth-এর উপরে।">
+<div aria-hidden="true">
+<div class="big">Settings</div>
+<div class="card"><div class="r"><span class="rnd"></span><span class="l">Apple Account<small>iCloud, and more</small></span><span class="chev">›</span></div></div>
+<div class="card"><div class="r"><span class="l">Profile Downloaded</span><span class="chev">›</span></div></div>
+<div class="card">
+<div class="r"><span class="l">Airplane Mode</span><i class="sw"></i></div>
+<div class="r"><span class="l">Wi-Fi</span><span class="chev">›</span></div>
+<div class="r"><span class="l">Bluetooth</span><span class="val">On</span><span class="chev">›</span></div>
+</div>
+</div>
+</div>
+<figcaption>3. Settings উপরের দিকে ডাউনলোড করা প্রোফাইলটি দেখায়।</figcaption>
+</figure>
+<figure>
+<div class="mock phone" role="img" aria-label="Install Profile পেজ: {name} Local Authority, Signed by {name} Local Authority, Not Verified, Contains Certificate, More Details এবং Remove Downloaded Profile; উপরে Install বাটন।">
+<div aria-hidden="true">
+<div class="nb"><span class="rnd">✕</span><span class="grow">Install Profile</span><span class="btn pri pill">Install</span></div>
+<div class="card">
+<div class="r"><span class="l">{name} Local Authority</span></div>
+<div class="r"><span class="val">Signed by</span><span class="l">{name} Local Authority<small class="red">Not Verified</small></span></div>
+<div class="r"><span class="val">Contains</span><span class="l">Certificate</span></div>
+<div class="r"><span class="l">More Details</span><span class="chev">›</span></div>
+</div>
+<div class="card"><div class="r"><span class="l mid red">Remove Downloaded Profile</span></div></div>
+</div>
+</div>
+<figcaption>4. পরিচিত কোনো প্রতিষ্ঠানের সাইন ছাড়া প্রতিটি প্রোফাইলেই "Not Verified" লেখা থাকে। এটি আপনার Mac-এই তৈরি।</figcaption>
+</figure>
+<figure>
+<div class="mock phone dim" role="img" aria-label="Warning পেজ। Unmanaged Root Certificate: Installing the certificate {name} Local Authority will add it to the list of trusted certificates on your iPhone. This certificate will not be trusted for websites until you enable it in Certificate Trust Settings. Unverified Profile: The authenticity of {name} Local Authority cannot be verified. তারপর Install Profile প্রশ্ন: Installing this profile will change settings on your iPhone, সঙ্গে Cancel ও Install।">
+<div aria-hidden="true">
+<div class="nb"><span class="rnd">✕</span><span class="grow">Warning</span><span class="btn pri pill">Install</span></div>
+<div class="cap">Unmanaged Root Certificate</div>
+<div class="card"><div class="r"><span class="l">Installing the certificate “{name} Local Authority” will add it to the list of trusted certificates on your iPhone. This certificate will not be trusted for websites until you enable it in Certificate Trust Settings.</span></div></div>
+<div class="cap">Unverified Profile</div>
+<div class="card"><div class="r"><span class="l">The authenticity of “{name} Local Authority” cannot be verified.</span></div></div>
+<div class="ask"><strong>Install Profile</strong><span>Installing this profile will change settings on your iPhone.</span><div class="acts"><span class="btn pill">Cancel</span><span class="btn pill red">Install</span></div></div>
+</div>
+</div>
+<figcaption>5. সতর্কবার্তাটি দ্বিতীয় কাজটির কথাই বলছে: সার্টিফিকেটটি এখনো ওয়েবসাইটের জন্য বিশ্বস্ত নয়।</figcaption>
+</figure>
+<figure>
+<div class="mock phone" role="img" aria-label="Settings, General, About, শেষ পর্যন্ত স্ক্রল করা: শেষ সারিটি Certificate Trust Settings।">
+<div aria-hidden="true">
+<div class="nb"><span class="rnd">‹</span><span class="grow">About</span><span class="rnd none"></span></div>
+<div class="card">
+<div class="r"><span class="l">Network</span></div>
+<div class="r"><span class="l">Carrier</span></div>
+<div class="r"><span class="l">IMEI</span></div>
+<div class="r"><span class="l">ICCID</span></div>
+</div>
+<div class="card"><div class="r"><span class="l">Certificate Trust Settings</span><span class="chev">›</span></div></div>
+</div>
+</div>
+<figcaption>6. সুইচটি Settings-এর অন্য জায়গায়: General, About, একদম শেষ সারি।</figcaption>
+</figure>
+<figure>
+<div class="mock phone dim" role="img" aria-label="Certificate Trust Settings: Enable full trust for root certificates-এর নিচে {name} Local Authority চালু করা, এবং iPhone Root Certificate শিরোনামে জিজ্ঞাসা করে: Warning: enabling this certificate for websites will allow third parties to view any private data sent to websites. সঙ্গে Cancel ও Continue।">
+<div aria-hidden="true">
+<div class="nb"><span class="rnd">‹</span><span class="grow">Certificate Trust Settings</span><span class="rnd none"></span></div>
+<div class="cap">Enable full trust for root certificates</div>
+<div class="card"><div class="r"><span class="l">{name} Local Authority</span><i class="sw on"></i></div></div>
+<div class="ask"><strong>Root Certificate</strong><span>Warning: enabling this certificate for websites will allow third parties to view any private data sent to websites.</span><div class="acts"><span class="btn pill">Cancel</span><span class="btn pill">Continue</span></div></div>
+</div>
+</div>
+<figcaption>7. iOS প্রতিটি সার্টিফিকেটেই এ কথা বলে। এটি শুধু <code>.local</code> ঠিকানার জন্যই কাজ করে।</figcaption>
+</figure>
+</div>
+<ul>
+<li>ডাউনলোড করা প্রোফাইল 8 মিনিটের মধ্যে ইনস্টল না হলে iOS সেটি মুছে ফেলে: কোডটি আবার স্ক্যান করুন।</li>
+<li>Stolen Device Protection চালু থাকলে iOS প্রোফাইল ইনস্টল করতে দেয় শুধু বাসার মতো পরিচিত জায়গায়, অথবা সুরক্ষাটি বন্ধ করার পর।</li>
+<li>Brave ও আরও কিছু ব্রাউজার প্রথমবার লোকাল নেটওয়ার্কের ডিভাইস খোঁজার অনুমতি চায়। <strong>Allow</strong> না দিলে এগুলো কোনো <code>.local</code> ঠিকানা খুলতে পারে না; Safari এই অনুমতি চায় না।</li>
+<li>সার্টিফিকেটটি আবার সরাতে: Settings &gt; General &gt; VPN &amp; Device Management, <strong>{name} Local Authority</strong> প্রোফাইল, <strong>Remove Profile</strong>।</li>
+</ul>
+</section>
+<section id="device-android">
+<h2>Android</h2>
+<p>Android এই ধরনের সার্টিফিকেট শুধু নিজের Settings থেকেই ইনস্টল করে, ফাইলে ট্যাপ করে নয়। নিচের নামগুলো Pixel ফোনে Android 14 থেকে 17-এর। অন্য কোম্পানির ফোনে নামগুলো আলাদা হতে পারে: Settings-এ "CA certificate" লিখে সার্চ করলে জায়গাটি পেয়ে যাবেন।</p>
+<ol>
+<li>ক্যামেরা দিয়ে কোডটি স্ক্যান করুন। ব্রাউজার <code>local-authority.crt</code> ফাইলটি ডাউনলোড করে।</li>
+<li>Settings &gt; <strong>Security &amp; privacy</strong> &gt; <strong>More security &amp; privacy</strong> &gt; <strong>Encryption &amp; credentials</strong> খুলুন।</li>
+<li><strong>Install a certificate</strong>, তারপর <strong>CA certificate</strong>-এ ট্যাপ করুন।</li>
+<li><strong>Your data won’t be private</strong> পেজে <strong>Install anyway</strong>-এ ট্যাপ করুন এবং ফোনের PIN, প্যাটার্ন বা পাসওয়ার্ড দিয়ে আনলক করুন।</li>
+<li>ডাউনলোড করা ফাইলটি বেছে নিন। Android জানায় <strong>CA certificate installed</strong>।</li>
+<li>সাইটটি আবার লোড করুন।</li>
+</ol>
+<div class="shots">
+<figure>
+<div class="mock phone droid dim" role="img" aria-label="Android বলে: Install CA certificates in Settings. This certificate from Chrome must be installed in Settings. Only install CA certificates from organizations you trust. সঙ্গে Close বাটন।">
+<div aria-hidden="true">
+<div class="ask"><strong>Install CA certificates in Settings</strong><span>This certificate from Chrome must be installed in Settings. Only install CA certificates from organizations you trust.</span><div class="acts"><span class="go">Close</span></div></div>
+</div>
+</div>
+<figcaption>1. ডাউনলোড করা ফাইলে ট্যাপ করলে হয়তো শুধু বলবে কোথায় যেতে হবে।</figcaption>
+</figure>
+<figure>
+<div class="mock phone droid" role="img" aria-label="Android-এর Settings, Encryption and credentials: Trusted credentials, User credentials, Install a certificate ও Clear credentials।">
+<div aria-hidden="true">
+<div class="nb"><span class="flip">←</span></div>
+<div class="big">Encryption &amp; credentials</div>
+<div class="r"><span class="l">Trusted credentials<small>Display trusted CA certificates</small></span></div>
+<div class="r"><span class="l">User credentials</span></div>
+<div class="r"><span class="l">Install a certificate</span></div>
+<div class="r"><span class="l">Clear credentials</span></div>
+</div>
+</div>
+<figcaption>2. Settings, Security &amp; privacy, More security &amp; privacy, Encryption &amp; credentials।</figcaption>
+</figure>
+<figure>
+<div class="mock phone droid" role="img" aria-label="Install a certificate, তিনটি ধরনসহ: CA certificate, VPN and app user certificate ও Wi-Fi certificate।">
+<div aria-hidden="true">
+<div class="nb"><span class="flip">←</span></div>
+<div class="big">Install a certificate</div>
+<div class="r"><span class="l">CA certificate</span></div>
+<div class="r"><span class="l">VPN &amp; app user certificate</span></div>
+<div class="r"><span class="l">Wi‑Fi certificate</span></div>
+</div>
+</div>
+<figcaption>3. প্রথমটিই ঠিক।</figcaption>
+</figure>
+<figure>
+<div class="mock phone droid" role="img" aria-label="Your data won’t be private সতর্কবার্তা: CA certificates are used by websites, apps, and VPNs for encryption. Only install CA certificates from organizations you trust. If you install a CA certificate, the certificate owner could access your data, such as passwords or credit card details, from websites you visit or apps you use, even if your data is encrypted. সঙ্গে Don’t install ও Install anyway বাটন।">
+<div aria-hidden="true">
+<div class="big">Your data won’t be private</div>
+<div class="r"><span class="l">CA certificates are used by websites, apps, and VPNs for encryption. Only install CA certificates from organizations you trust.</span></div>
+<div class="r"><span class="l">If you install a CA certificate, the certificate owner could access your data, such as passwords or credit card details, from websites you visit or apps you use – even if your data is encrypted.</span></div>
+<div class="acts last"><span class="btn pill">Don’t install</span><span class="btn pill">Install anyway</span></div>
+</div>
+</div>
+<figcaption>4. Android প্রতিটি সার্টিফিকেটেই এ কথা বলে। এটি শুধু <code>.local</code> ঠিকানার জন্যই কাজ করে।</figcaption>
+</figure>
+</div>
+<ul>
+<li>এরপর Chrome সার্টিফিকেটটি বিশ্বাস করে। Android-এর Firefox আপনার যোগ করা সার্টিফিকেট পড়ে না, যদি না এর লুকানো সেটিং <strong>Use third party CA certificates</strong> চালু থাকে; আর অন্য অ্যাপগুলো শুধু নিজেদের বেছে নেওয়া সার্টিফিকেটই বিশ্বাস করে।</li>
+<li><code>.local</code> ঠিকানা Wi-Fi-তে খোলে, VPN বা মোবাইল ডেটায় নয়।</li>
+<li>এটি আবার সরাতে: <strong>Encryption &amp; credentials</strong> &gt; <strong>Trusted credentials</strong> &gt; <strong>User</strong>, সার্টিফিকেটটি, <strong>Uninstall</strong>।</li>
+</ul>
+</section>
+<section id="device-windows">
+<h2>Windows</h2>
+<p>Windows 10 ও 11 নিজে থেকেই <code>.local</code> ঠিকানা খুলতে পারে। ফাইলটি PC-তে আনুন: PC-তে <code>http://shop.local/.well-known/local-authority.crt</code> খুলুন (<code>shop</code>-এর জায়গায় আপনার শেয়ার করা সাইটের নাম দিন), অথবা <b>সার্টিফিকেট পাঠান</b> দিয়ে ফাইলটি পাঠান।</p>
+<ol>
+<li>ফাইলটি খুলে <strong>Install Certificate…</strong>-এ ক্লিক করুন, এতে <strong>Certificate Import Wizard</strong> শুরু হয়।</li>
+<li><strong>Store Location</strong>-এর নিচে <strong>Current User</strong> বাছাই করা রেখে <strong>Next</strong>-এ ক্লিক করুন। <strong>Local Machine</strong> বেছে নিলে PC-র সব ইউজারের জন্য একই কাজ হয়, তবে এর জন্য অ্যাডমিনিস্ট্রেটর অ্যাকাউন্ট লাগে।</li>
+<li><strong>Place all certificates in the following store</strong> বেছে নিন, <strong>Browse</strong>-এ ক্লিক করুন, <strong>Trusted Root Certification Authorities</strong> বেছে নিয়ে <strong>OK</strong>-এ ক্লিক করুন, তারপর <strong>Next</strong> ও <strong>Finish</strong>।</li>
+<li>Windows সার্টিফিকেটের নামসহ একটি <strong>Security Warning</strong> দেখায়। <strong>Yes</strong>-এ ক্লিক করুন।</li>
+<li>ব্রাউজার বন্ধ করে সাইটটি আবার খুলুন।</li>
+</ol>
+<div class="shots wide">
+<figure>
+<div class="mock small win" role="img" aria-label="Windows-এ Certificate Import Wizard: Store Location-এর নিচে Current User বাছাই করা, Local Machine নয়; Next বাটন।">
+<div aria-hidden="true">
+<div class="bar"><span class="grow">Certificate Import Wizard</span><span>✕</span></div>
+<div class="sheet">
+<strong>Store Location</strong>
+<div class="card">
+<div class="r"><i class="radio on"></i><span class="l">Current User</span></div>
+<div class="r"><i class="radio"></i><span class="l">Local Machine</span></div>
+</div>
+<div class="acts"><span class="btn pri">Next</span><span class="btn">Cancel</span></div>
+</div>
+</div>
+</div>
+<figcaption>1. শুধু আপনার জন্য, অথবা PC-র সব ইউজারের জন্য।</figcaption>
+</figure>
+<figure>
+<div class="mock small win" role="img" aria-label="উইজার্ডের Certificate Store পেজ: Place all certificates in the following store বাছাই করা, স্টোর Trusted Root Certification Authorities, সঙ্গে Browse বাটন; Next বাটন।">
+<div aria-hidden="true">
+<div class="bar"><span class="grow">Certificate Import Wizard</span><span>✕</span></div>
+<div class="sheet">
+<strong>Certificate Store</strong>
+<div class="card">
+<div class="r"><i class="radio on"></i><span class="l">Place all certificates in the following store</span></div>
+<div class="r"><span class="l val">Trusted Root Certification Authorities</span><span class="btn">Browse…</span></div>
+</div>
+<div class="acts"><span class="btn pri">Next</span><span class="btn">Cancel</span></div>
+</div>
+</div>
+</div>
+<figcaption>2. কোন স্টোরে রাখছেন, তার ওপরই নির্ভর করে সার্টিফিকেটটি কী করতে পারবে: এই স্টোরে রাখলে Windows এর সাইন করা সাইটগুলো বিশ্বাস করে।</figcaption>
+</figure>
+<figure>
+<div class="mock small win" role="img" aria-label="Windows-এর Security Warning: You are about to install a certificate from a certification authority (CA) claiming to represent {name} Local Authority. Warning: If you install this root certificate, Windows will automatically trust any certificate issued by this CA. সঙ্গে Yes ও No বাটন।">
+<div aria-hidden="true">
+<div class="bar"><span class="grow">Security Warning</span><span>✕</span></div>
+<div class="sheet">
+<p>You are about to install a certificate from a certification authority (CA) claiming to represent:</p>
+<p>{name} Local Authority</p>
+<p>Warning: If you install this root certificate, Windows will automatically trust any certificate issued by this CA.</p>
+<div class="acts"><span class="btn">Yes</span><span class="btn">No</span></div>
+</div>
+</div>
+</div>
+<figcaption>3. Windows এখানে সার্টিফিকেটের thumbprint-ও দেখায়। এই সার্টিফিকেট শুধু <code>.local</code> ঠিকানার জন্যই কাজ করে।</figcaption>
+</figure>
+</div>
+<p>কমান্ড প্রম্পট থেকে একই কাজ, শুধু বর্তমান ইউজারের জন্য:</p>
+<pre><code>certutil -user -addstore Root local-authority.crt</code></pre>
+<ul>
+<li>এরপর Edge, Chrome ও Firefox সবাই এটি বিশ্বাস করে।</li>
+<li>এটি আবার সরাতে: <code>certmgr.msc</code> চালান এবং <strong>Trusted Root Certification Authorities</strong> &gt; <strong>Certificates</strong>-এর নিচে দেখুন।</li>
+</ul>
+</section>
+<section id="device-linux">
+<h2>Linux</h2>
+<p>সার্টিফিকেট দুই জায়গায় লাগে: সিস্টেমে, <code>curl</code> ও অন্য প্রোগ্রামের জন্য; আর ব্রাউজারে, কারণ ব্রাউজার সাধারণত নিজের আলাদা তালিকা রাখে। আগে ফাইলটি ডাউনলোড করুন, <code>shop</code>-এর জায়গায় আপনার শেয়ার করা সাইটের নাম দিয়ে:</p>
+<pre><code>curl -O http://shop.local/.well-known/local-authority.crt</code></pre>
+<h3>সিস্টেম</h3>
+<p>Debian ও Ubuntu ফাইলটির টেক্সট ফরম্যাট চায়, তাই আগে এটি কনভার্ট করুন:</p>
+<pre><code>openssl x509 -inform der -in local-authority.crt -out {command}-local-authority.crt
+sudo cp {command}-local-authority.crt /usr/local/share/ca-certificates/
+sudo update-ca-certificates</code></pre>
+<p>Fedora ও Arch ফাইলটি যেমন আছে তেমনই নেয়:</p>
+<pre><code>sudo trust anchor local-authority.crt</code></pre>
+<h3>ব্রাউজার</h3>
+<ul>
+<li>Chrome ও Chromium: <code>chrome://certificate-manager</code> খুলুন, তারপর <strong>Local certificates</strong> &gt; <strong>Installed by you</strong>, এবং <strong>Trusted Certificates</strong>-এর পাশে <strong>Import</strong>-এ ক্লিক করুন।</li>
+<li>Firefox: Fedora-তে এটি সিস্টেমের সেটিং মেনে চলে। Ubuntu ও Debian-এ <a href="#device-firefox">Firefox</a> অংশে যেভাবে বলা আছে, সেভাবে ম্যানুয়ালি ইমপোর্ট করুন।</li>
+</ul>
+<figure>
+<div class="mock mid" role="img" aria-label="Linux-এ Chrome-এর Certificate Manager: Local certificates, Your certificates ও Chrome Root Store-এর মধ্যে Local certificates বাছাই করা; Installed by you-এর নিচে Trusted Certificates তালিকায় Import বাটন আছে এবং এতে আছে {name} Local Authority।">
+<div aria-hidden="true">
+<div class="bar"><span class="lights"><i></i><i></i><i></i></span><span class="title">Certificate Manager</span></div>
+<div class="cols">
+<div class="side"><div class="sr on">Local certificates</div><div class="sr">Your certificates</div><div class="sr">Chrome Root Store</div></div>
+<div class="pane top">
+<div class="sect">Installed by you</div>
+<div class="card">
+<div class="r"><span class="l">Trusted Certificates</span><span class="btn">Import</span></div>
+<div class="r"><span class="l val">{name} Local Authority</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<figcaption>Chrome 134 ও এর পরের ভার্সন। Linux-এ Chrome নিজের তালিকা রাখে।</figcaption>
+</figure>
+<p class="note"><code>.local</code> ঠিকানার জন্য <code>nss-mdns</code>-সহ Avahi লাগে। Ubuntu-র ডেস্কটপ ভার্সনে দুটোই থাকে; অন্য সিস্টেমে ঠিকানা না খুললে এ দুটি ইনস্টল করুন।</p>
+</section>
+<section id="device-mac">
+<h2>অন্য একটি Mac</h2>
+<ol>
+<li>AirDrop দিয়ে সার্টিফিকেটটি পাঠিয়ে ফাইলটি খুলুন, অথবা ফাইলটি টেনে Keychain Access-এ ড্রপ করুন। এটি <strong>login</strong> কিচেইনে যোগ করুন।</li>
+<li>Keychain Access-এ <strong>{name} Local Authority</strong>-এ ডাবল-ক্লিক করে <strong>Trust</strong> খুলুন।</li>
+<li><strong>When using this certificate:</strong>-কে <strong>Always Trust</strong>-এ সেট করুন, উইন্ডো বন্ধ করুন এবং পাসওয়ার্ড দিয়ে নিশ্চিত করুন।</li>
+</ol>
+<figure>
+<div class="mock small" role="img" aria-label="অন্য একটি Mac-এ Keychain Access, {name} Local Authority সার্টিফিকেট: Trust-এর নিচে When using this certificate সেট করা আছে Always Trust-এ।">
+<div aria-hidden="true">
+<div class="bar"><span class="lights"><i></i><i></i><i></i></span><span class="title">{name} Local Authority</span></div>
+<div class="pane">
+<div class="sect">Trust</div>
+<div class="card">
+<div class="r"><span class="l">When using this certificate:</span><span class="pop">Always Trust</span></div>
+</div>
+</div>
+</div>
+</div>
+<figcaption>Keychain Access খুঁজে পাবেন Spotlight দিয়ে। সেই Mac-এর Safari, Chrome, Edge ও Firefox এই সেটিং মেনে চলে।</figcaption>
+</figure>
+</section>
+<section id="device-firefox">
+<h2>Firefox</h2>
+<p>Windows ও Mac-এ সিস্টেম যা বিশ্বাস করে, Firefox-ও তা-ই বিশ্বাস করে, তাই উপরের ধাপগুলোই যথেষ্ট। যেখানে তা হয় না, যেমন Ubuntu-তে, সেখানে Firefox-এর ভেতর থেকেই সার্টিফিকেটটি ইমপোর্ট করুন:</p>
+<ol>
+<li>Settings &gt; <strong>Privacy and security</strong> খুলুন, এবং <strong>Certificates</strong>-এর নিচে <strong>Manage certificates</strong>-এ ক্লিক করুন (Firefox 149-এর আগে <strong>View Certificates…</strong>)।</li>
+<li><strong>Authorities</strong> ট্যাবে <strong>Import…</strong>-এ ক্লিক করে ফাইলটি বেছে নিন।</li>
+<li><strong>Trust this CA to identify websites.</strong>-এ টিক দিয়ে নিশ্চিত করুন।</li>
+</ol>
+<figure>
+<div class="mock small win" role="img" aria-label="Firefox-এর Downloading Certificate প্রশ্ন: You have been asked to trust a new Certificate Authority (CA). Do you want to trust {name} Local Authority for the following purposes? Trust this CA to identify websites-এ টিক দেওয়া, Trust this CA to identify email users-এ নয়।">
+<div aria-hidden="true">
+<div class="bar"><span class="grow">Downloading Certificate</span></div>
+<div class="sheet">
+<p>You have been asked to trust a new Certificate Authority (CA).</p>
+<p>Do you want to trust “{name} Local Authority” for the following purposes?</p>
+<div class="card">
+<div class="r"><i class="radio box on"></i><span class="l">Trust this CA to identify websites.</span></div>
+<div class="r"><i class="radio box"></i><span class="l">Trust this CA to identify email users.</span></div>
+</div>
+<div class="acts"><span class="btn">View</span><span class="grow"></span><span class="btn">Cancel</span><span class="btn pri">OK</span></div>
+</div>
+</div>
+</div>
+<figcaption>শুধু প্রথম বাক্সটিই দরকার।</figcaption>
+</figure>
+</section>
+<section id="device-again">
+<h2>কখন আবার করতে হয়</h2>
+<ul>
+<li>প্রতিটি Mac-এর সার্টিফিকেট আলাদা। কোনো ডিভাইসে দুটি Mac-এর সাইট খুলতে চাইলে দুটো সার্টিফিকেটই নিতে হবে।</li>
+<li><b>সবকিছু সরিয়ে ফেলুন</b>-এর পর {name} একটি নতুন সার্টিফিকেট তৈরি করে, তখন ডিভাইসগুলোতে নতুনটি নিতে হয়।</li>
+<li>সার্টিফিকেটটি দশ বছর চলে।</li>
+</ul>
+</section>
+</article>
+
+<article id="public" data-group="use">
+<h1>পাবলিক লিংক</h1>
+<p class="lede">কিছু সময়ের জন্য ইন্টারনেটে একটি ঠিকানা: ক্লায়েন্টকে কাজ দেখাতে, বা এমন কোনো সার্ভিসের জন্য যাকে আপনার সাইটে কল ব্যাক করতে হয়।</p>
+<section id="public-steps">
+<h2>একটি লিংক খুলুন</h2>
+<p>পাবলিক লিংক চলে Cloudflare-এর <code>cloudflared</code> দিয়ে, যা আপনাকে নিজে ইনস্টল করতে হবে, যেমন:</p>
+<pre><code>brew install cloudflared</code></pre>
+<ol>
+<li>সাইটের পেজে, <b>ঠিকানা</b>-এর নিচে, <b>পাবলিক লিংক</b> চালু করুন।</li>
+<li><b>পাবলিক ঠিকানা</b> কপি করুন। লিংক যতবার চালু করবেন, ততবার নতুন ঠিকানা পাবেন।</li>
+</ol>
+<p class="note care"><b>সাবধান।</b> আপনি লিংক বা সাইট বন্ধ না করা পর্যন্ত, কিংবা {name} বন্ধ না করা পর্যন্ত, ঠিকানাটি যার কাছে আছে সে-ই সাইটটি খুলতে পারবে। {name} কখনো নিজে থেকে পাবলিক লিংক খোলে না।</p>
+</section>
+</article>
+
+<article id="logs" data-group="use">
+<h1>লগ ও ধীর রিকোয়েস্ট</h1>
+<p class="lede">সার্ভার, সাইট ও কমান্ড কী লিখেছে, আর সময় কোথায় যাচ্ছে।</p>
+<section id="logs-page">
+<h2>লগ পেজ</h2>
+<p>সাইডবারে টুলের নিচে <b>লগ</b> পেজে দেখবেন সার্ভার, সাইট ও কমান্ড কী লিখেছে। একটি লগ বা <b>সব লগ</b> বেছে নিন, <b>ফিল্টার</b>-এ লিখুন, আর চাইলে শুধু <b>ওয়ার্নিং ও এরর</b> বা শুধু <b>এরর</b> দেখুন।</p>
+<figure>
+<div class="mock" role="img" aria-label="লগ পেজ: লগ বেছে নেওয়ার মেনুতে সব লগ, একটি ফিল্টার ঘর, সব লাইন, ওয়ার্নিং ও এরর আর এরর-এর বাটন, কত লাইন তার হিসাব, আর পাঁচটি লগ লাইন, যার একটিতে এরর।">
+<div class="pane top" aria-hidden="true">
+<div class="bar" style="padding: 0"><span class="pop">সব লগ</span><span class="grow"></span><span class="fld ph">ফিল্টার</span><span class="btn">Finder-এ দেখান</span></div>
+<div class="bar" style="padding: 0; height: 30px; gap: 2px; margin-bottom: 8px"><span class="btn picked">সব লাইন</span><span class="btn flat">ওয়ার্নিং ও এরর</span><span class="btn flat">এরর</span><span class="grow"></span><span class="val">5 লাইনের মধ্যে 5টি · 1টি এরর · 0টি ওয়ার্নিং · 48 KB</span></div>
+<div class="card logs">
+<div class="logline"><u>site-shop-access.log</u> 127.0.0.1 "GET /products HTTP/2.0" 200 18422</div>
+<div class="logline"><u>shop-worker.log</u> Processing: App\Jobs\SendReceipt</div>
+<div class="logline"><u>site-shop-error.log</u> <i>[proxy_fcgi:error] PHP Fatal error: Uncaught PDOException: SQLSTATE[HY000] [2002]</i></div>
+<div class="logline"><u>mysql-8.4.log</u> [System] ready for connections. port: 3306</div>
+<div class="logline"><u>site-shop-access.log</u> 127.0.0.1 "GET /cart HTTP/2.0" 200 9120</div>
+</div>
+</div>
+</div>
+</figure>
+<p>সাইটের পেজের শেষে <b>লগ</b> অংশে সেই সাইটের সব লগ ফাইল খোলা যায়। Terminal থেকে: <code>{command} logs shop -f</code> একটি সাইটের লগে নতুন লাইন এলেই দেখায়।</p>
+</section>
+<section id="logs-slow">
+<h2>ধীর রিকোয়েস্ট, কুয়েরি ও কল</h2>
+<ul>
+<li>সাইটের পেজের <b>সবচেয়ে ধীর রিকোয়েস্ট</b> সবচেয়ে বেশি সময় নেওয়া রিকোয়েস্টগুলোর তালিকা দেখায়। তালিকাটি সাইটের অ্যাক্সেস লগ থেকে নেওয়া।</li>
+<li>PHP সাইট Apache দিয়ে চললে এবং সেই PHP-তে Xdebug থাকলে, <b>কুয়েরি ও কল</b>-এর নিচে <b>কুয়েরি ও কল রেকর্ড করুন</b> চালু করুন। এটি শেষ 20টি রিকোয়েস্ট রেখে দেয়, সঙ্গে প্রতিটির ডেটাবেস কুয়েরি আর অন্য সার্ভারে করা কল। এতে সাইট কয়েক গুণ ধীর হয়ে যায়, তাই কাজ হয়ে গেলে এটি বন্ধ করুন; {name} বন্ধ করলেও এটি বন্ধ হয়ে যায়।</li>
+</ul>
+</section>
+</article>
+
+<article id="updates" data-group="use">
+<h1>আপডেট</h1>
+<p class="lede">{name}-এর নিজের আপডেট, আর এটি যা ইনস্টল করে সেগুলোর।</p>
+<section id="updates-how">
+<h2>অ্যাপ ও এর প্রোগ্রাম</h2>
+<ul>
+<li><b>{name} &gt; আপডেট আছে কি না দেখুন</b> {name}-এর নতুন ভার্সন আছে কি না দেখে। এই গাইডও শুধু নতুন ভার্সনের সঙ্গে বদলায়।</li>
+<li>কোনো ল্যাঙ্গুয়েজ বা সার্ভিসের নতুন ভার্সন বা বিল্ড এলে তার পেজে <b>ভার্সন</b>-এর নিচে দেখা যায়, সঙ্গে ভার্সন নম্বরসহ <b>…-এ আপডেট করুন</b> বাটন, অথবা <b>নতুন বিল্ড ইনস্টল করুন</b>। হোমের <b>সব আপডেট করুন</b> সবগুলো একসাথে ইনস্টল করে। আপডেটে ডেটা হারায় না; চালু থাকা সার্ভিস আবার চালু হয়।</li>
+<li><b>সেটিংস &gt; সাধারণ</b>-এ <b>ল্যাঙ্গুয়েজ ও সার্ভিসের আপডেট নিজে থেকেই ইনস্টল হোক</b> চালু থাকলে একই ভার্সন লাইনের আপডেট অটোমেটিক ইনস্টল হয়। কোনো ডেটাবেস কখনো নিজে থেকে নতুন মেজর ভার্সনে যায় না।</li>
+<li>Terminal থেকে: সবকিছুর জন্য <code>{command} update</code>, একটি প্রোগ্রামের জন্য <code>{command} update php</code>।</li>
+</ul>
+</section>
+</article>
+
+<article id="storage" data-group="use">
+<h1>ডেটা, ব্যাকআপ ও সরিয়ে ফেলা</h1>
+<p class="lede">{name} কোথায় কী রাখে, আর সরিয়ে ফেললে কী হয়।</p>
+<section id="storage-where">
+<h2>কোথায় কী আছে</h2>
+<ul>
+<li><b>সেটিংস &gt; স্টোরেজ</b>-এ দেখবেন {name} কতটা জায়গা নিচ্ছে এবং কোথায় কী রাখে: যা কিছু ইনস্টল করে, আপনার ডেটাবেস ও ব্যাকআপের জন্য একটি ফোল্ডার, আর লগের জন্য আরেকটি। Time Machine প্রোগ্রামগুলোর ব্যাকআপ নেয় না, কারণ সেগুলো আবার ইনস্টল করা যায়।</li>
+<li>আপনার প্রজেক্ট যেখানে আছে সেখানেই থাকে। {name} নিজে থেকে কখনো কোনো সাইটের ফোল্ডার সরায় বা মোছে না: <b>সাইট সরিয়ে ফেলুন</b> শুধু সাইটটি সার্ভ করা বন্ধ করে, আর <a href="#maintenance">মেইনটেন্যান্স</a>-এ দেখা যায় সরিয়ে ফেলা সাইট কী রেখে গেছে।</li>
+</ul>
+</section>
+<section id="storage-remove">
+<h2>সরিয়ে ফেলা</h2>
+<ul>
+<li>কোনো ডেটাবেস সার্ভার সরিয়ে ফেললে আগে প্রতিটি ডেটাবেসের একটি কপি এর ব্যাকআপে সেভ করা হয়। এর ডেটাও থেকে যায়, তাই আবার ইনস্টল করলে সব আগের মতো পাবেন।</li>
+<li><b>সেটিংস &gt; স্টোরেজ</b>-এর <b>সবকিছু সরিয়ে ফেলুন</b> আগে ডেটাবেস এক্সপোর্ট করার সুযোগ দেয়, তারপর {name}-এর প্রোগ্রাম, ডেটা ও সেটিংস এই Mac থেকে সরিয়ে ফেলে। প্রজেক্ট ফোল্ডারে হাত দেওয়া হয় না।</li>
+</ul>
+</section>
+</article>
+
+<article id="maintenance" data-group="use">
+<h1>মেইনটেন্যান্স</h1>
+<p class="lede">বিল্ড, ল্যাঙ্গুয়েজ ও সরিয়ে ফেলা সাইট এই Mac-এ কী রেখে গেছে, আর কীভাবে তা পরিষ্কার করবেন।</p>
+<section id="maintenance-page">
+<h2>মেইনটেন্যান্স পেজ</h2>
+<p>সাইডবারে টুলের নিচে <b>মেইনটেন্যান্স</b> পেজ তিন ধরনের জিনিস মাপে এবং প্রতিটি কত জায়গা নিচ্ছে তা দেখায়। আপনি ক্লিক না করলে কিছুই পরিষ্কার হয় না, আর <b>আবার মাপুন</b> সাইজগুলো নতুন করে মাপে।</p>
+<table>
+<tr><th>অংশ</th><th>যা দেখায়</th><th>পরিষ্কার করলে যা হয়</th></tr>
+<tr><td><b>আপনার সাইটগুলোর বিল্ড ফাইল</b></td><td>বিল্ড যে ফোল্ডারগুলো সাইটের ফোল্ডারে লিখেছে: <code>node_modules</code>, <code>vendor</code>, <code>vendor/bundle</code>, <code>.venv</code>, <code>target</code>, <code>_build</code>, <code>deps</code> ও <code>.next</code>।</td><td>প্রতিটি সারিতে লেখা থাকে ফোল্ডারটি কীভাবে আবার তৈরি হয়। Rust সাইটের <code>target</code> 1 GB-এর বেশি জায়গা নিতে পারে, আর পরেরবার চালু করলে আবার বিল্ড হয়।</td></tr>
+<tr><td><b>ল্যাঙ্গুয়েজগুলোর ক্যাশ</b></td><td>Go, Cargo, npm, pnpm, Bun, Deno, pip, uv, Composer, Hex ও NuGet আপনার হোম ফোল্ডারে যা রাখে।</td><td>এগুলো এই Mac-এর সব প্রজেক্টের কাজে লাগে, {name} যেগুলো সার্ভ করে না সেগুলোরও। পরিষ্কার করলে প্রজেক্ট তার দরকারি জিনিস আবার ডাউনলোড বা বিল্ড করে নেয়।</td></tr>
+<tr><td><b>সরিয়ে ফেলা সাইট</b></td><td>আপনার সরিয়ে ফেলা প্রতিটি সাইট: কবে সরানো হয়েছে, ফোল্ডার কোথায়, কত বড়, আর ডেটাবেস থাকলে সেটিও।</td><td>পরের অংশ দেখুন।</td></tr>
+</table>
+<p class="note"><b>পরিষ্কার করুন</b> আগে জিজ্ঞাসা করে, ফোল্ডার আর তার সাইজ দেখিয়ে। তারপর ফোল্ডারটি সঙ্গে সঙ্গে মুছে ফেলে, Trash-এ যায় না, তাই আর ফেরত আনা যায় না; চালু থাকা সাইট আগে বন্ধ করা হয়। আপনার নিজের কোডে হাত দেওয়া হয় না: কোনো বিল্ড ফোল্ডার তালিকায় আসে শুধু তখনই, যখন তার পাশে সেটি তৈরি করা টুলের ফাইল থাকে, যেমন <code>package.json</code>, যা থাকে <code>node_modules</code>-এর পাশে।</p>
+<p class="note">কোনো ক্যাশ পরিষ্কার করার পর, যে প্রজেক্টগুলো সেটি ব্যবহার করত সেগুলোর পরের বিল্ড আবার সব ডাউনলোড করে। এতে ইন্টারনেট লাগে, আর সময়ও বেশি লাগে। বিল্ড চলার সময় কোনো ক্যাশ পরিষ্কার করবেন না।</p>
+</section>
+<section id="maintenance-removed">
+<h2>সরিয়ে ফেলা সাইট কী রেখে যায়</h2>
+<p><b>সাইট সরিয়ে ফেলুন</b> শুধু সাইটটি সার্ভ করা বন্ধ করে। এর ফোল্ডার, বিল্ড ফাইল ও ডেটাবেস থেকে যায়, আর সাইটটি <b>সরিয়ে ফেলা সাইট</b>-এর তালিকায় আসে।</p>
+<ul>
+<li><b>Trash-এ সরান</b> আপনার কোডসহ পুরো প্রজেক্ট ফোল্ডার Trash-এ পাঠায়। Trash খালি না করা পর্যন্ত সেখান থেকে ফেরত আনতে পারবেন।</li>
+<li>কোনো বিল্ড ফোল্ডারে <b>পরিষ্কার করুন</b> জায়গা খালি করে, আপনার কোড ঠিক থাকে।</li>
+<li>ডেটাবেসে <b>মুছুন</b> আগে একটি ব্যাকআপ সেভ করে, তারপর সব টেবিল ও ডেটাসহ ডেটাবেসটি মুছে ফেলে; এর জন্য সার্ভার চালু থাকতে হবে, আর ব্যাকআপ ব্যর্থ হলে কিছুই মোছা হয় না। ডেটাবেস ফেরত আনতে সেই সার্ভারে একই নামে একটি ডেটাবেস তৈরি করে ব্যাকআপটি রিস্টোর করুন। আর যা কিছু এই ডেটাবেস ব্যবহার করত, সেগুলো কাজ করা বন্ধ করে দেয়।</li>
+<li><b>ভুলে যান</b> সাইটটিকে তালিকা থেকে সরায় এবং কিছুই মোছে না।</li>
+</ul>
+<p>একই ফোল্ডার থেকে সাইটটি আবার যোগ করলে সেটি নিজে থেকেই তালিকা থেকে চলে যায়। তালিকায় শেষ 30টি সাইট থাকে।</p>
+</section>
+</article>
+
+<article id="terminal" data-group="cli">
+<h1>Terminal-এ আপনার টুল</h1>
+<p class="lede">{name} যে প্রোগ্রামগুলো ইনস্টল করে, সেগুলো Terminal-এও চলে, আর আপনার সাইট যে ভার্সন ব্যবহার করে সেই ভার্সনেই।</p>
+<section id="terminal-on">
+<h2>এগুলো চালু করুন</h2>
+<ol>
+<li><b>সেটিংস &gt; Terminal ও এজেন্ট</b> খুলুন।</li>
+<li><b>Terminal-এ {name}-এর টুল ব্যবহার করুন</b> চালু করুন। এটি <code>~/.zshrc</code>-তে একটি লাইন যোগ করে, তার ওপরে {name}-এর নামসহ একটি কমেন্ট লাইন থাকে; সুইচটি বন্ধ করলে দুটোই মুছে যায়। <b>bash-এও</b> একই কাজ bash-এর জন্য করে। <b>fish-এও</b> করে fish-এর জন্য; এটি দেখা যায় শুধু এই Mac-এ fish সেট আপ থাকলে।</li>
+<li>একটি নতুন Terminal উইন্ডো খুলুন।</li>
+</ol>
+<figure>
+<div class="mock mid" role="img" aria-label="সেটিংস, Terminal ও এজেন্ট: Terminal-এ {name}-এর টুল ব্যবহার করুন সুইচটি চালু, bash-এও ও fish-এও সুইচ, কমান্ডের তালিকা, আর {name}-এর নিজের কমান্ড।">
+<div class="pane top" aria-hidden="true">
+<div class="card">
+<div class="r"><span class="l">Terminal-এ {name}-এর টুল ব্যবহার করুন<small>~/.zshrc-তে দুটি লাইন যোগ করে, অথবা আবার সরিয়ে নেয়। এরপর একটি নতুন Terminal উইন্ডো খুলুন।</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">bash-এও</span><i class="sw"></i></div>
+<div class="r"><span class="l">fish-এও</span><i class="sw"></i></div>
+</div>
+<div class="sect">কমান্ড</div>
+<div class="card">
+<div class="r"><span class="l val">composer, composer8.5, mysql, mysql8.4, mysqladmin, mysqldump, node, npm, npx, php, php8.5, {command}, valkey-cli ও valkey-cli9</span></div>
+<div class="r"><span class="l">{name}-এর নিজের কমান্ড<small>status, start, stop, site add, db create, logs এবং আরও, {name} খোলা থাকা অবস্থায়।</small></span><span class="val mono">{command} help</span></div>
+<div class="r"><span class="l">ফোল্ডার</span><span class="btn">Finder-এ দেখান</span></div>
+</div>
+</div>
+</div>
+</figure>
+</section>
+<section id="terminal-what">
+<h2>আপনি যা লিখতে পারেন</h2>
+<p>এখন <code>php</code>, <code>composer</code>, <code>node</code>, <code>npm</code>, <code>python3</code>, <code>ruby</code>, <code>mysql</code>, <code>psql</code> ও অন্যগুলো হলো {name}-এর ইনস্টল করা প্রোগ্রাম।</p>
+<figure>
+<div class="mock term" role="img" aria-label="একটি Terminal উইন্ডো: php -v দেখায় PHP 8.5, php8.4 -v দেখায় PHP 8.4, composer একটি প্রজেক্টের প্যাকেজ ইনস্টল করে, আর mysql shop ডেটাবেসটি খোলে।">
+<div class="bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="title">shop — zsh</span></div>
+<pre aria-hidden="true"><span class="p">shop %</span> <span class="c">php -v</span>
+PHP 8.5.1 (cli)
+<span class="p">shop %</span> <span class="c">php8.4 -v</span>
+PHP 8.4.16 (cli)
+<span class="p">shop %</span> <span class="c">composer install</span>
+Installing dependencies from lock file
+<span class="p">shop %</span> <span class="c">mysql shop</span>
+mysql&gt; </pre>
+</div>
+<figcaption>কোনো পাসওয়ার্ড চাওয়া হয় না: ডেটাবেসের কমান্ডগুলো সার্ভারের নিজের ইউজার হিসেবে সাইন ইন করে।</figcaption>
+</figure>
+<table>
+<thead><tr><th>আপনি লেখেন</th><th>আপনি পান</th></tr></thead>
+<tbody>
+<tr><td><code>php</code>, <code>composer</code></td><td>আপনি যে সাইটের ফোল্ডারে আছেন তার PHP, না হলে <code>.php-version</code> ফাইলে লেখা ভার্সন, না হলে সবচেয়ে নতুনটি</td></tr>
+<tr><td><code>php8.4</code>, <code>composer8.4</code></td><td>সরাসরি সেই ভার্সন</td></tr>
+<tr><td><code>mysql</code>, <code>mysqldump</code>, <code>psql</code>, <code>pg_dump</code></td><td>ইনস্টল করা সার্ভারগুলোর ক্লায়েন্ট, আগে থেকেই সেগুলোর পোর্টে সেট করা</td></tr>
+<tr><td><code>mysql8.0</code>, <code>mariadb</code></td><td>কয়েকটি সার্ভারের মধ্যে একটি</td></tr>
+<tr><td><code>node</code>, <code>npm</code>, <code>npx</code></td><td>প্রজেক্টের <code>.nvmrc</code> বা <code>.node-version</code>-এ লেখা ভার্সন, না হলে সবচেয়ে নতুনটি; সরাসরি একটি ভার্সনের জন্য <code>node26</code> ও এ ধরনের কমান্ড</td></tr>
+<tr><td><code>python3</code>, <code>pip</code>, <code>ruby</code>, <code>gem</code>, <code>bundle</code></td><td>প্রজেক্টের <code>.python-version</code> বা <code>.ruby-version</code>-এ লেখা ভার্সন</td></tr>
+<tr><td><code>valkey-cli</code>, <code>redis-cli</code>, <code>mongosh</code></td><td>ক্যাশ ও MongoDB-এর ক্লায়েন্ট</td></tr>
+<tr><td><code>go</code>, <code>cargo</code>, <code>rustc</code>, <code>bun</code>, <code>deno</code>, <code>pnpm</code>, <code>uv</code>, <code>java</code>, <code>dotnet</code>, <code>elixir</code>, <code>mix</code>, <code>laravel</code></td><td>আপনার ইনস্টল করা অন্য ল্যাঙ্গুয়েজগুলো, প্রতিটির সঙ্গে আসা কমান্ডসহ</td></tr>
+<tr><td><code>tsc</code>, <code>vite</code>, <code>rails</code> ও এ ধরনের কমান্ড</td><td><code>npm install -g</code> বা <code>gem install</code> দিয়ে আপনি যা ইনস্টল করেছেন</td></tr>
+<tr><td><code>{command}</code></td><td>{name}-এর নিজের কমান্ড: <a href="#command">{command} কমান্ড</a></td></tr>
+</tbody>
+</table>
+</section>
+</article>
+
+<article id="command" data-group="cli">
+<h1>{command} কমান্ড</h1>
+<p class="lede">{name}-এর নিজের একটি কমান্ড আছে, যাঁরা বেশিরভাগ কাজ Terminal-এ করেন তাঁদের জন্য, আর স্ক্রিপ্টের জন্য।</p>
+<section id="command-first">
+<h2>চারপাশ দেখুন</h2>
+<figure>
+<div class="mock term" role="img" aria-label="একটি Terminal উইন্ডো: {command} status দুটি সাইট ও তিনটি সার্ভিস তাদের ঠিকানা এবং চলছে কি না তাসহ দেখায়।">
+<div class="bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="title">~ — zsh</span></div>
+<pre aria-hidden="true"><span class="p">~ %</span> <span class="c">{command} status</span>
+site     shop   https://shop.local   /Users/you/Sites/shop   PHP 8.5   <span class="ok">Running</span>
+site     blog   https://blog.local   /Users/you/Sites/blog   PHP 8.4   Stopped
+service  httpd-2.4   Apache 2.4   127.0.0.1:80     <span class="ok">Running on port 80</span>
+service  mysql-8.4   MySQL 8.4    127.0.0.1:3306   <span class="ok">Running on port 3306</span>
+service  valkey-9    Valkey 9     127.0.0.1:6379   Stopped</pre>
+</div>
+<figcaption>কলামগুলো ট্যাব দিয়ে আলাদা করা, তাই <code>cut</code> ও <code>awk</code> দিয়ে পড়া যায়। অন্য কমান্ডে দ্বিতীয় কলামের নামগুলোই লিখতে হয়।</figcaption>
+</figure>
+<p>বেশিরভাগ কমান্ড কাজ করে শুধু অ্যাপ চালু থাকলে। <code>{command} check</code>, <code>{command} list</code> ও <code>{command} help</code> অ্যাপ বন্ধ থাকলেও কাজ করে; বাকিগুলো বলে: {name} খুলুন, তারপর আবার চেষ্টা করুন।</p>
+</section>
+<section id="command-daily">
+<h2>রোজকার কমান্ড</h2>
+<table>
+<thead><tr><th>কমান্ড</th><th>যা করে</th></tr></thead>
+<tbody>
+<tr><td><code>{command} site add . shop</code></td><td>এই ফোল্ডারটি <code>https://shop.local</code>-এ সার্ভ করে</td></tr>
+<tr><td><code>{command} start shop</code></td><td>একটি সাইট চালু করে, সাইটটি যে সার্ভিসগুলো ব্যবহার করে সেগুলোসহ; একটি সার্ভিসও চালু করা যায়, যেমন <code>mysql-8.4</code>, অথবা <code>all</code> দিয়ে সব</td></tr>
+<tr><td><code>{command} stop shop</code></td><td>একটি সাইট বন্ধ করে, সঙ্গে সেই সার্ভিসগুলো যেগুলো শুধু এই সাইটের জন্য চালু হয়েছিল</td></tr>
+<tr><td><code>{command} open shop</code></td><td>একটি সাইট ব্রাউজারে খোলে, না চললে আগে চালু করে</td></tr>
+<tr><td><code>{command} use php 8.4</code></td><td>এই ফোল্ডার ও এর সাইটের PHP ভার্সন ঠিক করে</td></tr>
+<tr><td><code>{command} db create shop</code></td><td>একটি খালি ডেটাবেস তৈরি করে</td></tr>
+<tr><td><code>{command} logs shop -f</code></td><td>একটি লগের শেষ 50টি লাইন; <code>-f</code> দিলে নতুন লাইন এলেই দেখায়, <code>--lines 200</code> আরও বেশি দেখায়</td></tr>
+<tr><td><code>{command} check</code></td><td>এই Mac-এর সেটআপ পরীক্ষা করে</td></tr>
+</tbody>
+</table>
+<p>সবগুলো: <a href="#reference">সব কমান্ড</a>।</p>
+</section>
+<section id="command-check">
+<h2>সেটআপ পরীক্ষা করুন</h2>
+<figure>
+<div class="mock term" role="img" aria-label="একটি Terminal উইন্ডো: {command} check পোর্ট 80 ও 443, HTTPS সার্টিফিকেট ও সাইটের নামের জন্য ok দেখায়, Terminal-এ কমান্ডের জন্য off, তারপর নোটিফিকেশনের জন্য ok, প্রতিটির নিচে এক লাইনের ব্যাখ্যা।">
+<div class="bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="title">~ — zsh</span></div>
+<pre aria-hidden="true"><span class="p">~ %</span> <span class="c">{command} check</span>
+<span class="ok">ok</span>   Ports 80 and 443: Used by {name}
+     {name}'s web server is running on them.
+<span class="ok">ok</span>   HTTPS certificate: Trusted
+     Made on this Mac and kept in your login keychain.
+<span class="ok">ok</span>   Site names: Announced
+     Every site name answers on this Mac.
+<span class="off">off</span>  Commands in Terminal: Not set up
+     Switch on "Use {name}'s tools in Terminal" in Settings, then open a
+     new Terminal window. By hand: add this line to ~/.zshrc: export PATH=…
+<span class="ok">ok</span>   Notifications: Allowed
+     {name} tells you when a server, a site's command or a public link
+     stops by itself, and when a daily backup fails.</pre>
+</div>
+<figcaption>যে পরীক্ষায় সমস্যা আছে সেটিতে লেখা থাকে <code>FAIL</code>, আর যেটি ঐচ্ছিক ও সেট আপ করা নেই সেটিতে <code>off</code>। Rust, Ruby বা Python ইনস্টল থাকলে আরও একটি লাইন থাকে, Developer tools, যা Apple-এর Command Line Tools পরীক্ষা করে। {name}-এর কোনো কপি এর ডিস্ক ইমেজ বা Downloads থেকে চললে আরেকটি লাইন আসে, Applications ফোল্ডার, যা অ্যাপটি সরিয়ে নিতে বলে।</figcaption>
+</figure>
+</section>
+</article>
+
+<article id="recipes" data-group="cli">
+<h1>Terminal-এর রেসিপি</h1>
+<p class="lede">উইন্ডো না খুলেই পুরো কাজ। প্রতিটি ব্লক হুবহু পেস্ট করা যায়; <code>shop</code>-এর জায়গায় আপনার সাইটের নাম দিন।</p>
+<section id="recipe-new">
+<h2>একটি প্রজেক্টকে সাইট বানান</h2>
+<pre><code>cd ~/Sites/shop
+{command} site add . shop
+{command} db create shop
+{command} site setup shop
+{command} open shop</code></pre>
+<figure>
+<div class="mock term" role="img" aria-label="একটি Terminal উইন্ডো: {command} site add দেখায় https://shop.local ঠিকানা, db create দেখায় shop on MySQL 8.4, site setup চালানো প্রতিটি ধাপের পাশে ok দেখায়, আর open দেখায় shop.local।">
+<div class="bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="title">shop — zsh</span></div>
+<pre aria-hidden="true"><span class="p">shop %</span> <span class="c">{command} site add . shop</span>
+https://shop.local
+<span class="p">shop %</span> <span class="c">{command} db create shop</span>
+shop on MySQL 8.4
+<span class="p">shop %</span> <span class="c">{command} site setup shop</span>
+<span class="ok">ok</span>	cp .env.example .env
+<span class="ok">ok</span>	composer install
+<span class="ok">ok</span>	php artisan key:generate
+<span class="ok">ok</span>	php artisan migrate
+<span class="p">shop %</span> <span class="c">{command} open shop</span>
+shop.local</pre>
+</div>
+<figcaption>কমান্ডগুলো যা দেখায়।</figcaption>
+</figure>
+</section>
+<section id="recipe-php">
+<h2>একটি প্রজেক্টের জন্য অন্য PHP ভার্সন বা ওয়েব সার্ভার</h2>
+<pre><code>cd ~/Sites/shop
+{command} install php 8.4
+{command} use php 8.4
+{command} install nginx
+{command} use nginx</code></pre>
+<p><code>use php</code> ফোল্ডারে <code>.php-version</code> ফাইলও লিখে দেয়, তাই এরপর সেই ফোল্ডারে <code>php</code> চালালে একই ভার্সন চলে।</p>
+</section>
+<section id="recipe-day">
+<h2>দিন শুরু ও শেষ করুন</h2>
+<pre><code>{command} start shop
+{command} logs shop -f</code></pre>
+<pre><code>{command} stop all
+{command} quit</code></pre>
+</section>
+<section id="recipe-backup">
+<h2>ঝুঁকিপূর্ণ কোনো পরিবর্তনের আগে ডেটাবেসের ব্যাকআপ নিন</h2>
+<pre><code>{command} db backup shop
+{command} db list</code></pre>
+<p><code>db backup</code> যে ফাইলটি সেভ করেছে তার নাম দেখায়। একই নামের ডেটাবেস একাধিক সার্ভারে থাকলে সার্ভারের নামও দিন: <code>{command} db backup shop mysql-8.4</code>।</p>
+</section>
+<section id="recipe-script">
+<h2>স্ক্রিপ্টে</h2>
+<p>প্রতিটি কমান্ড সফল হলে status 0 দিয়ে শেষ হয়, ব্যর্থ হলে অন্য সংখ্যা দিয়ে। <code>status</code>-এর লাইনগুলো ট্যাব দিয়ে আলাদা করা:</p>
+<pre><code>{command} start shop || exit 1
+{command} status | awk -F'\t' '$1 == "site" { print $2, $NF }'</code></pre>
+</section>
+</article>
+
+<article id="reference" data-group="cli">
+<h1>সব কমান্ড</h1>
+<p class="lede">পুরো তালিকা, <code>{command} help</code> যেভাবে দেখায়।</p>
+<section id="ref-look">
+<h2>দেখা</h2>
+<table>
+<thead><tr><th>কমান্ড</th><th>যা করে</th></tr></thead>
+<tbody>
+<tr><td><code>{command} check</code></td><td>এই Mac-এর সেটআপ পরীক্ষা করে</td></tr>
+<tr><td><code>{command} list</code></td><td>সাইট, সার্ভিস, PHP ভার্সন ও ল্যাঙ্গুয়েজ, ফাইল থেকে পড়ে দেখায়; সার্ভিস, PHP ভার্সন বা ল্যাঙ্গুয়েজের লাইনের শেষে থাকে তার পুরো ভার্সন নম্বর</td></tr>
+<tr><td><code>{command} status</code></td><td>সাইট ও সার্ভিস, ট্যাব দিয়ে আলাদা করা, কোনটি চলছে তাসহ</td></tr>
+<tr><td><code>{command} logs &lt;site|service&gt; [-f]</code></td><td>একটি লগের শেষ 50টি লাইন; <code>-f</code> দিলে নতুন লাইন এলেই দেখায়, <code>--lines 200</code> আরও বেশি দেখায়</td></tr>
+<tr><td><code>{command} mail</code></td><td>ধরে রাখা মেইল খোলে</td></tr>
+</tbody>
+</table>
+</section>
+<section id="ref-run">
+<h2>চালু ও বন্ধ</h2>
+<table>
+<thead><tr><th>কমান্ড</th><th>যা করে</th></tr></thead>
+<tbody>
+<tr><td><code>{command} start &lt;service|site|all&gt;</code></td><td>একটি সার্ভিস চালু করে, যেমন <code>mysql-8.4</code>, অথবা একটি সাইট, সাইটটি যে সার্ভিসগুলো ব্যবহার করে সেগুলোসহ</td></tr>
+<tr><td><code>{command} stop &lt;service|site|all&gt;</code></td><td>একটি সার্ভিস বন্ধ করে, অথবা একটি সাইট, সঙ্গে সেই সার্ভিসগুলো যেগুলো শুধু এই সাইটের জন্য চালু হয়েছিল</td></tr>
+<tr><td><code>{command} restart &lt;service&gt;</code></td><td>একটি সার্ভিস বন্ধ করে আবার চালু করে</td></tr>
+<tr><td><code>{command} open &lt;site&gt;</code></td><td>একটি সাইট ব্রাউজারে খোলে, না চললে আগে চালু করে</td></tr>
+<tr><td><code>{command} quit</code></td><td>সব সার্ভিস বন্ধ করে অ্যাপটি বন্ধ করে</td></tr>
+</tbody>
+</table>
+</section>
+<section id="ref-sites">
+<h2>সাইট</h2>
+<table>
+<thead><tr><th>কমান্ড</th><th>যা করে</th></tr></thead>
+<tbody>
+<tr><td><code>{command} site add &lt;folder&gt; [name]</code></td><td>একটি ফোল্ডার <code>https://name.local</code>-এ সার্ভ করে</td></tr>
+<tr><td><code>{command} site new &lt;framework&gt; &lt;name&gt;</code></td><td>একটি নতুন প্রজেক্ট তৈরি করে সার্ভ করে; শুধু এটুকু লিখলে ফ্রেমওয়ার্কগুলোর নাম ও অপশনগুলো দেখায়</td></tr>
+<tr><td><code>{command} site remove &lt;name&gt;</code></td><td>একটি সাইট সার্ভ করা বন্ধ করে; এর ফোল্ডার থেকে যায়</td></tr>
+<tr><td><code>{command} site setup &lt;site&gt;</code></td><td>ক্লোন করা প্রজেক্টের যা এখনো দরকার, সেই প্যাকেজ ইনস্টল করে আর বিল্ড করে</td></tr>
+<tr><td><code>{command} site uses &lt;name&gt; [add|remove &lt;service&gt;]</code></td><td>সাইটের চালু করুন ক্লিক করলে কী কী চালু হয় তা দেখায়, অথবা বদলায়</td></tr>
+<tr><td><code>{command} site at-open &lt;name&gt; on|off</code></td><td>{name} খুললেই সাইটটি চালু করে</td></tr>
+<tr><td><code>{command} site sleeps &lt;name&gt; on|off</code></td><td>ব্যবহার না হলে সাইটটি বন্ধ রাখে, রিকোয়েস্ট এলে চালু করে</td></tr>
+<tr><td><code>{command} site name &lt;site&gt; [words]</code></td><td>সাইডবারে দেখানো নাম ঠিক করে; শব্দ না দিলে এখনকার নামটি দেখায়</td></tr>
+<tr><td><code>{command} site port &lt;site&gt; &lt;port|none&gt;</code></td><td>সাইটের নিজের সার্ভারের পোর্ট, অথবা ফাইল ও PHP-এর জন্য none</td></tr>
+<tr><td><code>{command} site env &lt;site&gt; [KEY=VALUE…]</code></td><td>সাইটের নিজের মানগুলো; <code>KEY=</code> একটি মান মুছে দেয়, শুধু কমান্ডটি লিখলে মানগুলো দেখায়</td></tr>
+<tr><td><code>{command} use php &lt;line&gt;</code></td><td>এই ফোল্ডার ও এর সাইটের PHP ভার্সন ঠিক করে</td></tr>
+<tr><td><code>{command} use &lt;apache|nginx&gt; [site]</code></td><td>একটি সাইটের, অথবা এই ফোল্ডারের সাইটের ওয়েব সার্ভার ঠিক করে</td></tr>
+</tbody>
+</table>
+</section>
+<section id="ref-db">
+<h2>ডেটাবেস</h2>
+<table>
+<thead><tr><th>কমান্ড</th><th>যা করে</th></tr></thead>
+<tbody>
+<tr><td><code>{command} db list</code></td><td>চালু থাকা ডেটাবেস সার্ভারগুলোর ডেটাবেস</td></tr>
+<tr><td><code>{command} db create &lt;name&gt; [server]</code></td><td>একটি খালি ডেটাবেস তৈরি করে</td></tr>
+<tr><td><code>{command} db backup &lt;name&gt; [server]</code></td><td>একটি ব্যাকআপ সেভ করে এবং তার ফাইল দেখায়</td></tr>
+</tbody>
+</table>
+</section>
+<section id="ref-programs">
+<h2>প্রোগ্রাম</h2>
+<table>
+<thead><tr><th>কমান্ড</th><th>যা করে</th></tr></thead>
+<tbody>
+<tr><td><code>{command} install &lt;name&gt; [line]</code></td><td>তালিকা থেকে ইনস্টল করে, যেমন <code>php 8.4</code></td></tr>
+<tr><td><code>{command} update [name]</code></td><td>তালিকায় থাকা নতুন ভার্সন ও বিল্ড ইনস্টল করে, ইনস্টল করা সবকিছুর অথবা একটির</td></tr>
+<tr><td><code>{command} remove &lt;name&gt; [line]</code></td><td>ইনস্টল করা একটি প্রোগ্রাম সরিয়ে ফেলে, যেমন <code>php 8.3</code>; এর ডেটা থেকে যায়</td></tr>
+<tr><td><code>{command} mcp</code></td><td>স্ট্যান্ডার্ড ইনপুট ও আউটপুট দিয়ে AI এজেন্টদের সঙ্গে কাজ করে: <a href="#mcp-hand">ম্যানুয়ালি সেট আপ</a></td></tr>
+</tbody>
+</table>
+</section>
+</article>
+
+<article id="agents" data-group="mcp">
+<h1>একটি এজেন্ট কানেক্ট করুন</h1>
+<p class="lede">Model Context Protocol (MCP) দিয়ে একটি কোডিং এজেন্ট {name}-এর কাছে জানতে পারে কী চলছে, লগ পড়তে পারে, সার্ভিস চালু ও বন্ধ করতে পারে, আর সাইট ও ডেটাবেস তৈরি করতে পারে।</p>
+<section id="agents-steps">
+<h2>তিনটি ধাপ</h2>
+<ol>
+<li><b>সেটিংস &gt; Terminal ও এজেন্ট</b> খুলুন এবং <b>AI এজেন্টদের {name} ব্যবহার করতে দিন</b> চালু করুন। শুরুতে এটি বন্ধ থাকে।</li>
+<li><b>একটি এজেন্ট কানেক্ট করুন</b> ক্লিক করুন, তারপর এজেন্টের পাশে <b>কানেক্ট করুন</b>। এই Mac-এ যে এজেন্টগুলো পাওয়া গেছে, সেগুলো তালিকায় থাকে।</li>
+<li>এজেন্টটি আবার চালু করুন। এখন এর MCP সার্ভারের তালিকায় <code>{command}</code> নামে একটি সার্ভার আছে।</li>
+</ol>
+<figure>
+<div class="mock small" role="img" aria-label="একটি এজেন্ট কানেক্ট করুন শিট: এই Mac-এ পাওয়া Claude Code, পাশে কানেক্ট করুন বাটন; কানেক্ট করা Cursor, পাশে ডিসকানেক্ট করুন বাটন; এজেন্টদের জন্য স্কিল অংশ, পাশে Finder-এ দেখান বাটন; আর ম্যানুয়ালি অংশে Terminal-এ চালানোর একটি লাইন, পাশে কপি করুন বাটন।">
+<div class="sheet" aria-hidden="true">
+<div class="sect">একটি এজেন্ট কানেক্ট করুন</div>
+<div class="card">
+<div class="r"><span class="l">Claude Code<small>এই Mac-এ পাওয়া গেছে</small></span><span class="btn">কানেক্ট করুন</span></div>
+<div class="r"><span class="l">Cursor<small>কানেক্ট করা আছে</small></span><span class="btn">ডিসকানেক্ট করুন</span></div>
+</div>
+<div class="foot">“কানেক্ট করুন” এজেন্টের নিজের MCP সার্ভারের তালিকায় {command} নামে একটি এন্ট্রি লেখে, আর Claude Code-এর জন্য নিচের স্কিলের একটি লিংক তার স্কিল ফোল্ডারে রাখে; “ডিসকানেক্ট করুন” দুটোই সরিয়ে দেয়। এরপর এজেন্টটি আবার চালু করুন।</div>
+<div class="sect">এজেন্টদের জন্য স্কিল</div>
+<div class="card">
+<div class="r"><span class="l">{name} {version} সম্পর্কে একটি এজেন্টের যা জানা দরকার<small>{name}-এর প্রতিটি ভাষার জন্য একটি করে ফোল্ডার, অ্যাপটি প্রতিবার খোলার সময় নতুন করে লেখা হয়। এখানে কানেক্ট করা নেই এমন এজেন্টের জন্য একটি কপি করুন।</small></span><span class="btn">Finder-এ দেখান</span></div>
+</div>
+<div class="sect">ম্যানুয়ালি</div>
+<div class="card">
+<div class="r"><span class="l">Claude Code<small>এটি Terminal-এ একবার চালান।</small><small class="mono">claude mcp add --scope user {command} -- "…/bin/{command}" mcp</small></span><span class="btn">কপি করুন</span></div>
+</div>
+<div class="acts"><span class="btn pri">সম্পন্ন</span></div>
+</div>
+</div>
+<figcaption>একটি এজেন্ট কানেক্ট করুন-এর তালিকায় Claude Code, Cursor, Claude ডেস্কটপ অ্যাপ, Codex, Gemini CLI ও GitHub Copilot আসে, যদি সেগুলো এই Mac-এ থাকে।</figcaption>
+</figure>
+<p class="note">কানেক্ট করুন এজেন্টের নিজের MCP সার্ভারের তালিকায় একটি এন্ট্রি লেখে, আর Claude Code-এর জন্য {name}-এর স্কিলের একটি লিংক তার স্কিল ফোল্ডারে রাখে। <b>ডিসকানেক্ট করুন</b> দুটোই আবার সরিয়ে দেয়।</p>
+</section>
+<section id="agents-skill">
+<h2>এজেন্টদের জন্য স্কিল</h2>
+<p>{name} AI এজেন্টদের জন্য একটি স্কিল লেখে। এটি একটি ফাইল, যা এজেন্টকে জানায় {name} কী, তাকে কোন নিয়মগুলো মানতে হবে, আর এই ভার্সনের সব কমান্ড। যে এজেন্টের কাছে এটি আছে, আপনার অনুরোধ কোনো লোকাল সাইট, সার্ভার বা ডেটাবেস নিয়ে হলে সে এটি পড়ে নেয়।</p>
+<ul>
+<li>{name}-এর প্রতিটি ভাষার জন্য একটি করে ফোল্ডার আছে। ফোল্ডারের নাম ভাষা আর ভার্সন অনুযায়ী, যেমন বাংলা ও ভার্সন 1.0-এর জন্য <code>{command}-bn-v1-0</code>। ভেতরের কমান্ডগুলো ইংরেজিতেই থাকে।</li>
+<li><b>কানেক্ট করুন</b> Claude Code-এর জন্য {name}-এর ভাষার ফোল্ডারটি লিংক করে। আপডেটের পরে, বা ভাষা বদলালে, লিংকটি নতুন ফোল্ডারে চলে যায়।</li>
+<li>অন্য এজেন্টের জন্য <b>সেটিংস &gt; Terminal ও এজেন্ট &gt; একটি এজেন্ট কানেক্ট করুন</b> খুলুন, <b>Finder-এ দেখান</b> ক্লিক করুন (<b>এজেন্টদের জন্য স্কিল</b>-এর নিচে), তারপর ফোল্ডারটি সেখানে কপি করুন যেখানে ওই এজেন্ট তার স্কিল রাখে।</li>
+<li>{name} প্রতিবার খোলার সময় ফাইলগুলো নতুন করে লেখে। কোনো স্কিল বদলাতে চাইলে অন্য নামে একটি কপি করে সেটি বদলান।</li>
+<li>MCP দিয়ে কানেক্ট করা এজেন্ট কোনো ফাইল ছাড়াই মূল নিয়মগুলো সংক্ষেপে পায়।</li>
+</ul>
+</section>
+<section id="agents-ask">
+<h2>কী জিজ্ঞাসা করবেন</h2>
+<p>কানেক্ট হয়ে গেলে নিজের ভাষায় জিজ্ঞাসা করুন। কোন টুল লাগবে, তা এজেন্ট নিজেই বেছে নেয়।</p>
+<ul>
+<li>"এই Mac-এ কী চলছে, আর কোন কোন ঠিকানায়?"</li>
+<li>"shop.local 500 দেখাচ্ছে। এর লগ পড়ে আমাকে কারণটা বলো।"</li>
+<li>"এই ফোল্ডারটি সাইট হিসেবে সার্ভ করো এবং এর জন্য একটি ডেটাবেস তৈরি করো।"</li>
+<li>"এই প্রজেক্টের যা দরকার তা চালু করো, টেস্ট চালাও, তারপর আবার বন্ধ করো।"</li>
+</ul>
+</section>
+</article>
+
+<article id="mcp-tools" data-group="mcp">
+<h1>একটি এজেন্ট কী করতে পারে</h1>
+<p class="lede">নয়টি টুল, আর চারটি সেটিং, যা ঠিক করে এগুলোর কোনটি কাজ করবে।</p>
+<section id="mcp-list">
+<h2>টুলগুলো</h2>
+<table>
+<thead><tr><th>টুল</th><th>যা করে</th><th>যা নেয়</th></tr></thead>
+<tbody>
+<tr><td><code>status</code></td><td>সাইটগুলো দেখায় ঠিকানা ও ফোল্ডারসহ, আর সার্ভিসগুলো দেখায় পোর্টসহ এবং কোনটি চলছে তা</td><td>কিছু না</td></tr>
+<tr><td><code>logs</code></td><td>কোনো সাইট বা সার্ভিসের লগের শেষ 100টি লাইন</td><td><code>name</code></td></tr>
+<tr><td><code>databases</code></td><td>চালু থাকা প্রতিটি ডেটাবেস সার্ভারের ডেটাবেস দেখায়</td><td>কিছু না</td></tr>
+<tr><td><code>start</code></td><td>একটি সার্ভিস চালু করে, অথবা একটি সাইট ও তার ব্যবহার করা সার্ভিসগুলো, অথবা নাম <code>all</code> হলে সবকিছু</td><td><code>name</code></td></tr>
+<tr><td><code>stop</code></td><td>একটি সার্ভিস বন্ধ করে, অথবা একটি সাইট ও শুধু তার জন্য চালু হওয়া সার্ভিসগুলো, অথবা নাম <code>all</code> হলে সবকিছু</td><td><code>name</code></td></tr>
+<tr><td><code>site_add</code></td><td>এই Mac-এর একটি ফোল্ডার <code>https://name.local</code>-এ সাইট হিসেবে সার্ভ করে</td><td><code>folder</code>, এবং নাম ফোল্ডারের নাম থেকে আলাদা হলে <code>name</code></td></tr>
+<tr><td><code>site_new</code></td><td>প্রজেক্ট ফোল্ডারে একটি নতুন প্রজেক্ট তৈরি করে এবং <code>https://name.local</code>-এ সার্ভ করে। এর দরকারি কোনো ল্যাঙ্গুয়েজ এই Mac-এ না থাকলে আগে সেটি ইনস্টল হয়, যদি <code>install</code> চালু থাকে, আর একই প্রশ্ন করা হয়।</td><td><code>framework</code> ও <code>name</code>; নতুন সাইটের জন্য আপনার সেটিংস থেকে আলাদা হলে <code>web_server</code> ও <code>database</code></td></tr>
+<tr><td><code>database_create</code></td><td>একটি খালি ডেটাবেস তৈরি করে</td><td><code>name</code>, এবং একাধিক সার্ভার থাকলে <code>server</code></td></tr>
+<tr><td><code>install</code></td><td>{name}-এর তালিকা থেকে একটি প্রোগ্রাম ইনস্টল করে, যেমন <code>php 8.4</code> বা <code>mysql</code>। প্রতিবার আপনাকে জিজ্ঞাসা করা হয়, আর আপনি না করে দিতে পারেন।</td><td><code>name</code>, এবং একটি ভার্সনের জন্য <code>line</code></td></tr>
+</tbody>
+</table>
+</section>
+<section id="mcp-allow">
+<h2>এজেন্টরা কী করতে পারে</h2>
+<figure>
+<div class="mock mid" role="img" aria-label="সেটিংস, Terminal ও এজেন্ট, AI এজেন্টের সেটিং: AI এজেন্টদের {name} ব্যবহার করতে দিন চালু, এজেন্টরা সার্ভিস চালু ও বন্ধ করতে পারে চালু, এজেন্টরা সাইট ও ডেটাবেস তৈরি করতে পারে চালু, এজেন্টরা প্রোগ্রাম ইনস্টল করতে পারে-তে প্রতিবার আমাকে জিজ্ঞাসা করুন বেছে নেওয়া, কোনো কিছু সরিয়ে ফেলা কখনো নয়, আর একটি এজেন্ট কানেক্ট করুন বাটন।">
+<div class="pane top" aria-hidden="true">
+<div class="card">
+<div class="r"><span class="l">AI এজেন্টদের {name} ব্যবহার করতে দিন<small>আপনি যে এজেন্ট কানেক্ট করেন, সেটি সাইট, সার্ভিস ও সেগুলোর লগ দেখতে পায়।</small></span><i class="sw on"></i></div>
+<div class="r"><span class="l">এজেন্টরা সার্ভিস চালু ও বন্ধ করতে পারে</span><i class="sw on"></i></div>
+<div class="r"><span class="l">এজেন্টরা সাইট ও ডেটাবেস তৈরি করতে পারে</span><i class="sw on"></i></div>
+<div class="r"><span class="l">এজেন্টরা প্রোগ্রাম ইনস্টল করতে পারে<small>শুধু {name}-এর তালিকা থেকে; প্রতিবার আপনি {name}-এ একটি প্রশ্ন দেখতে পাবেন।</small></span><span class="pop">প্রতিবার আমাকে জিজ্ঞাসা করুন</span></div>
+<div class="r"><span class="l">কোনো কিছু সরিয়ে ফেলা</span><span class="val">কখনো নয়: শুধু আপনি, উইন্ডোতে</span></div>
+<div class="r"><span class="l">Model Context Protocol<small>সেট আপ হয়ে গেলে এজেন্ট নিজেই {command} mcp চালু করে।</small></span><span class="btn">একটি এজেন্ট কানেক্ট করুন…</span></div>
+</div>
+</div>
+</div>
+</figure>
+<table>
+<thead><tr><th>সেটিং</th><th>শুরুতে</th><th>যে টুলগুলো এর ওপর নির্ভর করে</th></tr></thead>
+<tbody>
+<tr><td><b>AI এজেন্টদের {name} ব্যবহার করতে দিন</b></td><td>বন্ধ</td><td>সবগুলো। চালু থাকলে এজেন্ট <code>status</code>, <code>logs</code> ও <code>databases</code> ব্যবহার করতে পারে।</td></tr>
+<tr><td><b>এজেন্টরা সার্ভিস চালু ও বন্ধ করতে পারে</b></td><td>চালু</td><td><code>start</code>, <code>stop</code></td></tr>
+<tr><td><b>এজেন্টরা সাইট ও ডেটাবেস তৈরি করতে পারে</b></td><td>চালু</td><td><code>site_add</code>, <code>site_new</code>, <code>database_create</code></td></tr>
+<tr><td><b>এজেন্টরা প্রোগ্রাম ইনস্টল করতে পারে</b></td><td>কখনো নয়</td><td><code>install</code>। <b>প্রতিবার আমাকে জিজ্ঞাসা করুন</b> থাকলে {name} প্রতিটি ইনস্টলের জন্য একটি প্রশ্ন দেখায়।</td></tr>
+</tbody>
+</table>
+<p class="note care"><b>এজেন্ট কখনো কোনো কিছু সরিয়ে ফেলতে পারে না।</b> কোনো সাইট, ডেটাবেস, প্রোগ্রাম বা সেটিং নয়: এটা শুধু আপনি পারেন, উইন্ডো থেকে। কোনো টুল বন্ধ থাকলে সেটি এজেন্টকে কারণ জানিয়ে দেয়, যাতে এজেন্ট আপনাকে বলতে পারে।</p>
+</section>
+</article>
+
+<article id="mcp-session" data-group="mcp">
+<h1>একটি সেশন, ধাপে ধাপে</h1>
+<p class="lede">আপনার প্রশ্ন আর উত্তরের মাঝে কী ঘটে।</p>
+<section id="mcp-example">
+<h2>একটি উদাহরণ</h2>
+<figure>
+<div class="mock mid" role="img" aria-label="উদাহরণ হিসেবে আঁকা একটি এজেন্টের সেশন। আপনি জিজ্ঞাসা করেন shop.local কেন 500 দেখাচ্ছে। এজেন্ট {command}-এর status ও logs টুল কল করে, তারপর জানায় যে MySQL 8.4 বন্ধ। আপনি রাজি হলে start কল করে জানায় যে সাইটটি আবার কাজ করছে।">
+<div aria-hidden="true">
+<div class="bar"><span class="lights"><i></i><i></i><i></i></span><span class="title">একটি এজেন্ট, ~/Sites/shop-এ</span></div>
+<div class="chat">
+<div class="say">shop.local 500 দেখাচ্ছে। কেন?</div>
+<div class="call"><i class="tile tiny t-home"><svg><use href="#g-rack"/></svg></i><b>{command}</b> · status</div>
+<div class="call"><i class="tile tiny t-home"><svg><use href="#g-rack"/></svg></i><b>{command}</b> · logs <span>name: "shop"</span></div>
+<div class="reply">সাইটের লগ শেষ হয়েছে <span class="mono">SQLSTATE[HY000] [2002] Connection refused</span> দিয়ে, আর status-এ <b>MySQL 8.4</b> বন্ধ দেখাচ্ছে। সাইটের ডেটাবেস ওই সার্ভারেই আছে। সাইটটি আর এর দরকারি সার্ভিসগুলো চালু করব?</div>
+<div class="say">হ্যাঁ।</div>
+<div class="call"><i class="tile tiny t-home"><svg><use href="#g-rack"/></svg></i><b>{command}</b> · start <span>name: "shop"</span></div>
+<div class="reply">চালু হয়েছে: <span class="mono">shop.local: Running</span>, <span class="mono">MySQL 8.4: Running on port 3306</span>। পেজটি আবার খুলছে।</div>
+</div>
+</div>
+</div>
+<figcaption>এটি শুধু একটি উদাহরণ, কোনো নির্দিষ্ট এজেন্টের ছবি নয়। প্রতিটি এজেন্ট টুল কল নিজের মতো করে দেখায়।</figcaption>
+</figure>
+</section>
+<section id="mcp-how">
+<h2>এটি কীভাবে কাজ করে</h2>
+<ol>
+<li>এজেন্ট নিজেই <code>{command} mcp</code> চালু করে। ছোট এই প্রোগ্রামটি স্ট্যান্ডার্ড ইনপুট ও আউটপুট দিয়ে MCP-তে কথা বলে, আর প্রতিটি টুল কল চালু থাকা অ্যাপের কাছে পাঠিয়ে দেয়।</li>
+<li>{name} কলটি <a href="#mcp-allow">এজেন্টরা কী করতে পারে</a>-এর সেটিংসের সঙ্গে মিলিয়ে দেখে, কাজটি করে, তারপর সাধারণ টেক্সটে উত্তর দেয়: <a href="#command">{command} কমান্ড</a> যে লাইনগুলো দেখায়, ঠিক সেগুলোই।</li>
+<li>{name}-এর মাধ্যমে কিছুই এই Mac-এর বাইরে যায় না। উত্তরগুলো দিয়ে এজেন্ট কী করে, সেটা এজেন্টের ব্যাপার: এটি যে লগ পড়ে, তা আপনার বাকি কথাবার্তার মতোই এর নির্মাতার কাছে যায়।</li>
+</ol>
+<p class="note">টুলগুলো কাজ করতে হলে {name} খোলা থাকতে হবে। বন্ধ থাকলে এজেন্টকে বলা হয়: {name} খুলুন, তারপর আবার চেষ্টা করুন।</p>
+</section>
+</article>
+
+<article id="mcp-hand" data-group="mcp">
+<h1>ম্যানুয়ালি সেট আপ</h1>
+<p class="lede">যে এজেন্ট <b>একটি এজেন্ট কানেক্ট করুন</b>-এর তালিকায় নেই, তার জন্য। স্ট্যান্ডার্ড ইনপুট ও আউটপুট দিয়ে MCP-তে কথা বলে এমন যেকোনো এজেন্ট কাজ করবে।</p>
+<section id="mcp-hand-claude">
+<h2>Claude Code</h2>
+<p>এটি Terminal-এ একবার চালান:</p>
+<pre><code>claude mcp add --scope user {command} -- "{bin}" mcp</code></pre>
+</section>
+<section id="mcp-hand-codex">
+<h2>Codex</h2>
+<p>এটি Terminal-এ একবার চালান:</p>
+<pre><code>codex mcp add {command} -- "{bin}" mcp</code></pre>
+</section>
+<section id="mcp-hand-json">
+<h2>Cursor ও অন্য এজেন্ট</h2>
+<p>এটি এজেন্টের MCP সার্ভারের তালিকায় যোগ করুন। তালিকাটি একটি JSON ফাইল; ফাইলটি কোথায় আছে, তা এজেন্টের নিজের গাইডে লেখা থাকে:</p>
+<pre><code>{"mcpServers": {"{command}": {"command": "{bin}", "args": ["mcp"]}}}</code></pre>
+<p>তিনটি লাইনই <b>সেটিংস &gt; Terminal ও এজেন্ট &gt; একটি এজেন্ট কানেক্ট করুন</b>-এ <b>ম্যানুয়ালি</b>-এর নিচেও আছে, প্রতিটির পাশে একটি <b>কপি করুন</b> বাটন।</p>
+</section>
+<section id="mcp-hand-test">
+<h2>এজেন্ট ছাড়াই চেষ্টা করুন</h2>
+<p>একই কমান্ড Terminal-এও কাজ করে, তাই এভাবে দেখে নিতে পারেন সেটআপ ঠিক আছে কি না:</p>
+<pre><code>echo '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | "{bin}" mcp</code></pre>
+<p>এটি JSON-এর একটি লাইন দেখায়, যাতে নয়টি টুলের নাম আছে। <b>AI এজেন্টদের {name} ব্যবহার করতে দিন</b> চালু করতে ভুলবেন না: তার আগ পর্যন্ত প্রতিটি টুল জানাবে যে এজেন্ট বন্ধ আছে।</p>
+</section>
+</article>
+
+<article id="trouble" data-group="help">
+<h1>কিছু কাজ না করলে</h1>
+<p class="lede"><b>{name} &gt; সেটআপ পরীক্ষা</b> দিয়ে শুরু করুন, অথবা Terminal-এ <code>{command} check</code>। এটি পোর্ট, সার্টিফিকেট, সাইটের নাম, Terminal-এর কমান্ড ও নোটিফিকেশন পরীক্ষা করে, আর Rust, Ruby বা Python ইনস্টল থাকলে Apple-এর ডেভেলপার টুলও; কোথায় কী করতে হবে, তাও বলে দেয়।</p>
+<section id="trouble-table">
+<h2>যা দেখছেন, আর যা করবেন</h2>
+<table>
+<thead><tr><th>যা দেখছেন</th><th>সম্ভাব্য কারণ ও যা করবেন</th></tr></thead>
+<tbody>
+<tr><td>"পোর্ট 80 অন্য একটি অ্যাপ ব্যবহার করছে"</td><td>এই Mac-এ অন্য একটি ওয়েব সার্ভার চলছে। সেটি বন্ধ করুন, অথবা সার্ভিসের পেজে <b>পোর্ট … ব্যবহার করুন</b> ক্লিক করে {name}-কে একটি খালি পোর্টে নিয়ে যান। {name} নিজে চালু করেনি এমন কোনো অ্যাপ কখনো বন্ধ করে না।</td></tr>
+<tr><td>ব্রাউজার সার্টিফিকেট নিয়ে ওয়ার্নিং দেখায়</td><td>সার্টিফিকেটটি এখনো বিশ্বস্ত নয়: হোমে বা <b>সেটিংস &gt; নেটওয়ার্ক</b>-এ <b>বিশ্বাস করুন</b> ক্লিক করুন। অন্য ডিভাইসের জন্য <a href="#share">একটি ফোন বা অন্য কম্পিউটার</a> দেখুন।</td></tr>
+<tr><td>ঠিকানাটি একেবারেই খোলে না</td><td>নামটি নেটওয়ার্কে জানানো হয়নি। System Settings-এর Privacy &amp; Security-তে {name}-কে, আর Chrome, Brave বা Firefox-কেও <b>লোকাল নেটওয়ার্ক</b>-এর অনুমতি দিন।</td></tr>
+<tr><td>Desktop, Documents বা Downloads-এ ফোল্ডার থাকা কোনো সাইট তার পেজ দেখায় না</td><td>আপনি অনুমতি না দেওয়া পর্যন্ত macOS এই ফোল্ডারগুলো অ্যাপের জন্য বন্ধ রাখে। System Settings-এর Privacy &amp; Security &gt; <b>Files &amp; Folders</b>-এ {name}-এর জন্য ফোল্ডারটি চালু করুন, অথবা সাইটটি অন্য কোনো ফোল্ডারে রাখুন। দেখুন <a href="#permissions">অনুমতি ও নোটিফিকেশন</a>।</td></tr>
+<tr><td>সার্ভার বন্ধ হলে কোনো নোটিফিকেশন আসে না</td><td>{name}-এর নোটিফিকেশন বন্ধ আছে, অথবা আপনি এখনো অনুমতি দেননি: কোনটি হয়েছে তা <b>সেটআপ পরীক্ষা</b>-য় দেখা যায়, আর <a href="#notifications">নোটিফিকেশন চালু করুন</a>-এ ধাপগুলো আছে।</td></tr>
+<tr><td>একটি পেজ বলছে সাইটটি বন্ধ</td><td>সাইটে <b>চালু করুন</b>, অথবা <b>ব্রাউজারে খুলুন</b> ক্লিক করুন।</td></tr>
+<tr><td>"এই সাইটটি সার্ভ হচ্ছে না"</td><td>সাইটের ফোল্ডার সরানো হয়েছে বা নাম বদলানো হয়েছে। সাইটের পেজে <b>ফোল্ডার বেছে নিন</b> ক্লিক করুন।</td></tr>
+<tr><td>"… ব্যবহার করে, যা ইনস্টল করা নেই"</td><td>সাইটটি এমন একটি সার্ভিস চায় যা এই Mac-এ নেই: এর ডেটাবেসের সার্ভার, <b>যা ব্যবহার করে</b>-এ যোগ করা কোনো সার্ভিস, অথবা এর সেভ করা সেটআপে লেখা কোনো সার্ভিস। সাইটের পেজে <b>যা ব্যবহার করে</b>-এর নিচে সেটির পাশে <b>… ইনস্টল করুন</b> ক্লিক করুন।</td></tr>
+<tr><td>অ্যাপ সাইটে ওয়েব সার্ভারের একটি এরর দেখায়</td><td>অ্যাপটি তার পোর্টে লিসেন করছে না। <b>লগ</b>-এ <b>Server</b> কমান্ডের আউটপুট পড়ুন, আর দেখুন অ্যাপটি <code>PORT</code>-এ দেওয়া পোর্ট ব্যবহার করছে কি না।</td></tr>
+<tr><td>nginx-এ যাওয়ার পর রিরাইট কাজ করছে না</td><td>nginx <code>.htaccess</code> পড়ে না। রুলগুলো সাইটের পেজে <b>রিরাইট রুল</b>-এ লিখুন, অথবা Apache-তে ফিরে যান।</td></tr>
+<tr><td>Terminal-এর <code>php</code> {name}-এর নয়</td><td><b>Terminal-এ {name}-এর টুল ব্যবহার করুন</b> চালু করুন এবং একটি নতুন Terminal উইন্ডো খুলুন।</td></tr>
+<tr><td>"{name} is not running. Open it, then try again."</td><td><code>{command}</code> কমান্ড আর এজেন্টদের টুল কাজ করে শুধু অ্যাপ খোলা থাকলে। {name} খুলুন।</td></tr>
+<tr><td>এজেন্ট বলছে এজেন্ট বন্ধ আছে</td><td><b>সেটিংস &gt; Terminal ও এজেন্ট</b>-এ <b>AI এজেন্টদের {name} ব্যবহার করতে দিন</b> চালু করুন।</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+
+<article id="permissions" data-group="help">
+<h1>অনুমতি ও নোটিফিকেশন</h1>
+<p class="lede">{name}-এর জন্য macOS কী কী জিজ্ঞাসা করে, প্রতিটি উত্তর কী কাজে লাগে, আর পরে কোথায় তা বদলাবেন। প্রথম দুটি দরকারি; বাকিগুলো লাগে শুধু সংশ্লিষ্ট কাজটি করলে।</p>
+<section id="permissions-table">
+<h2>macOS কী জিজ্ঞাসা করে, আর কখন</h2>
+<table>
+<thead><tr><th>macOS যা জিজ্ঞাসা করে</th><th>কখন</th><th>কী কাজে লাগে</th><th>পরে বদলাতে</th></tr></thead>
+<tbody>
+<tr><td>Touch ID বা আপনার পাসওয়ার্ড</td><td>HTTPS সার্টিফিকেটে <b>বিশ্বাস করুন</b> ক্লিক করলে</td><td>ব্রাউজার প্রতিটি সাইট কোনো ওয়ার্নিং ছাড়াই HTTPS-এ খোলে। একবারই লাগে।</td><td>{name}-এর <b>সেটিংস &gt; নেটওয়ার্ক</b>-এ দেখা যায় এটি বিশ্বস্ত কি না</td></tr>
+<tr><td><b>লোকাল নেটওয়ার্ক</b>: {name} লোকাল নেটওয়ার্কে ডিভাইস খুঁজতে পারবে কি না</td><td>প্রথমবার যখন {name} কোনো সাইটের নাম নেটওয়ার্কে জানায়</td><td><code>.local</code> দিয়ে শেষ হওয়া ঠিকানা খোলে। Chrome, Brave ও Firefox নিজেদের জন্য একই জিনিস জিজ্ঞাসা করে; Safari করে না।</td><td>System Settings &gt; Privacy &amp; Security &gt; <b>Local Network</b></td></tr>
+<tr><td><b>নোটিফিকেশন</b></td><td>যখন আপনি <b>সেটিংস &gt; সাধারণ</b>-এ বা <b>সেটআপ পরীক্ষা</b>-য় <b>অনুমতি দিন</b> ক্লিক করেন, নয়তো প্রথমবার যখন {name}-এর কিছু জানানোর থাকে: <a href="#notifications">নিচে</a> দেখুন</td><td>উইন্ডো বন্ধ থাকলেও কোনো সার্ভার, কমান্ড বা পাবলিক লিংক বন্ধ হলে, আর কোনো দৈনিক ব্যাকআপ ব্যর্থ হলে আপনি জানতে পারেন। ঐচ্ছিক।</td><td>System Settings &gt; Notifications &gt; <b>{name}</b></td></tr>
+<tr><td><b>Files &amp; Folders</b>: {name} Desktop, Documents বা Downloads-এর, অথবা অন্য কোনো ডিস্কের ফাইল খুলতে পারবে কি না</td><td>যখন কোনো সাইটের ফোল্ডার বা ব্যাকআপের ফোল্ডার এগুলোর কোনো একটিতে থাকে</td><td>ওয়েব সার্ভার সাইটের ফাইল পড়তে পারে। আপনার অন্য কোনো ফোল্ডারে থাকা সাইটের জন্য, যেমন <code>~/Sites</code>, কখনো জিজ্ঞাসা করা হয় না।</td><td>System Settings &gt; Privacy &amp; Security &gt; <b>Files &amp; Folders</b> &gt; {name}</td></tr>
+<tr><td>লগইন আইটেম যোগ হওয়ার একটি নোটিফিকেশন</td><td>যখন আপনি <b>সেটিংস &gt; সাধারণ</b>-এ <b>লগইনের সময় {name} খুলুন</b> চালু করেন</td><td>রিস্টার্টের পরও {name} আর এর সঙ্গে চালু হওয়া সাইটগুলো চালু থাকে। ঐচ্ছিক।</td><td>System Settings &gt; General &gt; <b>Login Items &amp; Extensions</b></td></tr>
+<tr><td>ফায়ারওয়াল: ওয়েব সার্ভার বাইরে থেকে আসা কানেকশন নিতে পারবে কি না</td><td>শুধু যখন এই Mac-এর ফায়ারওয়াল চালু থাকে আর আপনি <a href="#share">কোনো সাইট শেয়ার করেন</a>; macOS হয়তো জিজ্ঞাসাই করবে না</td><td>আপনার নেটওয়ার্কের কোনো ফোন বা অন্য কম্পিউটার থেকে শেয়ার করা সাইটটি খোলা যায়।</td><td>System Settings &gt; Network &gt; <b>Firewall</b> &gt; Options</td></tr>
+</tbody>
+</table>
+<p class="note">{name}-এর পোর্টের জন্য অ্যাডমিন পাসওয়ার্ড লাগে না, আর এটি কখনো Full Disk Access, Accessibility, Automation বা Screen Recording চায় না। macOS যদি {name}-এর নামে এমন কিছু চায়, নিশ্চিন্তে না করে দিন।</p>
+</section>
+<section id="notifications">
+<h2>নোটিফিকেশন চালু করুন</h2>
+<p>{name} চারটি ক্ষেত্রে নোটিফিকেশন পাঠায়, কোনো সাউন্ড ছাড়া। ক্লিক করলে {name} খোলে, যা বন্ধ হয়েছে ঠিক তার পেজে। সার্ভার বা কমান্ডের নোটিফিকেশনে দুটি বাটন থাকে, <b>আবার চালু করুন</b> ও <b>লগ দেখান</b>।</p>
+<table>
+<thead><tr><th>নোটিফিকেশন</th><th>কখন</th></tr></thead>
+<tbody>
+<tr><td><b>MySQL 8.4 হঠাৎ বন্ধ হয়ে গেছে</b><br>{name} এটি আবার চালু করেনি। এর লগের শেষ লাইন: <i>লগের শেষ লাইন</i></td><td>কোনো সার্ভার বা সাইটের কোনো <a href="#commands">কমান্ড</a> অন্তত পাঁচ সেকেন্ড চলার পর নিজে থেকে বন্ধ হয়ে গেছে, আর {name} আবার চালু করার চেষ্টা করার পরও বন্ধ আছে</td></tr>
+<tr><td><b>shop-এর Worker চালু হয়নি</b><br>এর লগের শেষ লাইন: <i>লগের শেষ লাইন</i></td><td>কোনো সার্ভার বা কমান্ড চালু হওয়ার পাঁচ সেকেন্ডের মধ্যেই বন্ধ হয়ে গেছে। লগে কিছু না থাকলে লেখা থাকে: এর লগ খালি।</td></tr>
+<tr><td><b>MySQL 8.4-এর দৈনিক ব্যাকআপ ব্যর্থ হয়েছে</b><br><i>কারণ।</i> {name} এক ঘণ্টার মধ্যে আবার চেষ্টা করবে।</td><td>একটি <a href="#databases-signin">দৈনিক ব্যাকআপ</a> নেওয়া যায়নি। প্রতিটি সার্ভারের জন্য দিনে একবার।</td></tr>
+<tr><td><b>shop-এর পাবলিক লিংক শেষ হয়ে গেছে</b><br>এটি নিজে থেকেই শেষ হয়ে গেছে। নতুন ঠিকানার জন্য সাইটের পেজে এটি আবার চালু করুন।</td><td>আপনি বন্ধ না করলেও কোনো সাইটের <a href="#public">পাবলিক লিংক</a> বন্ধ হয়ে গেছে</td></tr>
+</tbody>
+</table>
+<p>এক সেকেন্ডের মধ্যে কয়েকটি বন্ধ হলে একটিই নোটিফিকেশন আসে: <b>3টি হঠাৎ বন্ধ হয়ে গেছে</b>, তাদের নাম ও "হোমে এগুলোর তালিকা আছে।"-সহ।</p>
+<figure>
+<div class="mock small" role="img" aria-label="{name}-এর একটি নোটিফিকেশন: shop-এর Worker চালু হয়নি, এর লগের শেষ লাইনসহ। এর নিচে {name}-এর সেটিংস, সাধারণ: কিছু বন্ধ হয়ে গেলে আমাকে জানান, এখনো জিজ্ঞাসা করা হয়নি, আর অনুমতি দিন বাটন। তার নিচে System Settings-এ {name}-এর পেজ, Notifications: Allow notifications চালু, আর Alert Style-এ None ও Temporary-এর মধ্যে Persistent বেছে নেওয়া।">
+<div aria-hidden="true">
+<div class="notice"><img src="icon.png" alt=""><div><b>shop-এর Worker চালু হয়নি</b>এর লগের শেষ লাইন: Could not open input file: artisan</div></div>
+<div class="pane top">
+<div class="sect">নোটিফিকেশন</div>
+<div class="card">
+<div class="r"><span class="l">কিছু বন্ধ হয়ে গেলে আমাকে জানান<small>নিজে থেকে বন্ধ হয়ে যাওয়া সার্ভার, সাইটের কমান্ড বা পাবলিক লিংক, এবং ব্যর্থ হওয়া দৈনিক ব্যাকআপ।</small></span><span class="val">এখনো জিজ্ঞাসা করা হয়নি</span><span class="btn">অনুমতি দিন</span></div>
+</div>
+<div class="sect">System Settings &gt; Notifications &gt; {name}</div>
+<div class="card">
+<div class="r"><span class="l">Allow notifications</span><i class="sw on"></i></div>
+<div class="r"><span class="l">Alert Style</span><span class="seg"><span>None</span><span>Temporary</span><span class="on">Persistent</span></span></div>
+</div>
+</div>
+</div>
+</div>
+<figcaption>অনুমতি দিন {name}-এর সেটিংসে; বাকিটা System Settings-এ। Persistent দিলে আপনি বন্ধ না করা পর্যন্ত নোটিফিকেশন স্ক্রিনে থাকে, তাই আপনি না থাকার সময় কোনো সার্ভার বন্ধ হলেও ফিরে এসে দেখতে পাবেন।</figcaption>
+</figure>
+<ol>
+<li><b>সেটিংস &gt; সাধারণ</b> খুলুন এবং <b>কিছু বন্ধ হয়ে গেলে আমাকে জানান</b>-এর পাশে <b>অনুমতি দিন</b> ক্লিক করুন; একই বাটন <b>সেটআপ পরীক্ষা</b>-র <b>নোটিফিকেশন</b> লাইনেও আছে। macOS জিজ্ঞাসা করবে {name} নোটিফিকেশন পাঠাতে পারবে কি না: <b>Allow</b> বেছে নিন। এই বাটন কখনো ক্লিক না করলে, প্রথমবার কিছু বন্ধ হওয়ার সময় macOS জিজ্ঞাসা করে।</li>
+<li>আগে না করে থাকলে চালু করতে, বা বন্ধ করতে: System Settings &gt; <b>Notifications</b> খুলুন, অ্যাপের তালিকায় <b>{name}</b> বেছে নিন, এবং <b>Allow notifications</b> সুইচটি বদলান।</li>
+<li><b>Alert Style</b>-এর নিচে <b>Temporary</b> (নিজে থেকে চলে যায়) বা <b>Persistent</b> (আপনি বন্ধ না করা পর্যন্ত থাকে) বেছে নিন।</li>
+</ol>
+<p class="note">macOS একবার জিজ্ঞাসা করার পরই {name} System Settings-এর তালিকায় আসে। নোটিফিকেশন বন্ধ থাকলে <a href="#window-menubar">মেনু বারের আইকন</a> একই কথা জানায়: কোনো সমস্যা থাকলে এতে একটি বিস্ময়চিহ্ন দেখা যায়। {name} সামনে খোলা থাকলেও নোটিফিকেশন দেখানো হয়। Do Not Disturb-এর মতো কোনো Focus চালু থাকলে নোটিফিকেশন তখন দেখায় না; সেটি Notification Center-এ থেকে যায়।</p>
+</section>
+</article>
+
+<article id="privacy" data-group="help">
+<h1>গোপনীয়তা</h1>
+<p class="lede">আপনি অন্য কিছু না বলা পর্যন্ত আপনার সাইট, ডেটা ও লগ এই Mac-এই থাকে। {name} ইন্টারনেট থেকে যা আনে তার তালিকা এখানে দেওয়া হলো।</p>
+<section id="privacy-list">
+<h2>{name} কী করে আর কী করে না</h2>
+<ul>
+<li>{name}-এর কোনো অ্যাকাউন্ট নেই এবং এটি কিছুই ট্র্যাক করে না।</li>
+<li>প্রতিটি সার্ভার শুধু এই Mac-এর ভেতরে লিসেন করে। অন্য ডিভাইস থেকে শুধু আপনার শেয়ার করা সাইটগুলোই খোলা যায়, আর কোনো সাইট ইন্টারনেট থেকে খোলা যায় শুধু যতক্ষণ এর <b>পাবলিক লিংক</b> চালু থাকে।</li>
+<li>সার্টিফিকেটটি শুধু <code>.local</code> ঠিকানার জন্য কাজ করে, আর এর প্রাইভেট কী কখনো এই Mac-এর বাইরে যায় না।</li>
+<li>আপনি চালু না করা পর্যন্ত AI এজেন্টের সুবিধা বন্ধ থাকে, আর এজেন্টরা কখনো কোনো কিছু সরিয়ে ফেলতে পারে না।</li>
+<li>এই গাইড এই Mac-এরই একটি পেজ। এটি বাইরে থেকে কিছু লোড করে না, আর এর সার্চও পেজের ভেতরেই চলে।</li>
+<li>{name} বিনামূল্যের ও ওপেন সোর্স। <b>Help &gt; লাইসেন্স</b> এর লাইসেন্স দেখায়।</li>
+</ul>
+</section>
+<section id="privacy-internet">
+<h2>যা ইন্টারনেটে যায়</h2>
+<p>এর কোনোটিতেই আপনার, আপনার সাইটের বা এই Mac-এর কোনো তথ্য যায় না। যেকোনো ডাউনলোডের মতোই, অন্য পাশের সার্ভার ইন্টারনেটে আপনার Mac-এর ঠিকানা দেখতে পায়।</p>
+<table>
+<thead><tr><th>কী</th><th>কখন</th><th>কোথা থেকে</th></tr></thead>
+<tbody>
+<tr><td>ইনস্টল করা যায় এমন প্রোগ্রামের তালিকা, তার সিগনেচারসহ</td><td>{name} খোলা থাকলে, প্রতি ছয় ঘণ্টায়</td><td>আপডেটের জন্য {name}-এর ঠিকানা</td></tr>
+<tr><td>আপনি যে প্রোগ্রাম ইনস্টল বা আপডেট করেন</td><td>আপনি ক্লিক করলে; অটোমেটিক শুধু <b>ল্যাঙ্গুয়েজ ও সার্ভিসের আপডেট নিজে থেকেই ইনস্টল হোক</b> চালু থাকলে</td><td>প্রোগ্রামের নির্মাতা, অথবা {name} নিজে যেগুলো বিল্ড করে সেগুলোর জন্য {name}-এর রিলিজ। প্রতিটি ফাইল আনপ্যাক করার আগে তালিকার সঙ্গে মিলিয়ে দেখা হয়।</td></tr>
+<tr><td>{name}-এর নতুন ভার্সন</td><td><b>আপডেট আছে কি না দেখুন</b> ক্লিক করলে; অটোমেটিক শুধু তখনই, যদি {name} জিজ্ঞাসা করার সময় আপনি রাজি হয়ে থাকেন</td><td>আপডেটের জন্য {name}-এর ঠিকানা</td></tr>
+<tr><td>Laravel ও Symfony-এর ভার্সন</td><td>যখন আপনি <b>নতুন প্রজেক্ট</b>-এ এগুলোর একটি বেছে নেন</td><td>Packagist, PHP-এর প্যাকেজের তালিকা</td></tr>
+<tr><td>নতুন প্রজেক্ট বা <b>সেট আপ করুন</b> যা ডাউনলোড করে</td><td>যখন আপনি একটি প্রজেক্ট তৈরি করেন বা এর সেটআপ চালান</td><td>টুলগুলোর নিজস্ব সোর্স: Packagist, npm, PyPI, hex.pm, crates.io ও অন্যান্য। রিকোয়েস্টগুলো করে Composer, npm ও অন্য টুল, ঠিক যেমন Terminal থেকে চালালে করে। Laravel CLI তার সবচেয়ে নতুন ভার্সন জানতে এর নির্মাতার কাছেও রিকোয়েস্ট পাঠায়।</td></tr>
+<tr><td>পাবলিক লিংকের মাধ্যমে কোনো সাইটের পেজ</td><td>শুধু যতক্ষণ <b>পাবলিক লিংক</b> চালু থাকে</td><td>Cloudflare, আপনার ইনস্টল করা <code>cloudflared</code>-এর মাধ্যমে</td></tr>
+</tbody>
+</table>
+</section>
+</article>
+
+</main>
+</div>
+
+<footer>
+<div class="fcols">
+<div><h4>গাইড</h4><ul>
+<li><a href="#intro">শুরু করা</a></li>
+<li><a href="#kinds">সাইট</a></li>
+<li><a href="#start">চালানো ও ব্যবহার</a></li>
+<li><a href="#trouble">সহায়তা</a></li>
+</ul></div>
+<div><h4>Terminal ও এজেন্ট</h4><ul>
+<li><a href="#terminal">Terminal-এ আপনার টুল</a></li>
+<li><a href="#reference">সব কমান্ড</a></li>
+<li><a href="#agents">একটি এজেন্ট কানেক্ট করুন</a></li>
+<li><a href="#mcp-tools">একটি এজেন্ট কী করতে পারে</a></li>
+</ul></div>
+<div><h4>অ্যাপের ভেতরে</h4><ul>
+<li>Help &gt; {name} সহায়তা</li>
+<li>{name} &gt; সেটআপ পরীক্ষা</li>
+<li>{name} &gt; আপডেট আছে কি না দেখুন</li>
+<li>Help &gt; লাইসেন্স</li>
+</ul></div>
+<div><h4>প্রজেক্ট</h4><ul>
+<li><a href="{source}">সোর্স কোড</a></li>
+<li>বিনামূল্যের ও ওপেন সোর্স, GPL-3.0</li>
+<li><a href="#permissions">অনুমতি</a></li>
+<li><a href="#privacy">গোপনীয়তা</a></li>
+</ul></div>
+</div>
+<svg class="wordmark" viewBox="0 0 1000 224" role="img" aria-label="{name}">
+<image href="icon.png" x="0" y="8" width="200" height="200"/>
+<text x="228" y="176" font-size="206" textLength="772" lengthAdjust="spacingAndGlyphs">{name}</text>
+</svg>
+<div class="fine"><span>{name} {version}</span><span>এই পেজটি এই Mac-এ আছে, এবং শুধু এই Mac-ই এটি খুলতে পারে।</span></div>
+</footer>
+</div>

@@ -1,0 +1,130 @@
+#!/usr/bin/python3
+import glob
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+root = Path(__file__).resolve().parent.parent
+table = root / "App/Localizable.xcstrings"
+built = root / ".work/build/DerivedData/Build/Intermediates.noindex"
+marker = re.compile(r"%(?:\d+\$)?(?:lld|ld|d|lf|f|@)")
+
+
+def markers(text):
+    found = [re.sub(r"\d+\$", "", one) for one in marker.findall(text.replace("%%", ""))]
+    return sorted(found)
+
+
+def read():
+    if table.exists():
+        return json.loads(table.read_text())
+    return {"sourceLanguage": "en", "strings": {}, "version": "1.0"}
+
+
+def write(texts):
+    texts["strings"] = dict(sorted(texts["strings"].items()))
+    table.write_text(
+        json.dumps(texts, ensure_ascii=False, indent=2, separators=(",", " : ")) + "\n")
+
+
+def value(entry, language):
+    return entry.get("localizations", {}).get(language, {}).get("stringUnit", {}).get("value")
+
+
+def languages(texts):
+    return sorted({
+        language for entry in texts["strings"].values()
+        for language in entry.get("localizations", {})})
+
+
+def missing(texts, language):
+    return [key for key, entry in texts["strings"].items() if not value(entry, language)]
+
+
+def gather():
+    files = glob.glob(str(built / "App.build/Debug/App.build/**/*.stringsdata"), recursive=True)
+    if not files:
+        sys.exit("no build found: run scripts/build-app first")
+    engine = root / ".work/build/texts"
+    shutil.rmtree(engine, ignore_errors=True)
+    engine.mkdir(parents=True)
+    developer = os.environ.get("DEVELOPER_DIR", "/Applications/Xcode.app/Contents/Developer")
+    made = subprocess.run(
+        ["xcrun", "swiftc", "-emit-localized-strings", "-emit-localized-strings-path", engine,
+         "-emit-module", "-emit-module-path", engine / "Core.swiftmodule", "-module-name", "Core",
+         "-swift-version", "6", *sorted((root / "Core/Sources/Core").glob("*.swift"))],
+        env={**os.environ, "DEVELOPER_DIR": developer}, capture_output=True, text=True)
+    if made.returncode:
+        sys.exit("the engine's texts could not be read:\n" + made.stderr[-2000:])
+    files += glob.glob(str(engine / "*.stringsdata"))
+    keys = set()
+    for file in files:
+        data = json.loads(Path(file).read_text())
+        source = Path(data.get("source", ""))
+        ours = [root / "App", root / "Core/Sources"]
+        if not source.exists() or not any(folder in source.parents for folder in ours):
+            continue
+        for rows in data.get("tables", {}).values():
+            keys.update(row["key"] for row in rows)
+    keys.discard("")
+    return keys
+
+
+def merge(language, file, keeps=True):
+    texts = read()
+    refused = 0
+    for key, text in json.loads(Path(file).read_text()).items():
+        if key not in texts["strings"]:
+            print(f"not a key: {key!r}")
+            refused += 1
+        elif not isinstance(text, str) or not text.strip() or markers(key) != markers(text):
+            print(f"markers differ or empty: {key!r} -> {text!r}")
+            refused += 1
+        else:
+            texts["strings"][key].setdefault("localizations", {})[language] = {
+                "stringUnit": {"state": "translated", "value": text}}
+    if keeps:
+        write(texts)
+    left = len(missing(texts, language))
+    print(f"{language}: {left} without a translation, {refused} refused")
+    return 1 if refused or (left and not keeps) else 0
+
+
+def main():
+    words = sys.argv[1:]
+    if words[:1] == ["--missing"]:
+        texts = read()
+        print(json.dumps({key: "" for key in missing(texts, words[1])},
+                         ensure_ascii=False, indent=1))
+        return 0
+    if words[:1] == ["--merge"]:
+        return merge(words[1], words[2])
+    if words[:1] == ["--verify"]:
+        return merge(words[1], words[2], keeps=False)
+    texts = read()
+    if words[:1] != ["--check"]:
+        keys = gather()
+        gone = [key for key in texts["strings"] if key not in keys]
+        new = [key for key in keys if key not in texts["strings"]]
+        for key in gone:
+            del texts["strings"][key]
+        for key in new:
+            texts["strings"][key] = {}
+        write(texts)
+        print(f"{len(keys)} texts, {len(new)} new, {len(gone)} gone")
+    left = {language: len(missing(texts, language)) for language in languages(texts)}
+    wrong = [
+        (language, key) for key, entry in texts["strings"].items()
+        for language in languages(texts)
+        if value(entry, language) and markers(key) != markers(value(entry, language))]
+    print("without a translation: " + ", ".join(f"{k} {v}" for k, v in left.items()))
+    for language, key in wrong:
+        print(f"markers differ in {language}: {key!r}")
+    return 1 if wrong or any(left.values()) else 0
+
+
+sys.exit(main())

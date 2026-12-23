@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<defs>
+<linearGradient id="plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A3F3A"/><stop offset="1" stop-color="#1E1917"/></linearGradient>
+<linearGradient id="slab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4ECE2"/><stop offset="1" stop-color="#D9CDBF"/></linearGradient>
+<linearGradient id="outer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF5A1F"/><stop offset="1" stop-color="#FFAB2E"/></linearGradient>
+<linearGradient id="inner" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9A6"/><stop offset="1" stop-color="#FFD766"/></linearGradient>
+</defs>
+<rect x="100" y="100" width="824" height="824" rx="185" fill="url(#plate)"/>
+<rect x="243" y="251" width="538" height="118" rx="59" fill="url(#slab)"/>
+<g transform="translate(346 401) scale(3.32)">
+<path d="M54 2C58 24 76 36 86 56C98 80 84 126 50 127C16 126 3 84 17 58C21 67 27 71 34 73C30 47 41 20 54 2Z" fill="url(#outer)"/>
+<path d="M51 64C55 78 70 86 70 103C70 117 61 125 50 125C39 125 30 117 30 103C30 89 47 81 51 64Z" fill="url(#inner)"/>
+</g>
+</svg>

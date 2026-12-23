@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ProgramsList</key>
+	<string>$(PROGRAMS_LIST)</string>
+	<key>SourceAddress</key>
+	<string>$(SOURCE_ADDRESS)</string>
+	<key>SupportAddress</key>
+	<string>$(SUPPORT_ADDRESS)</string>
+	<key>SUFeedURL</key>
+	<string>$(UPDATE_FEED)</string>
+	<key>SUPublicEDKey</key>
+	<string>$(UPDATE_KEY)</string>
+</dict>
+</plist>

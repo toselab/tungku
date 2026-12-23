@@ -1,0 +1,47 @@
+#!/bin/sh
+set -eu
+
+. "$(dirname "$0")/common.sh"
+
+gpg=/opt/homebrew/bin/gpg
+[ -x "$gpg" ] || gpg=$(command -v gpg) || { echo "FAIL gpg: not found"; exit 1; }
+GNUPGHOME=$WORK/gnupg-verify
+export GNUPGHOME
+rm -rf "$GNUPGHOME"
+mkdir -p "$WORK/signatures"
+mkdir -m 700 "$GNUPGHOME"
+"$gpg" --batch --no-autostart --quiet --import "$ROOT"/Builds/keys/*.asc 2>/dev/null ||
+  { echo "FAIL keys: not imported"; exit 1; }
+
+ok=0 skipped=0 failed=0
+fail() {
+  echo "FAIL $1: $2"
+  failed=$((failed + 1))
+}
+while read -r file url fingerprint; do
+  case $file in '' | '#'*) continue ;; esac
+  archive=$WORK/dl/$file
+  signature=$WORK/signatures/$file.sig
+  if [ ! -f "$archive" ]; then
+    echo "skip $file (not downloaded)"
+    skipped=$((skipped + 1))
+    continue
+  fi
+  if [ ! -f "$signature" ] && ! curl -fsSL --retry 3 -o "$signature" "$url"; then
+    rm -f "$signature"
+    fail "$file" "signature not fetched from $url"
+    continue
+  fi
+  signers=$("$gpg" --batch --no-autostart --status-fd 1 --verify "$signature" "$archive" \
+    2>/dev/null | awk '$2 == "VALIDSIG" {printf "%s ", $NF}')
+  case " $signers" in
+  *" $fingerprint "*)
+    echo "ok   $file"
+    ok=$((ok + 1))
+    ;;
+  *) fail "$file" "no valid signature by $fingerprint${signers:+ (signed by ${signers% })}" ;;
+  esac
+done <"$ROOT/Builds/signatures"
+rm -rf "$GNUPGHOME"
+echo "signatures: $ok ok, $skipped skipped, $failed failed"
+[ "$failed" = 0 ]

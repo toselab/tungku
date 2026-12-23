@@ -1,0 +1,32 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+files=$(sed -n 's|^SOURCE_ADDRESS = ||p' Config/Product.xcconfig | sed 's|/\$()/|//|')/releases/download/programs
+folder=${2:-.work/builds/out}
+for entry in "$folder"/*.json; do
+  grep -q '"parts"' "$entry" && continue
+  archive=$folder/$(sed -n 's|^ *"file": "\(.*\)",$|\1|p' "$entry")
+  [ -f "$archive" ] || continue
+  if gzip -dc "$archive" | LC_ALL=C grep -a -q -F "$HOME/"; then
+    echo "list refused: $archive holds $HOME/ (built in a folder of this Mac, not by the build job)"
+    exit 1
+  fi
+done
+python3 -I - "$folder" "$files" >"$1" <<'PY'
+import json, pathlib, sys
+entries = []
+for file in sorted(pathlib.Path(sys.argv[1]).glob("*.json")):
+    entry = json.loads(file.read_text())
+    file, sha256 = entry.pop("file"), entry.pop("sha256")
+    if "parts" in entry:
+        sizes = {part["url"]: part["size"] for part in entry["parts"] if "url" in part}
+        entry["size"] = sum(sizes.values())
+    else:
+        entry["parts"] = [{
+            "url": f"{sys.argv[2]}/{file}", "size": entry["size"], "sha256": sha256, "strip": 1,
+            "only": [f"{entry['name']}-{entry['version']}"],
+        }]
+    entries.append(entry)
+print(json.dumps(entries, indent=1))
+PY
+echo "list written: $1 ($(grep -c '"version"' "$1") programs)"

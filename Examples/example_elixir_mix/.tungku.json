@@ -1,0 +1,6 @@
+{
+  "name": "example-elixir-mix",
+  "ownServer": true,
+  "environment": ["PORT"],
+  "commands": [{"name": "Server", "command": "mix run --no-halt", "runs": true}]
+}

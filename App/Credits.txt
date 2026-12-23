@@ -1,0 +1,27 @@
+{app} is free software: you may pass it on and change it under the terms of the GNU General Public License, version 3 only. It comes with ABSOLUTELY NO WARRANTY, to the extent the law allows. To read the licence, choose Help, then Licence. The source is at [{source}]({source}).
+
+{app} is free and stays free.
+
+The programs {app} installs are their makers' work under their makers' licences: each installed program carries its licence in its LICENSES folder. The files {app} writes into your projects and beside the tools it runs are yours to use as you like.
+
+MARKS
+
+The makers' marks are not under this app's licence: each belongs to its owner. They are drawn in one colour from [Simple Icons](https://simpleicons.org), which is under CC0.
+PHP logo by Colin Viebrock, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), changed to one colour.
+Ruby logo, Copyright 2006 Yukihiro Matsumoto, [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/), changed to one colour.
+Rust logo, the Rust Foundation, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed to one colour.
+HTML5 logo, W3C, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), changed to one colour.
+Deno logo, MIT licence. Composer logo by Max Grigorian, MIT licence. OpenJDK logo, BSD 3-Clause licence. .NET logo, CC0.
+
+TRADEMARKS
+
+All product names, logos and brands shown in this app belong to their owners and are used only to identify the software this app installs and runs. This app is an independent project: it is not affiliated with, endorsed by, sponsored by or certified by any of them, and the licence of this app's code grants no right to their trademarks. The programs it offers are their makers' releases or builds from their makers' unmodified source, and where a file was left out or changed the program's page says so.
+
+Redis is a registered trademark of Redis Ltd. Any rights therein are reserved to Redis Ltd. Any use by {app} is for referential purposes only and does not indicate any sponsorship, endorsement or affiliation between Redis and {app}.
+Oracle, Java, MySQL, and NetSuite are registered trademarks of Oracle and/or its affiliates. Other names may be trademarks of their respective owners.
+Apache, Apache HTTP Server and the Apache logo are trademarks of The Apache Software Foundation.
+NGINX is a registered trademark of F5, Inc. RustFS is a trademark of RustFS, Inc. Typesense® is a registered trademark of Typesense, Inc. Elixir and the Elixir logo are registered trademarks of The Elixir Team. Node.js is a trademark of the OpenJS Foundation.
+
+UPDATES
+
+Updates are installed by [Sparkle](https://sparkle-project.org), under its own licence: choose Help, then Sparkle's Licence.
