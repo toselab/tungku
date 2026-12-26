@@ -1,7 +1,7 @@
 #!/bin/sh
-VERSION=2.7.3
+VERSION=2.8.0
 URL=https://github.com/RobiNN1/phpCacheAdmin/archive/refs/tags/$VERSION.tar.gz
-SHA256=33f0a8e201923f8508233a1a47f4afe42b75c1b4d507c3aa7ab2e13fd087bde2
+SHA256=e541c001dc70b89a9ad839f158e4e4eee4ff038a3c21f418dbba45c6f2d974f4
 TEST_PORT=16706
 CLOSED_PORTS="16758 16759"
 
@@ -57,7 +57,7 @@ until /usr/bin/nc -z 127.0.0.1 $TEST_PORT 2>/dev/null; do
   sleep 0.1
 done
 page=$(curl -s -w '%{http_code}' "http://127.0.0.1:$TEST_PORT/?dashboard=redis")
-case "$page" in *"Redis - phpCacheAdmin"*200) ;; *) echo "FAIL test: no Redis page"; exit 1 ;; esac
+case "$page" in *"<title>Redis (Localhost) - phpCacheAdmin"*200) ;; *) echo "FAIL test: no Redis page"; exit 1 ;; esac
 ! grep -q -E 'PHP (Fatal|Warning|Deprecated|Parse)' "$WORK/logs/phpcacheadmin-test.log" || { echo "FAIL test: PHP complains"; exit 1; }
 ls "$run/tmp/twig" >/dev/null || { echo "FAIL test: no cache in the data folder"; exit 1; }
 [ ! -e "$run/phpcacheadmin-$VERSION/tmp" ] || { echo "FAIL test: it wrote into its own folder"; exit 1; }

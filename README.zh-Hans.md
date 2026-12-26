@@ -13,7 +13,7 @@
 Tungku 在你自己的 Mac 上运行你的站点。选一个文件夹，它就成为一个站点：有自己的 `.local` 地址，通过 HTTPS 访问，并配有它需要的 Web 服务器、语言和数据库。
 
 - **三十多个程序：** Apache 和 nginx；PHP、Node.js、Python、Ruby、Go、Rust、Java 等；PostgreSQL、MySQL、MariaDB、MongoDB、Valkey 和 Redis。
-- **多个版本并存：** 一个站点用 PHP 8.3，另一个用 8.5。
+- **多个版本并存：** 一个站点用 PHP 8.3，另一个用 8.5。Node.js、Python、Ruby、MySQL、MariaDB、PostgreSQL 和 MongoDB 也提供多个版本，服务器的每个版本都有自己的端口和自己的数据。
 - **一步新建项目：** Laravel、Symfony、WordPress、Next.js、Vite、Django、Phoenix、ASP.NET Core、Deno、Go 或 Rust，也可以是空白 PHP 或静态 HTML 站点；缺少的语言会在同一次点按中安装。
 - **原生 Mac App：** 一切都直接在 macOS 上运行；安装 Tungku 后不再需要别的东西。
 - **保护隐私：** 没有账户，没有跟踪；在你共享站点之前，不会应答任何其他设备。

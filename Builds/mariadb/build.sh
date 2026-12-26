@@ -1,13 +1,26 @@
 #!/bin/sh
-VERSION=11.8.10
+BUILD=1
+case ${1:-11.8} in
+11.8)
+  VERSION=11.8.10 BUILD=3 TEST_PORT=16495
+  SHA256=77d62a86477d5b836da960f5228eb4e13458692ab775f2ad95d55fd4a4d3b117
+  ;;
+11.4)
+  VERSION=11.4.14 TEST_PORT=16496
+  SHA256=5295025835da449871518606f50c1134047df978e43939e4553737dd078e1261
+  ;;
+10.11)
+  VERSION=10.11.20 TEST_PORT=16497
+  SHA256=ac5c003f725950a4cbf9829bd9b191b73f8ab0f2630d6dbc6292fc5244d3c7cb
+  ;;
+*) echo "usage: build.sh [11.8|11.4|10.11]"; exit 2 ;;
+esac
+LINE=${VERSION%.*}
 URL=https://archive.mariadb.org/mariadb-$VERSION/source/mariadb-$VERSION.tar.gz
-SHA256=77d62a86477d5b836da960f5228eb4e13458692ab775f2ad95d55fd4a4d3b117
-FMT_VERSION=12.2.0
+FMT_VERSION=12.2.1
 FMT_URL=https://github.com/fmtlib/fmt/releases/download/$FMT_VERSION/fmt-$FMT_VERSION.zip
-FMT_SHA256=a2f4a8d51178f954e4c339007f77edd76ba0cb2e36f87a48e5a5403d9be5878f
+FMT_SHA256=870a49acec5bcdab236aeea834ebd7f0b8548a7d8cea33c996b6873a37f2d50c
 INSTALL_PREFIX=/var/empty/mariadb
-BUILD=2
-TEST_PORT=16495
 
 . "$(dirname "$0")/../common.sh"
 
@@ -16,8 +29,8 @@ tools cmake pkg-config
 export PKG_CONFIG_LIBDIR=$DEPS/pcre2/lib/pkgconfig LIBRARY_PATH=$DEPS/pcre2/lib
 source_archive=$(fetch "$URL" "mariadb-$VERSION.tar.gz" "$SHA256")
 fmt_archive=$(fetch "$FMT_URL" "fmt-$FMT_VERSION.zip" "$FMT_SHA256")
-src=$WORK/src/mariadb
-prefix=$WORK/prefix/mariadb
+src=$WORK/src/mariadb-$LINE
+prefix=$WORK/prefix/mariadb-$LINE
 stage=$WORK/stage/mariadb-$VERSION
 client_tls="$DEPS/gnutls/lib/libgnutls.a;$DEPS/nettle/lib/libhogweed.a;$DEPS/nettle/lib/libnettle.a"
 client_tls="$client_tls;$DEPS/libtasn1/lib/libtasn1.a;$DEPS/gmp/lib/libgmp.a"
@@ -27,7 +40,7 @@ mkdir -p "$src/build" "$stage/bin" "$stage/lib" "$stage/scripts" "$stage/LICENSE
 tar -xf "$source_archive" -C "$src"
 unzip -q "$fmt_archive" -d "$src"
 cd "$src/build"
-step mariadb-configure cmake "../mariadb-$VERSION" \
+step mariadb-$LINE-configure cmake "../mariadb-$VERSION" \
   -DCMAKE_INSTALL_PREFIX="$INSTALL_PREFIX" -DCMAKE_BUILD_TYPE=RelWithDebInfo \
   -DCMAKE_C_FLAGS="-ffile-prefix-map=$src=. -I$DEPS/nettle/include -I$DEPS/gmp/include" -DCMAKE_CXX_FLAGS="-ffile-prefix-map=$src=." \
   -DMYSQL_MAINTAINER_MODE=NO \
@@ -49,8 +62,8 @@ step mariadb-configure cmake "../mariadb-$VERSION" \
   -DPLUGIN_AUTH_PAM=NO -DPLUGIN_AUTH_PAM_V1=NO -DPLUGIN_AUTH_GSSAPI=NO \
   -DCLIENT_PLUGIN_AUTH_GSSAPI_CLIENT=OFF -DPLUGIN_PROVIDER_BZIP2=NO -DPLUGIN_PROVIDER_LZ4=NO \
   -DPLUGIN_PROVIDER_LZMA=NO -DPLUGIN_PROVIDER_LZO=NO -DPLUGIN_PROVIDER_SNAPPY=NO
-step mariadb-make make -j"$JOBS"
-suite mariadb-suite '^(Completed|Failing test)' sh -c 'cd mysql-test && exec perl "$@"' suite \
+step mariadb-$LINE-make make -j"$JOBS"
+suite mariadb-$LINE-suite '^(Completed|Failing test)' sh -c 'cd mysql-test && exec perl "$@"' suite \
   mariadb-test-run.pl --force --max-test-fail=0 --parallel="$JOBS" --suite=main \
   --build-thread=300 --vardir="$WORK/suite/var" --tmpdir="$WORK/suite/t"
 install_parts() {
@@ -58,7 +71,7 @@ install_parts() {
     DESTDIR=$prefix cmake -DCMAKE_INSTALL_COMPONENT=$part -P cmake_install.cmake || return 1
   done
 }
-step mariadb-install install_parts
+step mariadb-$LINE-install install_parts
 from=$prefix$INSTALL_PREFIX
 for tool in mariadbd mariadb mariadb-dump mariadb-admin mariadb-upgrade mariadb-check \
   mariadb-binlog my_print_defaults resolveip; do
@@ -91,10 +104,10 @@ gate "$stage"
 sign "$stage"
 pack mariadb "$VERSION" GPL-2.0-only
 
-run="$WORK/test run mariadb"
+run="$WORK/test run mariadb-$LINE"
 base="$run/mariadb-$VERSION"
 socket="$run/s/my.sock"
-export TMPDIR="$WORK/mariadb-test-tmp"
+export TMPDIR="$WORK/mariadb-$LINE-test-tmp"
 rm -rf "$run" "$TMPDIR"
 mkdir -p "$run/s" "$TMPDIR"
 tar -xf "$OUT/mariadb-$VERSION-arm64.tar.gz" -C "$run"
@@ -110,10 +123,10 @@ initialise() (
   cd "$base" && scripts/mariadb-install-db --no-defaults --basedir=. --datadir="$run/data" \
     --auth-root-authentication-method=normal --skip-test-db
 )
-step mariadb-test-init initialise
+step mariadb-$LINE-test-init initialise
 "$base/bin/mariadbd" --no-defaults --basedir="$base" --datadir="$run/data" --port=$TEST_PORT \
   --bind-address=127.0.0.1 --socket="$socket" --pid-file="$run/s/mariadbd.pid" \
-  --tmpdir="$TMPDIR" --secure-file-priv="$TMPDIR" >"$WORK/logs/mariadb-test.log" 2>&1 &
+  --tmpdir="$TMPDIR" --secure-file-priv="$TMPDIR" >"$WORK/logs/mariadb-$LINE-test.log" 2>&1 &
 pid=$!
 trap 'kill $pid 2>/dev/null' EXIT
 local_socket() {
@@ -150,7 +163,7 @@ copy=$(sql smoke_copy -e "$count")
 [ "$copy" = "$first" ] || { echo "FAIL test: reloaded $copy"; exit 1; }
 reported=$(sql -e "select concat(version(), ', ', @@version_ssl_library, ', regexp ',
   regexp_replace('abc', 'b+', 'X'), ', ', sformat('fmt {}', 'ok'))")
-step mariadb-test-upgrade local_socket mariadb-upgrade --force
+step mariadb-$LINE-test-upgrade local_socket mariadb-upgrade --force
 local_socket mariadb-admin shutdown
 wait $pid 2>/dev/null || true
 ! kill -0 $pid 2>/dev/null || { echo "FAIL test: $pid still runs"; exit 1; }

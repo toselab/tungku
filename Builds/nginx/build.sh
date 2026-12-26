@@ -2,6 +2,7 @@
 VERSION=1.30.9
 URL=https://nginx.org/download/nginx-$VERSION.tar.gz
 SHA256=ac9d2bdee6da1f98e12eedf25775048dab2ca2253a4979f54f0402eaaf414039
+BUILD=2
 TEST_PORT=16420
 TEST_TLS_PORT=16421
 

@@ -13,6 +13,11 @@ struct EnvSheet: View {
     _left = State(initialValue: Set(model.storeGroups(for: site).map(\.title)))
   }
 
+  private var copyName: String {
+    Connections.copy(of: site.folder.appending(path: ".env"), named: model.envCopyName)
+      .lastPathComponent
+  }
+
   private func words(_ result: (text: String, changed: [String], added: [String])) -> String {
     let parts =
       (result.changed.isEmpty ? [] : [localized("Changes \(result.changed.formatted()).")])
@@ -47,7 +52,7 @@ struct EnvSheet: View {
           """
           A line that names one of these keys, also as a comment, gets the new value; the \
           other keys go to the end. Nothing else in the file changes. The file as it is \
-          now is kept beside it as \(model.envCopyName), in place of an earlier copy. \
+          now is kept beside it as \(copyName), and no earlier copy is overwritten. \
           A search, document or file store starts switched off: its lines can replace \
           the keys of a real account.
           """)

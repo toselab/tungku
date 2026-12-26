@@ -34,7 +34,21 @@ public struct AgentConnection: Identifiable, Sendable {
     let program = { (name: String) in
       folders.map { $0.appending(path: name) }.first { files.isExecutableFile(atPath: $0.path) }
     }
-    let claude = program("claude")
+    // note: Claude Code's editor extension brings the same program inside its own folder
+    // (seen on this Mac, 2026-12-24): a person who has only the extension is connected by it.
+    var inEditors: [(name: String, program: URL)] = []
+    for editor in [".vscode", ".vscode-oss", ".vscode-insiders", ".cursor", ".windsurf"] {
+      let extensions = home.appending(path: "\(editor)/extensions")
+      for name in (try? files.contentsOfDirectory(atPath: extensions.path)) ?? []
+      where name.hasPrefix("anthropic.claude-code-") {
+        let program = extensions.appending(path: "\(name)/resources/native-binary/claude")
+        if files.isExecutableFile(atPath: program.path) { inEditors.append((name, program)) }
+      }
+    }
+    let bundled = inEditors.max {
+      $0.name.compare($1.name, options: .numeric) == .orderedAscending
+    }?.program
+    let claude = program("claude") ?? bundled
     let gemini = home.appending(path: ".gemini")
     let copilot = home.appending(path: ".copilot")
     let cursor = home.appending(path: ".cursor")

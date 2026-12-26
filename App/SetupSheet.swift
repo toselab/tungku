@@ -12,9 +12,12 @@ extension AppModel {
 
   func run(_ step: SetupStep, of site: Site) async -> Bool {
     guard let web else { return false }
-    return await ProjectSetup.run(
-      step, in: site.folder, environment: web.commandEnvironment(of: site),
-      log: setupLog(of: site)) == 0
+    let (environment, log) = (web.commandEnvironment(of: site), setupLog(of: site))
+    let work = Task {
+      await ProjectSetup.run(step, in: site.folder, environment: environment, log: log) == 0
+    }
+    Caller.call?.ends(work)
+    return await work.value
   }
 
   // note: the steps in their order, until one fails; the answer names each step that ran.

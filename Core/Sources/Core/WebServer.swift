@@ -124,13 +124,22 @@ public actor WebServer {
       phpProblem = await runRuntimes()
       try await process.start()
     } catch {
-      await stop()
+      await stopNow()
       throw error
     }
     if let phpProblem { throw phpProblem }
   }
 
+  // note: a stop that comes while the server starts waits for that start and for the changes
+  // under way: what they bring up after it would stay without an owner.
   public func stop() async {
+    _ = await starting?.result
+    isStarted = false
+    _ = await runtimeRun?.value
+    await stopNow()
+  }
+
+  private func stopNow() async {
     isStarted = false
     await process.stop()
     for (_, running) in runtimes { await running.process.stop() }
@@ -185,14 +194,24 @@ public actor WebServer {
     try await apply()
   }
 
-  public func refusal(of site: Site) -> String? {
-    let kept = Set(Site.keptNames.map { "\($0).local" } + tools().flatMap(\.names))
+  // note: a worktree's address counts only while it answers there: a site that had the address
+  // before the worktree came keeps it.
+  public func refusal(of site: Site, isTool: Bool = false) -> String? {
+    let others = tools().filter { !isTool || $0.name != site.name }
+    let kept = Set(
+      Site.keptNames.map { "\($0).local" } + [Apache.fallbackName] + others.flatMap(\.names)
+    ).subtracting(isTool ? [site.address] : [])
     if let name = site.names.first(where: kept.contains) {
       return localized("\(name) is kept for the app's own tools.")
     }
-    let taken = Set(store.all().filter { $0.name != site.name }.flatMap(\.names))
-    return site.names.first(where: taken.contains).map {
-      localized("\($0) already opens another site.")
+    let stored = store.all()
+    let taken = Set(stored.filter { isTool || $0.name != site.name }.flatMap(\.names))
+    if let name = site.names.first(where: taken.contains) {
+      return localized("\(name) already opens another site.")
+    }
+    let ofBranches = Set(branches(of: stored).flatMap(\.site.names))
+    return site.names.first(where: ofBranches.contains).map {
+      localized("\($0) already opens something else.")
     }
   }
 
@@ -214,6 +233,7 @@ public actor WebServer {
   }
 
   private func runRuntimesInTurn() async -> SiteProblem? {
+    guard isStarted else { return nil }
     var problem: SiteProblem?
     for (line, running) in runtimes {
       if wantedRuntimes[line] == running.program, await running.process.state.isUp { continue }
@@ -266,13 +286,26 @@ public actor WebServer {
     var environment = ProcessInfo.processInfo.environment.filter {
       ["HOME", "USER", "LOGNAME", "TMPDIR", "LANG", "SHELL"].contains($0.key)
     }
-    environment["PATH"] =
-      "\(Launchers.folder(in: locations).path):/usr/bin:/bin:/usr/sbin:/sbin"
-      + ":/opt/homebrew/bin:/usr/local/bin"
+    environment["PATH"] = Launchers.path(in: locations)
     environment["LANG"] = environment["LANG"] ?? "en_US.UTF-8"
     environment["SSL_CERT_FILE"] = authority.writeRoots()?.path
     environment.merge(site.environment ?? [:]) { $1 }
     return environment
+  }
+
+  // note: what a site's commands were started with, so that they start again when it changes;
+  // recording a site's requests changes nothing for them.
+  private func phpSettings(of lines: Set<String>) -> [String: String] {
+    var options = phpOptions()
+    options.traceFolder = nil
+    let programs = PHP.lines(in: locations).filter { lines.contains($0.key) }
+    return Dictionary(
+      uniqueKeysWithValues: programs.map { line, program in
+        (
+          line,
+          line + PHP.settings(program, line: line, locations: locations, options: options)
+        )
+      })
   }
 
   // note: a command that stops by itself is started again as a server is (ServiceProcess);
@@ -281,6 +314,7 @@ public actor WebServer {
     await beforeCommands()
     var wanted: [String: ServiceCommand] = [:]
     var lines: [String: String] = [:]
+    let settings = phpSettings(of: Set(sites.compactMap(\.php)))
     for site in sites where startedSites?.contains(site.name) != false {
       for command in site.commands ?? [] where command.isOn {
         let environment = commandEnvironment(of: site)
@@ -292,9 +326,10 @@ public actor WebServer {
           pidFile: locations.root.appending(path: "run/command-\(id).pid"))
         run.leftoverByStartTime = true
         run.revivesAfter = .seconds(5)
+        run.revivesCleanExit = true
         run.stopsGroup = true
         wanted[id] = run
-        lines[id] = site.php
+        lines[id] = site.php.map { settings[$0] ?? $0 }
       }
     }
     let signature = { (id: String, run: ServiceCommand) in
@@ -382,18 +417,23 @@ public actor WebServer {
 
   private var served: [Site] {
     let stored = store.all().filter { $0.problem == nil }
+    let branches = branches(of: stored)
+    branchParents = Dictionary(uniqueKeysWithValues: branches.map { ($0.site.name, $0.parent) })
+    let sites = stored + branches.map(\.site)
+    let taken = Set(sites.flatMap(\.names))
+    return sites + tools().filter { taken.isDisjoint(with: $0.names) && $0.problem == nil }
+  }
+
+  private func branches(of stored: [Site]) -> [(site: Site, parent: String)] {
     var taken = Set(stored.flatMap(\.names))
-    branchParents = [:]
-    var branches: [Site] = []
+    var found: [(site: Site, parent: String)] = []
     for site in stored {
       for branch in Worktrees.sites(of: site, taken: taken) {
         taken.formUnion(branch.names)
-        branchParents[branch.name] = site.name
-        branches.append(branch)
+        found.append((branch, site.name))
       }
     }
-    return stored + branches
-      + tools().filter { taken.isDisjoint(with: $0.names) && $0.problem == nil }
+    return found
   }
 
   public func networkChanged() async {
@@ -445,6 +485,11 @@ public actor WebServer {
     defer { try? files.removeItem(at: candidate) }
     try nginxConfig(for: sites).write(to: candidate, atomically: true, encoding: .utf8)
     try testNginx(candidate, nginx)
+  }
+
+  public func renewCertificates() async throws {
+    let names = served.map(\.names) + [[Apache.fallbackName]]
+    if isStarted, !names.allSatisfy(authority.isIssued) { try await apply() }
   }
 
   private func write() async throws -> SiteProblem? {

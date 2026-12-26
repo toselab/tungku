@@ -6,6 +6,16 @@ struct LogLine: Equatable, Sendable {
   let level: LogLevel
 }
 
+extension LogLevel {
+  var sign: String {
+    switch self {
+    case .error: "✕"
+    case .warning: "!"
+    case .info: " "
+    }
+  }
+}
+
 struct LogTail: Equatable, Sendable {
   var lines: [LogLine] = []
   var size = 0
@@ -70,8 +80,9 @@ struct LogsView: View {
     let files = model.logSources
     let merged =
       files.count > 1 ? [LogSource(title: localized("All Logs"), file: model.logFolder)] : []
-    let sources = merged + files
-    let chosen = Binding(get: { source ?? files.first }, set: { source = $0 })
+    let unwritten = source.map { [$0] }?.filter { !(merged + files).contains($0) } ?? []
+    let sources = merged + files + unwritten
+    let chosen = Binding(get: { source }, set: { source = $0 })
     VStack(spacing: 0) {
       if !sources.isEmpty {
         VStack(alignment: .leading, spacing: 8) {
@@ -115,16 +126,23 @@ struct LogsView: View {
       } else if shown.isEmpty {
         ContentUnavailableView(
           tail.lines.isEmpty ? "This Log Is Empty" : "No Lines Match",
-          systemImage: "text.alignleft"
+          systemImage: "text.alignleft",
+          description: Text(
+            tail.lines.isEmpty
+              ? "The server, site or command it belongs to writes here while it runs."
+              : "Choose All Lines or clear the filter.")
         )
         .frame(maxHeight: .infinity)
       } else {
         ScrollView([.vertical, .horizontal]) {
-          Text(text)
-            .font(.callout.monospaced())
-            .textSelection(.enabled)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding()
+          HStack(alignment: .top, spacing: 8) {
+            Text(shown.map(\.level.sign).joined(separator: "\n")).accessibilityHidden(true)
+            Text(text).textSelection(.enabled)
+          }
+          .font(.callout.monospaced())
+          .lineHeight(.exact(points: 16))
+          .frame(maxWidth: .infinity, alignment: .leading)
+          .padding()
         }
         .defaultScrollAnchor(.bottomLeading)
         .defaultScrollAnchor(.topLeading, for: .alignment)
@@ -132,14 +150,15 @@ struct LogsView: View {
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
     .navigationTitle("Logs")
-    .navigationSubtitle(source.map { localized("Last lines of \($0.title)") } ?? "")
     .onChange(of: model.wantedLog, initial: true) {
       guard let wanted = model.wantedLog else { return }
-      source = model.logSources.first { $0.file.path == wanted.path } ?? source
+      source =
+        model.logSources.first { $0.file.path == wanted.path }
+        ?? LogSource(title: wanted.lastPathComponent, file: wanted)
       model.wantedLog = nil
     }
     .task(id: source) {
-      if source == nil { source = model.logSources.first }
+      if source == nil { source = LogsView.lastWritten(of: model.logSources) }
       while !Task.isCancelled, let file = source?.file {
         let latest = await Task.detached { [folder = model.logFolder, all = model.logSources] in
           file == folder ? LogsView.merged(all) : LogsView.tail(of: file)
@@ -148,6 +167,16 @@ struct LogsView: View {
         try? await Task.sleep(for: .seconds(1))
       }
     }
+  }
+
+  nonisolated static func lastWritten(of sources: [LogSource]) -> LogSource? {
+    let written = sources.compactMap { source -> (source: LogSource, date: Date)? in
+      let facts = try? source.file.resourceValues(
+        forKeys: [.fileSizeKey, .contentModificationDateKey])
+      guard let date = facts?.contentModificationDate, facts?.fileSize != 0 else { return nil }
+      return (source, date)
+    }
+    return written.max { $0.date < $1.date }?.source ?? sources.first
   }
 
   nonisolated static func merged(

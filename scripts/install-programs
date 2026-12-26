@@ -6,6 +6,7 @@ for archive in "${PROGRAMS_FROM:-.work/builds/out}"/*.tar.gz; do
   [ -e "$archive" ] || continue
   tar -xf "$archive" -C .work/run/programs
   entry=${archive%-arm64.tar.gz}
+  entry=${entry%-b[0-9]*}
   sed -n 's/.*"build": *\([0-9]*\).*/\1/p' "$entry.json" \
     >".work/run/programs/$(basename "$entry")/.build"
 done

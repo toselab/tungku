@@ -48,30 +48,13 @@ extension ServiceKind {
     case "composer": localized("Package manager for PHP projects")
     case "node": localized("For front-end builds in a site's folder")
     case "go": localized("The Go language, for apps that run their own server")
-    case "rust":
-      localized(
-        """
-        The Rust language with cargo, for apps that run their own server; \
-        its maker's files without the documentation and rust-analyzer
-        """)
+    case "rust": localized("The Rust language with cargo, for apps that run their own server")
     case "bun": localized("JavaScript runtime and package manager")
     case "deno": localized("JavaScript and TypeScript runtime")
     case "pnpm": localized("Package manager for Node.js projects")
     case "uv": localized("Python package and project manager")
     case "laravel": localized("Makes Laravel projects in PHP, Go and Rust")
     case "java": localized("The Java development kit, as Eclipse Temurin")
-    case "mysql":
-      localized(
-        """
-        Database server for the sites on this Mac; \
-        Oracle's own files without the parts a local server does not use
-        """)
-    case "redis":
-      localized(
-        """
-        In-memory store for caches and sessions, built from its maker's unpatched source; \
-        this app is not endorsed, supported or certified by Redis
-        """)
     case "dotnet": localized("The .NET development kit")
     case "python": localized("The Python language with pip, for apps that run their own server")
     case "ruby":
@@ -86,6 +69,44 @@ extension ServiceKind {
       case .database: localized("Database server for the sites on this Mac")
       default: localized("In-memory store for caches and sessions")
       }
+    }
+  }
+}
+
+extension ServiceKind {
+  var origin: String? {
+    switch id {
+    case "rust": localized("Its maker's files without the documentation and rust-analyzer.")
+    case "mysql":
+      localized("Oracle's own files without the parts a local server does not use.")
+    case "redis":
+      localized(
+        """
+        Built from its maker's unpatched source. This app is not endorsed, supported or \
+        certified by Redis.
+        """)
+    default: nil
+    }
+  }
+
+  var group: String {
+    if ["composer", "pnpm", "uv", "laravel"].contains(id) { return localized("Project Tools") }
+    return switch category {
+    case .webServer: localized("Web Servers")
+    case .database: localized("Databases")
+    case .cache: localized("Caches")
+    case .store: localized("Stores")
+    case .language: localized("Languages")
+    case .tool: localized("Tools")
+    }
+  }
+
+  static func grouped<Item>(_ items: [Item], by kind: (Item) -> ServiceKind)
+    -> [(title: String, items: [Item])]
+  {
+    var seen: Set<String> = []
+    return items.map { kind($0).group }.filter { seen.insert($0).inserted }.map { title in
+      (title, items.filter { kind($0).group == title })
     }
   }
 }

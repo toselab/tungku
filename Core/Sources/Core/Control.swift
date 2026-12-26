@@ -4,11 +4,17 @@ public struct ControlRequest: Codable, Sendable {
   public var arguments: [String]
   public var folder: String
   public var isAgent: Bool
+  public var call: String?
+  public var cancels: Bool?
 
-  public init(arguments: [String], folder: String, isAgent: Bool = false) {
+  public init(
+    arguments: [String], folder: String, isAgent: Bool = false, call: String? = nil,
+    cancels: Bool? = nil
+  ) {
     self.arguments = arguments
     self.folder = folder
     self.isAgent = isAgent
+    (self.call, self.cancels) = (call, cancels)
   }
 }
 
@@ -16,12 +22,69 @@ public struct ControlReply: Codable, Sendable {
   public var status: Int32
   public var text: String
   public var run: [String]?
+  public var json: String?
+  public var note: String?
 
-  public init(status: Int32 = 0, text: String, run: [String]? = nil) {
+  public init(
+    status: Int32 = 0, text: String, run: [String]? = nil, json: String? = nil, note: String? = nil
+  ) {
     self.status = status
     self.text = text
     self.run = run
+    self.json = json
+    self.note = note
   }
+}
+
+extension Unicode.Scalar {
+  fileprivate var isControl: Bool {
+    switch properties.generalCategory {
+    case .control, .lineSeparator, .paragraphSeparator: true
+    default: properties.isBidiControl
+    }
+  }
+}
+
+// note: what comes from outside the app (a mail, a log, a branch's name, what a program says) can
+// hold characters that command a terminal, end a line or turn the reading order. An answer shows
+// each as a replacement character, and a field of a row stays on one line; JSON escapes them.
+extension String {
+  public var harmless: String { mapped { $0 == "\n" || $0 == "\t" ? $0 : "\u{FFFD}" } }
+
+  public var harmlessInColor: String {
+    let colors = ranges(of: /\u{1B}\[[0-9;]*m/.matchingSemantics(.unicodeScalar))
+    var (text, rest) = ("", startIndex)
+    for color in colors {
+      text += String(self[rest..<color.lowerBound]).harmless + self[color]
+      rest = color.upperBound
+    }
+    return text + String(self[rest...]).harmless + (colors.isEmpty ? "" : "\u{1B}[0m")
+  }
+
+  public var onOneLine: String { mapped { $0.properties.isWhitespace ? " " : "\u{FFFD}" } }
+
+  public var withControlsEscaped: String {
+    var text = UnicodeScalarView()
+    for scalar in unicodeScalars {
+      if scalar.isControl, scalar != "\n" {
+        text.append(contentsOf: String(format: "\\u%04x", scalar.value).unicodeScalars)
+      } else {
+        text.append(scalar)
+      }
+    }
+    return String(text)
+  }
+
+  private func mapped(_ shown: (Unicode.Scalar) -> Unicode.Scalar) -> String {
+    guard unicodeScalars.contains(where: \.isControl) else { return self }
+    var text = UnicodeScalarView()
+    for scalar in replacing("\r\n", with: "\n").unicodeScalars {
+      text.append(scalar.isControl ? shown(scalar) : scalar)
+    }
+    return String(text)
+  }
+
+  public var isLikeAnOption: Bool { contains(/^--?[A-Za-z]/) }
 }
 
 // note: the running app answers its own command on a socket file in its data folder, which
@@ -66,16 +129,19 @@ public enum Control {
   }
 
   public static func ask(
-    _ arguments: [String], folder: String, socket: URL, appName: String
+    _ arguments: [String], folder: String, socket: URL, appName: String, call: String? = nil
   ) -> ControlReply {
-    let request = ControlRequest(arguments: arguments, folder: folder, isAgent: true)
-    guard var reply = send(request, to: socket) else {
+    let request = ControlRequest(arguments: arguments, folder: folder, isAgent: true, call: call)
+    guard let reply = send(request, to: socket) else {
       return ControlReply(status: 69, text: "\(appName) is not running. Open it, then try again.")
     }
-    if let run = reply.run, let program = run.first {
-      reply.text = (try? Tool.run(program, Array(run.dropFirst()))) ?? "Nothing to show."
-    }
     return reply
+  }
+
+  public static func cancel(_ call: String, socket: URL) {
+    _ = send(
+      ControlRequest(arguments: [], folder: "/", isAgent: true, call: call, cancels: true),
+      to: socket)
   }
 }
 

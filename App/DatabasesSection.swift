@@ -141,6 +141,7 @@ struct BackupsSheet: View {
   let database: String
   @Environment(\.dismiss) private var dismiss
   @State private var restoring: Backup?
+  @State private var trashing: Backup?
 
   private var backups: [Backup] { service.backups[database] ?? [] }
 
@@ -156,7 +157,7 @@ struct BackupsSheet: View {
                 Button("Show in Finder") {
                   NSWorkspace.shared.activateFileViewerSelecting([backup.file])
                 }
-                Button("Delete", role: .destructive) { service.delete(backup, of: database) }
+                Button("Move to Trash…", role: .destructive) { trashing = backup }
               }
               .labelStyle(.iconOnly)
               .menuStyle(.borderlessButton)
@@ -208,6 +209,19 @@ struct BackupsSheet: View {
         }
       } message: {
         Text("Everything in \(database) is replaced. Its present state is saved first.")
+      }
+      .confirmationDialog(
+        "Move this backup to the Trash?",
+        isPresented: Binding(get: { trashing != nil }, set: { if !$0 { trashing = nil } }),
+        presenting: trashing
+      ) { backup in
+        Button("Move to Trash", role: .destructive) { service.moveToTrash(backup, of: database) }
+      } message: { backup in
+        Text(
+          """
+          The backup of \(database) from \(backup.date.formatted(date: .abbreviated, time: .standard)) \
+          goes into the Trash. The database is not touched.
+          """)
       }
     }
     .frame(width: 520, height: 420)

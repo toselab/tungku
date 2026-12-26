@@ -1,12 +1,30 @@
 #!/bin/sh
-VERSION=19.0
+BUILD=1 LOCALE_COLUMN=datlocale
+case ${1:-19} in
+19)
+  VERSION=19.0 BUILD=2 TEST_PORT=16450
+  SHA256=a89fd70efbad6a08c7dbed8d4872e3af30170d9e5ca9dc7906523be95b4e692d
+  ;;
+18)
+  VERSION=18.7 TEST_PORT=16452
+  SHA256=441dfae4280cae3e0425e5f876f80559fb0731c140f1aae22b3e5a54d0411bfd
+  ;;
+17)
+  VERSION=17.12 TEST_PORT=16454
+  SHA256=9cf136a703d8ee2f83465c43be4e9e8e7930c82b0bfba13be7e2537be769ac55
+  ;;
+16)
+  VERSION=16.16 TEST_PORT=16456 LOCALE_COLUMN=daticulocale
+  SHA256=9d5cd8633043b75740d5d59749c6b7365e6aeb53c47098b1a5e80bb18f87881a
+  ;;
+*) echo "usage: build.sh [19|18|17|16]"; exit 2 ;;
+esac
+LINE=${VERSION%%.*}
 URL=https://ftp.postgresql.org/pub/source/v$VERSION/postgresql-$VERSION.tar.bz2
-SHA256=a89fd70efbad6a08c7dbed8d4872e3af30170d9e5ca9dc7906523be95b4e692d
 IPC_RUN_VERSION=20260402.0
 IPC_RUN_URL=https://cpan.metacpan.org/authors/id/T/TO/TODDR/IPC-Run-$IPC_RUN_VERSION.tar.gz
 IPC_RUN_SHA256=d6a326a8b1ffb19495dea4ff5a09ef138bf3562ab1b069d3fb7efbc77b9f6aca
-TEST_PORT=16450
-CHECK_PORT=16451
+CHECK_PORT=$((TEST_PORT + 1))
 
 . "$(dirname "$0")/../common.sh"
 
@@ -19,13 +37,14 @@ dep_version() {
 }
 
 source_archive=$(fetch "$URL" "postgresql-$VERSION.tar.bz2" "$SHA256")
-src=$WORK/src/postgresql
-prefix=$WORK/prefix/postgresql
+src=$WORK/src/postgresql-$LINE
+prefix=$WORK/prefix/postgresql-$LINE
 stage=$WORK/stage/postgresql-$VERSION
-run="$WORK/postgresql test run"
-sock=$WORK/pgs
-rm -rf "$src" "$stage" "$prefix" "$prefix.moved" "$run" "$sock" "$WORK/pgt"
-mkdir -p "$src" "$stage/LICENSES" "$stage/lib" "$prefix/lib" "$WORK/pgt"
+run="$WORK/postgresql-$LINE test run"
+sock=$WORK/pgs$LINE
+temporary=$WORK/pgt$LINE
+rm -rf "$src" "$stage" "$prefix" "$prefix.moved" "$run" "$sock" "$temporary"
+mkdir -p "$src" "$stage/LICENSES" "$stage/lib" "$prefix/lib" "$temporary"
 tar -xf "$source_archive" -C "$src"
 cd "$src/postgresql-$VERSION"
 
@@ -58,36 +77,36 @@ check_counts() {
 }
 
 tap_counts() {
-  awk '/^Files=/ {gsub(/[^0-9 ]/, " "); files += $1; tests += $2}
+  awk -v name="postgresql-$LINE-tap" '/^Files=/ {gsub(/[^0-9 ]/, " "); files += $1; tests += $2}
     /^Result: FAIL/ {failed++}
     /Bail out!|Bailout called/ {stopped++}
     /\(Wstat: / && !/Wstat: 0 Tests: [0-9]+ Failed: 0\)/ {print "FAIL " $0}
-    END {printf "%s postgresql-tap counts: %d files, %d tests, %d failed runs, %d stopped early\n",
-      files ? "ok  " : "FAIL", files, tests, failed, stopped; exit !files}' "$WORK/logs/postgresql-tap.log"
+    END {printf "%s %s counts: %d files, %d tests, %d failed runs, %d stopped early\n",
+      files ? "ok  " : "FAIL", name, files, tests, failed, stopped; exit !files}' "$WORK/logs/postgresql-$LINE-tap.log"
 }
 
-step postgresql-openssl bundle_openssl
-step postgresql-configure ./configure --prefix="$prefix" --with-icu --with-ssl=openssl --with-lz4 \
+step postgresql-$LINE-openssl bundle_openssl
+step postgresql-$LINE-configure ./configure --prefix="$prefix" --with-icu --with-ssl=openssl --with-lz4 \
   --with-zstd --with-libxml --with-uuid=e2fs \
   --with-includes="$DEPS/openssl-shared/include" --with-libraries="$prefix/lib" \
   ICU_CFLAGS="-I$DEPS/icu/include -DU_STATIC_IMPLEMENTATION" \
   ICU_LIBS="-L$DEPS/icu/lib -licui18n -licuuc -licudata -lc++" \
   XML2_CFLAGS="-I$SDK/usr/include/libxml2" XML2_LIBS=-lxml2
-step postgresql-make make -j"$JOBS" world-bin
-step postgresql-install make install-world-bin
-step postgresql-check-world env TMPDIR="$WORK/pgt" make -j"$JOBS" check-world \
+step postgresql-$LINE-make make -j"$JOBS" world-bin
+step postgresql-$LINE-install make install-world-bin
+step postgresql-$LINE-check-world env TMPDIR="$temporary" make -j"$JOBS" check-world \
   EXTRA_REGRESS_OPTS=--port=$CHECK_PORT
-check_counts postgresql-check-world
-step postgresql-check-icu env TMPDIR="$WORK/pgt" make -C src/test/regress check ENCODING=UTF8 \
+check_counts postgresql-$LINE-check-world
+step postgresql-$LINE-check-icu env TMPDIR="$temporary" make -C src/test/regress check ENCODING=UTF8 \
   NO_LOCALE=1 EXTRA_REGRESS_OPTS=--port=$CHECK_PORT
-check_counts postgresql-check-icu
-grep -q '^ok .*collate\.icu\.utf8' "$WORK/logs/postgresql-check-icu.log" &&
+check_counts postgresql-$LINE-check-icu
+grep -q '^ok .*collate\.icu\.utf8' "$WORK/logs/postgresql-$LINE-check-icu.log" &&
   [ "$(wc -l <src/test/regress/results/collate.icu.utf8.out)" -gt 1000 ] ||
-  { echo "FAIL postgresql-check-icu: the ICU collation test did not run"; exit 1; }
+  { echo "FAIL postgresql-$LINE-check-icu: the ICU collation test did not run"; exit 1; }
 
 if [ "${UPSTREAM_TESTS:-}" = 1 ]; then
   tar -xf "$(fetch "$IPC_RUN_URL" "IPC-Run-$IPC_RUN_VERSION.tar.gz" "$IPC_RUN_SHA256")" -C "$src"
-  suite postgresql-tap '' env PERL5LIB="$src/IPC-Run-$IPC_RUN_VERSION/lib" make -k -j"$JOBS" \
+  suite postgresql-$LINE-tap '' env PERL5LIB="$src/IPC-Run-$IPC_RUN_VERSION/lib" make -k -j"$JOBS" \
     check-world enable_tap_tests=yes PROVE=/usr/bin/prove EXTRA_REGRESS_OPTS=--port=$CHECK_PORT
   tap_counts
 fi
@@ -95,7 +114,7 @@ fi
 cp -R "$prefix/bin" "$prefix/share" "$stage/"
 cp -R "$prefix"/lib/*.dylib "$stage/lib/"
 rm -rf "$stage/share/doc" "$stage/lib/libssl.dylib" "$stage/lib/libcrypto.dylib"
-step postgresql-relocate relocate
+step postgresql-$LINE-relocate relocate
 cp COPYRIGHT "$stage/LICENSES/postgresql"
 for name in openssl icu lz4 zstd; do cp "$DEPS/$name/LICENSES/$name" "$stage/LICENSES/"; done
 cat >"$stage/BUILD-INFO.json" <<JSON
@@ -133,7 +152,7 @@ smoke() {
   "$pg/pg_ctl" -D "$data" -l "$run/server.log" -w -t 60 \
     -o "-p $TEST_PORT -h 127.0.0.1 -k $sock -l" start
 }
-step postgresql-test-start smoke
+step postgresql-$LINE-test-start smoke
 pid=$(head -1 "$data/postmaster.pid")
 trap 'kill $pid 2>/dev/null' EXIT
 "$pg/psql" -X -q -h "$sock" -d postgres -c "CREATE DATABASE smoke" -c "CREATE DATABASE restored"
@@ -141,7 +160,7 @@ sql smoke -c "CREATE EXTENSION pg_trgm" -c "CREATE EXTENSION hstore" -c 'CREATE 
   -c "CREATE TABLE words (id int PRIMARY KEY, word text COMPRESSION lz4, tags hstore)" \
   -c "INSERT INTO words VALUES (1, 'héllo', 'lang=>fr'), (2, '日本語', 'lang=>ja'), (3, 'বাংলা', 'lang=>bn'), (4, 'Zebra', NULL), (5, 'apple', NULL)"
 expect "UTF-8 rows" "$(sql smoke -c "SELECT count(*), sum(char_length(word)), min(id) FILTER (WHERE word = '日本語') FROM words WHERE id < 4")" "3|13|2"
-expect "ICU locale" "$(sql smoke -c "SELECT datlocprovider, datlocale, (SELECT string_agg(word, ',' ORDER BY word) FROM words WHERE id > 3) FROM pg_database WHERE datname = 'smoke'")" "i|en-US|apple,Zebra"
+expect "ICU locale" "$(sql smoke -c "SELECT datlocprovider, $LOCALE_COLUMN, (SELECT string_agg(word, ',' ORDER BY word) FROM words WHERE id > 3) FROM pg_database WHERE datname = 'smoke'")" "i|en-US|apple,Zebra"
 expect "TLS" "$(sql smoke -c "SELECT ssl, version FROM pg_stat_ssl WHERE pid = pg_backend_pid()")" "t|TLSv1.3"
 expect "extensions" "$(sql smoke -c "SELECT similarity('hello', 'hallo') > 0, tags -> 'lang', length(uuid_generate_v4()::text), xml_is_well_formed('<a/>') FROM words WHERE id = 2")" "t|ja|36|t"
 "$pg/pg_dump" -h 127.0.0.1 -Fc --compress=zstd -f "$run/smoke.dump" smoke
@@ -153,6 +172,6 @@ if kill -0 "$pid" 2>/dev/null; then
   exit 1
 fi
 trap - EXIT
-rm -rf "$run" "$sock" "$WORK/pgt" "$prefix.moved"
+rm -rf "$run" "$sock" "$temporary" "$prefix.moved"
 echo "ok   test (initdb with ICU en-US, UTF-8 rows, TLS 1.3, pg_trgm, hstore, uuid-ossp, lz4, xml, zstd dump and restore, pg_ctl stop; path with a space, build prefix moved away)"
 cat "$OUT/postgresql-$VERSION.json"

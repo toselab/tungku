@@ -371,13 +371,16 @@ struct StorageSettings: View {
     Form {
       Section {
         ForEach(model.storage) { row in
-          LabeledContent(row.title, value: row.bytes.formatted(.byteCount(style: .file)))
+          LabeledContent(
+            row.title,
+            value: row.bytes == 0
+              ? localized("Nothing yet") : row.bytes.formatted(.byteCount(style: .file)))
         }
         if model.storage.isEmpty {
           ProgressView().controlSize(.small)
         } else {
           LabeledContent(
-            "Together",
+            "Total",
             value: model.storage.map(\.bytes).reduce(0, +).formatted(.byteCount(style: .file)))
         }
       } header: {
@@ -470,6 +473,7 @@ struct TerminalSettings: View {
   @AppStorage("agentsAllowed", store: AppModel.settings) private var agentsAllowed = false
   @AppStorage("agentsMayRun", store: AppModel.settings) private var agentsMayRun = true
   @AppStorage("agentsMayCreate", store: AppModel.settings) private var agentsMayCreate = true
+  @AppStorage("agentsMayChange", store: AppModel.settings) private var agentsMayChange = true
   @AppStorage("agentsMayInstall", store: AppModel.settings) private var agentsMayInstall = false
   @State private var isConnecting = false
 
@@ -490,7 +494,9 @@ struct TerminalSettings: View {
           Toggle(
             isOn: Binding(get: { model.uses(shell) }, set: { model.setUses($0, shell) })
           ) {
-            Text("Also in \(shell.id)")
+            Text(
+              shell.id == "zshenv"
+                ? localized("Also for editors and scripts") : localized("Also in \(shell.id)"))
             Text(shell.file.path.replacing(NSHomeDirectory(), with: "~"))
           }
         }
@@ -522,6 +528,15 @@ struct TerminalSettings: View {
         if agentsAllowed {
           Toggle("Agents may start and stop services", isOn: $agentsMayRun)
           Toggle("Agents may create sites and databases", isOn: $agentsMayCreate)
+          Toggle(isOn: $agentsMayChange) {
+            Text("Agents may change settings")
+            Text(
+              """
+              A site's values, commands and PHP version, PHP's extensions, a service's \
+              settings. You see a question before a command is added or switched on, a \
+              php.ini line is added, a project's .env file is written or a project is set up.
+              """)
+          }
           Picker(selection: $agentsMayInstall) {
             Text("Never").tag(false)
             Text("Ask me each time").tag(true)
@@ -529,7 +544,9 @@ struct TerminalSettings: View {
             Text("Agents may install programs")
             Text("From \(appName)'s list only; you see a question in \(appName) each time.")
           }
-          LabeledContent("Remove anything", value: localized("Never: only you, in the window"))
+          LabeledContent(
+            "Remove a site, a program or a database",
+            value: localized("Never: only you, in the window"))
           LabeledContent {
             Button("Connect an Agent…") { isConnecting = true }
           } label: {
@@ -643,8 +660,7 @@ struct ConnectAgentSheet: View {
     VStack(alignment: .leading, spacing: 6) {
       LabeledContent {
         Button("Copy") {
-          NSPasteboard.general.clearContents()
-          NSPasteboard.general.setString(text, forType: .string)
+          copyText(text)
         }
       } label: {
         Text(title)
@@ -660,7 +676,7 @@ struct LanguagePicker: View {
 
   var body: some View {
     Picker("Language", selection: $language) {
-      Text("The System's").tag("")
+      Text("System Language").tag("")
       Divider()
       ForEach(AppModel.languages, id: \.code) { Text(verbatim: $0.name).tag($0.code) }
     }

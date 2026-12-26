@@ -17,6 +17,10 @@ public enum Launchers {
     locations.root.appending(path: "bin")
   }
 
+  public static func path(in locations: Locations) -> String {
+    "\(folder(in: locations).path):/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin:/usr/local/bin"
+  }
+
   @discardableResult
   public static func write(
     in locations: Locations, options: PHPOptions = PHPOptions(),
@@ -26,8 +30,11 @@ public enum Launchers {
     let folder = folder(in: locations)
     try files.createDirectory(at: folder, withIntermediateDirectories: true)
     var scripts: [String: String] = [:]
+    let authority = CertificateAuthority(folder: locations.root.appending(path: "certs"))
     let lines = PHP.lines(in: locations)
-    let newest = lines.keys.max { $0.compare($1, options: .numeric) == .orderedAscending }
+    let newestFirst = lines.keys.sorted {
+      $0.compare($1, options: .numeric) == .orderedDescending
+    }
     let composer = ServiceKind.composer.installed(in: locations).first.map {
       quoted($0.directory.appending(path: ServiceKind.composer.executable).path)
     }
@@ -41,12 +48,13 @@ public enum Launchers {
       try PHP.keyDefaults.write(to: keys, atomically: true, encoding: .utf8)
       let php =
         "OS_ACTIVITY_MODE=disable OPENSSL_CONF=${OPENSSL_CONF:-\(quoted(keys.path))} "
+        + "PHPRC=\(quoted(settings.deletingLastPathComponent().path)) "
         + "exec \(quoted(program.directory.appending(path: "bin/php").path)) "
         + "-c \(quoted(settings.path))"
       scripts["php\(line)"] = "\(php) \"$@\""
       if let composer { scripts["composer\(line)"] = "\(php) \(composer) \"$@\"" }
     }
-    if let newest {
+    if let newest = newestFirst.first {
       let ofSites = SiteStore(folder: locations.root.appending(path: "sites")).all()
         .filter { $0.php.map { lines[$0] != nil } == true }
         .sorted { $0.folder.path.count > $1.folder.path.count }
@@ -60,13 +68,9 @@ public enum Launchers {
             }
           }
           + [
-            "esac", "d=$PWD", "while [ -n \"$d\" ]; do",
-            "  if [ -r \"$d/.php-version\" ]; then",
-            "    IFS=\" \t\r\" read -r v <\"$d/.php-version\"",
-            "    case $v in *.*.*) v=${v%.*} ;; esac",
-            "    [ -x \(quoted(folder.path))/\(tool)\"$v\" ] && exec \(quoted(folder.path))/\(tool)\"$v\" \"$@\"",
-            missing("PHP", newest),
-            "    break", "  fi", "  d=${d%/*}", "done", "exec \(own(newest)) \"$@\"",
+            "esac",
+            chooser(
+              .php, tool: tool, file: ".php-version", lines: newestFirst, folder: folder),
           ]).joined(separator: "\n")
       }
     }
@@ -75,7 +79,8 @@ public enum Launchers {
       let bin = program.directory.appending(path: "bin")
       let global = global(ofNode: line, in: locations).appending(path: "bin")
       let start =
-        "[ -n \"$NPM_CONFIG_PREFIX\" ] || "
+        trusts("NODE_EXTRA_CA_CERTS", authority.certificate)
+        + "[ -n \"$NPM_CONFIG_PREFIX\" ] || "
         + "export NPM_CONFIG_PREFIX=\(quoted(global.deletingLastPathComponent().path))\n"
         + "PATH=\(quoted(global.path)):\(quoted(bin.path)):\"$PATH\" "
       for tool in ["node", "npm", "npx"] {
@@ -96,16 +101,23 @@ public enum Launchers {
         if index == 0 {
           let named = "\(quoted(folder.path))/\(tool)\"$v\""
           scripts[tool] =
-            [
+            ([
               "d=$PWD", "while [ -n \"$d\" ]; do",
-              "  for f in .nvmrc .node-version; do",
-              "    if [ -r \"$d/$f\" ]; then",
-              "      IFS=\" \t\r\" read -r v <\"$d/$f\"", "      v=${v#v}", "      v=${v%%.*}",
-              "      [ -x \(named) ] && exec \(named) \"$@\"",
-              missing("Node.js", line),
+              "  for f in \(nodeFiles.joined(separator: " ")); do",
+              "    if [ -r \"$d/$f\" ]; then", asks("$d/$f"), "      case $v in",
+            ]
+            + nodeNames(in: locations).sorted { $0.key < $1.key }.map {
+              "        \(quoted($0.key))) v=\($0.value) ;;"
+            }
+            + [
+              "        *) v=${v#v}; v=${v%%.*} ;;", "      esac",
+              "      case $v in *[!0-9]*) v= ;; esac",
+              "      [ -n \"$v\" ] && [ -x \(named) ] && exec \(named) \"$@\"",
+              "      echo \"$d/$f asks for ${w:-no version}, which no installed Node.js answers: "
+                + "using \(line).\" >&2",
               "      break 2", "    fi", "  done", "  d=${d%/*}", "done",
               "exec \(quoted(folder.appending(path: "\(tool)\(line)").path)) \"$@\"",
-            ].joined(separator: "\n")
+            ]).joined(separator: "\n")
         }
       }
       if index == 0 {
@@ -115,12 +127,21 @@ public enum Launchers {
         }
       }
     }
+    var plain: [(tool: String, versions: [(port: Int, name: String)])] = []
     for target in clients {
       let line = target.kind.line(of: target.program)
-      for (tool, script) in tools(of: target) {
+      for (tool, script) in tools(of: target, in: locations) {
         scripts["\(tool)\(line)"] = script
-        if scripts[tool] == nil { scripts[tool] = script }
+        if let known = plain.firstIndex(where: { $0.tool == tool }) {
+          plain[known].versions.append((target.port, "\(tool)\(line)"))
+        } else if scripts[tool] == nil {
+          plain.append((tool, [(target.port, "\(tool)\(line)")]))
+        }
       }
+    }
+    for (tool, versions) in plain {
+      scripts[tool] =
+        versions.count == 1 ? scripts[versions[0].name] : client(versions, folder: folder)
     }
     let pythons = ServiceKind.python.installed(in: locations)
     var current: Set<String> = []
@@ -130,8 +151,8 @@ public enum Launchers {
       if let versionFile = runtime.versionFile {
         let newest = runtime.kind.line(of: program)
         let roots =
-          CertificateAuthority(folder: locations.root.appending(path: "certs"))
-          .writeRoots().map { "export SSL_CERT_FILE=\"${SSL_CERT_FILE:-\($0.path)}\"\n" } ?? ""
+          authority.writeRoots().map { "export SSL_CERT_FILE=\"${SSL_CERT_FILE:-\($0.path)}\"\n" }
+          ?? ""
         for program in programs {
           let line = runtime.kind.line(of: program)
           let bin = self.current(program, line: line, in: locations).appending(path: "bin")
@@ -145,8 +166,8 @@ public enum Launchers {
         for command in runtime.commands {
           let plain = (command as NSString).lastPathComponent
           scripts[plain] = chooser(
-            runtime.kind.name, tool: numbered[plain] ?? plain, file: versionFile, newest: newest,
-            folder: folder)
+            runtime.kind, tool: numbered[plain] ?? plain, file: versionFile,
+            lines: programs.map(runtime.kind.line), folder: folder)
         }
         continue
       }
@@ -159,6 +180,8 @@ public enum Launchers {
         (runtime.home.map { "export \($0)=\(quoted(directory))\n" } ?? "")
         + (runtime.kind == .go ? goCountsNothing : "")
         + (runtime.kind == .uv && !pythons.isEmpty ? usesOurPython : "")
+        + (runtime.kind == .bun ? trusts("SSL_CERT_FILE", authority.certificate) : "")
+        + (runtime.kind == .deno ? trusts("DENO_CERT", authority.certificate) : "")
       let path =
         ([first.isEmpty ? directory : "\(directory)/\(first)"]
         + others.map { $0.directory.appending(path: "bin").path }).map(quoted)
@@ -291,31 +314,137 @@ public enum Launchers {
   }
 
   static func chooser(
-    _ name: String, tool: String, file: String, newest: String, folder: URL
+    _ kind: ServiceKind, tool: String, file: String, lines: [String], folder: URL
   ) -> String {
-    let named = "\(quoted(folder.path))/\(tool)\"$v\""
-    return [
-      "d=$PWD", "while [ -n \"$d\" ]; do",
-      "  if [ -r \"$d/\(file)\" ]; then",
-      "    IFS=\" \t\r\" read -r v <\"$d/\(file)\"",
-      "    v=${v#ruby-}", "    case $v in *.*.*) v=${v%.*} ;; esac",
-      "    [ -x \(named) ] && exec \(named) \"$@\"",
-      missing(name, newest),
-      "    break", "  fi", "  d=${d%/*}", "done",
-      "exec \(quoted(folder.appending(path: "\(tool)\(newest)").path)) \"$@\"",
+    let run = { (line: String) in
+      "exec \(quoted(folder.appending(path: "\(tool)\(line)").path)) \"$@\""
+    }
+    var whole: Set<Substring> = []
+    let newestOfEach = lines.filter { whole.insert($0.prefix { $0 != "." }).inserted }
+    return
+      ([
+        "d=$PWD", "while [ -n \"$d\" ]; do", "  if [ -r \"$d/\(file)\" ]; then",
+        asks("$d/\(file)"), "    v=${v#\(kind.id)}; v=${v#-}; v=${v#v}", "    case $v in",
+      ]
+      + lines.map { "      \($0)|\($0).*) \(run($0)) ;;" }
+      + newestOfEach.map { line in "      \(line.prefix { $0 != "." })) \(run(line)) ;;" }
+      + [
+        "    esac",
+        "    [ -z \"$w\" ] || echo \"$d/\(file) asks for $w, which no installed \(kind.name) "
+          + "answers: using \(lines[0]).\" >&2",
+        "    break", "  fi", "  d=${d%/*}", "done", run(lines[0]),
+      ]).joined(separator: "\n")
+  }
+
+  static func asks(_ file: String) -> String {
+    [
+      "    v=", "    while IFS=\" \t\r\" read -r v _ || [ -n \"$v\" ]; do",
+      "      case $v in ''|'#'*) v= ;; *) break ;; esac", "    done <\"\(file)\"", "    w=$v",
     ].joined(separator: "\n")
   }
 
-  static func missing(_ name: String, _ used: String) -> String {
-    "    case $v in ''|*[!0-9.]*) ;; "
-      + "*) echo \"\(name) $v is not installed here: using \(used).\" >&2 ;; esac"
+  public static let nodeFiles = [".nvmrc", ".node-version"]
+
+  // note: the names nvm gives versions, for what is installed: Node.js's own header says
+  // whether a version has long-term support and under which name.
+  static func nodeNames(in locations: Locations) -> [String: String] {
+    var names: [String: String] = [:]
+    for program in ServiceKind.node.installed(in: locations).reversed() {
+      let line = ServiceKind.node.line(of: program)
+      for name in ["node", "latest", "current", "stable"] { names[name] = line }
+      let header = try? String(
+        contentsOf: program.directory.appending(path: "include/node/node_version.h"),
+        encoding: .utf8)
+      if let name = header?.firstMatch(of: /NODE_VERSION_LTS_CODENAME "(\w+)"/)?.1 {
+        names["lts/*"] = line
+        names["lts/\(name.lowercased())"] = line
+      }
+    }
+    return names
   }
 
-  static func tools(of target: ClientTarget) -> [(String, String)] {
+  public static let versionFiles = [
+    (kind: ServiceKind.php, file: ".php-version"), (.python, ".python-version"),
+    (.ruby, ".ruby-version"),
+  ]
+
+  public static func asked(by text: String) -> String? {
+    text.split(whereSeparator: \.isNewline).lazy
+      .compactMap { $0.split(whereSeparator: \.isWhitespace).first }
+      .first { !$0.hasPrefix("#") }.map(String.init)
+  }
+
+  public static func nodeLine(askedBy text: String, in locations: Locations) -> String? {
+    guard let asked = asked(by: text) else { return nil }
+    let number = String(
+      (asked.hasPrefix("v") ? asked.dropFirst() : asked[...]).prefix { $0 != "." })
+    let line = nodeNames(in: locations)[asked] ?? number
+    return ServiceKind.node.installed(in: locations).map(ServiceKind.node.line).first { $0 == line }
+  }
+
+  public static func number(askedBy text: String, of kind: ServiceKind) -> String? {
+    guard var asked = asked(by: text) else { return nil }
+    for prefix in [kind.id, "-", "v"] where asked.hasPrefix(prefix) {
+      asked.removeFirst(prefix.count)
+    }
+    return asked
+  }
+
+  public static func line(
+    askedBy text: String, of kind: ServiceKind, among lines: [String]
+  ) -> String? {
+    guard let asked = number(askedBy: text, of: kind) else { return nil }
+    return lines.first { asked == $0 || asked.hasPrefix("\($0).") }
+      ?? lines.first { $0.hasPrefix("\(asked).") && !asked.contains(".") }
+  }
+
+  // note: the makers' own variable for one more authority, set unless the person set it:
+  // Node.js and Deno add the file to their own roots, Bun to its bundled ones.
+  static func trusts(_ variable: String, _ file: URL) -> String {
+    "[ -n \"$\(variable)\" ] || [ ! -r \(quoted(file.path)) ] || "
+      + "export \(variable)=\(quoted(file.path))\n"
+  }
+
+  // note: a plain client of several installed versions takes the one whose port the nearest
+  // .env above the folder names (a key ending in _PORT, or after 127.0.0.1: or localhost:),
+  // then the newest that answers, then the newest. A site that names its server another way
+  // (DATABASE_URL with another host name, a settings file) gets the second rule.
+  static func client(_ versions: [(port: Int, name: String)], folder: URL) -> String {
+    let own = { (name: String) in "exec \(quoted(folder.appending(path: name).path)) \"$@\"" }
+    let names = { (port: Int) in
+      "/usr/bin/grep -Eq '^[^#]*(_PORT=[\"'\\'']?|127\\.0\\.0\\.1:|localhost:)\(port)([^0-9]|$)' "
+        + "\"$d/.env\""
+    }
+    return
+      (["d=$PWD", "while [ -n \"$d\" ]; do", "  if [ -r \"$d/.env\" ]; then"]
+      + versions.map { "    \(names($0.port)) && \(own($0.name))" }
+      + ["    break", "  fi", "  d=${d%/*}", "done"]
+      + versions.map { "/usr/bin/nc -z 127.0.0.1 \($0.port) >/dev/null 2>&1 && \(own($0.name))" }
+      + [own(versions[0].name)]).joined(separator: "\n")
+  }
+
+  // note: MySQL and MariaDB read an option that names a settings file only as the first one,
+  // and a value on the command line beats the file's. With such an option the caller's file
+  // decides the server and the user; ours stay as the defaults the clients read from the
+  // environment. MariaDB takes one such option, since its own two follow it.
+  static func sql(_ program: String, _ target: ClientTarget, more: String, in locations: Locations)
+    -> String
+  {
+    let socket = ServiceKind.socket(of: target.kind, port: target.port, in: locations).path
+    return [
+      "f=", "case $1 in",
+      "--defaults-file=*|--defaults-extra-file=*|--login-path=*)", "  f=$1", "  shift",
+      "  MYSQL_TCP_PORT=\"${MYSQL_TCP_PORT:-\(target.port)}\" "
+        + "MYSQL_UNIX_PORT=\"${MYSQL_UNIX_PORT:-\(socket)}\" exec \(program) \"$f\"\(more) \"$@\" ;;",
+      "--no-defaults|--print-defaults|--defaults-group-suffix=*)", "  f=$1", "  shift ;;", "esac",
+      "exec \(program) ${f:+\"$f\"} --host=127.0.0.1 --port=\(target.port) --user=root\(more) \"$@\"",
+    ].joined(separator: "\n")
+  }
+
+  static func tools(of target: ClientTarget, in locations: Locations) -> [(String, String)] {
     let run = { (tool: String) in
       quoted(target.program.directory.appending(path: "bin/\(tool)").path)
     }
-    let server = "--host=127.0.0.1 --port=\(target.port) --user=root"
     switch target.kind {
     case .postgresql:
       let server =
@@ -325,11 +454,13 @@ public enum Launchers {
         ($0, "\(server) exec \(run($0)) \"$@\"")
       }
     case .mysql:
-      return ["mysql", "mysqldump", "mysqladmin"].map { ($0, "exec \(run($0)) \(server) \"$@\"") }
+      return ["mysql", "mysqldump", "mysqladmin"].map {
+        ($0, sql(run($0), target, more: "", in: locations))
+      }
     case .mariadb:
       let plugins = quoted(target.program.directory.appending(path: "lib/plugin").path)
       return ["mariadb", "mariadb-dump", "mariadb-admin"].map {
-        ($0, "exec \(run($0)) \(server) --skip-ssl --plugin-dir=\(plugins) \"$@\"")
+        ($0, sql(run($0), target, more: " --skip-ssl --plugin-dir=\(plugins)", in: locations))
       }
     case .valkey, .redis:
       let tool = "\(target.kind.id)-cli"
@@ -341,13 +472,29 @@ public enum Launchers {
           "mongosh",
           "[ -e \(settings)/config ] || { mkdir -p \(settings) && "
             + "echo '{\"enableTelemetry\":false}' >\(settings)/config; }\n"
-            + "exec \(run("mongosh")) \"${@:-mongodb://127.0.0.1:\(target.port)}\""
+            + "o=--port=\(target.port) p=\n"
+            + mongoshNamesAServer + "exec \(run("mongosh")) ${o:+\"$o\"} \"$@\""
         )
       ]
     default:
       return []
     }
   }
+
+  // note: mongosh alone goes to port 27017. The server of the launcher is named for it unless the
+  // words name one: --host, --port, --nodb, or an address (host:port, host/database). A word
+  // after an option that takes a value is that value, and a script is no address.
+  static let mongoshNamesAServer = """
+    for a do
+      case $a in --host|--host=*|--port|--port=*|--nodb|mongodb://*|mongodb+srv://*) o= ;; esac
+      case $p in
+        --quiet|--norc|--shell|--verbose|--tls|--ipv6|--retryWrites|-*=*|[!-]*|'')
+          case $a in -*|*.js|*.mongodb) ;; *[/:]*) o= ;; esac ;;
+      esac
+      p=$a
+    done
+
+    """
 
   static func physical(_ folder: URL) -> String {
     guard let real = realpath(folder.path, nil) else { return folder.path }

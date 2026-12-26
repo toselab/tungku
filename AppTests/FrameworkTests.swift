@@ -160,6 +160,17 @@ import Testing
       #expect(await ask("go", "apptest-new", "--nginx").text.contains("leave out --nginx"))
       #expect(await ask("static", "apptest-new", "--apache", "--nginx").status == 64)
       #expect(await ask("static", "apptest-new", "--database", "mysql").status == 1)
+      for (words, reason) in [
+        (["go", "apptest-new", "--version", "1.27"], "leave out --version"),
+        (["vite", "apptest-new", "--version", "Angular"], "has these kinds: React, Vue"),
+        (["laravel", "apptest-new", "--version", "newest"], "is a number, such as 12"),
+        (["go", "apptest-new", "--php", "8.4"], "does not run on PHP: leave out --php"),
+      ] {
+        let refused = await model.answer(
+          ControlRequest(arguments: ["site", "new"] + words, folder: "/"))
+        #expect(refused.status == 64 && refused.text.contains(reason), "\(refused.text)")
+      }
+      #expect(await ask("php", "apptest-new", "--php", "5.6").text.hasPrefix("PHP "))
       #expect(model.sites.isEmpty && !FileManager.default.fileExists(atPath: projects.path))
 
       let made = await ask("static", "apptest-new", "--database", "none")

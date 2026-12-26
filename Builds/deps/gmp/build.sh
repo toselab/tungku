@@ -18,7 +18,7 @@ mkdir -p "$DEP/LICENSES"
 {
   sed -n '1,/gnu.org.licenses/p' README
   echo
-  cat COPYINGv2
+  cat COPYINGv2 COPYING.LESSERv3 COPYINGv3
 } >"$DEP/LICENSES/gmp"
 dep_done
 echo "ok   dep gmp $VERSION: static in $DEP"

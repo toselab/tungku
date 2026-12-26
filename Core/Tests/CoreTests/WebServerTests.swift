@@ -43,6 +43,36 @@ import Testing
     }
   }
 
+  @Test func aWebRootThatLeadsOutsideTheSitesFolderIsRefused() throws {
+    let files = FileManager.default
+    defer { try? files.removeItem(at: root) }
+    var site = try makeSite("shop", says: "x")
+    let outside = root.appending(path: "Sites/shop-private")
+    for folder in [outside, site.folder.appending(path: "build/web")] {
+      try files.createDirectory(at: folder, withIntermediateDirectories: true)
+    }
+    for (link, target) in [("inside", "build/web"), ("whole", "."), ("outside", outside.path)] {
+      try files.createSymbolicLink(
+        atPath: site.folder.appending(path: link).path, withDestinationPath: target)
+    }
+    let store = SiteStore(folder: root.appending(path: "sites"))
+    for proxy in [nil, 4100] {
+      site.proxy = proxy
+      for inside in ["whole", "inside"] {
+        site.webRoot = inside
+        try store.save(site)
+      }
+      var changed = site
+      for link in ["outside", "../shop-private"] {
+        changed.webRoot = link
+        #expect(
+          throws: SiteProblem(message: "The public folder is a folder inside the site's folder.")
+        ) { try store.save(changed) }
+      }
+      #expect(store.all() == [site] && site.webRoot == "inside")
+    }
+  }
+
   @Test func refusesNamesAndFoldersThatWouldBreakTheConfig() throws {
     defer { try? FileManager.default.removeItem(at: root) }
     var good = try makeSite("shop-2", says: "x")
@@ -136,7 +166,13 @@ import Testing
             ]) == "403")
 
         let overHTTP = ["-H", "Host: \(shop.address)", "http://127.0.0.1:\(http)/"]
-        let whereTo = ["-o", "/dev/null", "-w", "%{remote_ip}", "http://\(shop.address):\(http)/"]
+        let whereTo = [
+          "-4", "-o", "/dev/null", "-w", "%{remote_ip}", "http://\(shop.address):\(http)/",
+        ]
+        let inTheOtherFamily = [
+          "-6", "-o", "/dev/null", "-w", "%{http_code} %{remote_ip}",
+          "http://\(shop.address):\(http)/",
+        ]
         shop.shared = true
         try await web.save(shop)
         #expect(curl(with: ["--interface", other] + overHTTP) == "hello from the shop")
@@ -157,6 +193,7 @@ import Testing
           try await Task.sleep(for: .milliseconds(100))
         }
         #expect(curl(with: whereTo) == network)
+        #expect(curl(with: inTheOtherFamily).hasPrefix("307 ::1"))
 
         shop.shared = nil
         try await web.save(shop)
@@ -166,7 +203,7 @@ import Testing
         for _ in 0..<40 where curl(with: whereTo) == network {
           try await Task.sleep(for: .milliseconds(100))
         }
-        #expect(["127.0.0.1", "::1"].contains(curl(with: whereTo)))
+        #expect(curl(with: whereTo) == "127.0.0.1")
       }
 
       let blog = try makeSite("ct-blog-\(tag)", says: "hello from the blog")
@@ -353,6 +390,55 @@ import Testing
       #expect(curl("-k", "\(within)/") == "inner 0")
       #expect(!curl("-k", "\(within)/index.PHP").contains("<?php"))
       #expect(status("\(within)/.user.ini") == "403")
+      try files.createDirectory(
+        at: plain.folder.appending(path: "files"), withIntermediateDirectories: true)
+      try String(repeating: "body { color: red; }\n", count: 200).write(
+        to: plain.folder.appending(path: "files/big.css"), atomically: true, encoding: .utf8)
+      try "{}".write(
+        to: plain.folder.appending(path: "app.webmanifest"), atomically: true, encoding: .utf8)
+      #expect(status("\(source)/files/") == "403", "no listing of a folder")
+      let headers = { (address: String) in
+        self.curl("-k", "-o", "/dev/null", "-D", "-", "-H", "Accept-Encoding: gzip", address)
+          .lowercased()
+      }
+      let styled = headers("\(source)/files/big.css")
+      #expect(styled.contains("content-encoding: gzip"))
+      #expect(!styled.contains("content-length\r\n") && !styled.contains("content-length,"))
+      #expect(headers("\(within)/").contains("content-encoding: gzip"))
+      #expect(
+        headers("\(source)/app.webmanifest").contains("content-type: application/manifest+json"))
+      try """
+      <?php
+      header('ETag: "made-by-php"');
+      if (($_SERVER['HTTP_IF_NONE_MATCH'] ?? '') === '"made-by-php"') {
+        http_response_code(304);
+        exit;
+      }
+      echo str_repeat('a page ', 500);
+      """.write(to: inner.folder.appending(path: "tag.php"), atomically: true, encoding: .utf8)
+      for address in ["\(source)/files/big.css", "\(within)/tag.php"] {
+        let first = headers(address)
+        #expect(first.contains("content-encoding: gzip"), "\(first)")
+        #expect(!first.contains("x-powered-by"), "\(first)")
+        let tag = curl(
+          "-k", "--compressed", "-o", "/dev/null", "-w", "%header{etag}", address)
+        #expect(tag.count > 2)
+        let again = curl(
+          "-k", "--compressed", "-o", "/dev/null", "-w", "%{http_code}", "-H",
+          "If-None-Match: \(tag)", address)
+        #expect(again == "304", "\(address) \(tag)")
+      }
+      let file = try web.authority.issue(for: plain.names).certificate
+      try files.removeItem(at: file)
+      _ = try web.authority.issue(for: plain.names, days: 20)
+      #expect(!web.authority.isIssued(for: plain.names))
+      try await web.renewCertificates()
+      #expect(web.authority.isIssued(for: plain.names))
+      let renewed = try String(contentsOf: file, encoding: .utf8)
+      let shown = curl("-k", "-o", "/dev/null", "-w", "%{certs}", "\(source)/")
+      #expect(shown.contains(renewed.trimmingCharacters(in: .whitespacesAndNewlines)))
+      try await web.renewCertificates()
+      #expect(try String(contentsOf: file, encoding: .utf8) == renewed)
       let large = root.appending(path: "large.bin")
       try Data(count: 2 * 1_048_576).write(to: large)
       let post = { (file: String) in ["-k", "--data-binary", "@\(file)", "\(within)/"] }
@@ -415,6 +501,8 @@ import Testing
         to: webRoot.appending(path: "hello.txt"), atomically: true, encoding: .utf8)
       try "<?php echo ($_SERVER['PATH_INFO'] ?? '-') . '|' . $_SERVER['SCRIPT_NAME'];".write(
         to: webRoot.appending(path: "info.php"), atomically: true, encoding: .utf8)
+      try "<?php error_log('said by ' . $_SERVER['SERVER_NAME']); echo 'said';".write(
+        to: webRoot.appending(path: "says.php"), atomically: true, encoding: .utf8)
       try files.createDirectory(
         at: webRoot.appending(path: "dir"), withIntermediateDirectories: true)
       try """
@@ -454,6 +542,8 @@ import Testing
       var plain = try makeSite("ct-env-\(tag)", says: "static")
       try "<?php echo getenv('CT_GREETING'), '|', $_SERVER['CT_PORT'] ?? '-';".write(
         to: plain.folder.appending(path: "env.php"), atomically: true, encoding: .utf8)
+      try "<?php error_log('said by ' . $_SERVER['SERVER_NAME']); echo 'said';".write(
+        to: plain.folder.appending(path: "says.php"), atomically: true, encoding: .utf8)
       plain.php = line
       plain.environment = ["CT_GREETING": greeting, "CT_PORT": "16306"]
       try await web.save(plain)
@@ -478,6 +568,18 @@ import Testing
           "\(line)|fpm-fcgi|nginx|on|\(https)|\($0)|/some/route?x=1|\(greeting)|Bearer abc"
         }.contains(answer), "\(answer)")
       #expect(curl("-k", "\(address)/hello.txt") == "plain text")
+      try "{}".write(
+        to: webRoot.appending(path: "app.webmanifest"), atomically: true, encoding: .utf8)
+      let headers = { (path: String) in
+        self.curl(
+          "-k", "-o", "/dev/null", "-D", "-", "-H", "Accept-Encoding: gzip", "\(address)\(path)"
+        ).lowercased()
+      }
+      #expect(headers("/app.webmanifest").contains("content-type: application/manifest+json"))
+      #expect(headers("/some/route").contains("content-encoding: gzip"))
+      #expect(
+        curl("-k", "-o", "/dev/null", "-w", "%{http_code}", "\(address)/dir/") == "403",
+        "no listing of a folder")
       var overIPv6 = ""
       for _ in 0..<50 where overIPv6 != "six" {
         try await Task.sleep(for: .milliseconds(100))
@@ -494,6 +596,15 @@ import Testing
         curl("-o", "/dev/null", "-w", "%{http_code}", "http://\(site.address):\(http)/") == "307")
       #expect(
         curl("-k", "https://\(plain.address):\(https)/env.php") == "\(greeting)|16306")
+      for served in [site, plain] {
+        #expect(curl("-k", "https://\(served.address):\(https)/says.php") == "said")
+        let own = try? String(
+          contentsOf: PHP.log(of: served, in: locations.logs), encoding: .utf8)
+        #expect(
+          own?.contains("said by \(served.address)") == true, "\(served.name): \(own ?? "-")")
+        #expect(
+          own?.contains("said by") == true && own?.components(separatedBy: "said by").count == 2)
+      }
 
       let ticked = site.folder.appending(path: "ticked")
       for _ in 0..<100 where !files.fileExists(atPath: ticked.path) {
@@ -519,6 +630,18 @@ import Testing
       try await web.save(site)
       #expect(curl("-k", "-o", "/dev/null", "-w", "%{http_code}", "\(address)/") == "418")
       #expect(!files.fileExists(atPath: pidFile.path))
+      for server in ["nginx", nil] {
+        var without = site
+        (without.name, without.server) = ("ct-gone-\(server ?? "apache")-\(tag)", server)
+        try web.store.save(without)
+        without.php = "5.0"
+        try web.store.save(without)
+        await web.start(onlySitesNamed: [site.name, without.name])
+        let page = "https://\(without.address):\(https)/"
+        #expect(curl("-k", page).contains("<p>PHP 5.0 is not installed.</p>"))
+        #expect(curl("-k", "-o", "/dev/null", "-w", "%{http_code}", page) == "503")
+        try await web.remove(without.name)
+      }
       var broken = site
       broken.rules = "no_such_directive on;"
       await #expect(throws: SiteProblem.self) { try await web.save(broken) }
@@ -532,6 +655,38 @@ import Testing
     #expect(!somethingListens(on: 16516))
     #expect(!somethingListens(on: PHP.port(of: line, base: base)))
     try? files.removeItem(at: root)
+  }
+
+  @Test(
+    .enabled(
+      if: ["httpd", "php", "nginx"].allSatisfy { builtPrograms?.installed($0) != nil }))
+  func aStopDuringAStartLeavesNothingRunning() async throws {
+    let built = try #require(builtPrograms)
+    let files = FileManager.default
+    try files.createDirectory(at: root, withIntermediateDirectories: true)
+    defer { try? files.removeItem(at: root) }
+    try files.createSymbolicLink(
+      at: root.appending(path: "programs"), withDestinationURL: built.programs)
+    let locations = Locations(root: root)
+    let (http, nginxPort, base) = (16530, 16532, 16540)
+    let web = WebServer(
+      program: try #require(locations.installed("httpd")), locations: locations, httpPort: http,
+      httpsPort: 16531, authorityName: "Core Tests Local Authority", phpBasePort: base,
+      nginx: locations.installed("nginx"), nginxPort: nginxPort)
+    let line = try #require(PHP.lines(in: locations).keys.sorted().last)
+    var site = try makeSite("ct-late-\(tag)", says: "x")
+    (site.php, site.server) = (line, "nginx")
+    try await web.save(site)
+    let ports = [http, 16531, nginxPort, PHP.port(of: line, base: base)]
+    for wait in [0, 50, 150, 300, 500, 800] {
+      let start = Task { try await web.start() }
+      try await Task.sleep(for: .milliseconds(wait))
+      await web.stop()
+      _ = await start.result
+      try await Task.sleep(for: .milliseconds(300))
+      #expect(ports.filter(somethingListens) == [], "a stop after \(wait) ms")
+      await web.stop()
+    }
   }
 
   @Test(

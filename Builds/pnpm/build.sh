@@ -1,7 +1,7 @@
 #!/bin/sh
-VERSION=12.29.0
+VERSION=12.31.0
 URL=https://github.com/pnpm/pnpm/releases/download/v$VERSION/pnpm-darwin-arm64.tar.gz
-SHA256=4718bb2908ac21ceab16abc4d9d075d9ef4c4998982e95b334846f9386381a52
+SHA256=c8163d4856716a7bd40c0048901d6203e139da62bc113339182fdfdeed9270f9
 LICENCE_URL=https://raw.githubusercontent.com/pnpm/pnpm/v$VERSION/LICENSE
 LICENCE_SHA256=4b8e2a57502758b2d034ece9cabf19dd098c5609003ed8dbdafd085274f25bd9
 

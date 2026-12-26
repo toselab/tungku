@@ -1,10 +1,9 @@
 #!/bin/sh
-VERSION=6.3.2
+VERSION=6.3.3
 URL=https://github.com/vrana/adminer/releases/download/v$VERSION/adminer-$VERSION.zip
-SHA256=39c09793e915ced1ce296e8640689872f45c4fa3d88b34faf351ae4837663592
+SHA256=441c1cd4e31c1f0fcf5a33278e6dc3d7381d96f3e529e32a5c72e78906ff35c0
 APACHE_URL=https://www.apache.org/licenses/LICENSE-2.0.txt
 APACHE_SHA256=cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
-BUILD=2
 TEST_PORT=16402
 
 . "$(dirname "$0")/../common.sh"

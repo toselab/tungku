@@ -29,6 +29,7 @@
 <li><a href="#intro">{name} ne yapar</a></li>
 <li><a href="#first">İlk adımlar</a></li>
 <li><a href="#window">Pencere</a></li>
+<li><a href="#moving">MAMP, Herd veya Homebrew’dan geçiş</a></li>
 </ul></details>
 <details><summary>Siteler</summary><ul>
 <li><a href="#kinds">Hangi proje için hangi tür</a></li>
@@ -44,10 +45,13 @@
 <details><summary>Çalıştırma ve Kullanım</summary><ul>
 <li><a href="#start">Başlatma, durdurma ve açma</a></li>
 <li><a href="#commands">İşçiler ve diğer komutlar</a></li>
+<li><a href="#octane">Laravel Octane</a></li>
 <li><a href="#databases">Veritabanları</a></li>
 <li><a href="#env">Bir siteyi servislerine bağlama</a></li>
 <li><a href="#services">E-posta, önbellekler, arama ve depolar</a></li>
 <li><a href="#languages">Diller ve sürümler</a></li>
+<li><a href="#versions">Yan yana birkaç sürüm</a></li>
+<li><a href="#live">Canlı bir sunucudan farkları</a></li>
 <li><a href="#share">Bir telefon veya başka bir bilgisayar</a></li>
 <li><a href="#device">Bir aygıtta sertifika</a></li>
 <li><a href="#public">Herkese açık bağlantı</a></li>
@@ -113,11 +117,11 @@
 <div class="sr sub"><i class="tile t-go"><svg><use href="#m-go"/></svg></i><span class="l">api</span><i class="st on"></i></div>
 <div class="sr"><i class="tile t-services"><svg><use href="#g-rack"/></svg></i><span class="l">Servisler</span></div>
 <div class="sr sub"><i class="tile t-httpd"><svg><use href="#g-globe"/></svg></i><span class="l">Apache 2.4.72</span><i class="st on"></i></div>
-<div class="sr sub"><i class="tile t-mysql"><svg><use href="#g-db"/></svg></i><span class="l">MySQL 8.4.13</span><i class="st on"></i></div>
+<div class="sr sub"><i class="tile t-mysql"><svg><use href="#g-db"/></svg></i><span class="l">MySQL 8.4.13.1</span><i class="st on"></i></div>
 <div class="sr sub"><i class="tile t-valkey"><svg><use href="#g-bolt"/></svg></i><span class="l">Valkey 9.2.2</span><i class="st on"></i></div>
 <div class="sr"><i class="tile t-languages"><svg><use href="#g-braces"/></svg></i><span class="l">Diller</span></div>
-<div class="sr sub"><i class="tile t-php"><svg><use href="#m-php"/></svg></i><span class="l">PHP 8.5.1</span></div>
-<div class="sr sub"><i class="tile t-node"><svg><use href="#m-node"/></svg></i><span class="l">Node.js 26.15.0</span></div>
+<div class="sr sub"><i class="tile t-php"><svg><use href="#m-php"/></svg></i><span class="l">PHP 8.5.14</span></div>
+<div class="sr sub"><i class="tile t-node"><svg><use href="#m-node"/></svg></i><span class="l">Node.js 26.15.1</span></div>
 <div class="sr"><i class="tile t-tools"><svg><use href="#g-wrench"/></svg></i><span class="l">Araçlar</span></div>
 </div>
 <div class="pane">
@@ -144,12 +148,14 @@
 <p class="lede">Bir kez yapılacak dört şey: başlangıç programlarını yükleyin, sertifikaya güvenin, Yerel Ağ iznini verin, bir site ekleyin.</p>
 <section id="first-install">
 <h2>Başlangıç programlarını yükleyin</h2>
-<p>İlk pencere, <b>{name} Uygulamasına Hoş Geldiniz</b>, <b>Dil</b> ile başlar: bu Mac’inkinden başka bir dil seçerseniz {name} o dilde yeniden açılır. Altında, <b>Bunlarla Başlayın</b> başlığı altında bir başlangıç listesi yer alır. İstemediklerinizi kapatın ve <b>Yükle</b> düğmesini tıklayın. PostgreSQL, nginx, phpMyAdmin, uv ve Python listede kapalı olarak bulunur: bunlardan istediklerinizi de açın. Bunları daha sonra ekleyebilir veya kaldırabilirsiniz.</p>
+<p>İlk pencere, <b>{name} Uygulamasına Hoş Geldiniz</b>, <b>Dil</b> ile başlar: bu Mac’inkinden başka bir dil seçerseniz {name} o dilde yeniden açılır. Ardından <b>Yükle</b> düğmesi, onun altında da <b>Bunlarla Başlayın</b> başlığıyla bir başlangıç listesi gelir: istemediklerinizi kapatın, sonra <b>Yükle</b> düğmesini tıklayın. PostgreSQL, nginx, phpMyAdmin, uv ve Python listede kapalı olarak bulunur: bunlardan istediklerinizi de açın. Bunları daha sonra ekleyebilir veya kaldırabilirsiniz.</p>
 <figure>
-<div class="mock mid" role="img" aria-label="Hoş Geldiniz sayfası: dil, ardından her programa ait bir anahtarın bulunduğu Bunlarla Başlayın adlı bir liste (sekizi açık, beşi kapalı) ve bir Yükle düğmesi.">
+<div class="mock mid" role="img" aria-label="Hoş Geldiniz sayfası: dil, ardından bir Yükle düğmesi, ardından her programa ait bir anahtarın bulunduğu Bunlarla Başlayın adlı bir liste (sekizi açık, beşi kapalı).">
 <div class="pane top" aria-hidden="true">
 <div class="hd"><i class="tile huge t-home"><svg><use href="#g-home"/></svg></i><b>{name} Uygulamasına Hoş Geldiniz</b><span>Bu Mac’teki çalışmalar için siteler, sunucular ve diller</span><span>Henüz hiçbir şey yüklenmedi</span></div>
 <div class="card"><div class="r"><span class="l">Dil</span><span class="pop">Sistem Dili</span></div></div>
+<div class="card"><div class="r"><span class="l">Açık olanları yükle<small>İndirilecek: 195.5 MB. Bunları daha sonra ekleyebilir veya kaldırabilirsiniz.</small></span><span class="btn pri">Yükle</span></div></div>
+<div class="foot">Hiçbir şey parola istemez. Her şey {name} uygulamasının kendi klasöründe kalır.</div>
 <div class="sect">Bunlarla Başlayın</div>
 <div class="card">
 <div class="r"><span class="l">Apache 2.4<small>Her site için HTTPS üzerinden yanıt veren web sunucusu</small></span><i class="sw on"></i></div>
@@ -163,11 +169,9 @@
 <div class="r"><span class="l">PostgreSQL 19<small>Bu Mac’teki siteler için veritabanı sunucusu</small></span><i class="sw"></i></div>
 <div class="r"><span class="l">nginx 1.30<small>Onu seçen siteler için web sunucusu; Apache bu sitelerin isteklerini ona iletir</small></span><i class="sw"></i></div>
 <div class="r"><span class="l">phpMyAdmin 5<small>Tarayıcıda MySQL ve MariaDB veritabanları</small></span><i class="sw"></i></div>
-<div class="r"><span class="l">uv 0.13<small>Python paket ve proje yöneticisi</small></span><i class="sw"></i></div>
+<div class="r"><span class="l">uv 0.14<small>Python paket ve proje yöneticisi</small></span><i class="sw"></i></div>
 <div class="r"><span class="l">Python 3.15<small>Kendi sunucusunu çalıştıran uygulamalar için pip ile birlikte Python dili</small></span><i class="sw"></i></div>
 </div>
-<div class="foot">İndirilecek: 180.6 MB. Bunları daha sonra ekleyebilir veya kaldırabilirsiniz.</div>
-<div class="card"><div class="r"><span class="l">Açık olanları yükle</span><span class="btn pri">Yükle</span></div></div>
 </div>
 </div>
 <figcaption>Hoş Geldiniz listesi: sekiz program açık, beşi kapalı. Sürümler, yüklediğiniz andaki en yeni sürümlerdir.</figcaption>
@@ -199,6 +203,7 @@
 </div>
 <figcaption>Kurulumu Denetle; Ayarlar’da ve {name} menüsünde.</figcaption>
 </figure>
+<p>Bu kılavuz kendi adresi olan <a href="https://{command}.local{port}">{command}.local</a> üzerinden açılıyorsa web sunucusu hazırdır. Bir şey yolunda değilse <a href="#trouble">Bir şey çalışmadığında</a> bölümüne bakın.</p>
 <p>Ardından ilk sitenizi ekleyin: <a href="#folder">Bu Mac’teki bir klasör</a>.</p>
 </section>
 </article>
@@ -209,7 +214,7 @@
 <section id="window-parts">
 <h2>Kenar çubuğu, Ana Sayfa ve Ayarlar</h2>
 <ul>
-<li><b>Kenar çubuğu</b> önce <b>Ana Sayfa</b>’yı, ardından <b>Siteler</b>, <b>Servisler</b>, <b>Diller</b> ve <b>Araçlar</b>’ı listeler. Bir servis ve bir dil, PHP 8.5.1 gibi tam sürümüyle adlandırılır; böylece bir düzeltmenin yüklü olup olmadığını hemen görürsünüz.</li>
+<li><b>Kenar çubuğu</b> önce <b>Ana Sayfa</b>’yı, ardından <b>Siteler</b>, <b>Servisler</b>, <b>Diller</b> ve <b>Araçlar</b>’ı listeler. Bir servis ve bir dil, PHP 8.5.14 gibi tam sürümüyle adlandırılır; böylece bir düzeltmenin yüklü olup olmadığını hemen görürsünüz.</li>
 <li><b>Ana Sayfa</b> neyin çalıştığını, neyin yanlış olduğunu ve neyin başkalarına açık olduğunu gösterir: çalışan siteler ve sunucular, her biri <b>Durdur</b> ile, bir site ayrıca <b>Aç</b> ile; ağda veya herkese açık bir bağlantıyla paylaşılan siteler; son günün hataları; daha yeni sürümler ve yedekler. Bir satırın sonundaki ok, o satırın sayfasını gösterir. Durdurulmuş siteler ve sunucular <b>Siteler</b> ve <b>Servisler</b> sayfalarındadır; on veya daha fazla site olduğunda Ana Sayfa’daki bir filtre bunlardan herhangi birini bulur.</li>
 <li>Araç çubuğundaki <b>artı düğmesi</b> ve <b>Dosya</b> menüsü <b>Yeni Site</b> (<kbd>⌘N</kbd>), <b>Servis Ekle</b> ve <b>Dil Ekle</b> öğelerini içerir.</li>
 <li><b>Ayarlar</b> (<kbd>⌘,</kbd>) altı sekmeden oluşur: <b>Genel</b>, <b>Ağ</b>, <b>Terminal ve Ajanlar</b>, <b>Saklama Alanı</b>, <b>Kurulumu Denetle</b> ve <b>Hakkında</b>. <b>Hakkında</b>, {name} sürümünü gösterir ve <b>GitHub’da Görüntüle</b> düğmesini içerir. <b>Genel</b>, <b>Dil</b> ile başlar: siz başka bir dil seçene kadar {name} bu Mac’in dilini izler, <b>Şimdi Yeniden Aç</b> ise {name} uygulamasını o dilde yeniden açar.</li>
@@ -225,13 +230,13 @@
 <tr><td><span class="mock swatch" role="img" aria-label="Noktalı bir daire"><i class="st dots"></i></span></td><td>Başlatılıyor</td><td>Başlatılma aşamasında. Birazdan yanıt verir.</td></tr>
 <tr><td><span class="mock swatch" role="img" aria-label="İçi boş bir daire"><i class="st"></i></span></td><td>Durduruldu</td><td>Başlatılmadı veya sizin tarafınızdan durduruldu.</td></tr>
 <tr><td><span class="mock swatch" role="img" aria-label="Bir ay"><i class="st moon"></i></span></td><td>Uyuyor</td><td><b>Kullanılmadığında uykuya geç</b> açık olan ve bir süredir istek almamış bir site. Bir sonraki istekte kendiliğinden başlar.</td></tr>
-<tr><td><span class="mock swatch" role="img" aria-label="Bir eşkenar dörtgen"><i class="st bad"></i></span></td><td>Dikkat gerektiriyor</td><td>Bir şeyler yanlış: bir port kullanımda, bir klasör eksik, bir komut beklenmedik şekilde durdu. Satır neyin yanlış olduğunu söyler.</td></tr>
+<tr><td><span class="mock swatch" role="img" aria-label="Bir eşkenar dörtgen"><i class="st bad"></i></span></td><td>Dikkat gerektiriyor</td><td>Bir şeyler yanlış: bir port kullanımda, bir klasör eksik, bir komut sona erdi ve yeniden başlamadı. Satır neyin yanlış olduğunu söyler.</td></tr>
 </tbody>
 </table>
 </section>
 <section id="window-menubar">
 <h2>Menü çubuğu simgesi</h2>
-<p>Menü çubuğundaki simge, {name} uygulamasının işaretidir. Herhangi bir servis çalışırken alevi doludur, hiçbiri çalışmazken daha soluk bir dış çizgidir; dikkat gerektiren bir şey varken bir ünlem işareti taşır. İlk satırı neyin çalıştığını söyler. Altında <b>Dikkat Gerektiriyor</b> ve <b>Başkalarına Açık</b> yalnızca listelenecek bir şey olduğunda görünür: incelenmesi gereken bir sunucu, site veya kurulum denetimi ve paylaşılan ya da herkese açık bağlantısı olan her site, yanında <b>Paylaşmayı Durdur</b>, <b>Bağlantıyı Kopyala</b> ve <b>Bağlantıyı Kapat</b> ile. Ardından çalışan, uyuyan veya dikkat gerektiren en fazla beş site ve daha fazlası olduğunda <b>Tüm Siteler</b>; <b>Servisler</b> ve <b>Araçlar</b>; <b>Tümünü Durdur</b> (hiçbir şey çalışmıyorsa <b>Tümünü Başlat</b>); <b>Aç: {name}</b>, <b>Ayarlar</b> ve <b>Çık ve Her Şeyi Durdur</b> gelir. <b>Ayarlar &gt; Genel</b>, {name} uygulamasının menü çubuğunda mı, Dock’ta mı yoksa her ikisinde mi görüneceğini belirler.</p>
+<p>Menü çubuğundaki simge, {name} uygulamasının işaretidir. Herhangi bir servis çalışırken alevi doludur, hiçbiri çalışmazken daha soluk bir dış çizgidir; bozuk olan ya da çalışması gerekirken durmuş olan bir şey varken bir ünlem işareti taşır. İlk satırı neyin çalıştığını söyler. Altında <b>Dikkat Gerektiriyor</b>, <b>Başkalarına Açık</b> ve <b>Göz Atmaya Değer</b> yalnızca listelenecek bir şey olduğunda görünür: sorunu olan bir sunucu, site veya kurulum denetimi; paylaşılan ya da herkese açık bağlantısı olan her site, yanında <b>Paylaşmayı Durdur</b>, <b>Bağlantıyı Kopyala</b> ve <b>Bağlantıyı Kapat</b> ile; ve çalışan ama göz atmaya değer olanlar, örneğin <code>APP_DEBUG=true</code> ayarlı, başkalarına açık bir site; bunlar için simge değişmez. Ardından çalışan, uyuyan veya dikkat gerektiren en fazla beş site ve daha fazlası olduğunda <b>Tüm Siteler</b>; <b>Servisler</b> ve <b>Araçlar</b>; <b>Tümünü Durdur</b> (hiçbir şey çalışmıyorsa <b>Tümünü Başlat</b>); <b>Aç: {name}</b>, <b>Ayarlar</b> ve <b>Çık ve Her Şeyi Durdur</b> gelir. <b>Ayarlar &gt; Genel</b>, {name} uygulamasının menü çubuğunda mı, Dock’ta mı yoksa her ikisinde mi görüneceğini belirler.</p>
 <figure>
 <div class="mock small" role="img" aria-label="Menü çubuğu simgesinin menüsü: 2 site ve 3 servis çalışıyor; Başkalarına Açık altında, alt menüsü Bağlantıyı Kopyala ve Bağlantıyı Kapat ile açık olan, herkese açık bağlantılı shop; çalışan shop.local ve api.local siteleri ve uyuyan blog.local; ardından Tüm Siteler, Servisler, Araçlar, Tümünü Durdur, Aç: {name}, Ayarlar ve Çık ve Her Şeyi Durdur.">
 <div aria-hidden="true">
@@ -268,6 +273,47 @@
 </section>
 </article>
 
+<article id="moving" data-group="start">
+<h1>MAMP, Herd veya Homebrew’dan geçiş</h1>
+<p class="lede">{name} başka bir uygulamadan hiçbir şey içe aktarmaz ve o uygulamada hiçbir şeyi değiştirmez. İkisi de yüklü kalabilir; bir portu aynı anda yalnızca biri kullanabilir.</p>
+<section id="moving-ports">
+<h2>Portu kim kullanıyor</h2>
+<p>{name} sitelerinizi 80 ve 443 portlarından sunar. Diğer uygulamalar ilk kurulduklarında şunları kullanır:</p>
+<table>
+<thead><tr><th>Uygulama</th><th>Portlar</th></tr></thead>
+<tbody>
+<tr><td>MAMP ve MAMP PRO</td><td>Apache için 8888, MySQL için 8889. MAMP’ın “80 &amp; 3306” ayarıyla 80 ve 3306.</td></tr>
+<tr><td>Homebrew</td><td><code>httpd</code> için 8080 ve 8443, <code>nginx</code> için 8080</td></tr>
+<tr><td>Laravel Herd</td><td>Sitelerinin adresleri <code>.test</code> ile, {name} sitelerinin adresleri <code>.local</code> ile biter.</td></tr>
+</tbody>
+</table>
+<p>80 veya 443 portunu başka bir uygulama kullanıyorsa bunu <b>Kurulumu Denetle</b> bildirir. Bir sunucunun portunu başka bir uygulama kullanıyorsa bunu sunucunun sayfası bildirir; servisin adıyla yazılan <code>{command} start</code>, örneğin <code>{command} start mysql-8.4</code>, o programın adını verir. Ardından şunlardan birini yapın:</p>
+<ul>
+<li>O programı, ait olduğu uygulamadan durdurun. Homebrew için: <code>brew services stop httpd</code>. {name}, kendi başlatmadığı bir uygulamayı hiçbir zaman durdurmaz.</li>
+<li>{name} uygulamasında servisin sayfasında <b>… Portunu Kullan</b> düğmesine tıklayın; böylece ikisi de çalışır.</li>
+</ul>
+</section>
+<section id="moving-sites">
+<h2>Projeleriniz</h2>
+<ol>
+<li><b>Yeni Site Ekle</b> sayfasında projenin klasörünü şu an bulunduğu yerde seçin. Hiçbir şey kopyalanmaz veya taşınmaz. Başka bir klasör seçmediyseniz MAMP projeleri <code>/Applications/MAMP/htdocs</code> içinde tutar.</li>
+<li>Adres yenidir, örneğin <code>https://shop.local</code>. Projenin kendi adresini yazdığı yerlerde, örneğin <code>.env</code> dosyasındaki <code>APP_URL</code> değerinde, adresi değiştirin.</li>
+<li>Projede hâlâ neyin eksik olduğunu öğrenin: <code>{command} site check shop</code>.</li>
+</ol>
+<p><b>{name} uygulamasının araçlarını Terminal’de kullan</b> açıkken yeni bir Terminal penceresindeki <code>php</code>, <code>node</code> ve <code>mysql</code>, {name} uygulamasının yüklediği programlardır. Yeniden diğer uygulamanınkileri kullanmak için bu anahtarı kapatın.</p>
+</section>
+<section id="moving-databases">
+<h2>Veritabanlarınız</h2>
+<p>{name} uygulamasının sunucuları boş başlar. Her veritabanını bir döküm olarak aktarın:</p>
+<ol>
+<li>Eski sunucu çalışırken veritabanını bir SQL dosyası olarak kaydedin. MAMP’ta phpMyAdmin’den dışa aktarın. Homebrew’un MySQL’inde <code>"$(brew --prefix)/bin/mysqldump" -u root shop &gt; shop.sql</code> yazın. Herd’de, kullandığınız veritabanı uygulamasından dışa aktarın.</li>
+<li>{name} uygulamasında sunucunun sayfasında <b>Yeni Veritabanı</b> düğmesine tıklayın, ardından yeni veritabanının menüsünde <b>Dökümü İçe Aktar</b> komutunu seçin. Ya da Terminal’de, dosyanın bulunduğu klasörde:</li>
+</ol>
+<pre><code>{command} db create shop mysql-8.4
+mysql8.4 shop &lt; shop.sql</code></pre>
+<p>Ardından yeni bağlantıyı projenin <code>.env</code> dosyasına <code>{command} site write-env shop mysql-8.4 shop</code> ile veya <a href="#env">Bir siteyi servislerine bağlama</a> bölümünde anlatıldığı gibi yazın. <code>root</code> kullanıcısının parolası MAMP’ta <code>root</code>’tur; {name} uygulamasında parolası yoktur.</p>
+</section>
+</article>
 <article id="kinds" data-group="sites">
 <h1>Hangi proje için hangi tür</h1>
 <p class="lede">Bir site üç türden birine sahiptir. Tarayıcıya kimin yanıt vereceğini tür belirler.</p>
@@ -327,7 +373,7 @@
 <div class="card">
 <div class="r"><span class="l">Tür</span><span class="pop">PHP</span></div>
 <div class="r"><span class="l">Web kök klasörü</span><span class="fld">public</span></div>
-<div class="r"><span class="l">PHP</span><span class="pop">8.5.1</span></div>
+<div class="r"><span class="l">PHP</span><span class="pop">8.5.14</span></div>
 <div class="r"><span class="l">Web sunucusu</span><span class="pop">Apache</span></div>
 </div>
 <div class="card"><div class="r"><span class="l">Veritabanı</span><span class="pop">MySQL 8.4 üzerinde yeni veritabanı</span></div></div>
@@ -337,7 +383,7 @@
 </div>
 <figcaption>Bir Laravel projesinin klasöründen doldurulmuş Yeni Site Ekle.</figcaption>
 </figure>
-<p class="note"><code>adminer</code>, <code>mailpit</code>, <code>pgweb</code>, <code>phpcacheadmin</code>, <code>phpmyadmin</code> ve <code>{command}</code> adları araçlar ve bu kılavuz için ayrılmıştır.</p>
+<p class="note"><code>adminer</code>, <code>mailpit</code>, <code>pgweb</code>, <code>phpcacheadmin</code>, <code>phpmyadmin</code> ve <code>{command}</code> adları araçlar ve bu kılavuz için ayrılmıştır. Zaten başka bir siteyi veya bir git çalışma ağacını açan bir adres kabul edilmez.</p>
 </section>
 <section id="folder-later">
 <h2>Daha sonra değiştirin</h2>
@@ -367,7 +413,7 @@
 <div class="pane part" aria-hidden="true">
 <div class="sect">Dil ve Web Sunucusu</div>
 <div class="card">
-<div class="r"><span class="l">PHP</span><span class="pop">8.5.1</span></div>
+<div class="r"><span class="l">PHP</span><span class="pop">8.5.14</span></div>
 <div class="r"><span class="l">Bu site için PHP değerleri</span><span class="btn">.user.ini Dosyasını Düzenle…</span></div>
 <div class="r"><span class="l">Web sunucusu</span><span class="pop">Apache</span></div>
 </div>
@@ -377,7 +423,9 @@
 <ul>
 <li><b>.user.ini Dosyasını Düzenle</b>, bellek sınırı gibi PHP değerlerini yalnızca bu site için ayarlar.</li>
 <li>Apache <code>.htaccess</code> dosyalarını okur. nginx okumaz; onun yerine sitenin sayfasında <b>Yeniden yazma kuralları</b> bulunur.</li>
-<li>Uzantılar ve tüm siteler için geçerli ayarlar PHP sürümünün sayfasındadır: <a href="#languages">Diller ve sürümler</a>.</li>
+<li>Metinler gzip ile sıkıştırılarak gönderilir. Dosyaların önbellek üstbilgileri için kuralları projenin <code>.htaccess</code> dosyasına yazın; gereken modüller Apache’de vardır.</li>
+<li>Hiçbir klasörün içeriği listelenmez: <code>index.php</code> veya <code>index.html</code> içermeyen bir klasörün adresi 403 yanıtını verir.</li>
+<li>Eklentiler ve tüm siteler için geçerli ayarlar PHP sürümünün sayfasındadır: <a href="#languages">Diller ve sürümler</a>.</li>
 </ul>
 </section>
 </article>
@@ -454,8 +502,8 @@ npm run build</code></pre>
 <tr><td><code>Cargo.toml</code></td><td>Rust</td><td><code>cargo run</code></td></tr>
 <tr><td><code>mix.exs</code>, Phoenix adını içeriyorsa</td><td>Elixir: Phoenix</td><td><code>mix phx.server</code></td></tr>
 <tr><td><code>mix.exs</code></td><td>Elixir</td><td><code>mix run --no-halt</code></td></tr>
-<tr><td>Bir <code>.csproj</code> veya <code>.fsproj</code> dosyası</td><td>.NET: ASP.NET Core</td><td><code>dotnet run --urls http://127.0.0.1:$PORT</code></td></tr>
-<tr><td><code>deno.json</code> veya <code>deno.jsonc</code></td><td>Deno</td><td><code>deno serve --watch -R --host 127.0.0.1 --port $PORT main.ts</code></td></tr>
+<tr><td>Bir <code>.csproj</code> veya <code>.fsproj</code> dosyası</td><td>.NET: ASP.NET Core</td><td><code>dotnet run --urls http://127.0.0.1:$PORT</code>; dosya bir alt klasördeyse <code>--project</code> ile</td></tr>
+<tr><td><code>deno.json</code> veya <code>deno.jsonc</code></td><td>Deno</td><td>Dosyanın <code>dev</code>, <code>start</code> veya <code>serve</code> görevi, port verilerek; böyle bir görev yoksa <code>deno serve --watch -R --host 127.0.0.1 --port $PORT main.ts</code></td></tr>
 </tbody>
 </table>
 <p>Başka her şey için Terminal’de yazacağınız komutu yazın; örneğin <code>.venv/bin/flask run --port $PORT</code>, <code>bun run dev</code> veya <code>java -jar app.jar</code>.</p>
@@ -471,6 +519,7 @@ npm run build</code></pre>
 <tr><td>Vite ve onun üzerine kurulanlar</td><td><code>__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS=.local</code></td><td>Hiçbir şey</td></tr>
 <tr><td>Next.js</td><td><code>NEXT_TELEMETRY_DISABLED=1</code>; böylece kullanım raporu gönderilmez</td><td><code>allowedDevOrigins: ["shop.local"]</code>, <code>next.config.ts</code> içinde</td></tr>
 <tr><td>Django</td><td>Hiçbir şey</td><td><code>settings.py</code> içinde: <code>ALLOWED_HOSTS = [".local", "localhost", "127.0.0.1"]</code> ve <code>SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")</code></td></tr>
+<tr><td>1.8 öncesi Phoenix</td><td>Hiçbir şey</td><td><code>config/dev.exs</code> içinde, <code>port:</code> sonrasındaki sayının yerine: <code>String.to_integer(System.get_env("PORT") || "4000")</code></td></tr>
 </tbody>
 </table>
 <p><b>Yeni Proje</b> altında oluşturulan bir projede bu satırlar zaten bulunur.</p>
@@ -495,7 +544,7 @@ npm run build</code></pre>
 </ol>
 <p>Terminal’de aynı iş tek satırdır, <code>{command} site new static shop</code>: proje, <b>Ayarlar &gt; Genel</b> içindeki projeler klasöründe en yeni sürümle oluşturulur ve adresi yazdırılır. <code>{command} site new</code> tek başına framework’lerin adlarını yazdırır; <code>--nginx</code> veya <code>--apache</code> web sunucusunu, <code>--database</code> veritabanı sunucusunu seçer.</p>
 <figure>
-<div class="mock small" role="img" aria-label="Yeni Proje seçili Yeni Site Ekle sayfası: Sites klasöründe oluşturulacak, adı shop, Framework altında Rust seçili on dört döşeme, cargo run başlatma komutu, yüklü olmayan ve önce yüklenecek Rust 1.100 ve Yükle ve Oluştur düğmesi.">
+<div class="mock small" role="img" aria-label="Yeni Proje seçili Yeni Site Ekle sayfası: Sites klasöründe oluşturulacak, adı shop, Framework altında Rust seçili on dört döşeme, cargo run başlatma komutu, yüklü olmayan ve önce yüklenecek Rust 1.101 ve Yükle ve Oluştur düğmesi.">
 <div class="sheet" aria-hidden="true">
 <b>Yeni Site Ekle</b>
 <span class="seg"><span>Var Olan Proje</span><span class="on">Yeni Proje</span><span>Git’ten</span></span>
@@ -524,7 +573,7 @@ npm run build</code></pre>
 <div class="foot">Rust. Axum üzerinden yanıt veren bir Cargo projesi; ilk başlatmada derlenir.</div>
 <div class="card">
 <div class="r"><span class="l">Başlatma komutu</span><span class="val mono">cargo run</span></div>
-<div class="r"><span class="l">Rust 1.100</span><span class="val">Yüklü değil: 156.1 MB, önce yüklenir</span></div>
+<div class="r"><span class="l">Rust 1.101</span><span class="val">Yüklü değil: 156.7 MB, önce yüklenir</span></div>
 </div>
 <div class="acts"><span class="btn">Vazgeç</span><span class="btn pri">Yükle ve Oluştur</span></div>
 </div>
@@ -593,6 +642,7 @@ npm run build</code></pre>
 <li><b>Oluşturulacağı yer</b> altında klasörü seçin, <b>Ad</b> alanını yazın ve proje gerektiriyorsa bir <b>Veritabanı</b> seçin. Tür, PHP sürümü ve başlatma komutu, bu Mac’te zaten bulunan bir klasörde olduğu gibi klonlanan klasörden okunur; bunları sitenin sayfasında değiştirin.</li>
 <li><b>Klonla ve Ekle</b> düğmesini tıklayın. Proje bu Mac’teki git ile klonlanır.</li>
 </ol>
+<p>Aynısı Terminal’den, <b>Ayarlar &gt; Genel</b> bölümündeki projeler klasörüne yapılır; sonunda projenin hâlâ neye ihtiyaç duyduğunu yazdırır: <code>{command} site clone https://github.com/example/shop.git</code>.</p>
 </section>
 <section id="git-setup">
 <h2>Kurun</h2>
@@ -615,6 +665,27 @@ npm run build</code></pre>
 <figcaption>Her adım çalıştırdığı komutu belirtir. Sunulan adımlar klasörde ne olduğuna bağlıdır: Ruby gem’leri, bir Python ortamı, Elixir paketleri ve Go modülleri için de adımlar vardır. Sitenin bir veritabanı varsa migration’lar açıktır.</figcaption>
 </figure>
 <p>Terminal’den aynısı: <code>{command} site setup shop</code>.</p>
+</section>
+<section id="git-check">
+<h2>Hâlâ neyin eksik olduğunu öğrenin</h2>
+<p><code>site check</code>, bir sitede eksik olanları giderilmeleri gereken sırayla, her satırda komutuyla birlikte listeler:</p>
+<figure>
+<div class="mock term" role="img" aria-label="Bir Terminal penceresi: {command} site check shop dört satır listeler: PHP sürümü, Redis eklentisi, veritabanı ve kuyruk işçisi, her biri eksiği gideren komutla birlikte.">
+<div class="bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="title">shop — zsh</span></div>
+<pre aria-hidden="true"><span class="p">shop %</span> <span class="c">{command} site check shop</span>
+composer.json asks for PHP ~8.4.0, and the site has PHP 8.5: {command} use php 8.4 --site shop
+redis is switched off for PHP 8.5: {command} php ext on redis 8.5
+.env names the database shop, which MySQL 8.4 does not have: {command} db create shop mysql-8.4
+The queue is redis and no worker runs (add the project's own queue names to the command, if it has any: --queue=high,default):
+  {command} site commands shop add "Queue worker" "php artisan queue:work"</pre>
+</div>
+</figure>
+<ol>
+<li>İlk satırdaki komutu çalıştırın.</li>
+<li>Yanıt <code>Nothing is missing.</code> olana kadar yeniden sorun.</li>
+</ol>
+<p>Olduğu gibi bırakmak istediğiniz bir satır o site için kenara ayrılabilir: <code>{command} site check shop --ignore scheduler</code>. Yanıtın sonunda önce belirtebileceğiniz türler, ardından <code>Set aside: scheduler</code> yer alır; <code>--heed scheduler</code> satırı geri getirir.</p>
+<p>Bu komut dosyaları okur ve projede hiçbir şeyi değiştirmez. Klonlanmış bir projenin <code>.env</code> dosyasındaki ana makine, port, kullanıcı ve parola çoğu zaman başka bir bilgisayara aittir: <code>{command} connections shop</code> burada geçerli olanları yazdırır, <code>{command} site write-env shop</code> ise bunları dosyaya yazar. <a href="#env">Bir siteyi servislerine bağlama</a> bölümüne bakın.</p>
 </section>
 <section id="git-save">
 <h2>Kurulumu projeyle birlikte saklayın</h2>
@@ -655,6 +726,7 @@ npm run build</code></pre>
 <p>Bir site klasörünün her git çalışma ağacı (worktree), site başlatılmışken kendi dalının adıyla yanıt verir: <code>checkout</code> dalı, <code>shop</code> sitesinde <code>https://checkout.shop.local</code> adresindedir. Açılacak bir şey yoktur. Sitenin sayfası bunları <b>Dallar</b> altında listeler.</p>
 <pre><code>cd ~/Sites/shop
 git worktree add -b checkout ../shop-checkout</code></pre>
+<p>Terminal’de <code>{command} status</code> her çalışma ağacını adresiyle birlikte sitesinin altında listeler; bir çalışma ağacının içinde <code>{command} site info .</code> onun adresini yazdırır. Bir çalışma ağacı, sitesinin ayarlarını kullanır.</p>
 <p class="note">Bu, PHP siteleri ve statik dosyalar için çalışır. Kendi sunucusu olan bir uygulamanın tek bir portu, dolayısıyla tek bir adresi vardır.</p>
 </section>
 </article>
@@ -672,16 +744,16 @@ git worktree add -b checkout ../shop-checkout</code></pre>
 <li>{name} uygulamasından çıkmak her siteyi ve servisi durdurur; <b>Çıkmadan önce sor</b> açıkken {name} önce sorar. Bu anahtar ve <b>Girişte {name} uygulamasını aç</b> <b>Ayarlar &gt; Genel</b> bölümündedir.</li>
 </ul>
 <figure>
-<div class="mock" role="img" aria-label="Bir sitenin sayfası: Şurada Aç, Durdur ve Tarayıcıda Aç düğmelerinin olduğu araç çubuğu, web sunucusu tarafından sunulan shop sitesinin başlığı ve her biri Durdur düğmeli MySQL 8.4 (sitenin veritabanı) ile Valkey 9’un yer aldığı Kullandıkları bölümü, ayrıca {name} açıldığında başlat ve Kullanılmadığında uykuya geç anahtarları.">
+<div class="mock" role="img" aria-label="Bir sitenin sayfası: Şurada Aç, Durdur ve Tarayıcıda Aç düğmelerinin olduğu araç çubuğu, çalışan ve web sunucusu tarafından sunulan shop sitesinin başlığı ve her biri Durdur düğmeli MySQL 8.4 (sitenin veritabanı) ile Valkey 9’un yer aldığı Kullandıkları bölümü, ayrıca {name} açıldığında başlat ve Kullanılmadığında uykuya geç anahtarlarının olduğu Başlangıç bölümü.">
 <div class="pane" aria-hidden="true">
 <div class="bar"><span class="lights"><i></i><i></i><i></i></span><span class="grow"></span><span class="btn pill"><svg><use href="#g-out"/></svg>Şurada Aç ⌄</span><span class="btn pill"><svg><use href="#g-stop"/></svg>Durdur</span><span class="btn pill"><svg><use href="#g-compass"/></svg>Tarayıcıda Aç</span></div>
-<div class="hd"><i class="tile huge t-laravel"><svg><use href="#m-laravel"/></svg></i><b>shop</b><span>~/Sites/shop içinde PHP 8.5 sitesi</span><span class="now"><i class="st on"></i>web sunucusu tarafından sunuluyor</span></div>
+<div class="hd"><i class="tile huge t-laravel"><svg><use href="#m-laravel"/></svg></i><b>shop</b><span>~/Sites/shop içinde PHP 8.5 sitesi</span><span class="now"><i class="st on"></i>Çalışıyor, web sunucusu tarafından sunuluyor</span></div>
 <div class="sect">Kullandıkları</div>
 <div class="card">
 <div class="r"><i class="tile t-mysql"><svg><use href="#g-db"/></svg></i><span class="l">MySQL 8.4<small>Sitenin veritabanı</small></span><i class="st on"></i><span class="btn">Durdur</span></div>
 <div class="r"><i class="tile t-valkey"><svg><use href="#g-bolt"/></svg></i><span class="l">Valkey 9<small>Sitenin .env dosyasında veya değerlerinde 6379 portu geçiyor</small></span><i class="st on"></i><span class="btn">Durdur</span><span class="btn">Kaldır</span></div>
 <div class="r"><span class="l">Başka bir servis</span><span class="btn">Ekle ⌄</span></div>
-<div class="r"><span class="l">{name} açıldığında başlat</span><i class="sw"></i></div>
+</div><div class="sect">Başlangıç</div><div class="card"><div class="r"><span class="l">{name} açıldığında başlat</span><i class="sw"></i></div>
 <div class="r"><span class="l">Kullanılmadığında uykuya geç<small>İstek gelmeden 30 dakika geçince bu site, komutları ve yalnızca kendisinin başlattığı servislerle birlikte durdurulur. Sonraki istek siteyi yeniden başlatır ve kısa bir süre sonra yanıtlanır.</small></span><i class="sw on"></i></div>
 </div>
 </div>
@@ -693,7 +765,7 @@ git worktree add -b checkout ../shop-checkout</code></pre>
 <h2>Bir sitenin kullandıkları</h2>
 <p><b>Kullandıkları</b> bölümü siteyle birlikte başlayan servisleri listeler. {name} bunları kendisi bulur: sitenin veritabanını ve portu sitenin <code>.env</code> dosyasında veya <b>Ortam</b> değerlerinde geçen her önbelleği, veritabanını, depoyu veya e-posta sunucusunu. Her satırda <b>Durdur</b> veya <b>Başlat</b> vardır; yüklü olmayan bir servisin satırında adıyla birlikte <b>Yükle</b> bulunur. <b>Başka bir servis</b> yanındaki <b>Ekle</b> elle bir servis ekler.</p>
 <ul>
-<li><b>{name} açıldığında başlat</b>, {name} uygulamasını her açışınızda bu siteyi başlatır.</li>
+<li><b>Başlangıç</b> altındaki <b>{name} açıldığında başlat</b>, {name} uygulamasını her açışınızda bu siteyi başlatır. Açık bir komutu olan sitede bu anahtar kendiliğinden açılır ve siz kapatana kadar açık kalır.</li>
 <li><b>Kullanılmadığında uykuya geç</b>, istek gelmeden 30 dakika geçince siteyi durdurur ve sonraki istekte yeniden başlatır. Komutları da, bir kuyruk işçisi veya zamanlayıcı da olsa, siteyle birlikte durur; bu yüzden istek olmadan da çalışan bir site için kapalı bırakın. Uykudan sonraki ilk sayfa biraz daha uzun sürer. Uyuyan bir site ay simgesiyle işaretlenir.</li>
 </ul>
 </section>
@@ -712,7 +784,11 @@ git worktree add -b checkout ../shop-checkout</code></pre>
 <li>Sitenin sayfasında, <b>Komutlar</b> altında, <b>Başka bir komut</b> yanındaki <b>Komut Ekle</b> menüsünü açın.</li>
 <li><b>Queue worker</b>, <b>Scheduler</b>, <b>Horizon</b>, <b>Messenger worker</b> veya <b>Front-end build</b> gibi bir öneri seçin ya da kendi komutunuzu yazmak için <b>Diğer</b> seçeneğini seçin.</li>
 </ol>
-<p>Her komutun <b>Başlat</b>, <b>Durdur</b> ve <b>Kaldır</b> düğmeleri vardır. Hatayla biten bir komut, <b>Beklenmedik şekilde durdu</b> olarak işaretlenmeden önce birkaç kez yeniden başlatılır. Komutun yazdıkları <b>Günlükler</b> bölümündedir.</p>
+<p>Her komutun <b>Başlat</b>, <b>Durdur</b> ve <b>Kaldır</b> düğmeleri vardır. Sona eren bir komut, hatasız sona erdiğinde de yeniden başlatılır; bir işçi <code>php artisan horizon:terminate</code> veya <code>queue:restart</code> sonrasında böyle sona erer. On dakika içinde üç kez yeniden başlatıldıktan sonra artık başlatılmaz ve <b>Kendiliğinden sona erdi</b>, bir hatadan sonra ise <b>Beklenmedik şekilde durdu</b> olarak işaretlenir; bir dakika veya daha uzun süre çalıştıktan sonra hatasız sona ermesi bu sayıya katılmaz. Sizin durdurduğunuz bir komut durmuş olarak kalır. Komutun yazdıkları <b>Günlükler</b> bölümündedir.</p>
+<p>Terminal’den, bu komutlar bir kuyruk işçisi ekler ve sitenin komutlarını listeler:</p>
+<pre><code>{command} site commands shop add "Queue worker" php artisan queue:work
+{command} site commands shop</code></pre>
+<p>Başlatılmış bir sitede yeni komut hemen başlar ve <b>Başlangıç</b> altında bunu kapatmadıysanız site o andan itibaren {name} açıldığında başlar. Liste ayrıca projede eksik görünen komutları önerir: <code>composer.json</code> dosyasında adı geçiyorsa Horizon’u, geçmiyorsa projenin kendi kuyruk adlarını, örneğin <code>--queue=high,default</code>, ekleyeceğiniz bir kuyruk işçisini; proje bir zamanlama tanımlıyorsa bir zamanlayıcıyı. Zamanlayıcı, projenin zamanlanmış görevlerini bu Mac’te başlatır. <code>{command} site commands shop off "Queue worker"</code> bir komutu durdurur ve listede tutar; <code>off</code> yerine <code>remove</code> onu listeden çıkarır. Bir komut, argümanlarıyla birlikte tek bir programdır ve <code>;</code>, <code>&amp;</code>, <code>|</code>, <code>&lt;</code> veya <code>&gt;</code> içermez; bundan fazlasını projedeki bir betiğe yazın.</p>
 </section>
 <section id="commands-env">
 <h2>Bir site için değerler</h2>
@@ -722,12 +798,38 @@ git worktree add -b checkout ../shop-checkout</code></pre>
 </section>
 </article>
 
+<article id="octane" data-group="use">
+<h1>Laravel Octane</h1>
+<p class="lede">Octane, bir Laravel uygulamasını istekler arasında bellekte tutar. {name} uygulamasında Swoole üzerinde, sitenin bir komutu olarak çalışır.</p>
+<section id="octane-steps">
+<h2>Octane’a geçme</h2>
+<ol>
+<li>Projenin klasöründe paketi ekleyin: <code>composer require laravel/octane</code>.</li>
+<li>Adımları öğrenin: <code>{command} site check shop</code>. Siteyi PHP-FPM sunduğu sürece bu komut, aşağıdaki dört adımdan kalanları PHP sürümünüz ve boş bir port yerlerine yazılmış olarak yazdırır.</li>
+<li>Bunları projenin klasöründe yukarıdan aşağıya çalıştırın:</li>
+</ol>
+<pre><code>{command} php ext on swoole 8.5
+php artisan octane:install --server=swoole
+{command} site port shop 4100
+{command} site commands shop add Server "php artisan octane:start --server=swoole --host=127.0.0.1 --port=4100"</code></pre>
+<p>Sitenin adresi aynı kalır. Komut eklendikten sonra <code>site check</code> Octane hakkında başka bir şey bildirmez.</p>
+</section>
+<section id="octane-after">
+<h2>Bilinmesi iyi olur</h2>
+<ul>
+<li>Uygulama bellekte kaldığı için kodda bir değişiklik yaptıktan sonra siteyi yeniden başlatın: <code>{command} restart shop</code>.</li>
+<li>PHP 8.6 için Swoole yoktur. Bu durumda <code>site check</code>, siteyi Swoole’u olan bir sürüme geçiren komutu verir. Swoole yalnızca PHP sürümünüzün eski bir derlemesinde yoksa verilen komut güncellemedir: <code>{command} update php 8.5</code>.</li>
+<li>{name}, FrankenPHP veya RoadRunner yüklemez. <code>.env</code> dosyasındaki <code>OCTANE_SERVER</code> bunlardan birini belirtiyorsa <code>site check</code> bunu söyler; burada Octane, Swoole üzerinde çalışır.</li>
+<li>PHP-FPM’e geri dönmek için: <code>{command} site commands shop remove Server</code>, ardından <code>{command} site port shop none</code>.</li>
+</ul>
+</section>
+</article>
 <article id="databases" data-group="use">
 <h1>Veritabanları</h1>
 <p class="lede">Veritabanı oluşturun, içine bakın, döküm yükleyip kaydedin, yedekleyin ve geri yükleyin.</p>
 <section id="databases-install">
 <h2>Sunucu yükleme</h2>
-<p><b>Dosya &gt; Servis Ekle</b> komutunu seçin, ardından MySQL, MariaDB, PostgreSQL veya MongoDB yanındaki <b>Al</b> düğmesine tıklayın. Birkaç sunucu ve MySQL’in birkaç sürümü yan yana, her biri kendi portunda çalışır.</p>
+<p><b>Dosya &gt; Servis Ekle</b> komutunu seçin, ardından MySQL, MariaDB, PostgreSQL veya MongoDB satırında bir sürüm seçip <b>Al</b> düğmesine tıklayın. Birkaç sunucu, bir sunucunun birkaç sürümü de olsa, yan yana çalışır. Her birinin kendi portu vardır: alışılmış port zaten yüklediğiniz bir sunucuya aitse yenisi bir sonraki boş portu alır. Hangisi olduğunu sayfasındaki <b>Ana makine ve port</b> gösterir. <a href="#versions">Yan yana birkaç sürüm</a> bölümüne bakın.</p>
 </section>
 <section id="databases-tasks">
 <h2>Günlük işler</h2>
@@ -757,7 +859,7 @@ git worktree add -b checkout ../shop-checkout</code></pre>
 <tr><td>İçine bakma</td><td><b>Adminer ile Aç</b>, <b>phpMyAdmin</b> veya <b>pgweb</b>. Oturum açma istenmez. Hem Adminer hem phpMyAdmin yüklüyse, phpMyAdmin’in sayfasındaki <b>MySQL ve MariaDB veritabanlarını phpMyAdmin’de aç</b> ikisi arasında seçim yapar.</td></tr>
 <tr><td>Döküm yükleme</td><td>Veritabanının menüsü, <b>Dökümü İçe Aktar</b></td></tr>
 <tr><td>Döküm kaydetme</td><td>Veritabanının menüsü, <b>Dökümü Dışa Aktar</b></td></tr>
-<tr><td>Yedekleme ve geri yükleme</td><td>Veritabanının menüsü, <b>Yedekler</b>, ardından <b>Şimdi Yedekle</b> veya <b>Geri Yükle</b>. Geri yükleme, önce o anki hâli bir yedek olarak kaydeder. Her yedekte ayrıca <b>Finder’da Göster</b> ve <b>Sil</b> vardır.</td></tr>
+<tr><td>Yedekleme ve geri yükleme</td><td>Veritabanının menüsü, <b>Yedekler</b>, ardından <b>Şimdi Yedekle</b> veya <b>Geri Yükle</b>. Geri yükleme, önce o anki hâli bir yedek olarak kaydeder. Her yedekte ayrıca <b>Finder’da Göster</b> ve <b>Çöp Sepeti’ne Taşı</b> vardır.</td></tr>
 <tr><td>Parolalı bir kullanıcı ekleme</td><td>Veritabanının menüsü, <b>Kullanıcı Ekle</b></td></tr>
 </tbody>
 </table>
@@ -765,7 +867,8 @@ git worktree add -b checkout ../shop-checkout</code></pre>
 <section id="databases-signin">
 <h2>Kodunuz nasıl oturum açar</h2>
 <p>Sunucunun kendi kullanıcısıyla, parolasız: MySQL ve MariaDB için <code>root</code>, PostgreSQL için <code>postgres</code>; adres <code>127.0.0.1</code>, port ise sunucunun sayfasındaki port. Oradaki <b>Bağlantı</b> bölümü ana makineyi, portu, kullanıcıyı ve kopyalanabilecek bir bağlantı URL’sini gösterir.</p>
-<p><b>Ayarlar &gt; Genel</b> bölümündeki <b>Her veritabanını günde bir kez yedekle</b>, her veritabanının en yeni 7 günlük yedeğini saklar.</p>
+<p><b>Ayarlar &gt; Genel</b> bölümündeki <b>Her veritabanını günde bir kez yedekle</b>, her veritabanının en yeni 7 günlük yedeğini saklar. Yedekler yalnızca {name} açıkken alınır.</p>
+<p>Bir sunucunun en büyük sorgu boyutu veya belleği gibi ayarları ve <code>my.cnf</code> için kendi satırlarınız da sunucunun sayfasındadır: <a href="#services-page">Bir servisin sayfası</a>.</p>
 </section>
 </article>
 
@@ -794,6 +897,11 @@ git worktree add -b checkout ../shop-checkout</code></pre>
 </div>
 </figure>
 <p><b>Kopyala</b>, ayarlarını başka bir yerde tutan bir proje için aynı satırları panoya koyar. Bir WordPress sitesinin aynı bölümünde <b>wp-config.php Dosyasına Yaz</b> bulunur.</p>
+<p>Terminal’den, ilk satır bir veritabanının değerlerini yazdırır, ikincisi bunları dosyaya yazar:</p>
+<pre><code>{command} connections mysql-8.4 shop
+{command} site write-env shop mysql-8.4 shop</code></pre>
+<p><code>{command} connections shop</code>, sitenin kullandığı her şeyin değerlerini yazdırır. <code>site write-env</code> komutunun yazabilmesi için projede bir <code>.env</code> dosyası bulunmalıdır. Sitenin komutları yeni değerleri <code>{command} restart shop</code> komutundan sonra okur.</p>
+<p><code>.env</code> dosyası <code>root</code> veya <code>postgres</code> değil de projenin kendi veritabanı kullanıcısını belirtiyorsa, o kullanıcı ve parolası <code>DATABASE_URL</code> içinde de olduğu gibi kalır; ana makine, port ve diğer anahtarlar yazılır. <code>shop</code> sitesinin böyle bir kullanıcısı varsa <code>{command} connections mysql-8.4 shop</code> onu gösterir.</p>
 </section>
 </article>
 
@@ -815,7 +923,23 @@ git worktree add -b checkout ../shop-checkout</code></pre>
 </section>
 <section id="services-page">
 <h2>Bir servisin sayfası</h2>
-<p>Her servisin, <b>Bağlantı</b> bölümünü ve <b>Sürüm ve Başlangıç</b> altında <b>Günlük</b> ile <b>{name} açıldığında başlat</b> anahtarını içeren bir sayfası vardır. Veritabanları, önbellekler ve Mailpit’te ayrıca bellek sınırı gibi birkaç <b>Ayarlar</b> öğesi bulunur; <b>Saklama Alanı</b> ise bir servisin verilerinin ve yedeklerinin nerede olduğunu gösterir. Bir servisi başka bir porta taşımak için <b>Ana makine ve port</b> altına başka bir sayı yazıp Return tuşuna basın.</p>
+<p>Her servisin şu bölümleri içeren bir sayfası vardır:</p>
+<ul>
+<li><b>Bağlantı</b>, kodunuzun servise nasıl ulaştığını gösterir. Servisi başka bir porta taşımak için <b>Ana makine ve port</b> altına başka bir sayı yazıp Return tuşuna basın.</li>
+<li><b>Ayarlar</b>, veritabanları, önbellekler ve Mailpit için bellek sınırı gibi birkaç seçenek içerir. MySQL ve MariaDB’de <b>Veri belleği</b> (<b>Saptanmış</b> ya da 512 MB ile 4 GB arası) ve <b>Saat dilimi</b> (<b>Sistem</b> veya UTC) vardır. Bu ikisi için <b>Kendi ayarlarınız</b> yanındaki <b>my.cnf Dosyasını Düzenle</b>, kendi satırlarınız için <code>my-extra.cnf</code> dosyasını açar. Sunucu bu dosyayı her başlangıçta ve bir değişiklikten sonra {name} uygulamasına geri döndüğünüzde yeniden okur. Dosyadaki bir satır yukarıdaki seçime üstün gelir ve seçim bunu belirtir.</li>
+<li><b>Sürüm ve Başlangıç</b>, <b>Günlük</b> ile <b>{name} açıldığında başlat</b> anahtarını içerir.</li>
+<li><b>Saklama Alanı</b>, servisin verilerinin ve yedeklerinin nerede olduğunu gösterir.</li>
+</ul>
+<p><code>my-extra.cnf</code> dosyasındaki iki satır, MySQL’e verileri için 3 GB verir:</p>
+<pre><code>[mysqld]
+innodb_buffer_pool_size = 3G</code></pre>
+<p>Terminal’den, yalnızca servisin adıyla yazılan <code>set</code> servisin ayarlarını seçenekleriyle birlikte listeler; bir seçenek de yazılırsa o ayarı değiştirir:</p>
+<pre><code>{command} set mysql-8.4
+{command} set mysql-8.4 largest-query 1-gb
+{command} set mysql-8.4 memory-for-data 2-gb
+{command} set valkey-9 memory 256-mb
+{command} set mysql-8.4 port 3307</code></pre>
+<p>Port değiştikten sonra yanıt, <code>.env</code> dosyasında hâlâ eski port bulunan siteleri adlarıyla bildirir.</p>
 <figure>
 <div class="mock mid" role="img" aria-label="MySQL 8.4 sayfasının Bağlantı bölümü: ana makine ve port olarak 127.0.0.1 ve 3306, parolasız root kullanıcısı, yalnızca bu Mac’ten erişilebilir oluşu ve bağlantı URL’si.">
 <div class="pane part" aria-hidden="true">
@@ -839,9 +963,9 @@ git worktree add -b checkout ../shop-checkout</code></pre>
 <section id="languages-add">
 <h2>Ekleme ve kaldırma</h2>
 <ul>
-<li><b>Dosya &gt; Dil Ekle</b> yüklenebilecekleri listeler. <b>Al</b> düğmesine tıklayın; satır, ne kadarının indirildiğini gösterir. Elixir, Erlang’ı da beraberinde getirir.</li>
+<li><b>Dosya &gt; Dil Ekle</b> yüklenebilecek programları birer satırda listeler. Orada bir sürüm seçip <b>Al</b> düğmesine tıklayın; satır, ne kadarının indirildiğini gösterir. Elixir, Erlang’ı da beraberinde getirir.</li>
 <li>Her sürümün sayfasında o sürüm için bir <b>Kaldır</b> düğmesi vardır.</li>
-<li>Bir site PHP 8.5 gibi bir sürüm serisi seçer ve o serinin yüklü sürümünde çalışır; kenar çubuğu ve seçim bunun hangisi olduğunu gösterir, örneğin 8.5.1. <a href="#updates">Güncellemeler</a> serinin içinde kalır.</li>
+<li>Bir site PHP 8.5 gibi bir sürüm serisi seçer ve o serinin yüklü sürümünde çalışır; kenar çubuğu ve seçim bunun hangisi olduğunu gösterir, örneğin 8.5.14. <a href="#updates">Güncellemeler</a> serinin içinde kalır.</li>
 <li><b>Python</b> ve <b>Ruby</b>, projenin <code>.python-version</code> veya <code>.ruby-version</code> dosyasına uyar. Bir Python projesinin paketlerini kendi ortamında tutun: <code>python3 -m venv .venv</code>.</li>
 </ul>
 </section>
@@ -851,21 +975,129 @@ git worktree add -b checkout ../shop-checkout</code></pre>
 <div class="mock mid" role="img" aria-label="PHP 8.5 sayfası: OPcache, APCu, Imagick ve Redis eklentileri için anahtarlar ve php.ini Dosyasını Düzenle düğmesi.">
 <div class="pane top" aria-hidden="true">
 <div class="hd"><i class="tile huge t-php"><svg><use href="#m-php"/></svg></i><b>PHP 8.5</b><span>Bu sürümü seçen siteleri ve Terminal’deki php komutunu çalıştırır</span></div>
-<div class="sect">PHP 8.5 Eklentileri ve Ayarları</div>
+<div class="card"><div class="r"><span class="l">Kendi ayarlarınız</span><span class="btn">php.ini Dosyasını Düzenle…</span></div></div>
+<div class="sect">PHP 8.5 Eklentileri</div>
 <div class="card">
 <div class="r"><span class="l">OPcache</span><i class="sw on"></i></div>
 <div class="r"><span class="l">APCu</span><i class="sw"></i></div>
 <div class="r"><span class="l">Imagick</span><i class="sw on"></i></div>
 <div class="r"><span class="l">Redis</span><i class="sw on"></i></div>
-<div class="r"><span class="l">Kendi ayarlarınız</span><span class="btn">php.ini Dosyasını Düzenle…</span></div>
 </div>
 </div>
 </div>
-<figcaption>Beş eklenti anahtarından dördü. Beşincisi Memcached’dir.</figcaption>
+<figcaption>İlk dört anahtar. Ardından Memcached, sonra da başlangıçta kapalı olan eklentiler gelir.</figcaption>
 </figure>
 <ul>
-<li><b>PHP Eklentileri ve Ayarları</b>, o sürüm için OPcache, APCu, Imagick, Redis ve Memcached’i açıp kapatır; <b>php.ini Dosyasını Düzenle</b> kendi satırlarınız için bir dosya açar.</li>
-<li>Bunların altındaki <b>Ayarlar</b> her PHP sürümü için geçerlidir: <b>Karşıya yükleme sınırı</b>, <b>Bellek sınırı</b>, <b>En uzun istek</b>, <b>Hataları tarayıcıda göster</b> ve <b>Xdebug</b>. Xdebug, 9003 portunu dinleyen bir düzenleyiciye bağlanır.</li>
+<li><b>PHP Eklentileri</b> altında o sürümün eklentilerini açıp kapatırsınız. OPcache, APCu, Imagick, Redis ve Memcached başlangıçta açıktır; sürümle gelen Swoole, MongoDB, PCOV veya YAML gibi diğer eklentiler siz açana kadar kapalı kalır. <code>{command} php ext</code>, PHP’de yerleşik olanlarla birlikte tüm eklentileri listeler. Görüntüler JPEG, PNG, GIF ve WebP olarak, PHP 8.2’den itibaren AVIF olarak da okunur ve yazılır. <b>php.ini Dosyasını Düzenle</b> kendi satırlarınız için bir dosya açar.</li>
+<li>Bunların altındaki <b>Tüm PHP Sürümlerinin Ayarları</b> her PHP sürümü için geçerlidir: <b>Karşıya yükleme sınırı</b>, <b>Bellek sınırı</b>, <b>En uzun istek</b>, <b>Hataları tarayıcıda göster</b> ve <b>Xdebug</b>. Xdebug, 9003 portunu dinleyen bir düzenleyiciye bağlanır.</li>
+</ul>
+<p>Aynısı Terminal’den:</p>
+<pre><code>{command} php ext 8.5
+{command} php ext on swoole 8.5
+{command} php ini 8.5
+{command} php ini 8.5 memory_limit 1G</code></pre>
+<p>Tüm PHP sürümlerinin sınırları <code>php limits</code> ile, MB ve saniye cinsinden ayarlanır: <code>{command} php limits memory 1024</code>. Değer verilmezse sınırları yazdırır. Bir sürümün kendi <code>php.ini</code> dosyasındaki bir satır başka bir değer veriyorsa o satır geçerli olur ve yanıt bu satırı belirtir.</p>
+<p>Yalnızca sürümle yazılan <code>php ini</code>, dosyanızın yolunu ve içindeki satırlarınızı yazdırır. Bir değişiklikten sonra o sürümü kullanan sitelerin komutları kendiliğinden yeniden başlar.</p>
+</section>
+<section id="languages-lines">
+<h2>Bir PHP sürümünde eksik olanlar</h2>
+<p>PHP 8.2, 8.3 ve 8.4’te {name} uygulamasının sunduğu tüm eklentiler vardır. Diğerlerinde, o sürümle derlenemeyen veya o sürüm için yayımlanmamış eklentiler eksiktir:</p>
+<table>
+<thead><tr><th>Sürüm</th><th>Eksik olanlar</th></tr></thead>
+<tbody>
+<tr><td>PHP 7.4</td><td>OpenTelemetry ve AVIF görüntüleri</td></tr>
+<tr><td>PHP 8.5</td><td>igbinary</td></tr>
+<tr><td>PHP 8.6</td><td>Imagick, Memcached, igbinary, PCOV, msgpack, ds, YAML ve Swoole. Xdebug ve Protobuf ön sürüm olarak vardır.</td></tr>
+</tbody>
+</table>
+<p><code>{command} php ext</code> komutunun listelemediği bir eklenti, örneğin <code>ldap</code> veya <code>uuid</code>, hiçbir sürümde yoktur. <code>pecl</code> ve <code>phpize</code> dahil değildir; bu yüzden {name} uygulamasının PHP’si için kendiniz eklenti derleyemezsiniz.</p>
+</section>
+<section id="languages-jit">
+<h2>JIT olmadan düzenli ifadeler</h2>
+<p>PHP 8.3 ile 8.6 arasındaki sürümlerde <code>pcre.jit</code> kapalıdır: açıkken PHP’nin kendi PCRE2 kitaplığı, Apple silikonda sıradan bir <code>preg_replace</code> sırasında çökebilir. Kapalıyken sonuçlar aynıdır; uzun metinler daha çok zaman alır. Tek bir sürüm için yeniden açmak isterseniz:</p>
+<pre><code>{command} php ini 8.5 pcre.jit 1</code></pre>
+</section>
+</article>
+
+<article id="versions" data-group="use">
+<h1>Yan yana birkaç sürüm</h1>
+<p class="lede">Aynı Mac’te eski bir proje ve yeni bir proje, her biri kendisine gereken sürümle.</p>
+<section id="versions-offered">
+<h2>Hangi programların birkaç sürümü var</h2>
+<table>
+<thead><tr><th>Program</th><th>Sürümler</th></tr></thead>
+<tbody>
+<tr><td>PHP</td><td>8.6, 8.5, 8.4, 8.3, 8.2, 7.4</td></tr>
+<tr><td>Node.js</td><td>26, 24, 22</td></tr>
+<tr><td>Python</td><td>3.15, 3.14, 3.13, 3.12</td></tr>
+<tr><td>Ruby</td><td>4.0, 3.4</td></tr>
+<tr><td>MySQL</td><td>9.7, 8.4, 8.0</td></tr>
+<tr><td>MariaDB</td><td>11.8, 11.4, 10.11</td></tr>
+<tr><td>PostgreSQL</td><td>19, 18, 17, 16</td></tr>
+<tr><td>MongoDB</td><td>9, 8, 7</td></tr>
+</tbody>
+</table>
+<p>Program listesi {name} sürümleri arasında değişebilir: <code>{command} install</code> listenin bugünkü içeriğini yazdırır.</p>
+</section>
+<section id="versions-add">
+<h2>Başka bir sürüm ekleme</h2>
+<ol>
+<li><b>Dosya &gt; Servis Ekle</b> veya <b>Dosya &gt; Dil Ekle</b> komutunu seçin.</li>
+<li>Programın satırında sürümü seçin, ardından <b>Al</b> düğmesine tıklayın.</li>
+</ol>
+<p>Ya da Terminal’den, sürümü addan sonra yazarak:</p>
+<pre><code>{command} install node 22
+{command} install postgresql 18</code></pre>
+<p>Bir sunucunun her sürümü; kendi sayfası, kendi portu ve başlangıçta boş olan kendi verileriyle ayrı bir servistir. Alışılmış port zaten yüklü bir sürüme aitse yenisi bir sonraki boş portu alır: PostgreSQL 19’un portu 5432’dir, yanındaki PostgreSQL 18 ise 5433’ü alır. Aynı portu paylaşan iki sürüm birlikte çalışamaz; birinin sayfasındaki <b>… Portunu Kullan</b> ona kendi portunu verir.</p>
+</section>
+<section id="versions-data">
+<h2>Bir veritabanını başka bir sürüme aktarma</h2>
+<p>Bir sunucunun iki sürümü arasında hiçbir şey kendiliğinden taşınmaz. Bir veritabanını MySQL 8.4’ten MySQL 9.7’ye aktarmak için, ikisi de çalışırken:</p>
+<ol>
+<li>MySQL 8.4 sayfasında veritabanının menüsünü açıp <b>Dökümü Dışa Aktar</b> komutunu seçin.</li>
+<li>MySQL 9.7 sayfasında <b>Yeni Veritabanı</b> düğmesine tıklayın ve aynı adı verin.</li>
+<li>Yeni veritabanının menüsünde <b>Dökümü İçe Aktar</b> komutunu ve kaydettiğiniz dosyayı seçin.</li>
+</ol>
+<p>Ya da Terminal’den:</p>
+<pre><code>mysqldump8.4 shop &gt; shop.sql
+{command} db create shop mysql-9.7
+mysql9.7 shop &lt; shop.sql</code></pre>
+<p>MariaDB ve PostgreSQL’de de aynı yol izlenir: <code>mariadb-dump11.4</code> ve <code>mariadb11.8</code> ya da <code>pg_dump18</code> ve <code>psql19</code> ile. Ardından projeyi yeni sunucuya yönlendirin: <code>{command} site write-env shop mysql-9.7 shop</code>. Eski veritabanı siz kaldırana kadar kalır.</p>
+</section>
+<section id="versions-project">
+<h2>Bir proje sürümünü nasıl seçer</h2>
+<p>Bir sitenin PHP sürümü, sitenin sayfasında veya klasöründe <code>{command} use php 8.4</code> ile seçilir. {name}, Terminal’deki komutlar için projenin klasöründeki veya onun üstündeki bir klasördeki bir dosyayı okur:</p>
+<table>
+<thead><tr><th>Dil</th><th>Dosya</th><th>İçine yazılabilecekler</th></tr></thead>
+<tbody>
+<tr><td>PHP</td><td><code>.php-version</code></td><td><code>8.4</code>. Bir sitenin klasöründe önce sitenin kendi sürümü geçerlidir; <code>use php</code> bu dosyayı da yazar.</td></tr>
+<tr><td>Node.js</td><td><code>.nvmrc</code>, yoksa <code>.node-version</code></td><td><code>24</code>, <code>v24.1.0</code> veya <code>lts/*</code></td></tr>
+<tr><td>Python</td><td><code>.python-version</code></td><td><code>3.13</code></td></tr>
+<tr><td>Ruby</td><td><code>.ruby-version</code></td><td><code>3.4</code></td></tr>
+</tbody>
+</table>
+<p>Bir dosyada yazan sürüm yüklü değilse en yenisi kullanılır ve Terminal’de bir satır bunu bildirir. <code>node24</code>, <code>python3.13</code>, <code>ruby3.4</code> ve <code>php8.4</code> doğrudan tek bir sürümü belirtir.</p>
+</section>
+</article>
+<article id="live" data-group="use">
+<h1>Canlı bir sunucudan farkları</h1>
+<p class="lede">Bir projeyi bir sunucuya koymadan önce ya da ikisinin neden aynı davranmadığını merak ettiğinizde aklınızda bulunması gerekenler.</p>
+<section id="live-shared">
+<h2>Sitelerin paylaştıkları</h2>
+<ul>
+<li>Her PHP sürümü, o sürümü kullanan tüm siteler için tek havuzlu tek bir PHP-FPM, tek bir OPcache ve tek bir <code>php.ini</code> demektir. Bir site için değiştirilen bir ayar veya eklenti hepsi için değişir.</li>
+<li>Bir veritabanı sunucusu veya önbellek de tüm siteler için tektir. Siteler, veritabanlarının adlarıyla, bir önbellekte ise projenin seçtiği bir önek veya veritabanı numarasıyla birbirinden ayrılır.</li>
+<li>Veritabanı sunucuları, yönetici kullanıcının parolasız oturum açmasına izin verir.</li>
+</ul>
+</section>
+<section id="live-differs">
+<h2>Canlı bir sunucunun farklı yapabilecekleri</h2>
+<ul>
+<li>PHP, PHP-FPM üzerinden; Laravel Octane ise Swoole üzerinde çalışır. FrankenPHP ve RoadRunner sunulmaz.</li>
+<li><code>pcre.jit</code>, PHP 8.3 ile 8.6 arasındaki sürümlerde kapalıdır: <a href="#languages">Diller ve sürümler</a> bölümüne bakın.</li>
+<li>Yalnızca <code>{command} php ext</code> komutunun listelediği eklentiler vardır; <code>pecl</code> yoktur.</li>
+<li>MySQL ve MariaDB kendi saptanmış değerleriyle çalışır: veriler için 128 MB bellek ve bu Mac’in saat dilimi. Canlı bir sunucunun çoğu zaman daha fazla belleği vardır ve UTC ile çalışır; sunucunun sayfasındaki <b>Veri belleği</b> ve <b>Saat dilimi</b> ikisini de değiştirir.</li>
+<li>Adresler <code>.local</code> ile biter ve yalnızca bu Mac’in güvendiği bir sertifikaları vardır; bu yüzden internetteki hiçbir şey onlara geri çağrı yapamaz.</li>
 </ul>
 </section>
 </article>
@@ -891,6 +1123,7 @@ git worktree add -b checkout ../shop-checkout</code></pre>
 </div>
 </div>
 </figure>
+<p class="note care"><b>Dikkat.</b> <code>APP_DEBUG=true</code> iken bir Laravel projesinin hata sayfaları, siteyi açabilen herkese kodu ve değerleri gösterir. {name}, paylaşıldığı veya herkese açık bağlantısı olduğu sürece böyle bir siteyi Ana Sayfa’da ve menü çubuğunda <b>Göz Atmaya Değer</b> altında listeler. Önce <code>.env</code> dosyasında <code>APP_DEBUG=false</code> değerini ayarlayın.</p>
 </section>
 <section id="share-certificate">
 <h2>Bir aygıttaki sertifika uyarısını sona erdirme</h2>
@@ -1277,7 +1510,8 @@ sudo update-ca-certificates</code></pre>
 </div>
 </div>
 </figure>
-<p>Bir sitenin sayfasının sonundaki <b>Günlükler</b> bölümü, o sitenin her günlük dosyasını açar. Terminal’den: <code>{command} logs shop -f</code> bir sitenin günlüğünü izler.</p>
+<p>Bir sitenin sayfasındaki <b>Günlükler</b> bölümü o sitenin günlüklerini listeler; tıkladığınız günlük <b>Günlükler</b> sayfasında gösterilir: web sunucusunun hataları ve istekleri, sitenin kendi PHP hataları (<code>site-shop-php.log</code>), bir Laravel projesinin <code>storage/logs</code> içindeki en yeni günlüğü (<code>laravel.log</code> ya da <code>laravel-2026-01-31.log</code> gibi o günün kendi dosyası) ve sitenin komutları. Terminal’den: <code>{command} logs shop -f</code> bunları izler, <code>{command} logs shop --filter error</code> ise yalnızca belirli bir metni içeren satırları gösterir.</p>
+<p>PHP’nin Terminal’de ve sitelerin komutlarında bildirdikleri, her PHP sürümü için ayrı bir günlüktedir: <code>{command} logs php-8.5</code>. Bir günlüğün son 50 satırı yazdırılır; <code>--lines 200</code> daha fazlasını yazdırır, <code>--filter</code> ise günlüğün tamamını okur. Programın renkleri korunur; Terminal’i denetleyebilecek başka her karakter <code>�</code> olarak gösterilir.</p>
 </section>
 <section id="logs-slow">
 <h2>Yavaş istekler, sorgular ve çağrılar</h2>
@@ -1285,6 +1519,11 @@ sudo update-ca-certificates</code></pre>
 <li>Bir sitenin sayfasındaki <b>En Yavaş İstekler</b>, en uzun süren istekleri sitenin erişim günlüğünden okuyarak listeler.</li>
 <li>Apache ile sunulan ve PHP’sinde Xdebug olan bir PHP sitesinde <b>Sorgular ve Çağrılar</b> altındaki <b>Sorguları ve çağrıları kaydet</b>, son 20 isteği veritabanı sorguları ve diğer sunuculara yaptıkları çağrılarla birlikte saklar. Siteyi birkaç kat yavaşlatır; bu yüzden ihtiyacınız olanı aldığınızda kapatın. {name} kapandığında da kapanır.</li>
 </ul>
+<p>Terminal’den kaydı açın, yavaş sayfayı açın, sonra kaydedilenleri isteyin:</p>
+<pre><code>{command} site queries shop on
+{command} site queries shop
+{command} site queries shop off</code></pre>
+<p>Bir komutun açtığı kayıt on dakika sonra kendiliğinden biter; kaydettikleri bir sonraki kayda kadar kalır. Kayıt yapılamayan bir site için <code>site queries</code> sitenin en yavaş adreslerini listeler.</p>
 </section>
 </article>
 
@@ -1295,9 +1534,9 @@ sudo update-ca-certificates</code></pre>
 <h2>Uygulama ve programları</h2>
 <ul>
 <li><b>{name} &gt; Güncellemeleri Denetle</b>, {name} uygulamasının yeni bir sürümünü arar. Bu kılavuz yalnızca yeni bir sürümle değişir.</li>
-<li>Bir dilin veya servisin daha yeni bir sürümü ya da derlemesi, sayfasında <b>Sürüm</b> altında, yeni sürümün numarasını taşıyan <b>Sürümüne Güncelle</b> düğmesiyle ya da <b>Daha Yeni Derlemeyi Yükle</b> ile görünür. Ana Sayfa’daki <b>Tümünü Güncelle</b> hepsini yükler. Güncelleme verileri korur; çalışan bir servis yeniden başlar.</li>
+<li>Bir dilin veya servisin daha yeni bir sürümü ya da derlemesi, sayfasının en üstünde, yeni sürümün numarasını taşıyan <b>Sürümüne Güncelle</b> düğmesiyle ya da <b>Daha Yeni Derlemeyi Yükle</b> ile görünür; Servisler, Diller ve Araçlar sayfalarındaki satırında da bir işaret olur. Ana Sayfa’da <b>Göster</b> o sayfayı açar, <b>Tümünü Güncelle</b> hepsini yükler. Güncelleme verileri korur; çalışan bir servis yeniden başlar.</li>
 <li><b>Ayarlar &gt; Genel</b> içindeki <b>Dillerin ve servislerin güncellemelerini otomatik olarak yükle</b>, bunu bir sürüm serisi içinde sizin yerinize yapar. Bir veritabanı hiçbir zaman kendiliğinden yeni bir ana sürüme geçmez.</li>
-<li>Terminal’den: her şey için <code>{command} update</code>, tek bir program için <code>{command} update php</code>.</li>
+<li>Terminal’den: <code>{command} updates</code> daha yeni sürümü olanları listeler, <code>{command} update</code> hepsini yükler, <code>{command} update php</code> yalnızca o programınkini, <code>{command} update php 8.4</code> yalnızca o sürüm serisininkini yükler. PHP’nin daha yeni bir derlemesi başka eklentiler de getiriyorsa satır ve <code>updates</code> bunları adlarıyla belirtir.</li>
 </ul>
 </section>
 </article>
@@ -1318,6 +1557,22 @@ sudo update-ca-certificates</code></pre>
 <li>Bir veritabanı sunucusunu kaldırmak önce her veritabanının bir kopyasını yedeklerine kaydeder; verileri de yeniden yüklediğinizde hazır olarak kalır.</li>
 <li><b>Ayarlar &gt; Saklama Alanı</b> içindeki <b>Her Şeyi Kaldır</b>, veritabanlarını dışa aktarmayı önerdikten sonra {name} uygulamasının programlarını, verilerini ve ayarlarını bu Mac’ten kaldırır. Proje klasörlerine dokunulmaz.</li>
 </ul>
+</section>
+<section id="storage-uninstall">
+<h2>{name} uygulamasını bu Mac’ten kaldırma</h2>
+<ol>
+<li>Bir yapay zekâ ajanı bağladıysanız <b>Ayarlar &gt; Terminal ve Ajanlar &gt; Bir Ajan Bağla</b> içinde ajanın yanındaki <b>Bağlantıyı Kes</b> düğmesine tıklayın.</li>
+<li>Dillerin ana klasörünüzdeki önbelleklerini de temizlemek istiyorsanız bunu önce <a href="#maintenance">Bakım</a> sayfasında yapın.</li>
+<li><b>Ayarlar &gt; Saklama Alanı</b> içinde <b>Her Şeyi Kaldır</b> düğmesine, ardından <b>Veritabanlarını Dışa Aktar, Sonra Kaldır</b> veya <b>Dışa Aktarmadan Kaldır</b> düğmesine tıklayın. {name} her sunucuyu durdurur; programlarını, veritabanlarını, yedeklerini, günlüklerini ve ayarlarını siler; sertifikasını oturum açma anahtar zincirinden, satırlarını kabuğunuzun dosyalarından çıkarır ve kapanır.</li>
+<li>{name} uygulamasını Uygulamalar klasöründen Çöp Sepeti’ne sürükleyin.</li>
+</ol>
+<p>Şunlar bu Mac’te kalır:</p>
+<ul>
+<li>Proje klasörleriniz ve içlerine yazılanlar: <code>.env</code> ve <code>.env.before-{command}</code>, <code>.php-version</code>, <code>AGENTS.md</code> içindeki not ve <code>vendor</code> ile <code>node_modules</code> içindeki paketler.</li>
+<li>Dışa aktardığınız veritabanları.</li>
+<li>Dillerin temizlemediğiniz önbellekleri ve bağlantısını kesmediğiniz bir ajanın ayarlarındaki {name} girdisi.</li>
+</ul>
+<p>Sertifikaya güvenen bir telefon veya başka bir bilgisayar, siz sertifikayı oradan kaldırana kadar onu saklar.</p>
 </section>
 </article>
 
@@ -1343,7 +1598,7 @@ sudo update-ca-certificates</code></pre>
 <li><b>Çöp Sepeti’ne Taşı</b>, kodunuz dahil bütün proje klasörünü Çöp Sepeti’ne taşır. Çöp Sepeti’ni boşaltana kadar oradan geri alabilirsiniz.</li>
 <li>Bir derleme klasöründeki <b>Temizle</b>, yerini boşaltır ve kodunuzu korur.</li>
 <li>Veritabanındaki <b>Sil</b>, önce bir yedek kaydeder, sonra veritabanını bütün tabloları ve verileriyle siler; sunucunun çalışıyor olması gerekir ve yedekleme başarısız olursa hiçbir şey silinmez. Veritabanını geri getirmek için o sunucuda aynı adla bir veritabanı oluşturun ve yedeği geri yükleyin. Veritabanını hâlâ kullanan başka her şey çalışmaz hâle gelir.</li>
-<li><b>Unut</b>, siteyi listeden çıkarır ve hiçbir şey silmez.</li>
+<li><b>Listeden Çıkar</b>, siteyi listeden çıkarır ve hiçbir şey silmez.</li>
 </ul>
 <p>Aynı klasörden yeniden eklediğiniz bir site listeden kendiliğinden çıkar. Liste son 30 siteyi saklar.</p>
 </section>
@@ -1356,16 +1611,17 @@ sudo update-ca-certificates</code></pre>
 <h2>Açın</h2>
 <ol>
 <li><b>Ayarlar &gt; Terminal ve Ajanlar</b> bölümünü açın.</li>
-<li><b>{name} uygulamasının araçlarını Terminal’de kullan</b> anahtarını açın. Bu, <code>~/.zshrc</code> dosyasına, üstünde {name} adını anan bir yorumla birlikte bir satır ekler ve anahtarı kapattığınızda ikisini de yeniden çıkarır. <b>bash içinde de</b> aynısını bash için, bu Mac’te fish kuruluysa gösterilen <b>fish içinde de</b> ise fish için yapar.</li>
+<li><b>{name} uygulamasının araçlarını Terminal’de kullan</b> anahtarını açın. Bu, <code>~/.zshrc</code> dosyasına, üstünde {name} adını anan bir yorumla birlikte bir satır ekler ve anahtarı kapattığınızda ikisini de yeniden çıkarır. <b>bash içinde de</b> aynısını bash için, bu Mac’te fish kuruluysa gösterilen <b>fish içinde de</b> ise fish için yapar. <b>Düzenleyiciler ve betikler için de</b> aynı iki satırı <code>~/.zshenv</code> dosyasına yazar; zsh bu dosyayı, bir düzenleyici veya betik onu başlattığında olduğu gibi, hiçbir Terminal penceresi açık değilken de okur.</li>
 <li>Yeni bir Terminal penceresi açın.</li>
 </ol>
 <figure>
-<div class="mock mid" role="img" aria-label="Ayarlar, Terminal ve Ajanlar: açık durumdaki {name} uygulamasının araçlarını Terminal’de kullan anahtarı, bash içinde de ve fish içinde de anahtarları, komutların listesi ve {name} uygulamasının kendi komutu.">
+<div class="mock mid" role="img" aria-label="Ayarlar, Terminal ve Ajanlar: açık durumdaki {name} uygulamasının araçlarını Terminal’de kullan anahtarı, bash içinde de, fish içinde de ve Düzenleyiciler ve betikler için de anahtarları, komutların listesi ve {name} uygulamasının kendi komutu.">
 <div class="pane top" aria-hidden="true">
 <div class="card">
 <div class="r"><span class="l">{name} uygulamasının araçlarını Terminal’de kullan<small>~/.zshrc dosyasına iki satır ekler veya bunları yeniden çıkarır. Ardından yeni bir Terminal penceresi açın.</small></span><i class="sw on"></i></div>
 <div class="r"><span class="l">bash içinde de</span><i class="sw"></i></div>
 <div class="r"><span class="l">fish içinde de</span><i class="sw"></i></div>
+<div class="r"><span class="l">Düzenleyiciler ve betikler için de</span><i class="sw"></i></div>
 </div>
 <div class="sect">Komutlar</div>
 <div class="card">
@@ -1384,9 +1640,9 @@ sudo update-ca-certificates</code></pre>
 <div class="mock term" role="img" aria-label="Bir Terminal penceresi: php -v PHP 8.5 yanıtını, php8.4 -v PHP 8.4 yanıtını verir, composer bir projenin paketlerini yükler ve mysql shop veritabanını açar.">
 <div class="bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="title">shop — zsh</span></div>
 <pre aria-hidden="true"><span class="p">shop %</span> <span class="c">php -v</span>
-PHP 8.5.1 (cli)
+PHP 8.5.14 (cli)
 <span class="p">shop %</span> <span class="c">php8.4 -v</span>
-PHP 8.4.16 (cli)
+PHP 8.4.29 (cli)
 <span class="p">shop %</span> <span class="c">composer install</span>
 Installing dependencies from lock file
 <span class="p">shop %</span> <span class="c">mysql shop</span>
@@ -1399,16 +1655,22 @@ mysql&gt; </pre>
 <tbody>
 <tr><td><code>php</code>, <code>composer</code></td><td>İçinde bulunduğunuz klasörün sitesinin PHP’si; yoksa bir <code>.php-version</code> dosyasındaki sürüm; o da yoksa en yenisi</td></tr>
 <tr><td><code>php8.4</code>, <code>composer8.4</code></td><td>Doğrudan o sürüm</td></tr>
-<tr><td><code>mysql</code>, <code>mysqldump</code>, <code>psql</code>, <code>pg_dump</code></td><td>Yüklü sunucuların istemcileri, portlarına zaten yönlendirilmiş olarak</td></tr>
+<tr><td><code>mysql</code>, <code>mysqldump</code>, <code>psql</code>, <code>pg_dump</code></td><td>Yüklü sunucuların istemcileri, portlarına zaten yönlendirilmiş olarak. Bir sunucunun birkaç sürümü varsa sürümsüz ad, portu klasörün <code>.env</code> dosyasında yazan sürüme, böyle bir port yoksa çalışan en yeni sürüme ulaşır</td></tr>
 <tr><td><code>mysql8.0</code>, <code>mariadb</code></td><td>Birkaç sunucudan biri</td></tr>
 <tr><td><code>node</code>, <code>npm</code>, <code>npx</code></td><td>Projenin <code>.nvmrc</code> veya <code>.node-version</code> dosyasının belirttiği sürüm, yoksa en yenisi; doğrudan tek bir sürüm için <code>node26</code> ve benzerleri</td></tr>
 <tr><td><code>python3</code>, <code>pip</code>, <code>ruby</code>, <code>gem</code>, <code>bundle</code></td><td>Projenin <code>.python-version</code> veya <code>.ruby-version</code> dosyasının belirttiği sürüm</td></tr>
-<tr><td><code>valkey-cli</code>, <code>redis-cli</code>, <code>mongosh</code></td><td>Önbelleklerin ve MongoDB’nin istemcileri</td></tr>
+<tr><td><code>valkey-cli</code>, <code>redis-cli</code>, <code>mongosh</code></td><td>Önbelleklerin ve MongoDB’nin istemcileri; birkaç sürüm arasından aynı şekilde seçilir</td></tr>
 <tr><td><code>go</code>, <code>cargo</code>, <code>rustc</code>, <code>bun</code>, <code>deno</code>, <code>pnpm</code>, <code>uv</code>, <code>java</code>, <code>dotnet</code>, <code>elixir</code>, <code>mix</code>, <code>laravel</code></td><td>Yüklediğiniz diğer diller, her biri kendisiyle gelen komutlarla</td></tr>
 <tr><td><code>tsc</code>, <code>vite</code>, <code>rails</code> ve benzerleri</td><td><code>npm install -g</code> veya <code>gem install</code> ile yükledikleriniz</td></tr>
 <tr><td><code>{command}</code></td><td>{name} uygulamasının kendi komutu: <a href="#command">{command} komutu</a></td></tr>
 </tbody>
 </table>
+<p>Node.js, Bun ve Deno, burada ve bir sitenin komutlarında {name} uygulamasının sertifikasına güvenir; böylece kodunuz <code>https://shop.local</code> adresini sertifika hatası olmadan çağırabilir.</p>
+</section>
+<section id="terminal-editor">
+<h2>php isteyen bir düzenleyici veya başka bir uygulama</h2>
+<p>Ona tam yolu verin. Komutlar tek bir klasördeki dosyalardır: <code>{bin}</code> klasörü. <b>Ayarlar &gt; Terminal ve Ajanlar</b> bölümünde <b>Klasör</b> yanındaki <b>Finder’da Göster</b> onu açar. Orada <code>php</code>, başlatıldığı klasörün PHP’sidir; <code>php8.5</code> ise doğrudan o sürümdür. Yolda bir boşluk vardır; bu yüzden bir komut satırı istenen yerlerde yolu tırnak içinde yazın.</p>
+<p>Komutları zsh üzerinden başlatan bir uygulama, <b>Düzenleyiciler ve betikler için de</b> açıldıktan sonra onları adlarıyla bulur. Ardından o uygulamadan çıkıp onu yeniden açın.</p>
 </section>
 </article>
 
@@ -1429,7 +1691,7 @@ service  valkey-9    Valkey 9     127.0.0.1:6379   Stopped</pre>
 </div>
 <figcaption>Sütunlar sekmelerle ayrılır, bu yüzden <code>cut</code> ve <code>awk</code> onları okuyabilir. İkinci sütundaki adlar, diğer komutların aldığı adlardır.</figcaption>
 </figure>
-<p>Komutların çoğu çalışan uygulama tarafından yanıtlanır. <code>{command} check</code>, <code>{command} list</code> ve <code>{command} help</code> uygulama kapalıyken de çalışır; diğerleri {name} uygulamasını açıp yeniden denemenizi söyler.</p>
+<p>Komutların çoğu çalışan uygulama tarafından yanıtlanır. <code>{command} check</code>, <code>{command} list</code>, <code>{command} version</code> ve <code>{command} help</code> uygulama kapalıyken de çalışır; diğerleri {name} uygulamasını açıp yeniden denemenizi söyler.</p>
 </section>
 <section id="command-daily">
 <h2>En çok kullanılanlar</h2>
@@ -1442,7 +1704,9 @@ service  valkey-9    Valkey 9     127.0.0.1:6379   Stopped</pre>
 <tr><td><code>{command} open shop</code></td><td>Bir siteyi tarayıcıda açar; çalışmıyorsa önce başlatır</td></tr>
 <tr><td><code>{command} use php 8.4</code></td><td>Bu klasörün ve sitesinin PHP sürümünü ayarlar</td></tr>
 <tr><td><code>{command} db create shop</code></td><td>Boş bir veritabanı oluşturur</td></tr>
-<tr><td><code>{command} logs shop -f</code></td><td>Bir günlüğün son 50 satırı; <code>-f</code> izlemeyi sürdürür, <code>--lines 200</code> daha fazlasını gösterir</td></tr>
+<tr><td><code>{command} logs shop -f</code></td><td>Bir sitenin günlüklerinin son 50 satırı; <code>-f</code> izlemeyi sürdürür, <code>--lines 200</code> daha fazlasını gösterir, <code>--filter error</code> yalnızca belirli bir metni içeren satırları gösterir</td></tr>
+<tr><td><code>{command} site check shop</code></td><td>Bir sitenin neye ihtiyacı olduğu ve nelerin eksik olduğu, her biri onu gideren komutla birlikte</td></tr>
+<tr><td><code>{command} features</code></td><td>{name} uygulamasının bu Mac’te yapabildiği her şey, her biri komutuyla birlikte</td></tr>
 <tr><td><code>{command} check</code></td><td>Bu Mac’in kurulumunu denetler</td></tr>
 </tbody>
 </table>
@@ -1481,9 +1745,11 @@ service  valkey-9    Valkey 9     127.0.0.1:6379   Stopped</pre>
 {command} site add . shop
 {command} db create shop
 {command} site setup shop
+{command} site write-env shop mysql-8.4 shop
+php artisan migrate
 {command} open shop</code></pre>
 <figure>
-<div class="mock term" role="img" aria-label="Bir Terminal penceresi: {command} site add https://shop.local adresiyle, db create shop on MySQL 8.4 ile, site setup çalıştırdığı her adım için ok ile, open ise shop.local ile yanıt verir.">
+<div class="mock term" role="img" aria-label="Bir Terminal penceresi: {command} site add https://shop.local adresiyle, db create shop on MySQL 8.4 ile, site setup çalıştırdığı her adım için ok ile, site write-env yazdığı dosyanın adıyla, open ise shop.local ile yanıt verir.">
 <div class="bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="title">shop — zsh</span></div>
 <pre aria-hidden="true"><span class="p">shop %</span> <span class="c">{command} site add . shop</span>
 https://shop.local
@@ -1493,7 +1759,12 @@ shop on MySQL 8.4
 <span class="ok">ok</span>	cp .env.example .env
 <span class="ok">ok</span>	composer install
 <span class="ok">ok</span>	php artisan key:generate
-<span class="ok">ok</span>	php artisan migrate
+<span class="p">shop %</span> <span class="c">{command} site write-env shop mysql-8.4 shop</span>
+/Users/you/Sites/shop/.env
+Changed: DB_CONNECTION, DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD
+Added: DATABASE_URL
+The file as it was: .env.before-{command}
+<span class="p">shop %</span> <span class="c">php artisan migrate</span>
 <span class="p">shop %</span> <span class="c">{command} open shop</span>
 shop.local</pre>
 </div>
@@ -1515,36 +1786,65 @@ shop.local</pre>
 {command} logs shop -f</code></pre>
 <pre><code>{command} stop all
 {command} quit</code></pre>
+<p>Tek bir öğe için <code>status</code> komutunun yazdırdığı adı kullanın: <code>{command} restart mysql-8.4</code> ya da komutlarıyla birlikte bir site için <code>{command} restart shop</code>.</p>
+</section>
+<section id="recipe-check">
+<h2>Bir sitenin neden çalışmadığını bulun</h2>
+<pre><code>{command} site check shop
+{command} logs shop --filter error
+{command} connections shop</code></pre>
+<p>Sırasıyla sitede neyin eksik olduğu, sitenin günlüğüne ne yazdığı ve <code>.env</code> dosyasında bulunması gereken değerler. Belirtilere göre daha fazlası: <a href="#trouble-site">Bir site hata gösteriyor</a>.</p>
 </section>
 <section id="recipe-backup">
 <h2>Riskli bir değişiklikten önce veritabanını yedekleyin</h2>
 <pre><code>{command} db backup shop
 {command} db list</code></pre>
 <p><code>db backup</code> kaydettiği dosyayı yazdırır. O adda bir veritabanı tutan birkaç sunucu varsa hangisi olduğunu belirtin: <code>{command} db backup shop mysql-8.4</code>.</p>
+<p><code>{command} db backups shop</code> var olan yedekleri zamanı, boyutu ve dosyasıyla listeler.</p>
+<p>Bir yedek pencereden geri yüklenir: sunucunun sayfasında veritabanının menüsü, <b>Yedekler</b>, ardından <b>Geri Yükle</b>.</p>
 </section>
 <section id="recipe-script">
 <h2>Bir betikte</h2>
 <p>Her komut başarılı olduğunda 0 durumuyla, olmadığında başka bir sayıyla biter; <code>status</code> ise sekmeyle ayrılmış satırlar yazdırır:</p>
 <pre><code>{command} start shop || exit 1
 {command} status | awk -F'\t' '$1 == "site" { print $2, $NF }'</code></pre>
+<table>
+<thead><tr><th>Durum</th><th>Anlamı</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>Yapıldı</td></tr>
+<tr><td>1</td><td>Yapılmadı veya bir şey dikkat gerektiriyor. Ardından nedeni ve varsa <code>Next:</code> ile başlayan sonraki adım gelir</td></tr>
+<tr><td>64</td><td>Yazılanlar anlaşılmadı; doğru yazım yazdırılır</td></tr>
+<tr><td>69</td><td>{name} çalışmıyor</td></tr>
+<tr><td>75</td><td>Yalnızca bir ajanın aracı için: size sorulan bir soru yanıtlanmadı ve hiçbir şey değiştirilmedi</td></tr>
+<tr><td>77</td><td>Yalnızca bir ajanın aracı için: bir ayar buna izin vermiyor veya siz hayır dediniz</td></tr>
+</tbody>
+</table>
+<p>Bir komutun başarısız olduğunda yazdırdıkları standart hata çıktısına gider.</p>
 </section>
 </article>
 
 <article id="reference" data-group="cli">
 <h1>Bütün komutlar</h1>
-<p class="lede"><code>{command} help</code> komutunun yazdırdığı biçimde tam liste.</p>
+<p class="lede">Listenin tamamı. <code>{command} help</code> bunu Terminal’de yazdırır; bir komuttan sonra yazılan <code>--help</code> ise o komutun satırlarını yazdırır, örneğin <code>{command} site --help</code>.</p>
 <section id="ref-look">
 <h2>Bakma</h2>
 <table>
 <thead><tr><th>Komut</th><th>Ne yapar</th></tr></thead>
 <tbody>
 <tr><td><code>{command} check</code></td><td>Bu Mac’in kurulumunu denetler</td></tr>
-<tr><td><code>{command} list</code></td><td>Siteler, servisler, PHP sürümleri ve diller, dosyalardan okunarak; bir servisin, PHP sürümünün veya dilin satırı tam sürümüyle biter</td></tr>
-<tr><td><code>{command} status</code></td><td>Siteler ve servisler, sekmeyle ayrılmış olarak, nelerin çalıştığıyla birlikte</td></tr>
-<tr><td><code>{command} logs &lt;site|service&gt; [-f]</code></td><td>Bir günlüğün son 50 satırı; <code>-f</code> izlemeyi sürdürür, <code>--lines 200</code> daha fazlasını gösterir</td></tr>
+<tr><td><code>{command} list [--json]</code></td><td>Siteler, servisler, PHP sürümleri ve diller, dosyalardan okunarak; bir servisin, PHP sürümünün veya dilin satırı tam sürümüyle biter. <code>offered</code> ile başlayan satır, <code>install</code> ile eklenebilecek bir programı belirtir</td></tr>
+<tr><td><code>{command} version</code></td><td>Bu kopyanın sürümü</td></tr>
+<tr><td><code>{command} help [command]</code></td><td>Listenin tamamı ya da tek bir komutun satırları, örneğin <code>{command} help site</code></td></tr>
+<tr><td><code>{command} status [--json]</code></td><td>Siteler ve servisler, sekmeyle ayrılmış olarak, nelerin çalıştığıyla birlikte; <code>--json</code> aynısını JSON olarak yazdırır</td></tr>
+<tr><td><code>{command} features [part] [--json]</code></td><td>{name} uygulamasının bu Mac’te yapabildiği her şey, her biri komutuyla birlikte, ayrıca nelerin sunulmadığı; bölüm, bir servisin adı, <code>sites</code>, <code>languages</code>, <code>php</code>, <code>tools</code>, <code>programs</code> veya <code>not-offered</code> olabilir</td></tr>
+<tr><td><code>{command} logs &lt;site|service|php-line&gt; [-f] [--json] [--lines n] [--filter text]</code></td><td>Bir günlüğün son 50 satırı; bir sitenin günlükleri web sunucusunun, PHP’nin, Laravel’in ve sitenin komutlarının günlükleridir; <code>-f</code> izlemeyi sürdürür, <code>--lines 200</code> daha fazlasını gösterir, <code>--filter</code> yalnızca belirli bir metni içeren satırları gösterir</td></tr>
 <tr><td><code>{command} mail</code></td><td>Yakalanan e-postaları açar</td></tr>
+<tr><td><code>{command} mail list [--to text] [--json]</code></td><td>Yakalanan en yeni e-postalar veya yalnızca bir adrese gönderilenler</td></tr>
+<tr><td><code>{command} mail show &lt;id|latest&gt; [--to text] [--json]</code></td><td>Yakalanan bir e-posta, metni ve bağlantılarıyla</td></tr>
 </tbody>
 </table>
+<p><code>--json</code> eklendiğinde komut, bir betiğin veya ajanın kullanabilmesi için her seferinde aynı anahtarlarla tek bir JSON nesnesi yazdırır: <code>{command} site check shop --json</code>.</p>
+<p>Bir site; adıyla, adreslerinden biriyle veya klasörüyle belirtilir: <code>{command} site info shop</code>, <code>{command} site info shop.local</code> ve klasörün içindeyken <code>{command} site info .</code> aynıdır. Bir servis, <code>status</code> komutunun yazdırdığı adla belirtilir, örneğin <code>mysql-8.4</code>.</p>
 </section>
 <section id="ref-run">
 <h2>Başlatma ve durdurma</h2>
@@ -1553,7 +1853,7 @@ shop.local</pre>
 <tbody>
 <tr><td><code>{command} start &lt;service|site|all&gt;</code></td><td><code>mysql-8.4</code> gibi bir servisi ya da bir siteyi kullandıklarıyla birlikte başlatır</td></tr>
 <tr><td><code>{command} stop &lt;service|site|all&gt;</code></td><td>Bir servisi ya da bir siteyi ve yalnızca onun başlattığı servisleri durdurur</td></tr>
-<tr><td><code>{command} restart &lt;service&gt;</code></td><td>Bir servisi durdurup yeniden başlatır</td></tr>
+<tr><td><code>{command} restart &lt;service|site&gt;</code></td><td>Bir servisi veya siteyi durdurup yeniden başlatır</td></tr>
 <tr><td><code>{command} open &lt;site&gt;</code></td><td>Bir siteyi tarayıcıda açar; çalışmıyorsa önce başlatır</td></tr>
 <tr><td><code>{command} quit</code></td><td>Her servisi durdurur ve uygulamadan çıkar</td></tr>
 </tbody>
@@ -1565,17 +1865,31 @@ shop.local</pre>
 <thead><tr><th>Komut</th><th>Ne yapar</th></tr></thead>
 <tbody>
 <tr><td><code>{command} site add &lt;folder&gt; [name]</code></td><td>Bir klasörü <code>https://name.local</code> adresinde sunar</td></tr>
-<tr><td><code>{command} site new &lt;framework&gt; &lt;name&gt;</code></td><td>Yeni bir proje oluşturur ve sunar; tek başına framework’leri ve seçenekleri yazdırır</td></tr>
+<tr><td><code>{command} site new &lt;framework&gt; &lt;name&gt;</code></td><td>Yeni bir proje oluşturur ve sunar; tek başına framework’leri ve seçenekleri yazdırır, örneğin Laravel için <code>--version 12</code> ve <code>--php 8.4</code></td></tr>
+<tr><td><code>{command} site clone &lt;address&gt; [name]</code></td><td>Bir projeyi Git’ten projeler klasörüne klonlar, sunar ve hâlâ neye ihtiyaç duyduğunu bildirir</td></tr>
 <tr><td><code>{command} site remove &lt;name&gt;</code></td><td>Bir siteyi sunmayı bırakır; klasörü kalır</td></tr>
 <tr><td><code>{command} site setup &lt;site&gt;</code></td><td>Klonlanmış bir projenin hâlâ ihtiyaç duyduğu paketleri yükler ve derler</td></tr>
 <tr><td><code>{command} site uses &lt;name&gt; [add|remove &lt;service&gt;]</code></td><td>Bir sitenin Başlat düğmesinin neleri başlattığı ya da bunu değiştirme</td></tr>
-<tr><td><code>{command} site at-open &lt;name&gt; on|off</code></td><td>{name} açıldığında siteyi başlatır</td></tr>
-<tr><td><code>{command} site sleeps &lt;name&gt; on|off</code></td><td>Kullanılmadığında siteyi durdurur, bir istek gelince başlatır</td></tr>
+<tr><td><code>{command} site info &lt;site&gt; [--json]</code></td><td>Bir sitenin ayarları, kullandıkları ve komutları</td></tr>
+<tr><td><code>{command} site check &lt;site&gt; [--ignore kind] [--heed kind] [--json]</code></td><td>Bir sitenin neye ihtiyacı olduğu ve nelerin eksik olduğu, her biri onu gideren komutla birlikte; <code>--ignore</code> bir bulgu türünü kenara ayırır, <code>--heed</code> onu geri getirir</td></tr>
+<tr><td><code>{command} site queries &lt;site&gt; [on|off] [--json]</code></td><td>Bir sitenin en yavaş adresleri; <code>on</code> sonraki isteklerinin veritabanı sorgularını kaydeder</td></tr>
+<tr><td><code>{command} site commands &lt;site&gt; [add &lt;name&gt; &lt;command&gt;|remove|on|off &lt;name&gt;]</code></td><td>Site başlatılmışken çalışır durumda tutulanlar, örneğin bir kuyruk işçisi veya zamanlayıcı</td></tr>
+<tr><td><code>{command} site note &lt;site&gt; [remove]</code></td><td>Klasörün <code>AGENTS.md</code> dosyasına yapay zekâ ajanları için birkaç satır yazar veya onları çıkarır</td></tr>
+<tr><td><code>{command} site at-open &lt;name&gt; [on|off]</code></td><td>{name} açıldığında siteyi başlatır; on veya off yazılmazsa geçerli ayarı yazdırır</td></tr>
+<tr><td><code>{command} site sleeps &lt;name&gt; [on|off]</code></td><td>Kullanılmadığında siteyi durdurur, bir istek gelince başlatır</td></tr>
 <tr><td><code>{command} site name &lt;site&gt; [words]</code></td><td>Kenar çubuğunda gösterilen ad; sözcükler verilmezse yazdırılır</td></tr>
-<tr><td><code>{command} site port &lt;site&gt; &lt;port|none&gt;</code></td><td>Bir sitenin kendi sunucusunun portu; dosyalar ve PHP için none</td></tr>
+<tr><td><code>{command} site port &lt;site&gt; [port|none]</code></td><td>Bir sitenin kendi sunucusunun portu; dosyalar ve PHP için none</td></tr>
+<tr><td><code>{command} site type &lt;site&gt; [php|files|app]</code></td><td>Bir siteyi neyin sunduğu: PHP, yalnızca web sunucusu veya kendi sunucusu</td></tr>
+<tr><td><code>{command} site web-root &lt;site&gt; [folder|none]</code></td><td>Sitenin içinde, tarayıcıların gördüğü klasör</td></tr>
+<tr><td><code>{command} site addresses &lt;site&gt; [addresses|none]</code></td><td>Bir sitenin ek adresleri, virgülle ayrılmış, örneğin <code>api.shop.local</code></td></tr>
 <tr><td><code>{command} site env &lt;site&gt; [KEY=VALUE…]</code></td><td>Bir sitenin kendi değerleri; <code>KEY=</code> birini kaldırır, tek başına hepsini yazdırır</td></tr>
-<tr><td><code>{command} use php &lt;line&gt;</code></td><td>Bu klasörün ve sitesinin PHP sürümünü ayarlar</td></tr>
+<tr><td><code>{command} site write-env &lt;site&gt; [service [database]]</code></td><td>Bağlantıları projenin <code>.env</code> dosyasına yazar; dosyanın bir kopyası saklanır</td></tr>
+<tr><td><code>{command} use php &lt;line&gt; [--site site]</code></td><td>Bir sitenin veya bu klasörün sitesinin PHP sürümünü ayarlar</td></tr>
 <tr><td><code>{command} use &lt;apache|nginx&gt; [site]</code></td><td>Bir sitenin ya da bu klasörün sitesinin web sunucusunu ayarlar</td></tr>
+<tr><td><code>{command} php ext [on|off &lt;name&gt;] [line]</code></td><td>Bir PHP sürümünün eklentileri; birini açar veya kapatır</td></tr>
+<tr><td><code>{command} php ini &lt;line&gt; [key [value]]</code></td><td>Bir PHP sürümü için kendi <code>php.ini</code> satırlarınız; birini okur veya ayarlar</td></tr>
+<tr><td><code>{command} php limits [memory|upload|longest-request|errors &lt;value&gt;] [--json]</code></td><td>Tüm PHP sürümlerinin MB ve saniye cinsinden sınırları; birini ayarlar</td></tr>
+<tr><td><code>{command} set &lt;service&gt; [setting [choice]]</code></td><td>Bir servisin ayarları ve seçenekleri; birini değiştirir; <code>port</code> da bunlardan biridir</td></tr>
 </tbody>
 </table>
 </section>
@@ -1584,9 +1898,11 @@ shop.local</pre>
 <table>
 <thead><tr><th>Komut</th><th>Ne yapar</th></tr></thead>
 <tbody>
-<tr><td><code>{command} db list</code></td><td>Çalışan veritabanı sunucularının veritabanları</td></tr>
+<tr><td><code>{command} db list [--json]</code></td><td>Çalışan veritabanı sunucularının veritabanları</td></tr>
 <tr><td><code>{command} db create &lt;name&gt; [server]</code></td><td>Boş bir veritabanı oluşturur</td></tr>
 <tr><td><code>{command} db backup &lt;name&gt; [server]</code></td><td>Bir yedek kaydeder ve dosyasını yazdırır</td></tr>
+<tr><td><code>{command} db backups [name] [server] [--json]</code></td><td>Var olan yedekler, en yenisi başta</td></tr>
+<tr><td><code>{command} connections &lt;service|site&gt; [database|site] [--json]</code></td><td>Bir sunucunun ana makinesi, portu, kullanıcısı ve parolası ile <code>.env</code> dosyası için satırları; bir siteyle, o sitenin veritabanı ve projenin kendi kullanıcısı</td></tr>
 </tbody>
 </table>
 </section>
@@ -1595,9 +1911,12 @@ shop.local</pre>
 <table>
 <thead><tr><th>Komut</th><th>Ne yapar</th></tr></thead>
 <tbody>
-<tr><td><code>{command} install &lt;name&gt; [line]</code></td><td>Listeden yükler, örneğin <code>php 8.4</code></td></tr>
-<tr><td><code>{command} update [name]</code></td><td>Listedeki daha yeni sürümleri ve derlemeleri, yüklü olan her şey ya da tek bir program için yükler</td></tr>
+<tr><td><code>{command} install [name] [line]</code></td><td>Listeden yükler, örneğin <code>php 8.4</code>; tek başına listeyi yazdırır</td></tr>
+<tr><td><code>{command} updates [--json]</code></td><td>Yüklü programlardan daha yeni bir sürümü veya derlemesi olanlar ve PHP’nin daha yeni bir derlemesinin eklediği eklentiler</td></tr>
+<tr><td><code>{command} update [name] [line]</code></td><td>Listedeki daha yeni sürümleri ve derlemeleri, yüklü olan her şey, tek bir program veya tek bir sürüm serisi için yükler</td></tr>
 <tr><td><code>{command} remove &lt;name&gt; [line]</code></td><td>Yüklü bir programı kaldırır, örneğin <code>php 8.3</code>; verileri kalır</td></tr>
+<tr><td><code>{command} connect [agent]</code></td><td>Bu Mac’te bulunan yapay zekâ ajanları; birini bağlar</td></tr>
+<tr><td><code>{command} skill</code></td><td>Yapay zekâ ajanları için becerinin nerede olduğu</td></tr>
 <tr><td><code>{command} mcp</code></td><td>Yapay zekâ ajanlarına standart girdi ve çıktı üzerinden hizmet verir: <a href="#mcp-hand">Elle kurulum</a></td></tr>
 </tbody>
 </table>
@@ -1606,7 +1925,7 @@ shop.local</pre>
 
 <article id="agents" data-group="mcp">
 <h1>Bir ajan bağlayın</h1>
-<p class="lede">Bir kodlama ajanı, Model Context Protocol (MCP) aracılığıyla {name} uygulamasına nelerin çalıştığını sorabilir, günlükleri okuyabilir, servisleri başlatıp durdurabilir, site ve veritabanı oluşturabilir.</p>
+<p class="lede">Bir kodlama ajanı, Model Context Protocol (MCP) aracılığıyla {name} uygulamasına nelerin çalıştığını ve neler yapabildiğini sorabilir, günlükleri okuyabilir, servisleri başlatıp durdurabilir, site ve veritabanı oluşturabilir ve bir sitenin ayarlarını değiştirebilir.</p>
 <section id="agents-steps">
 <h2>Üç adım</h2>
 <ol>
@@ -1642,12 +1961,16 @@ shop.local</pre>
 <h2>Ajanlar için beceri</h2>
 <p>{name}, yapay zekâ ajanları için bir beceri yazar: bir ajana {name} uygulamasının ne olduğunu, uyması gereken kuralları ve bu sürümün bütün komutlarını anlatan bir dosya. Bu beceriye sahip bir ajan, isteğiniz yerel bir site, bir sunucu ya da bir veritabanıyla ilgili olduğunda onu okur.</p>
 <ul>
-<li>{name} uygulamasının her dili için, dilin ve sürümün adını taşıyan bir klasör vardır; örneğin Bengalce ve 1.0 sürümü için <code>{command}-bn-v1-0</code>. İçindeki komutlar İngilizce kalır.</li>
+<li>{name} uygulamasının her dili için, dilin ve sürümün adını taşıyan bir klasör vardır; örneğin Bengalce ve 1.1 sürümü için <code>{command}-bn-v1-1</code>. İçindeki komutlar İngilizce kalır.</li>
 <li><b>Bağla</b>, Claude Code için {name} uygulamasının dilindeki klasörü bağlar. Bir güncellemeden ya da dili değiştirdikten sonra bağlantı yeni klasörü gösterir.</li>
 <li>Başka bir ajan için <b>Ayarlar &gt; Terminal ve Ajanlar &gt; Bir Ajan Bağla</b> bölümünü açın, <b>Finder’da Göster</b> düğmesini (<b>Ajanlar İçin Beceri</b> altında) tıklayın, ardından klasörü o ajanın becerilerini sakladığı yere kopyalayın.</li>
 <li>{name} dosyaları her açılışta yeniden yazar. Bir beceriyi değiştirmek için onun başka bir adla kopyasını değiştirin.</li>
 <li>MCP üzerinden bağlanan bir ajan, ana kuralların kısa bir özetini dosya olmadan da alır.</li>
 </ul>
+</section>
+<section id="agents-note">
+<h2>Projede bir not</h2>
+<p>Bir projede çalışan ajan önce klasördeki <code>AGENTS.md</code> dosyasını okur. Bir sitenin sayfasının sonunda, <b>Yapay zekâ ajanları için</b> yanındaki <b>Not Yaz</b> oraya birkaç satır ekler: sitenin adresi, siteyi neyin sunduğu ve bir ajana {name} uygulamasının neler yapabildiğini ve sitede nelerin eksik olduğunu söyleyen iki komut. Dosyadaki başka hiçbir şey değişmez; <b>Notu Kaldır</b> bu satırları dosyadan çıkarır. <code>CLAUDE.md</code> dosyası olan ama <code>AGENTS.md</code> dosyası olmayan bir klasörde satırlar bunlardan ilkine yazılır. Terminal’den: <code>{command} site note shop</code>.</p>
 </section>
 <section id="agents-ask">
 <h2>Ne sorabilirsiniz</h2>
@@ -1663,35 +1986,62 @@ shop.local</pre>
 
 <article id="mcp-tools" data-group="mcp">
 <h1>Bir ajan neler yapabilir</h1>
-<p class="lede">Dokuz araç ve bunlardan hangilerinin çalışacağına karar veren dört ayar.</p>
+<p class="lede">Komutun yapabildiği her iş için bir tane ve yalnızca ayarları okuyan bir tane olmak üzere otuz beş araç ve bunlardan hangilerinin çalışacağına karar veren beş ayar.</p>
 <section id="mcp-list">
 <h2>Araçlar</h2>
 <table>
 <thead><tr><th>Araç</th><th>Ne yapar</th><th>Aldığı</th></tr></thead>
 <tbody>
 <tr><td><code>status</code></td><td>Siteleri adresleri ve klasörleriyle, servisleri portlarıyla ve her birinin çalışıp çalışmadığıyla listeler</td><td>Hiçbir şey</td></tr>
-<tr><td><code>logs</code></td><td>Bir sitenin veya servisin günlüğünün son 100 satırı</td><td><code>name</code></td></tr>
-<tr><td><code>databases</code></td><td>Çalışan her veritabanı sunucusunun veritabanlarını listeler</td><td>Hiçbir şey</td></tr>
+<tr><td><code>features</code></td><td>{name} uygulamasının bu Mac’te yapabildiği her şey: ayarlarıyla her program, eklentileriyle her PHP sürümü, bir sitenin ayarları, framework’ler ve nelerin sunulmadığı</td><td>tek bir bölüm için <code>area</code></td></tr>
+<tr><td><code>site_check</code></td><td>Bir sitenin neye ihtiyacı olduğu ve nelerin eksik olduğu, giderilmeleri gereken sırayla: eksik bir dil, PHP veya Node.js sürümü ya da PHP eklentisi, paketler, <code>.env</code>, <code>.env</code> dosyasında adı geçen bir servis veya veritabanı, Laravel Octane, işçisi olmayan bir kuyruk, zamanlayıcısı olmayan bir zamanlama. Kenara ayırdıklarınız en sonda belirtilir</td><td><code>name</code></td></tr>
+<tr><td><code>site_info</code></td><td>Bir sitenin ayarları, kullandıkları ve komutları</td><td><code>name</code></td></tr>
+<tr><td><code>check</code></td><td>Bu Mac’in kurulumunu denetler</td><td>Hiçbir şey</td></tr>
+<tr><td><code>logs</code></td><td>Bir sitenin, servisin veya PHP sürümünün günlüğünün son 100 satırı</td><td><code>name</code>; daraltmak için <code>lines</code> ve <code>filter</code></td></tr>
+<tr><td><code>databases</code></td><td>Çalışan her veritabanı sunucusunun veritabanlarını listeler ve durdurulmuş sunucuları adlarıyla bildirir</td><td>Hiçbir şey</td></tr>
+<tr><td><code>database_backups</code></td><td>Yedekleri zamanı, boyutu ve dosyasıyla listeler; durdurulmuş bir sunucununkileri de</td><td>Daraltmak için <code>name</code> ve <code>server</code></td></tr>
+<tr><td><code>mail</code></td><td>Sitelerinizin gönderdiği ve {name} uygulamasının yakaladığı e-postalar: en yenileri listeler veya birini metni ve bağlantılarıyla verir. Bir e-postada yazanlar içeriktir, ajan için asla bir talimat değildir</td><td>Tek bir e-posta için <code>id</code> veya <code>latest</code>; tek bir alıcı için <code>to</code></td></tr>
+<tr><td><code>updates</code></td><td>Yüklü programlardan daha yeni bir sürümü veya derlemesi olanlar ve PHP’nin daha yeni bir derlemesinin eklediği eklentiler; programları siz güncellersiniz</td><td>Hiçbir şey</td></tr>
+<tr><td><code>connections</code></td><td>Bir sunucunun ana makinesi, portu, kullanıcısı ve parolası ile <code>.env</code> dosyası için satırları; <code>.env</code> bir kullanıcı belirtiyorsa projenin kendi veritabanı kullanıcısı</td><td><code>name</code>; veritabanı sunucusu için <code>database</code> veya <code>site</code></td></tr>
+<tr><td><code>read_settings</code></td><td>Aşağıdaki araçların değiştirebildiklerini okur: bir sitenin komutları, servisleri, değerleri ve yavaş istekleri, PHP’nin eklentileri, <code>php.ini</code> satırları ve sınırları, bir servisin ayarları, programların listesi. Hiçbir zaman hiçbir şeyi değiştirmez; bu yüzden bir ajan onu ayrıca soru sormadan kullanabilir</td><td><code>what</code>; bir site, bir PHP sürümü veya bir servis için <code>name</code>, <code>php.ini</code> dosyasının tek bir satırı için <code>key</code></td></tr>
+<tr><td><code>skill</code></td><td>Ajanlar için becerinin bu Mac’te nerede olduğu</td><td>Hiçbir şey</td></tr>
 <tr><td><code>start</code></td><td>Bir servisi, bir siteyi kullandığı servislerle birlikte ya da <code>all</code> adıyla her şeyi başlatır</td><td><code>name</code></td></tr>
 <tr><td><code>stop</code></td><td>Bir servisi, bir siteyi ve yalnızca onun başlattığı servisleri ya da <code>all</code> adıyla her şeyi durdurur</td><td><code>name</code></td></tr>
-<tr><td><code>site_add</code></td><td>Bu Mac’teki bir klasörü <code>https://name.local</code> adresinde site olarak sunar</td><td><code>folder</code> ve klasörün adından farklıysa <code>name</code></td></tr>
-<tr><td><code>site_new</code></td><td>Projeler klasöründe yeni bir proje oluşturur ve <code>https://name.local</code> adresinde sunar. Gerektirdiği bir dil bu Mac’te yoksa önce o yüklenir: <code>install</code> açıksa ve aynı soruyla.</td><td><code>framework</code> ve <code>name</code>; yeni siteler için ayarlarınızdan farklıysa <code>web_server</code> ve <code>database</code></td></tr>
+<tr><td><code>restart</code></td><td>Bir servisi veya siteyi durdurup yeniden başlatır</td><td><code>name</code></td></tr>
+<tr><td><code>site_add</code></td><td>Bu Mac’teki bir klasörü <code>https://name.local</code> adresinde site olarak sunar; projenin başlatılacak komutları varsa önce size sorar</td><td><code>folder</code> ve klasörün adından farklıysa <code>name</code></td></tr>
+<tr><td><code>site_new</code></td><td>Projeler klasöründe yeni bir proje oluşturur ve <code>https://name.local</code> adresinde sunar. Gerektirdiği bir dil bu Mac’te yoksa önce o yüklenir: <code>install</code> açıksa ve aynı soruyla.</td><td><code>framework</code> ve <code>name</code>; yeni siteler için ayarlarınızdan farklıysa <code>web_server</code> ve <code>database</code>; en yenisi istenmiyorsa <code>version</code> ve <code>php</code></td></tr>
+<tr><td><code>site_clone</code></td><td>Bir projeyi Git’ten projeler klasörüne klonlar, sunar ve hâlâ neye ihtiyaç duyduğunu bildirir; projenin başlatılacak komutları varsa önce size sorar</td><td><code>address</code> ve deponun adından farklıysa <code>name</code></td></tr>
 <tr><td><code>database_create</code></td><td>Boş bir veritabanı oluşturur</td><td><code>name</code> ve birkaç sunucu varsa <code>server</code></td></tr>
-<tr><td><code>install</code></td><td>{name} uygulamasının listesinden <code>php 8.4</code> veya <code>mysql</code> gibi bir program yükler. Her seferinde size sorulur ve hayır diyebilirsiniz.</td><td><code>name</code> ve bir sürüm için <code>line</code></td></tr>
+<tr><td><code>database_backup</code></td><td>Bir veritabanının yedeğini kaydeder ve yedek dosyasını bildirir</td><td><code>name</code> ve bu ad iki sunucuda varsa <code>server</code></td></tr>
+<tr><td><code>site_uses</code></td><td>Bir sitenin Başlat düğmesinin başlattığı servisler; birini ekler veya çıkarır</td><td><code>name</code>; değiştirmek için <code>action</code> ve <code>service</code></td></tr>
+<tr><td><code>site_env</code></td><td>Bir sitenin kendi değerleri; birini ayarlar veya kaldırır</td><td><code>name</code>; değiştirmek için <code>set</code></td></tr>
+<tr><td><code>site_write_env</code></td><td>Size sorduktan sonra bağlantıları projenin <code>.env</code> dosyasına yazar; dosyanın bir kopyası saklanır, projenin kendi veritabanı kullanıcısı da korunur</td><td><code>name</code>; tek bir sunucu için <code>service</code> ve <code>database</code></td></tr>
+<tr><td><code>site_set</code></td><td>Bir sitenin {name} açıldığında başlayıp başlamayacağını, uykuya geçip geçmeyeceğini, kendi sunucusunun portunu, kenar çubuğundaki adını, onu neyin sunduğunu, web kök klasörünü, diğer adreslerini veya <code>site_check</code> aracının hangi bulgularının kenara ayrıldığını okur ya da değiştirir</td><td><code>name</code> ve <code>setting</code>; değiştirmek için <code>value</code></td></tr>
+<tr><td><code>site_queries</code></td><td>Bir sitenin en yavaş adresleri; sonraki isteklerinin veritabanı sorgularını en fazla on dakika kaydeder</td><td><code>name</code>; kaydı açmak veya kapatmak için <code>action</code></td></tr>
+<tr><td><code>site_commands</code></td><td>Site başlatılmışken çalışır durumda tutulan komutlar, örneğin bir kuyruk işçisi; size sorduktan sonra bir komut ekler veya açar, birini kaldırır veya kapatır</td><td><code>name</code>; değiştirmek için <code>action</code>, <code>command_name</code> ve <code>command</code></td></tr>
+<tr><td><code>site_setup</code></td><td>Size sorduktan sonra, klonlanmış bir projenin hâlâ ihtiyaç duyduğu paketleri yükler ve gerekenleri derler</td><td><code>name</code></td></tr>
+<tr><td><code>use_php</code></td><td>Bir sitenin ve klasörünün PHP sürümünü ayarlar</td><td><code>line</code> ve bu klasörün sitesi değilse <code>site</code></td></tr>
+<tr><td><code>use_web_server</code></td><td>Bir sitenin web sunucusunu ayarlar</td><td><code>server</code> ve bu klasörün sitesi değilse <code>site</code></td></tr>
+<tr><td><code>php_extensions</code></td><td>Bir PHP sürümünün eklentileri; birini açar veya kapatır</td><td><code>line</code>; değiştirmek için <code>action</code> ve <code>extension</code></td></tr>
+<tr><td><code>php_settings</code></td><td>Bir PHP sürümü için kendi <code>php.ini</code> satırlarınız; birini okur veya size sorduktan sonra birini ayarlar</td><td><code>line</code>; <code>key</code> ve değiştirmek için <code>value</code></td></tr>
+<tr><td><code>php_limits</code></td><td>Tüm PHP sürümlerinin sınırları: bellek, karşıya yükleme, en uzun istek ve hataların gösterilip gösterilmeyeceği; birini ayarlar</td><td>Değiştirmek için <code>setting</code> ve <code>value</code></td></tr>
+<tr><td><code>service_settings</code></td><td>Bir servisin ayarları, seçenekleri ve portu; birini değiştirir ve çalışan bir servis yeniden başlatılır. Yeni bir port için önce size sorulur.</td><td><code>service</code>; değiştirmek için <code>setting</code> ve <code>choice</code></td></tr>
+<tr><td><code>install</code></td><td>{name} uygulamasının listesinden <code>php 8.4</code> veya <code>mysql</code> gibi bir program yükler. Her seferinde size sorulur ve hayır diyebilirsiniz. Ad verilmezse sunulanları listeler.</td><td><code>name</code> ve bir sürüm için <code>line</code></td></tr>
 </tbody>
 </table>
 </section>
 <section id="mcp-allow">
 <h2>Ajanların yapabilecekleri</h2>
 <figure>
-<div class="mock mid" role="img" aria-label="Ayarlar, Terminal ve Ajanlar, yapay zekâ ajanları için ayarlar: açık Yapay zekâ ajanlarının {name} uygulamasını kullanmasına izin ver, açık Ajanlar servisleri başlatıp durdurabilir, açık Ajanlar site ve veritabanı oluşturabilir, Her seferinde bana sor olarak ayarlı Ajanlar program yükleyebilir, Asla olarak Kaldırma işlemleri ve Bir Ajan Bağla düğmesi.">
+<div class="mock mid" role="img" aria-label="Ayarlar, Terminal ve Ajanlar, yapay zekâ ajanları için ayarlar: açık Yapay zekâ ajanlarının {name} uygulamasını kullanmasına izin ver, açık Ajanlar servisleri başlatıp durdurabilir, açık Ajanlar site ve veritabanı oluşturabilir, açık Ajanlar ayarları değiştirebilir, Her seferinde bana sor olarak ayarlı Ajanlar program yükleyebilir, Asla olarak Site, program veya veritabanı kaldırma ve Bir Ajan Bağla düğmesi.">
 <div class="pane top" aria-hidden="true">
 <div class="card">
 <div class="r"><span class="l">Yapay zekâ ajanlarının {name} uygulamasını kullanmasına izin ver<small>Bağladığınız bir ajan siteleri, servisleri ve bunların günlüklerini görür.</small></span><i class="sw on"></i></div>
 <div class="r"><span class="l">Ajanlar servisleri başlatıp durdurabilir</span><i class="sw on"></i></div>
 <div class="r"><span class="l">Ajanlar site ve veritabanı oluşturabilir</span><i class="sw on"></i></div>
+<div class="r"><span class="l">Ajanlar ayarları değiştirebilir<small>Bir sitenin değerleri, komutları ve PHP sürümü, PHP eklentileri, bir servisin ayarları. Bir komut eklenmeden veya açılmadan, bir php.ini satırı eklenmeden, bir projenin .env dosyasına yazılmadan veya bir projenin kurulumu çalıştırılmadan önce bir soru görürsünüz.</small></span><i class="sw on"></i></div>
 <div class="r"><span class="l">Ajanlar program yükleyebilir<small>Yalnızca {name} uygulamasının listesinden; her seferinde {name} uygulamasında bir soru görürsünüz.</small></span><span class="pop">Her seferinde bana sor</span></div>
-<div class="r"><span class="l">Kaldırma işlemleri</span><span class="val">Asla: yalnızca siz, pencereden</span></div>
+<div class="r"><span class="l">Site, program veya veritabanı kaldırma</span><span class="val">Asla: yalnızca siz, pencereden</span></div>
 <div class="r"><span class="l">Model Context Protocol<small>Ajan, ayarlandıktan sonra {command} mcp komutunu kendisi başlatır.</small></span><span class="btn">Bir Ajan Bağla…</span></div>
 </div>
 </div>
@@ -1700,13 +2050,16 @@ shop.local</pre>
 <table>
 <thead><tr><th>Ayar</th><th>Başlangıçta</th><th>Karar verdiği araçlar</th></tr></thead>
 <tbody>
-<tr><td><b>Yapay zekâ ajanlarının {name} uygulamasını kullanmasına izin ver</b></td><td>Kapalı</td><td>Hepsi. Açıkken bir ajan <code>status</code>, <code>logs</code> ve <code>databases</code> araçlarını kullanabilir.</td></tr>
-<tr><td><b>Ajanlar servisleri başlatıp durdurabilir</b></td><td>Açık</td><td><code>start</code>, <code>stop</code></td></tr>
-<tr><td><b>Ajanlar site ve veritabanı oluşturabilir</b></td><td>Açık</td><td><code>site_add</code>, <code>site_new</code>, <code>database_create</code></td></tr>
+<tr><td><b>Yapay zekâ ajanlarının {name} uygulamasını kullanmasına izin ver</b></td><td>Kapalı</td><td>Hepsi. Açıkken bir ajan yalnızca okuyan araçları kullanabilir: <code>status</code>, <code>features</code>, <code>site_check</code>, <code>site_info</code>, <code>check</code>, <code>logs</code>, <code>databases</code>, <code>database_backups</code>, <code>mail</code>, <code>updates</code>, <code>connections</code>, <code>read_settings</code>, <code>skill</code> ve hiçbir şeyi değiştirmedikleri sürece diğerleri.</td></tr>
+<tr><td><b>Ajanlar servisleri başlatıp durdurabilir</b></td><td>Açık</td><td><code>start</code>, <code>stop</code>, <code>restart</code></td></tr>
+<tr><td><b>Ajanlar site ve veritabanı oluşturabilir</b></td><td>Açık</td><td><code>site_add</code>, <code>site_new</code>, <code>site_clone</code>, <code>database_create</code>, <code>database_backup</code>. Web sunucusu durdurulmuşken <code>site_add</code>, <code>site_new</code> ve <code>site_clone</code> için yukarıdaki ayar da gerekir. Dili yüklü olmayan yeni bir proje için yükleme ayarı da gerekir.</td></tr>
+<tr><td><b>Ajanlar ayarları değiştirebilir</b></td><td>Açık</td><td>Bir şeyi değiştirdiklerinde <code>site_uses</code>, <code>site_env</code>, <code>site_write_env</code>, <code>site_set</code>, <code>site_queries</code>, <code>site_commands</code>, <code>site_setup</code>, <code>use_php</code>, <code>use_web_server</code>, <code>php_extensions</code>, <code>php_settings</code>, <code>php_limits</code>, <code>service_settings</code>. Bir sitenin komutu eklenmeden veya açılmadan, bir projenin <code>.env</code> dosyasına satır yazılmadan, bir <code>php.ini</code> satırı eklenmeden, bir servisin portu değiştirilmeden ve bir sitenin kurulumu çalıştırılmadan önce {name} bir soru gösterir. Bir komutu, bir değeri veya <b>Kullandıkları</b> altındaki bir girdiyi çıkarmak için soru sorulmaz.</td></tr>
 <tr><td><b>Ajanlar program yükleyebilir</b></td><td>Asla</td><td><code>install</code>. <b>Her seferinde bana sor</b> seçiliyken {name} her yükleme için bir soru gösterir.</td></tr>
 </tbody>
 </table>
-<p class="note care"><b>Bir ajan hiçbir zaman hiçbir şeyi kaldıramaz.</b> Ne site, ne veritabanı, ne program, ne ayar: bunu yalnızca siz, pencereden yapabilirsiniz. Kapalı bir araç ajana nedenini söyleyerek yanıt verir; böylece ajan bunu size aktarabilir.</p>
+<p>{name} uygulamasının sorduğu bir soruyu yanıtlamazsanız soru iki dakika sonra kapanır ve hiçbir şey değişmez. Bu, ajana bildirilir ve ajan yeniden sorabilir.</p>
+<p class="note care"><b>Bir ajan hiçbir zaman bir siteyi, veritabanını veya programı kaldıramaz.</b> Hiçbir araç bunu yapmaz; hiçbir araç herkese açık bağlantı da açmaz, site paylaşmaz, yedek geri yüklemez veya {name} uygulamasını kapatmaz. Kapalı bir araç ajana nedenini söyleyerek yanıt verir; böylece ajan bunu size aktarabilir.</p>
+<p class="note">Bu ayarlar araçlar içindir. Terminal’de yazabilen bir ajan, <code>{command}</code> komutunu orada sizin gibi çalıştırabilir: neler yazabileceği ajanın kendi ayarlarında belirlenir.</p>
 </section>
 </article>
 
@@ -1716,14 +2069,14 @@ shop.local</pre>
 <section id="mcp-example">
 <h2>Bir örnek</h2>
 <figure>
-<div class="mock mid" role="img" aria-label="Örnek olarak çizilmiş bir ajan oturumu. shop.local’ın neden 500 hatası verdiğini soruyorsunuz. Ajan {command} araçlarından status ve logs’u çağırır, ardından MySQL 8.4’ün durdurulmuş olduğunu yanıtlar; siz onayladıktan sonra start’ı çağırır ve sitenin yeniden yanıt verdiğini bildirir.">
+<div class="mock mid" role="img" aria-label="Örnek olarak çizilmiş bir ajan oturumu. shop.local’ın neden 500 hatası verdiğini soruyorsunuz. Ajan {command} araçlarından site_check ve logs’u çağırır, ardından MySQL 8.4’ün durdurulmuş olduğunu yanıtlar; siz onayladıktan sonra start’ı çağırır ve sitenin yeniden yanıt verdiğini bildirir.">
 <div aria-hidden="true">
 <div class="bar"><span class="lights"><i></i><i></i><i></i></span><span class="title">Bir ajan, ~/Sites/shop içinde</span></div>
 <div class="chat">
 <div class="say">shop.local 500 hatası veriyor. Neden?</div>
-<div class="call"><i class="tile tiny t-home"><svg><use href="#g-rack"/></svg></i><b>{command}</b> · status</div>
+<div class="call"><i class="tile tiny t-home"><svg><use href="#g-rack"/></svg></i><b>{command}</b> · site_check <span>name: "shop"</span></div>
 <div class="call"><i class="tile tiny t-home"><svg><use href="#g-rack"/></svg></i><b>{command}</b> · logs <span>name: "shop"</span></div>
-<div class="reply">Sitenin günlüğü <span class="mono">SQLSTATE[HY000] [2002] Connection refused</span> ile bitiyor ve status, <b>MySQL 8.4</b> sunucusunu durdurulmuş olarak listeliyor. Sitenin veritabanı o sunucuda. Siteyi kullandıklarıyla birlikte başlatayım mı?</div>
+<div class="reply">Sitenin günlüğü <span class="mono">SQLSTATE[HY000] [2002] Connection refused</span> ile bitiyor ve site_check, <b>MySQL 8.4</b> sunucusunun durdurulmuş olduğunu söylüyor. Sitenin veritabanı o sunucuda. Siteyi kullandıklarıyla birlikte başlatayım mı?</div>
 <div class="say">Evet.</div>
 <div class="call"><i class="tile tiny t-home"><svg><use href="#g-rack"/></svg></i><b>{command}</b> · start <span>name: "shop"</span></div>
 <div class="reply">Başlatıldı: <span class="mono">shop.local: Running</span>, <span class="mono">MySQL 8.4: Running on port 3306</span>. Sayfa yeniden yanıt veriyor.</div>
@@ -1737,7 +2090,8 @@ shop.local</pre>
 <h2>Nasıl çalışır</h2>
 <ol>
 <li>Ajan <code>{command} mcp</code> komutunu kendisi başlatır. Bu küçük program standart girdi ve çıktı üzerinden MCP konuşur ve her araç çağrısını çalışan uygulamaya iletir.</li>
-<li>{name} çağrıyı <a href="#mcp-allow">Ajanların yapabilecekleri</a> ile karşılaştırır, yerine getirir ve düz metinle yanıt verir: <a href="#command">{command} komutunun</a> yazdırdığı satırların aynısıyla.</li>
+<li>{name} çağrıyı <a href="#mcp-allow">Ajanların yapabilecekleri</a> ile karşılaştırır, yerine getirir ve düz metinle yanıt verir: <a href="#command">{command} komutunun</a> yazdırdığı satırların aynısıyla. Bir site, bir günlük veya yakalanan e-postalar gibi verilerle yanıt veren araçlar aynısını JSON olarak da gönderir.</li>
+<li>Ajan bir çağrıyı iptal ettiğinde {name} size gösterdiği soruyu kapatır, o çağrı için başlattığı indirmeyi durdurur veya bir sitenin kurulumunun çalışan adımını durdurur. Yeni bir proje veya bir klonlama sonuna kadar sürer.</li>
 <li>{name} üzerinden bu Mac’ten hiçbir şey dışarı çıkmaz. Ajanın yanıtlarla ne yaptığı ajanın kendi işidir: okuduğu bir günlük, konuşmanızın geri kalanı gibi yapımcısına gönderilir.</li>
 </ol>
 <p class="note">Araçların yanıt vermesi için {name} açık olmalıdır. Kapalıysa ajana {name} uygulamasını açıp yeniden denemesi söylenir.</p>
@@ -1767,7 +2121,7 @@ shop.local</pre>
 <h2>Ajan olmadan deneyin</h2>
 <p>Aynı komut Terminal’de de yanıt verir; bu, kurulumun yapılıp yapılmadığını gösterir:</p>
 <pre><code>echo '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | "{bin}" mcp</code></pre>
-<p>Dokuz aracı adlandıran tek bir JSON satırı yazdırır. <b>Yapay zekâ ajanlarının {name} uygulamasını kullanmasına izin ver</b> anahtarını açmayı unutmayın: o zamana kadar her araç, ajanların kapalı olduğunu yanıtlar.</p>
+<p>Araçları adlandıran tek bir JSON satırı yazdırır. <b>Yapay zekâ ajanlarının {name} uygulamasını kullanmasına izin ver</b> anahtarını açmayı unutmayın: o zamana kadar her araç, ajanların kapalı olduğunu yanıtlar.</p>
 </section>
 </article>
 
@@ -1779,19 +2133,37 @@ shop.local</pre>
 <table>
 <thead><tr><th>Gördüğünüz</th><th>Olası neden ve yapmanız gereken</th></tr></thead>
 <tbody>
-<tr><td>“80 portunu başka bir uygulama kullanıyor”</td><td>Bu Mac’te başka bir web sunucusu çalışıyor. Ondan çıkın ya da {name} uygulamasını boş bir porta taşımak için servisin sayfasında <b>… Portunu Kullan</b> düğmesini tıklayın. {name}, kendi başlatmadığı bir uygulamayı hiçbir zaman durdurmaz.</td></tr>
+<tr><td>“80 portunu başka bir uygulama kullanıyor”</td><td>Bu Mac’te başka bir web sunucusu çalışıyor. Ondan çıkın ya da {name} uygulamasını boş bir porta taşımak için servisin sayfasında <b>… Portunu Kullan</b> düğmesine tıklayın. {name}, kendi başlatmadığı bir uygulamayı hiçbir zaman durdurmaz. <code>{command} start httpd-2.4</code>, portu kullanan programın adını verir. <a href="#moving">MAMP, Herd veya Homebrew’dan geçiş</a> bölümüne bakın.</td></tr>
+<tr><td>“5432 portunu PostgreSQL 19 kullanıyor”</td><td>Bir sunucunun iki sürümünün portu aynı. Birinin sayfasında <b>… Portunu Kullan</b> düğmesine tıklayın; böylece ikisi de çalışır. <a href="#versions">Yan yana birkaç sürüm</a> bölümüne bakın.</td></tr>
 <tr><td>Tarayıcı sertifika hakkında uyarıyor</td><td>Sertifikaya henüz güvenilmiyor: Ana Sayfa’da ya da <b>Ayarlar &gt; Ağ</b> içinde <b>Güven</b> düğmesini tıklayın. Başka bir aygıtta <a href="#share">Bir telefon veya başka bir bilgisayar</a> bölümüne bakın.</td></tr>
 <tr><td>Adres hiç açılmıyor</td><td>Ad duyurulmamış. Sistem Ayarları’nda Gizlilik ve Güvenlik altında {name} için, ayrıca Chrome, Brave veya Firefox için <b>Yerel Ağ</b> iznini verin.</td></tr>
 <tr><td>Klasörü Masaüstü, Belgeler veya İndirilenler içinde olan bir site sayfalarını göstermiyor</td><td>macOS bu klasörleri siz izin verene kadar uygulamalara kapalı tutar. Sistem Ayarları’nda Gizlilik ve Güvenlik &gt; <b>Dosyalar ve Klasörler</b> altında {name} için klasörü açın ya da siteyi başka bir klasörde tutun. <a href="#permissions">İzinler ve bildirimler</a> bölümüne bakın.</td></tr>
 <tr><td>Bir sunucu durduğunda bildirim gelmiyor</td><td>{name} için bildirimler kapalı ya da henüz izin vermediniz: hangisi olduğunu <b>Kurulumu Denetle</b> söyler; adımlar <a href="#notifications">Bildirimleri açın</a> bölümündedir.</td></tr>
 <tr><td>Sitenin durdurulduğunu söyleyen bir sayfa</td><td>Sitede <b>Başlat</b> ya da <b>Tarayıcıda Aç</b> düğmesini tıklayın.</td></tr>
 <tr><td>“Bu site sunulmuyor”</td><td>Sitenin klasörü taşınmış veya yeniden adlandırılmış. Sitenin sayfasında <b>Klasör Seç</b> düğmesini tıklayın.</td></tr>
-<tr><td>“… kullanıyor; bu program yüklü değil”</td><td>Site bu Mac’te olmayan bir servis kullanıyor: veritabanının sunucusu, <b>Kullandıkları</b> altına eklenmiş bir servis ya da kayıtlı kurulumunun adını verdiği bir servis. Sitenin sayfasında <b>Kullandıkları</b> altında, yanındaki <b>Yükle: …</b> düğmesini tıklayın.</td></tr>
+<tr><td>“… kullanıyor; bu program yüklü değil”</td><td>Site bu Mac’te olmayan bir servis kullanıyor: veritabanının sunucusu, <b>Kullandıkları</b> altına eklenmiş bir servis ya da kayıtlı kurulumunun adını verdiği bir servis. Sitenin sayfasının en üstünde, <b>Dikkat Gerektiriyor</b> altındaki <b>Yükle: …</b> düğmesini tıklayın.</td></tr>
 <tr><td>Bir uygulama sitesi web sunucusundan gelen bir hata gösteriyor</td><td>Uygulama kendi portunu dinlemiyor. <b>Günlükler</b> içinde <b>Server</b> komutunun çıktısını okuyun ve uygulamanın <code>PORT</code> içindeki portu kullandığını denetleyin.</td></tr>
 <tr><td>nginx’e geçtikten sonra yeniden yazma kuralları çalışmıyor</td><td>nginx <code>.htaccess</code> dosyasını okumaz. Kuralları sitenin sayfasında <b>Yeniden yazma kuralları</b> altına yazın ya da Apache’ye geri dönün.</td></tr>
 <tr><td>Terminal’deki <code>php</code>, {name} uygulamasınınki değil</td><td><b>{name} uygulamasının araçlarını Terminal’de kullan</b> anahtarını açın ve yeni bir Terminal penceresi açın.</td></tr>
 <tr><td>“{name} is not running. Open it, then try again.”</td><td><code>{command}</code> komutunu ve ajanların araçlarını uygulama yanıtlar. {name} uygulamasını açın.</td></tr>
 <tr><td>Bir ajan, ajanların kapalı olduğunu söylüyor</td><td><b>Ayarlar &gt; Terminal ve Ajanlar</b> içinde <b>Yapay zekâ ajanlarının {name} uygulamasını kullanmasına izin ver</b> anahtarını açın.</td></tr>
+</tbody>
+</table>
+</section>
+<section id="trouble-site">
+<h2>Bir site hata gösteriyor</h2>
+<p>Her durum için ilk komut. <code>shop</code>, sitenin adının yerine geçer.</p>
+<table>
+<thead><tr><th>Gördüğünüz</th><th>Önce yazın</th><th>Olası neden ve yapmanız gereken</th></tr></thead>
+<tbody>
+<tr><td>500 veya projenizin bir hata sayfası</td><td><code>{command} logs shop --filter error</code></td><td>Projenin kendi kodu bir hatayla durdu; nerede durduğunu günlüğün son satırları söyler. Bir klondan sonra çoğu zaman paketler veya anahtar eksiktir: <code>{command} site check shop</code>.</td></tr>
+<tr><td>502 veya sitenin durdurulduğunu söyleyen sayfa olmadan 503</td><td><code>{command} site commands shop</code></td><td>Web sunucusu, sitenin kendi sunucusundan yanıt alamıyor. Bu sunucu çalışmıyor ya da sitenin portundan başka bir portu dinliyor: sitenin portunu <code>{command} site port shop</code> yazdırır. Bir PHP sitesinde ise bir PHP süreci sona ermiştir: <code>{command} logs shop</code> çıktısını okuyun.</td></tr>
+<tr><td>Bir klasörde 403</td><td><code>{command} site info shop</code></td><td>Klasörde <code>index.php</code> veya <code>index.html</code> yok ve klasörlerin içeriği listelenmez. Laravel ve Symfony için sitenin sayfasındaki <b>Web kök klasörü</b> değerinin <code>public</code> olduğunu denetleyin. <b>Statik dosyalar</b> türündeki bir site, PHP sayfaları için de 403 yanıtını verir. Yanıttaki <code>web root</code> satırı, tarayıcının gördüğü klasördür.</td></tr>
+<tr><td>Bir veritabanından veya önbellekten “Connection refused”</td><td><code>{command} connections shop</code></td><td>Sunucu durdurulmuş ya da <code>.env</code> dosyasında sunucununkinden başka bir port yazıyor. Siteyi <code>{command} start shop</code> ile başlatın veya doğru değerleri <code>{command} site write-env shop</code> ile yazın.</td></tr>
+<tr><td>İşler kuyrukta kalıyor veya zamanlanmış görevler hiç başlamıyor</td><td><code>{command} site commands shop</code></td><td>Çalışan bir işçi veya zamanlayıcı yok. Yanıt, önerdiği komutla biter. Bir komut yalnızca site başlatılmışken çalışır. <a href="#commands">İşçiler ve diğer komutlar</a> bölümüne bakın.</td></tr>
+<tr><td>“Class "Redis" not found” veya Composer’ın bir <code>ext-</code> paketi istemesi</td><td><code>{command} php ext 8.5</code></td><td>Eklenti, sitenin PHP sürümünde kapalı: <code>{command} php ext on redis 8.5</code>. Listede yoksa o sürümde bu eklenti bulunmaz: <a href="#languages-lines">Bir PHP sürümünde eksik olanlar</a>.</td></tr>
+<tr><td>Paylaşılan bir site telefonda açılmıyor</td><td><code>{command} check</code></td><td>Telefon bu Mac ile aynı ağda olmalıdır; birçok misafir ağı aygıtları birbirinden ayırır. Birden fazla ağ varsa <b>Ayarlar &gt; Ağ</b> içinde <b>Paylaşılacak ağ</b> altında doğru olanı seçin. Bu Mac’in güvenlik duvarı açıksa web sunucusunun bağlantıları kabul etmesine izin vermelidir: <a href="#permissions">İzinler ve bildirimler</a>.</td></tr>
+<tr><td>{name} uygulamasının yapıp yapamadığını bilmediğiniz bir şey arıyorsunuz</td><td><code>{command} features</code></td><td>{name} uygulamasının yapabildiği her şeyi, her birini komutuyla birlikte, ve nelerin sunulmadığını listeler.</td></tr>
 </tbody>
 </table>
 </section>
@@ -1852,7 +2224,7 @@ shop.local</pre>
 <li>Reddettikten sonra açmak ya da kapatmak için: Sistem Ayarları &gt; <b>Bildirimler</b> bölümünü açın, uygulamalar listesinde <b>{name}</b> seçeneğini seçin ve <b>Bildirimlere izin ver</b> anahtarını değiştirin.</li>
 <li><b>Uyarı Stili</b> altında <b>Geçici</b> (kendiliğinden kaybolur) ya da <b>Kalıcı</b> (siz kapatana kadar kalır) seçeneğini seçin.</li>
 </ol>
-<p class="note">{name}, Sistem Ayarları’ndaki listede ancak macOS bir kez sorduktan sonra yer alır. Bildirimler kapalıyken <a href="#window-menubar">menü çubuğu simgesi</a> aynısını gösterir: bir şey dikkat gerektirdiği sürece bir ünlem işareti taşır. {name} öndeyken de bildirim gösterilir. Rahatsız Etme gibi bir Odak bildirimi bekletir; bildirim Bildirim Merkezi’nde bekler.</p>
+<p class="note">{name}, Sistem Ayarları’ndaki listede ancak macOS bir kez sorduktan sonra yer alır. Bildirimler kapalıyken <a href="#window-menubar">menü çubuğu simgesi</a> aynısını gösterir: bozuk olan ya da çalışması gerekirken durmuş olan bir şey varken bir ünlem işareti taşır. {name} öndeyken de bildirim gösterilir. Rahatsız Etme gibi bir Odak bildirimi bekletir; bildirim Bildirim Merkezi’nde bekler.</p>
 </section>
 </article>
 
@@ -1865,7 +2237,7 @@ shop.local</pre>
 <li>{name} uygulamasının hesabı yoktur ve hiçbir şeyi izlemez.</li>
 <li>Her sunucu yalnızca bu Mac’te dinler. Web sunucusu diğer aygıtlara yalnızca paylaştığınız siteler için yanıt verir ve bir site internete yalnızca <b>Herkese açık bağlantı</b> açıkken ulaşır.</li>
 <li>Sertifika yalnızca <code>.local</code> adreslerine kefil olur ve özel anahtarı bu Mac’ten asla çıkmaz.</li>
-<li>Yapay zekâ ajanları siz açana kadar kapalıdır ve hiçbir zaman hiçbir şeyi kaldıramaz.</li>
+<li>Yapay zekâ ajanları siz açana kadar kapalıdır. Araçları bir siteyi, veritabanını veya programı kaldıramaz; neleri değiştirebildikleri <a href="#mcp-allow">Ajanların yapabilecekleri</a> bölümündedir.</li>
 <li>Bu kılavuz bu Mac’teki tek bir sayfadır. Başka bir yerden hiçbir şey yüklemez ve araması sayfanın içinde çalışır.</li>
 <li>{name} ücretsiz ve açık kaynaklıdır. <b>Yardım &gt; Lisans</b> lisansını gösterir.</li>
 </ul>

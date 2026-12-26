@@ -42,6 +42,22 @@ struct SiteUse: Identifiable {
   let canBeRemoved: Bool
 }
 
+enum SiteNeed: Identifiable {
+  case php(String)
+  case program(SiteUse)
+  case service(ServiceModel)
+  case command(SiteCommand)
+
+  var id: String {
+    switch self {
+    case .php(let line): "php-\(line)"
+    case .program(let use): use.id
+    case .service(let service): service.id
+    case .command(let command): "command \(command.slug)"
+    }
+  }
+}
+
 struct SiteMark: View {
   let status: SiteStatus
 
@@ -94,7 +110,10 @@ extension AppModel {
   }
 
   func offer(forUse id: String) -> ServiceOffer? {
-    offers.first { "\($0.kind.id)-\($0.kind.line(ofVersion: $0.entry.version))" == id }
+    offers.first {
+      "\($0.kind.id)-\($0.kind.line(ofVersion: $0.entry.version))" == id
+        || ($0.kind.hasOneLine && id.hasPrefix("\($0.kind.id)-"))
+    }
   }
 
   func installUse(_ id: String, for site: Site) async {
@@ -130,40 +149,80 @@ extension AppModel {
     }
   }
 
+  func title(ofUse id: String) -> String {
+    if let title = offer(forUse: id)?.title { return title }
+    guard let kind = Self.kinds.first(where: { id.hasPrefix("\($0.id)-") }) else { return id }
+    return "\(kind.name) \(id.dropFirst(kind.id.count + 1))"
+  }
+
+  private func parts(of site: Site, _ uses: [SiteUse]) -> [ServiceModel] {
+    let nginx = site.usesNginx ? services.first { $0.kind == .nginx } : nil
+    return [webService, nginx].compactMap(\.self) + uses.compactMap(\.service)
+  }
+
+  // note: the one list of what keeps a site from answering, the first thing first: the site's
+  // state, Home and the site's page read it. A stopped server counts once the site is started.
+  func needs(of site: Site) -> [SiteNeed] {
+    guard site.problem == nil, let webService else { return [] }
+    let uses = uses(of: site)
+    let parts = parts(of: site, uses)
+    let isStarted = startedSites.contains(site.name) && webService.isRunning
+    let ended = (site.commands ?? []).filter { command in
+      let state = commandStates[WebServer.commandID(site, command)]
+      guard isStarted, command.isOn, case .exited? = state else { return false }
+      return true
+    }
+    let stopped = parts.filter {
+      isStarted && !startingSites.contains(site.name) && !$0.isRunning && !$0.needsAttention
+    }
+    return (site.php.map { phpLines.contains($0) ? [] : [.php($0)] } ?? [])
+      + uses.filter { $0.service == nil }.map { .program($0) }
+      + parts.filter(\.needsAttention).map { .service($0) } + ended.map { .command($0) }
+      + stopped.map { .service($0) }
+  }
+
   func status(of site: Site) -> SiteStatus {
     if site.problem != nil { return SiteStatus(level: .attention, text: localized("Not served")) }
     guard let webService else { return SiteStatus(level: .stopped, text: localized("Stopped")) }
-    let uses = uses(of: site)
-    if let missing = uses.first(where: { $0.service == nil }) {
-      let name = offer(forUse: missing.id)?.title ?? missing.id
-      return SiteStatus(level: .attention, text: localized("Uses \(name), which is not installed"))
-    }
-    let nginx = site.usesNginx ? services.first { $0.kind == .nginx } : nil
-    let parts = [webService] + [nginx].compactMap { $0 } + uses.compactMap(\.service)
-    if let part = parts.first(where: \.needsAttention) {
+    let need = needs(of: site).first
+    switch need {
+    case .php(let line)?:
+      return SiteStatus(
+        level: .attention, text: localized("Uses \("PHP \(line)"), which is not installed"))
+    case .program(let use)?:
+      return SiteStatus(
+        level: .attention, text: localized("Uses \(title(ofUse: use.id)), which is not installed"))
+    case .service(let part)? where part.needsAttention:
       return SiteStatus(
         level: .attention, text: localized("\(part.title): \(part.status)"), isOfServer: true)
+    case .command(let command)?:
+      return SiteStatus(
+        level: .attention, text: trouble(of: command, in: site))
+    default: break
     }
-    let commands = (site.commands ?? []).filter(\.isOn)
     let isWanted = startedSites.contains(site.name)
     let isStarted = isWanted && webService.isRunning
-    let states = commands.map { commandStates[WebServer.commandID(site, $0)] }
-    let ended = states.firstIndex { if case .exited? = $0 { true } else { false } }
-    if isStarted, let ended {
-      return SiteStatus(
-        level: .attention, text: localized("\(commands[ended].name) stopped unexpectedly"))
-    }
     let isStarting =
       startingSites.contains(site.name)
-      || (isWanted && parts.contains { if case .starting = $0.state { true } else { false } })
-      || (isStarted && states.contains { if case .starting? = $0 { true } else { false } })
+      || (isWanted
+        && parts(of: site, uses(of: site)).contains {
+          if case .starting = $0.state { true } else { false }
+        })
+      || (isStarted
+        && (site.commands ?? []).contains {
+          if $0.isOn, case .starting? = commandStates[WebServer.commandID(site, $0)] {
+            true
+          } else {
+            false
+          }
+        })
     if isStarting { return SiteStatus(level: .starting, text: localized("Starting…")) }
     if !isStarted {
       return isAsleep(site)
         ? SiteStatus(level: .sleeping, text: localized("Sleeping: starts at the first request"))
         : SiteStatus(level: .stopped, text: localized("Stopped"))
     }
-    if let part = parts.first(where: { !$0.isRunning }) {
+    if case .service(let part)? = need {
       return SiteStatus(
         level: .stopped, text: localized("Stopped: \(part.title) is not running"))
     }
@@ -175,9 +234,21 @@ extension AppModel {
       && uses(of: site).allSatisfy { use in running.contains { $0 === use.service } }
   }
 
+  // note: an update, another port or an install replaces the web server while a site waits for its
+  // services; to start the earlier one then ended the new one, whose PID file is the same.
+  private func isWebServerUp() async -> Bool {
+    while let web = webService {
+      while replacing.contains(web.id) { try? await Task.sleep(for: .milliseconds(50)) }
+      guard web === webService else { continue }
+      let isServed = await isUp(web)
+      if isServed || (web === webService && !replacing.contains(web.id)) { return isServed }
+    }
+    return false
+  }
+
   @discardableResult func start(_ site: Site) async -> Bool {
     await allStop?.value
-    guard site.problem == nil, let webService, !startingSites.contains(site.name)
+    guard site.problem == nil, webService != nil, !startingSites.contains(site.name)
     else { return false }
     let name = site.name
     startingSites.insert(name)
@@ -191,7 +262,7 @@ extension AppModel {
       }
     }
     for one in coming { await one.value }
-    let isServed = await isUp(webService)
+    let isServed = await isWebServerUp()
     if isServed {
       if site.usesNginx, let nginx = services.first(where: { $0.kind == .nginx }) {
         _ = await isUp(nginx)
@@ -202,7 +273,7 @@ extension AppModel {
       await web?.hold(heldSites)
       await web?.start(onlySitesNamed: startedSites)
       if let port = site.proxy, (site.commands ?? []).contains(where: \.isOn) {
-        for _ in 0..<150 where !somethingListens(on: port) {
+        for _ in 0..<150 where !stopsAsked.contains(name) && !somethingListens(on: port) {
           try? await Task.sleep(for: .milliseconds(100))
         }
       }

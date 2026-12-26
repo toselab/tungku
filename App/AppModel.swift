@@ -13,6 +13,17 @@ struct ServiceOffer: Identifiable {
   var title: String { "\(kind.name) \(kind.line(ofVersion: entry.version))" }
 }
 
+// note: a program of the Add sheets with its lines that are not installed, newest first, and
+// the versions that are; `first` is the line the pop-up starts with.
+struct ProgramOffer: Identifiable {
+  let kind: ServiceKind
+  let offers: [ServiceOffer]
+  let installed: [String]
+  let first: ServiceOffer?
+
+  var id: String { kind.id }
+}
+
 enum SidebarSection: String, Hashable {
   case sites = "Sites"
   case services = "Services"
@@ -61,6 +72,25 @@ struct LanguageRow: Identifiable {
   var fullTitle: String { "\(kind.name) \(version)" }
 }
 
+struct ProgramUpdate: Identifiable, Equatable {
+  let kind: ServiceKind
+  let installed: String
+  let version: String
+  let shown: Selection
+  var adds: [String] = []
+
+  var id: String { title }
+  var title: String { "\(kind.name) \(version)" }
+  var words: String {
+    let base =
+      version == installed
+      ? localized("A newer build of version \(version) is available")
+      : localized("Version \(version) is available")
+    let names = adds.map { PHP.extensionNames[$0] ?? $0 }.formatted()
+    return adds.isEmpty ? base : localized("\(base). It adds \(names)")
+  }
+}
+
 struct ServiceStorage {
   let data: URL
   let dataBytes: Int
@@ -107,9 +137,9 @@ struct LogSource: Hashable, Identifiable {
   private(set) var phpLines: [String] = []
   private(set) var installing: Set<String> = []
   private(set) var downloads: [String: (received: Int64, of: Int64)] = [:]
-  private(set) var installFailure: String?
-  private(set) var siteFailure: String?
-  private(set) var siteWork: String?
+  var installFailure: String?
+  var siteFailure: String?
+  var siteWork: String?
   private(set) var certificateIsTrusted = false
   private(set) var namesWithoutAnswer: Set<String> = []
   private(set) var setupChecks: [SetupCheck] = []
@@ -122,7 +152,7 @@ struct LogSource: Hashable, Identifiable {
     didSet { if selection != oldValue { siteFailure = nil } }
   }
   private var lastSiteChange: Task<Void, Never>?
-  private var replacing: Set<String> = []
+  private(set) var replacing: Set<String> = []
   private var lastSettingsStamp: [Date] = []
   var adding: Adding?
   var isAddingSite = false
@@ -155,6 +185,7 @@ struct LogSource: Hashable, Identifiable {
     reopens()
   }
   var lastServiceCommand: Task<ControlReply, Never>?
+  var stopsAsked: Set<String> = []
   var sharingInterface: String {
     didSet {
       defaults.set(sharingInterface, forKey: "sharingInterface")
@@ -210,17 +241,20 @@ struct LogSource: Hashable, Identifiable {
   var startingSites: Set<String> = []
   var heldSites: Set<String> = []
   var recordedRequests: [String: [RequestTrace]] = [:]
+  var recordingLimit = Duration.seconds(600)
+  @ObservationIgnored var recordingEnds: [String: Task<Void, Never>] = [:]
   var sleepAfter: TimeInterval = 30 * 60
   @ObservationIgnored var awakeSince: [String: Date] = [:]
   @ObservationIgnored var wakingSites: [String: Task<Bool, Never>] = [:]
   @ObservationIgnored private(set) var waker: Waker?
   @ObservationIgnored var allStop: Task<Void, Never>?
+  @ObservationIgnored private var opening: Task<Void, Never>?
   var publicLinks: [String: PublicLinkState] = [:]
   var tunnelProgram = PublicLink.program()
   @ObservationIgnored var namedPorts:
     [String: (stamp: Date?, values: [String: String]?, ports: Set<Int>)] = [:]
   private var announced: [String: Announcement] = [:]
-  private static let kinds = [ServiceKind.apache] + ServiceKind.all + ServiceKind.tools
+  static let kinds = [ServiceKind.apache] + ServiceKind.all + ServiceKind.tools
   static let webTools = [ServiceKind.adminer, .phpMyAdmin, .phpCacheAdmin]
   private static let extras =
     webTools + [.composer, .node, .nginx] + ServiceKind.runtimes.map(\.kind)
@@ -240,6 +274,10 @@ struct LogSource: Hashable, Identifiable {
   var developerTools: Bool?
   var asksPerson: @MainActor (_ question: String, _ detail: String, _ yes: String) async -> Bool =
     AppModel.ask
+  var questionLimit = Duration.seconds(120)
+  @ObservationIgnored var openQuestions: Set<String> = []
+  @ObservationIgnored var openCalls: [String: OpenCall] = [:]
+  @ObservationIgnored var imageFormats: [String: [String: [String: [String]]]] = [:]
 
   var selectedService: ServiceModel? {
     guard case .service(let id) = selection else { return nil }
@@ -260,12 +298,19 @@ struct LogSource: Hashable, Identifiable {
     return switch commandStates[WebServer.commandID(site, command)] {
     case .running: localized("Running")
     case .starting: localized("Starting…")
+    case .exited(status: 0): localized("Ended by itself")
     case .exited: localized("Stopped unexpectedly")
     case .stopped, nil: localized("Starts with the site")
     }
   }
 
   static var tells: (@MainActor (Notice) -> Void)?
+
+  func trouble(of command: SiteCommand, in site: Site) -> String {
+    commandStates[WebServer.commandID(site, command)] == .exited(status: 0)
+      ? localized("\(command.name) ended by itself")
+      : localized("\(command.name) stopped unexpectedly")
+  }
 
   // note: a site's command that is still stopped four seconds after it stopped by itself is
   // reported once, as a server is (ServiceModel).
@@ -283,7 +328,7 @@ struct LogSource: Hashable, Identifiable {
           Self.tells?(
             .ended(
               Wording.$isPlain.withValue(false) { localized("\(command.name) of \(site.label)") },
-              id: "command \(id)", ran: ran,
+              id: "command \(id)", ran: ran, cleanly: state == .exited(status: 0),
               log: self.locations.logs.appending(path: "\(id).log"), site: site.name))
         }
       }
@@ -309,12 +354,55 @@ struct LogSource: Hashable, Identifiable {
     }
   }
 
+  static let scheduler = SiteCommand(name: "Scheduler", command: "php artisan schedule:work")
+
+  // note: nil when a command of the site, switched on or off, already runs a queue.
+  func queueWorker(for site: Site) -> SiteCommand? {
+    let words = ["artisan horizon", "queue:work", "queue:listen"]
+    guard !(site.commands ?? []).contains(where: { words.contains(where: $0.command.contains) })
+    else { return nil }
+    let composer = (try? Data(contentsOf: site.folder.appending(path: "composer.json"))).flatMap {
+      try? JSONSerialization.jsonObject(with: $0) as? [String: Any]
+    }
+    let hasHorizon =
+      ["require", "require-dev"].contains {
+        (composer?[$0] as? [String: Any])?["laravel/horizon"] != nil
+      }
+      || FileManager.default.fileExists(
+        atPath: site.folder.appending(path: "vendor/laravel/horizon").path)
+    return hasHorizon
+      ? SiteCommand(name: "Horizon", command: "php artisan horizon")
+      : SiteCommand(name: "Queue worker", command: "php artisan queue:work")
+  }
+
+  // note: read from the three files Laravel keeps a schedule in; one that a package or a class
+  // of the project's own defines elsewhere is not seen.
+  func definesSchedule(_ site: Site) -> Bool {
+    [
+      ("routes/console.php", "Schedule::"), ("bootstrap/app.php", "withSchedule"),
+      ("app/Console/Kernel.php", "$schedule->"),
+    ].contains { file, word in
+      let text = try? String(contentsOf: site.folder.appending(path: file), encoding: .utf8)
+      return text?.replacing(/\/\*[\s\S]*?\*\/|(^|\s)(\/\/|#[^\[]).*/, with: "").contains(word)
+        == true
+    }
+  }
+
+  func note(onSuggested command: SiteCommand) -> String? {
+    switch command.command {
+    case "php artisan queue:work":
+      localized("Add the project's own queue names, if it has any: --queue=high,default")
+    case Self.scheduler.command:
+      localized("Starts the project's scheduled tasks on this Mac")
+    default: nil
+    }
+  }
+
   func suggestedCommands(for site: Site) -> [SiteCommand] {
     let files = FileManager.default
+    let schedule = definesSchedule(site) ? Self.scheduler : nil
+    let ofLaravel = [queueWorker(for: site), schedule].compactMap(\.self).map { ("artisan", $0) }
     let known = [
-      ("artisan", SiteCommand(name: "Queue worker", command: "php artisan queue:work")),
-      ("artisan", SiteCommand(name: "Scheduler", command: "php artisan schedule:work")),
-      ("vendor/laravel/horizon", SiteCommand(name: "Horizon", command: "php artisan horizon")),
       (
         "bin/console",
         SiteCommand(name: "Messenger worker", command: "php bin/console messenger:consume")
@@ -322,7 +410,7 @@ struct LogSource: Hashable, Identifiable {
       ("package.json", SiteCommand(name: "Front-end build", command: "npm run dev")),
     ]
     let taken = Set((site.commands ?? []).map(\.slug))
-    return known.filter { file, command in
+    return (ofLaravel + known).filter { file, command in
       files.fileExists(atPath: site.folder.appending(path: file).path)
         && !taken.contains(command.slug)
     }.map(\.1)
@@ -344,29 +432,61 @@ struct LogSource: Hashable, Identifiable {
   // line to a newer version (stop, install, start) comes with the Version row of each page.
   var listed: [ServiceOffer] {
     _ = listChanges
-    let entries = catalog?.entries() ?? []
-    return (Self.kinds + [.nginx, .php] + Self.extras.filter { $0 != .nginx }).flatMap { kind in
+    return catalog.map(Self.listed) ?? []
+  }
+
+  static func listed(in catalog: Catalog) -> [ServiceOffer] {
+    let entries = catalog.entries()
+    return (kinds + [.nginx, .php] + extras.filter { $0 != .nginx }).flatMap { kind in
       kind.newestOfEachLine(entries).map { ServiceOffer(kind: kind, entry: $0) }
     }
   }
 
+  static func catalogFolder(in defaults: UserDefaults, _ locations: Locations) -> URL {
+    defaults.string(forKey: "catalogFolder").map { URL(filePath: $0) }
+      ?? locations.root.appending(path: "list")
+  }
+
   var offers: [ServiceOffer] {
-    let have = Set(
-      services.map(\.id) + phpLines.map { "php-\($0)" }
-        + Self.extras.flatMap { kind in kind.installed(in: locations).map(kind.instance) })
-    return listed.filter {
-      !have.contains("\($0.kind.id)-\($0.kind.line(ofVersion: $0.entry.version))")
+    let have =
+      installedPrograms
+      + ServiceKind.nginx.installed(in: locations).map { (ServiceKind.nginx, $0.version) }
+    return listed.filter { offer in
+      !have.contains {
+        $0.kind == offer.kind && $0.kind.isSameLine($0.version, offer.entry.version)
+      }
     }
   }
 
   func offers(for adding: Adding) -> [ServiceOffer] {
-    offers.filter { offer in
-      switch offer.kind.category {
-      case .language: adding == .language
-      case .tool: adding == .language && offer.kind == .composer
-      case .cache, .database, .store, .webServer: adding == .service
-      }
+    offers.filter { belongs($0.kind, to: adding) }
+  }
+
+  private func belongs(_ kind: ServiceKind, to adding: Adding) -> Bool {
+    switch kind.category {
+    case .language: adding == .language
+    case .tool: adding == .language && kind == .composer
+    case .cache, .database, .store, .webServer: adding == .service
     }
+  }
+
+  func programs(for adding: Adding) -> [ProgramOffer] {
+    let (offers, have) = (offers, installedPrograms)
+    var seen: Set<String> = []
+    return listed.map(\.kind).filter { belongs($0, to: adding) && seen.insert($0.id).inserted }
+      .map { kind in
+        let open = offers.filter { $0.kind == kind }
+        return ProgramOffer(
+          kind: kind, offers: open,
+          installed: have.filter { $0.kind == kind }.map(\.version)
+            .sorted { $0.compare($1, options: .numeric) == .orderedDescending },
+          first: open.first(where: isFirstChoice) ?? open.first)
+      }
+  }
+
+  func isFirstChoice(_ offer: ServiceOffer) -> Bool {
+    offer.kind == .mysql
+      ? offer.kind.line(ofVersion: offer.entry.version) == "8.4" : extensionNote(of: offer) == nil
   }
 
   var languageRows: [LanguageRow] {
@@ -387,11 +507,11 @@ struct LogSource: Hashable, Identifiable {
 
   var basics: [ServiceOffer] {
     let php = offers.filter { $0.kind == .php }
-    let whole = php.first { extensionNote(of: $0) == nil } ?? php.first
+    let whole = php.first(where: isFirstChoice) ?? php.first
     return firstOffers { offer in
       ["httpd", "composer", "node", "valkey", "adminer", "mailpit"].contains(offer.kind.id)
         || offer.id == whole?.id
-        || (offer.kind == .mysql && offer.kind.line(ofVersion: offer.entry.version) == "8.4")
+        || (offer.kind == .mysql && isFirstChoice(offer))
     }
   }
 
@@ -454,7 +574,7 @@ struct LogSource: Hashable, Identifiable {
     if let minutes = defaults.object(forKey: "sleepAfterMinutes") as? Double {
       sleepAfter = minutes * 60
     }
-    catalog = Catalog(folder: catalogFolder ?? locations.root.appending(path: "list"))
+    catalog = Catalog(folder: Self.catalogFolder(in: defaults, locations))
     listAddress =
       catalogFolder == nil
       ? (Bundle.main.object(forInfoDictionaryKey: "ProgramsList") as? String)
@@ -484,6 +604,7 @@ struct LogSource: Hashable, Identifiable {
     if let earlierMeilisearch {
       renameUse(earlierMeilisearch, to: "\(ServiceKind.meilisearch.id)-1")
     }
+    followUsesOfOneLine()
     let ran = Set(defaults.stringArray(forKey: "ranBeforeReopening") ?? [])
     defaults.removeObject(forKey: "ranBeforeReopening")
     let atOpen = services.filter {
@@ -494,11 +615,12 @@ struct LogSource: Hashable, Identifiable {
     startedSites = Set(
       (sitesAtOpen + sites.filter { needsOnly(atOpen, $0) }).map(\.name))
     try? FileManager.default.removeItem(at: traceFolder)
-    Task {
+    opening = Task {
       if let tunnelProgram { await PublicLink.stopLeftovers(of: tunnelProgram, in: locations) }
       await web?.start(onlySitesNamed: startedSites)
-      for service in atOpen { Task { await service.toggle() } }
+      let starts = atOpen.map { service in Task { await service.toggle() } }
       for site in sitesAtOpen { Task { await start(site) } }
+      for start in starts { await start.value }
     }
   }
 
@@ -542,11 +664,14 @@ struct LogSource: Hashable, Identifiable {
     installing.insert(offer.id)
     defer { (_, downloads[offer.id]) = (installing.remove(offer.id), nil) }
     do {
-      let program = try await Task.detached { [locations, hears = hears(offer.id)] in
+      let download = Task.detached { [locations, hears = hears(offer.id)] in
         try await catalog.install(offer.entry, into: locations, told: hears)
-      }.value
+      }
+      Caller.call?.ends(download)
+      let program = try await download.value
       installFailure = nil
       if Self.kinds.contains(offer.kind) {
+        givePort(to: program, of: offer.kind)
         add(offer.kind, program)
         selection = .service(offer.kind.instance(program))
         if offer.kind == .mailpit, let service = selectedService {
@@ -572,9 +697,7 @@ struct LogSource: Hashable, Identifiable {
   func clearSiteFailure() { siteFailure = nil }
 
   func extensions(ofPHP line: String) -> [String] {
-    guard let program = PHP.lines(in: locations)[line] else { return [] }
-    let loadable = PHP.loadable(program)
-    return PHP.switchable.filter { $0 == "opcache" || loadable.contains($0) }
+    PHP.lines(in: locations)[line].map(PHP.switchable) ?? []
   }
 
   func extensionNote(of offer: ServiceOffer) -> String? {
@@ -604,19 +727,52 @@ struct LogSource: Hashable, Identifiable {
   }
 
   private var extraSettingsStamp: [Date] {
-    phpLines.map {
-      let file = PHP.extraSettings(of: $0, in: locations).path
-      return (try? FileManager.default.attributesOfItem(atPath: file))?[.modificationDate]
-        as? Date ?? .distantPast
+    phpLines.map { Self.changed(PHP.extraSettings(of: $0, in: locations)) }
+  }
+
+  static func changed(_ file: URL) -> Date {
+    (try? FileManager.default.attributesOfItem(atPath: file.path))?[.modificationDate] as? Date
+      ?? .distantPast
+  }
+
+  func extraSettings(of service: ServiceModel) -> URL? {
+    guard let file = service.kind.extraSettings(of: service.program, in: locations) else {
+      return nil
     }
+    if !FileManager.default.fileExists(atPath: file.path) {
+      try? FileManager.default.createDirectory(
+        at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
+      try? Data(
+        ("# Your own settings for \(service.title). The server reads them when it starts.\n"
+          + "[mysqld]\n# innodb_buffer_pool_size = 2G\n").utf8
+      ).write(to: file)
+      service.ownSettingsRead = Self.changed(file)
+    }
+    return file
   }
 
   func applyEditedSettings() {
+    Task { await applyEditedServerSettings() }
+    applyEditedPHPSettings()
+  }
+
+  func applyEditedPHPSettings() {
     let stamp = extraSettingsStamp
     guard stamp != lastSettingsStamp else { return }
     lastSettingsStamp = stamp
     refreshPHP()
     Task { try? await web?.apply() }
+  }
+
+  // note: every start reads the server's own file, so only one that runs with an earlier
+  // state of it (written, changed or removed since) is replaced, which restarts it.
+  func applyEditedServerSettings() async {
+    for service in services where service.isRunning {
+      guard let file = service.ownSettings, Self.changed(file) != service.ownSettingsRead else {
+        continue
+      }
+      _ = await replace(service, with: service.program)
+    }
   }
 
   var composerVersion: String? { ServiceKind.composer.installed(in: locations).first?.version }
@@ -631,7 +787,7 @@ struct LogSource: Hashable, Identifiable {
       extraNames: toolNames[kind.id] ?? [], php: line)
     if kind == .phpCacheAdmin {
       site.environment = ServiceKind.cacheAdminSettings(
-        services.map { ($0.kind, $0.title, $0.port) }, in: locations)
+        services.map { ($0.kind, $0.title, $0.port) }, names: site.names, in: locations)
     }
     return site
   }
@@ -724,11 +880,7 @@ struct LogSource: Hashable, Identifiable {
 
   func setNames(_ names: [String], of kind: ServiceKind) async {
     let wanted = Site(name: kind.id, folder: locations.programs, extraNames: names)
-    let taken = Set(
-      sites.flatMap(\.names) + toolNames.filter { $0.key != kind.id }.values.joined())
-    let clash = names.first(where: taken.contains).map {
-      localized("\($0) already opens something else.")
-    }
+    let clash = await web?.refusal(of: wanted, isTool: true)
     if let problem = wanted.problem ?? clash {
       toolFailure = problem
       return
@@ -878,7 +1030,7 @@ struct LogSource: Hashable, Identifiable {
         case .git(let address): try SiteSource.clone(address, into: folder)
         case .template(let template, let version):
           try SiteSource.create(
-            template, version: version, in: folder, launchers: launcherFolder,
+            template, version: version, php: php, in: folder, launchers: launcherFolder,
             postgreSQL: template.takesPostgreSQL ? postgreSQL : nil)
         }
       }.value
@@ -926,7 +1078,7 @@ struct LogSource: Hashable, Identifiable {
       }
       try? SiteSource.configure(
         folder, address: address(of: saved)?.absoluteString ?? "",
-        lines: connectionLines(for: saved), database: link)
+        lines: connectionGroups(for: saved, keepingUser: false).flatMap(\.lines), database: link)
     } else if saved.database != nil {
       siteWork = localized("Making the tables of \(template.title)…")
       do {
@@ -944,38 +1096,51 @@ struct LogSource: Hashable, Identifiable {
     return true
   }
 
-  func connectionGroups(for site: Site) -> [(title: String, lines: [String])] {
+  func connectionGroups(
+    for site: Site, keepingUser: Bool = true
+  ) -> [(title: String, lines: [String])] {
     var groups: [(title: String, lines: [String])] = []
     if let link = site.database, let server = services.first(where: { $0.id == link.server }) {
       groups.append(
         (
           localized("\(link.name) on \(server.title)"),
-          Connections.database(server.kind, port: server.port, name: link.name)
+          envLines(of: server, database: link.name, for: site, keepingUser: keepingUser)
         ))
     }
-    if let mail = services.first(where: { $0.kind == .mailpit }) {
-      groups.append((mail.title, Connections.mail(port: mail.port)))
-    }
+    return groups + mailAndCaches.map { ($0.title, envLines(of: $0, database: "", for: site)) }
+  }
+
+  var mailAndCaches: [ServiceModel] {
     let caches = services.filter { $0.kind.category == .cache }
-    for cache in [
-      caches.first { $0.kind != .memcached }, caches.first { $0.kind == .memcached },
-    ].compactMap(\.self) {
-      groups.append(
-        (
-          cache.title,
-          Connections.cache(
-            cache.kind, port: cache.port, number: site.cacheNumber,
-            ownCacheDatabase: FileManager.default.fileExists(
-              atPath: site.folder.appending(path: "artisan").path))
-        ))
+    return [
+      services.first { $0.kind == .mailpit }, caches.first { $0.kind != .memcached },
+      caches.first { $0.kind == .memcached },
+    ].compactMap(\.self)
+  }
+
+  func envLines(
+    of service: ServiceModel, database: String, for site: Site?, keepingUser keepsUser: Bool = true
+  ) -> [String] {
+    let (kind, port) = (service.kind, service.port)
+    return switch kind.category {
+    case .database:
+      Connections.keepingOwnUser(
+        Connections.database(kind, port: port, name: database), inEnvOf: keepsUser ? site : nil)
+    case .store: Connections.store(kind, port: port, database: database)
+    case .cache:
+      Connections.cache(
+        kind, port: port, number: site?.cacheNumber,
+        ownCacheDatabase: site.map {
+          FileManager.default.fileExists(atPath: $0.folder.appending(path: "artisan").path)
+        } ?? false)
+    default: kind == .mailpit ? Connections.mail(port: port) : []
     }
-    return groups
   }
 
   func storeGroups(for site: Site) -> [(title: String, lines: [String])] {
     let name = site.database?.name ?? Connections.databaseName(for: site.name)
     return services.filter { $0.kind.category == .store }.map {
-      ($0.title, Connections.store($0.kind, port: $0.port, database: name))
+      ($0.title, envLines(of: $0, database: name, for: site))
     }
   }
 
@@ -1035,6 +1200,7 @@ struct LogSource: Hashable, Identifiable {
 
   func save(_ site: Site) async -> Bool {
     guard let web, let webService else { return false }
+    let site = withStartSwitch(site)
     do {
       try await web.save(site)
       siteFailure = nil
@@ -1050,6 +1216,7 @@ struct LogSource: Hashable, Identifiable {
         && $0.cacheNumber == site.cacheNumber && $0.database == site.database
         && $0.title == site.title && $0.uses == site.uses && $0.usesNot == site.usesNot
         && $0.startsAtOpen == site.startsAtOpen && $0.sleeps == site.sleeps
+        && $0.setAside == site.setAside
     }
     refreshPHP()
     guard isSaved else { return false }
@@ -1178,11 +1345,10 @@ struct LogSource: Hashable, Identifiable {
     }
     let name = folder.lastPathComponent.lowercased().replacing("_", with: "-")
     let asked = (try? String(contentsOf: folder.appending(path: ".php-version"), encoding: .utf8))
-      .map { $0.split(separator: ".").prefix(2).joined(separator: ".") }
-      .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+      .flatMap { Launchers.line(askedBy: $0, of: .php, among: phpLines) }
     var site = Site(
       name: Site.isValidName(name) ? name : "", folder: folder, webRoot: webRoot,
-      php: usesPHP ? phpLines.first { $0 == asked } ?? phpLines.first : nil)
+      php: usesPHP ? asked ?? phpLines.first : nil)
     let found = site.framework
     var start = found?.start ?? (has("config.ru") ? "bundle exec rackup --port $PORT" : nil)
     if has("manage.py"), has(".venv/bin/python") {
@@ -1282,21 +1448,55 @@ struct LogSource: Hashable, Identifiable {
       + (composerVersion.map { [(ServiceKind.composer, $0)] } ?? [])
   }
 
-  var availableUpdates: [String] {
+  var availableUpdates: [String] { updates.map(\.title) }
+
+  var updates: [ProgramUpdate] {
+    let entries = catalog?.entries() ?? []
     var seen: Set<String> = []
     return installedPrograms.compactMap { program in
-      update(for: program.kind, version: program.version).map {
-        "\(program.kind.name) \($0.version)"
+      update(for: program.kind, version: program.version, in: entries).map {
+        ProgramUpdate(
+          kind: program.kind, installed: program.version, version: $0.version,
+          shown: page(of: program.kind, version: program.version),
+          adds: extensionsAdded(by: $0, to: program))
       }
     }
-    .filter { seen.insert($0).inserted }
+    .filter { seen.insert($0.title).inserted }
   }
 
-  @discardableResult func installUpdates(of name: String? = nil) async -> [CatalogEntry] {
+  private func extensionsAdded(
+    by entry: CatalogEntry, to program: (kind: ServiceKind, version: String)
+  ) -> [String] {
+    guard program.kind == .php, let offered = entry.extensions,
+      let installed = locations.allInstalled("php").first(where: { $0.version == program.version })
+    else { return [] }
+    return Set(offered.keys).subtracting(PHP.loadable(installed)).sorted()
+  }
+
+  private func page(of kind: ServiceKind, version: String) -> Selection {
+    if let service = services.first(where: { $0.kind == kind && $0.version == version }) {
+      return .service(service.id)
+    }
+    return switch kind.category {
+    case .language: .language("\(kind.id)-\(kind.line(ofVersion: version))")
+    case .tool where kind == .composer: .language("php-\(phpLines.first ?? "")")
+    default: .tool(kind.id)
+    }
+  }
+
+  @discardableResult func installUpdates(
+    of name: String? = nil, line: String? = nil
+  ) async -> [CatalogEntry] {
     var updated: [CatalogEntry] = []
-    for (kind, version) in installedPrograms where name == nil || name == kind.id {
+    var failure: String?
+    defer { installFailure = failure ?? installFailure }
+    for (kind, version) in installedPrograms
+    where (name == nil || name == kind.id)
+      && (line == nil || line == kind.line(ofVersion: version))
+    {
       if let entry = update(for: kind, version: version) {
         await update(kind, from: version, to: entry)
+        failure = failure ?? installFailure
         let isThere = locations.allInstalled(kind.id).contains {
           $0.version == entry.version && $0.build >= entry.build
         }
@@ -1341,14 +1541,20 @@ struct LogSource: Hashable, Identifiable {
     defaults.set(told, forKey: "dailyBackupsFailed")
   }
 
-  private func giveSitesTheirStartSwitch() {
-    guard !defaults.bool(forKey: "sitesHaveStartSwitch") else { return }
-    defaults.set(true, forKey: "sitesHaveStartSwitch")
-    guard let store = web?.store else { return }
-    for var site in sites
-    where site.startsAtOpen == nil && (site.commands ?? []).contains(where: \.isOn) {
+  // note: a site with a command that is on starts when the app opens until the person says
+  // otherwise, which is stored as false; nil is "never chosen".
+  private func withStartSwitch(_ site: Site) -> Site {
+    var site = site
+    if site.startsAtOpen == nil, (site.commands ?? []).contains(where: \.isOn) {
       site.startsAtOpen = true
-      try? store.save(site)
+    }
+    return site
+  }
+
+  private func giveSitesTheirStartSwitch() {
+    guard let store = web?.store else { return }
+    for site in sites where withStartSwitch(site).startsAtOpen != site.startsAtOpen {
+      try? store.save(withStartSwitch(site))
     }
     sites = store.all()
   }
@@ -1369,6 +1575,7 @@ struct LogSource: Hashable, Identifiable {
       try? await Task.sleep(for: .seconds(30))
       while let self, !Task.isCancelled {
         await Task.detached { [locations = self.locations] in locations.trimLogs() }.value
+        try? await self.web?.renewCertificates()
         if self.defaults.bool(forKey: "updatesByThemselves") { await self.installUpdates() }
         if self.defaults.bool(forKey: "backsUpDaily") { await self.backUpDaily() }
         try? await Task.sleep(for: .seconds(3600))
@@ -1382,7 +1589,8 @@ struct LogSource: Hashable, Identifiable {
 
   func logs(of site: Site) -> [URL] {
     ["error", "access"].map { locations.logs.appending(path: "site-\(site.name)-\($0).log") }
-      + (site.php.map { [locations.logs.appending(path: "php-\($0).log")] } ?? [])
+      + (site.php == nil ? [] : [PHP.log(of: site, in: locations.logs)])
+      + [Self.laravelLog(in: site.folder)].compactMap(\.self)
       + (site.commands ?? []).map {
         locations.logs.appending(path: "\(WebServer.commandID(site, $0)).log")
       }
@@ -1412,9 +1620,12 @@ struct LogSource: Hashable, Identifiable {
     }
   }
 
+  // note: what starts when the app opens is started first: a service that is replaced before its
+  // start was not running yet, and would stay stopped.
   private func replace(
     _ service: ServiceModel, with program: InstalledProgram, change: () -> Void = {}
   ) async -> ServiceModel? {
+    await opening?.value
     guard services.contains(where: { $0 === service }), replacing.insert(service.id).inserted
     else { return nil }
     defer { replacing.remove(service.id) }
@@ -1423,6 +1634,9 @@ struct LogSource: Hashable, Identifiable {
       guard let webService else { return nil }
       _ = await replace(webService, with: webService.program)
       return services.first { $0.kind == .nginx }
+    }
+    while service.kind == .apache, service.isChanging {
+      try? await Task.sleep(for: .milliseconds(50))
     }
     let wasRunning = service.isRunning
     await service.stop()
@@ -1433,17 +1647,19 @@ struct LogSource: Hashable, Identifiable {
     }
     services.removeAll { $0 === service || (service.kind == .apache && $0.kind == .nginx) }
     add(service.kind, program)
-    let changed = services.first { $0.id == service.id }
+    let changed = services.first { $0.id == service.kind.instance(program) }
     if wasRunning { await changed?.toggle() }
     refreshPHP()
     try? await web?.apply()
     return changed
   }
 
-  func update(for kind: ServiceKind, version: String) -> CatalogEntry? {
+  func update(
+    for kind: ServiceKind, version: String, in entries: [CatalogEntry]? = nil
+  ) -> CatalogEntry? {
     let build = locations.allInstalled(kind.id).first { $0.version == version }?.build ?? 1
-    return kind.newestOfEachLine(catalog?.entries() ?? []).first {
-      kind.line(ofVersion: $0.version) == kind.line(ofVersion: version)
+    return kind.newestOfEachLine(entries ?? catalog?.entries() ?? []).first {
+      kind.isSameLine($0.version, version)
         && ($0.version.compare(version, options: .numeric) == .orderedDescending
           || ($0.version == version && $0.build > build))
     }
@@ -1453,8 +1669,9 @@ struct LogSource: Hashable, Identifiable {
   // folder is shared by every version of a line and is not touched. A newer build of the
   // same version goes into the same folder, so its service is stopped first; after an update
   // of a language every running command of a site is started again, so none keeps the earlier
-  // files.
+  // files. The page that is open follows a program with one line to its new number.
   func update(_ kind: ServiceKind, from version: String, to entry: CatalogEntry) async {
+    await opening?.value
     guard let catalog, !installing.contains(entry.id) else { return }
     installing.insert(entry.id)
     defer { (_, downloads[entry.id]) = (installing.remove(entry.id), nil) }
@@ -1467,8 +1684,13 @@ struct LogSource: Hashable, Identifiable {
         try await catalog.install(entry, into: locations, told: hears)
       }.value
       let earlier = locations.allInstalled(kind.id).filter { $0.version == version && !isRebuild }
+      let (before, now) = (
+        "\(kind.id)-\(kind.line(ofVersion: version))", kind.instance(program)
+      )
+      if selection == .language(before) { selection = .language(now) }
       if let service {
         let changed = await replace(service, with: program)
+        if selection == .service(before) { selection = .service(now) }
         if wasRunning, changed?.isRunning == false { await changed?.toggle() }
       } else {
         refreshPHP()
@@ -1483,31 +1705,85 @@ struct LogSource: Hashable, Identifiable {
     }
   }
 
-  func freePort(for service: ServiceModel, insteadOf taken: Int) -> Int {
-    guard taken == service.kind.otherPort(for: service.port) else {
-      return freePort(insteadOf: taken)
+  func holder(ofPort port: Int) -> String? {
+    if port == httpsPort { return webService?.title ?? "Apache" }
+    let service = services.first {
+      $0.port == port || $0.kind.otherPort(for: $0.port) == port
     }
-    let isFree = { (port: Int) in
-      !somethingListens(on: port) && !self.services.contains { $0.port == port }
-    }
-    return (service.port + 1..<service.port + 100).first { port in
-      isFree(port) && service.kind.otherPort(for: port).map(isFree) != false
-    } ?? service.port + 1
+    let base = ServiceKind.php.port(in: defaults)
+    return service?.title
+      ?? phpLines.first { PHP.port(of: $0, base: base) == port }.map { "PHP \($0)" }
   }
 
-  func freePort(insteadOf taken: Int) -> Int {
+  func holder(ofPort port: Int, wantedBy service: ServiceModel) -> ServiceModel? {
+    services.first {
+      $0 !== service && $0.isRunning && ($0.port == port || $0.kind.otherPort(for: $0.port) == port)
+    }
+  }
+
+  // note: two lines of one kind kept the kind's one port before 1.1: the one that runs, or else
+  // the first of the list, keeps it, and the others are told.
+  func sharer(ofPortOf service: ServiceModel) -> ServiceModel? {
+    guard !service.isRunning else { return nil }
+    return services.first { $0 !== service && $0.isRunning && $0.port == service.port }
+      ?? services.prefix { $0 !== service }.first { $0.port == service.port }
+  }
+
+  // note: a service that failed at the taken port is started at the new one.
+  func useFreePort(_ free: Int, insteadOf taken: Int, for service: ServiceModel) async {
+    let failed = service.takenPort != nil
+    let key = service.kind == .apache && taken == httpsPort ? "httpsPort" : nil
+    let changed = await setPort(free, key: key, of: service)
+    if failed { await changed?.toggle() }
+  }
+
+  func freePort(for service: ServiceModel, insteadOf taken: Int) -> Int {
+    let isOther = taken == service.kind.otherPort(for: service.port)
+    return freePort(insteadOf: isOther ? service.port : taken, for: service.kind)
+  }
+
+  // note: the port a kind has by default stays free for its first line, installed or not.
+  func freePort(insteadOf taken: Int, for kind: ServiceKind? = nil) -> Int {
+    let ofKinds = Self.kinds.filter { $0 != kind }.map { $0.port(in: defaults) }
+    let isFree = { (port: Int) in
+      !somethingListens(on: port) && port != self.httpsPort && !ofKinds.contains(port)
+        && !self.services.contains {
+          $0.port == port || $0.kind.otherPort(for: $0.port) == port
+        }
+    }
     let first = taken < 1024 ? taken + 8000 : taken + 1
-    return (first..<first + 100).first { port in
-      !somethingListens(on: port) && !services.contains { $0.port == port } && port != httpsPort
+    return (first..<first + 100).first {
+      isFree($0) && kind?.otherPort(for: $0).map(isFree) != false
     } ?? first
+  }
+
+  private func givePort(to program: InstalledProgram, of kind: ServiceKind) {
+    let port = kind.port(of: program, in: defaults)
+    guard services.contains(where: { $0.port == port }) else { return }
+    defaults.set(
+      freePort(insteadOf: port, for: kind),
+      forKey: ServiceKind.portKey(of: kind.instance(program)))
   }
 
   var logFolder: URL { locations.logs }
 
+  func show(log: URL?) {
+    wantedLog = log
+    selection = .logs
+  }
+
   static let siteLogs = [
-    "storage/logs/laravel.log", "var/log/dev.log", "var/log/prod.log", "wp-content/debug.log",
-    "log/development.log",
+    "var/log/dev.log", "var/log/prod.log", "wp-content/debug.log", "log/development.log",
   ]
+
+  // note: Laravel's channel "single" writes laravel.log and "daily" a file for each day; the
+  // one that was written last is the one in use.
+  static func laravelLog(in folder: URL) -> URL? {
+    let logs = folder.appending(path: "storage/logs")
+    return ((try? FileManager.default.contentsOfDirectory(atPath: logs.path)) ?? [])
+      .filter { $0.wholeMatch(of: /laravel(-\d{4}-\d{2}-\d{2})?\.log/) != nil }
+      .map { logs.appending(path: $0) }.max { changed($0) < changed($1) }
+  }
 
   // note: a site's own log is found at the places Laravel, Symfony, WordPress, Rails and
   // CodeIgniter write it; another framework's file is opened from the site's folder.
@@ -1520,9 +1796,10 @@ struct LogSource: Hashable, Identifiable {
       let dated = site.folder.appending(path: "writable/logs")
       let newest = ((try? files.contentsOfDirectory(atPath: dated.path)) ?? [])
         .filter { $0.hasSuffix(".log") }.max().map { "writable/logs/\($0)" }
-      return (Self.siteLogs + [newest].compactMap(\.self))
-        .map { site.folder.appending(path: $0) }
-        .filter { files.fileExists(atPath: $0.path) }
+      return
+        ([Self.laravelLog(in: site.folder)].compactMap(\.self)
+        + (Self.siteLogs + [newest].compactMap(\.self)).map { site.folder.appending(path: $0) }
+        .filter { files.fileExists(atPath: $0.path) })
         .map { LogSource(title: "\(site.address): \($0.lastPathComponent)", file: $0) }
     }
     return own + ofSites
@@ -1644,9 +1921,13 @@ struct LogSource: Hashable, Identifiable {
   }
 
   private func add(_ kind: ServiceKind, _ program: InstalledProgram) {
+    kind.takeOverEarlierSettings(for: program, in: locations, defaults: defaults)
     let port = kind.port(of: program, in: defaults)
     if kind == .apache {
       let nginx = ServiceKind.nginx.installed(in: locations).first
+      if let nginx {
+        ServiceKind.nginx.takeOverEarlierSettings(for: nginx, in: locations, defaults: defaults)
+      }
       waker?.stop()
       waker = try? Waker { [weak self] host in await self?.wake(host) ?? false }
       let web = WebServer(
@@ -1696,6 +1977,8 @@ struct LogSource: Hashable, Identifiable {
       service.backupsFolder = { [locations] name in
         Backups.folder(server: kind.instance(program), database: name, in: locations)
       }
+      service.ownSettings = kind.extraSettings(of: program, in: locations)
+      service.movesToTrash = { [weak self] in try self?.movesToTrash($0) }
       services.append(service)
     }
     let order = [ServiceKind.apache.id, ServiceKind.nginx.id] + Self.kinds.dropFirst().map(\.id)
@@ -1706,7 +1989,17 @@ struct LogSource: Hashable, Identifiable {
       return first == second
         ? $0.version.compare($1.version, options: .numeric) == .orderedDescending : first < second
     }
+    followUsesOfOneLine()
     refreshLinks()
+  }
+
+  private func followUsesOfOneLine() {
+    for service in services where service.kind.hasOneLine {
+      let named = Set(sites.flatMap { ($0.uses ?? []) + ($0.usesNot ?? []) })
+      for old in named where old.hasPrefix("\(service.kind.id)-") && old != service.id {
+        renameUse(old, to: service.id)
+      }
+    }
   }
 
   private func refreshLinks() {
@@ -1777,7 +2070,6 @@ struct LogSource: Hashable, Identifiable {
   // site is left on it.
   func remove(_ kind: ServiceKind, version: String) async {
     guard canRemove(kind, version: version) else { return }
-    let line = kind.line(ofVersion: version)
     if let service = services.first(where: { $0.kind == kind && $0.version == version }) {
       if backedUpServers.contains(where: { $0 === service }),
         FileManager.default.fileExists(atPath: locations.service(service.id).path),
@@ -1793,7 +2085,7 @@ struct LogSource: Hashable, Identifiable {
       }
       services.removeAll { $0 === service || (kind == .apache && $0.kind == .nginx) }
     }
-    for program in kind.installed(in: locations) where kind.line(of: program) == line {
+    for program in locations.allInstalled(kind.id) where kind.isSameLine(program.version, version) {
       try? FileManager.default.removeItem(at: program.directory)
     }
     if kind == .nginx, let webService { _ = await replace(webService, with: webService.program) }

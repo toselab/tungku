@@ -151,6 +151,26 @@ import os
     #expect(try files.contentsOfDirectory(atPath: locations.programs.path) == ["tool-2.0"])
   }
 
+  @Test func aCancelledInstallLeavesNothing() async throws {
+    defer { try? FileManager.default.removeItem(at: scratch) }
+    let (zip, binary) = try makersFiles()
+    let entry = entry([
+      try part(zip) { $0.into = "bin" },
+      try part(binary) { ($0.into, $0.name) = ("bin", "single") },
+    ])
+    let locations = Locations(root: scratch.appending(path: "data root"))
+    let catalog = Catalog(folder: scratch)
+    let work = Task {
+      while !Task.isCancelled { await Task.yield() }
+      _ = try await catalog.install(entry, into: locations)
+    }
+    work.cancel()
+    await #expect(throws: URLError(.cancelled)) { try await work.value }
+    #expect(locations.installed("tool") == nil)
+    let left = try? FileManager.default.contentsOfDirectory(atPath: locations.programs.path)
+    #expect(left ?? [] == [])
+  }
+
   @Test func installsNothingWhenAMakersFileChanged() async throws {
     defer { try? FileManager.default.removeItem(at: scratch) }
     let (zip, binary) = try makersFiles()

@@ -11,9 +11,9 @@ public struct ToolFailure: LocalizedError, Equatable {
   }
 }
 
-enum Tool {
+public enum Tool {
   @discardableResult
-  static func run(
+  public static func run(
     _ executable: String, _ arguments: [String], in directory: URL? = nil,
     environment: [String: String]? = nil
   ) throws -> String {

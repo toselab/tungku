@@ -1,6 +1,40 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%@\n\nYou can switch off changes by agents in Settings, Terminal & Agents." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@\n\nيمكنك تعطيل تغييرات الوكلاء في الإعدادات، \"الطرفية والوكلاء\"."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@\n\nএজেন্টদের পরিবর্তন করার অনুমতি সেটিংস > Terminal ও এজেন্ট-এ বন্ধ করা যায়।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@\n\nAnda dapat mematikan perubahan oleh agen di Pengaturan, Terminal & Agen."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@\n\nAjanların değişiklik yapmasını Ayarlar > Terminal ve Ajanlar bölümünde kapatabilirsiniz."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@\n\n你可以在“设置”>“终端与智能体”中禁止智能体进行更改。"
+          }
+        }
+      }
+    },
     "%@ %@" : {
       "localizations" : {
         "ar" : {
@@ -35,36 +69,36 @@
         }
       }
     },
-    "%@ %@ comes from %@'s list of programs. This question can be switched off in Settings, Terminal & Agents." : {
+    "%@ %@ comes from %@'s list of programs. You can switch off installs by agents in Settings, Terminal & Agents." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ %2$@ من قائمة برامج %3$@. يمكن تعطيل هذا السؤال في الإعدادات، \"الطرفية والوكلاء\"."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ %@ 来自 %@ 的程序列表。可在“设置”>“终端与智能体”中关闭此询问。"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ %@, %@ uygulamasının program listesinden gelir. Bu soru Ayarlar > Terminal ve Ajanlar bölümünden kapatılabilir."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ %@ berasal dari daftar program %@. Pertanyaan ini dapat dimatikan di Pengaturan, Terminal & Agen."
+            "value" : "%1$@ %2$@ من قائمة برامج %3$@. يمكنك تعطيل تثبيت الوكلاء للبرامج في الإعدادات، \"الطرفية والوكلاء\"."
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ %@ এসেছে %@-এর প্রোগ্রামের তালিকা থেকে। এই প্রশ্নটি সেটিংস > Terminal ও এজেন্ট-এ বন্ধ করা যায়।"
+            "value" : "%@ %@ এসেছে %@-এর প্রোগ্রামের তালিকা থেকে। এজেন্টদের প্রোগ্রাম ইনস্টল করার অনুমতি সেটিংস > Terminal ও এজেন্ট-এ বন্ধ করা যায়।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@ berasal dari daftar program %@. Anda dapat mematikan penginstalan oleh agen di Pengaturan, Terminal & Agen."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@, %@ uygulamasının program listesinden gelir. Ajanların program yüklemesini Ayarlar > Terminal ve Ajanlar bölümünde kapatabilirsiniz."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@ 来自 %@ 的程序列表。你可以在“设置”>“终端与智能体”中禁止智能体安装程序。"
           }
         }
       }
@@ -885,40 +919,6 @@
         }
       }
     },
-    "%@ does not connect the site: the site's own settings do, and the note does not change them; Write to .env… does, when you ask. The note adds the database's values to the lines above, lets Open In, Database go straight to it, and counts the site among its server's users. Choose a database of a running server, or make one on the server's page. A database of its own for each site keeps backups and removal simple; Backups… on the server's page saves and restores one." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ لا يوصّل الموقع: إعدادات الموقع نفسها هي التي تفعل ذلك، والملاحظة لا تغيّرها؛ أما \"كتابة في ‎.env…\" فيغيّرها عندما تطلب ذلك. الملاحظة تضيف قيم قاعدة البيانات إلى الأسطر أعلاه، وتجعل \"فتح في\"، \"قاعدة البيانات\" يذهب إليها مباشرة، وتحسب الموقع ضمن مستخدمي خادمها. اختر قاعدة بيانات من خادم قيد التشغيل، أو أنشئ واحدة في صفحة الخادم. قاعدة بيانات خاصة لكل موقع تجعل النسخ الاحتياطي والإزالة أمرًا بسيطًا؛ و\"النسخ الاحتياطية…\" في صفحة الخادم يحفظ نسخة ويستعيدها."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ 并不负责将站点连接到数据库：连接由站点自己的设置决定，此备注不会更改这些设置；只有在你要求时，“写入 .env…”才会更改。此备注会将数据库的值添加到上方各行，让“打开方式”>“数据库”直接打开它，并将此站点计入其服务器的使用者。请选取正在运行的服务器上的数据库，或在服务器的页面上创建一个。每个站点使用各自的数据库，备份和移除都更简单；服务器页面上的“备份…”可存储和恢复数据库。"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Siteyi %@ bağlamaz: bunu sitenin kendi ayarları yapar ve not onları değiştirmez; istediğinizde “.env Dosyasına Yaz…” değiştirir. Not, veritabanının değerlerini yukarıdaki satırlara ekler, “Şurada Aç” > “Veritabanı” komutunun doğrudan ona gitmesini sağlar ve siteyi sunucusunu kullananlar arasında sayar. Çalışan bir sunucunun veritabanını seçin veya sunucunun sayfasında bir tane oluşturun. Her sitenin kendi veritabanının olması yedeklemeyi ve kaldırmayı kolaylaştırır; sunucunun sayfasındaki “Yedekler…” bir veritabanını kaydeder ve geri yükler."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ tidak menghubungkan situs: pengaturan situs itu sendiri yang melakukannya, dan catatan ini tidak mengubahnya; Tulis ke .env… yang mengubahnya, saat Anda memintanya. Catatan ini menambahkan nilai database ke baris di atas, membuat Buka Di, Database langsung menuju ke sana, dan menghitung situs sebagai salah satu pengguna servernya. Pilih database dari server yang sedang berjalan, atau buat di halaman server. Database tersendiri untuk tiap situs membuat pencadangan dan penghapusan tetap sederhana; Cadangan… di halaman server menyimpan dan memulihkannya."
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ সাইটটিকে কানেক্ট করে না: সেটি করে সাইটের নিজের সেটিংস, আর এই নোট সেগুলো বদলায় না; আপনি চাইলে “.env-এ লিখুন…” তা বদলায়। নোটটি ডেটাবেসের মানগুলো উপরের লাইনগুলোতে যোগ করে, “এতে খুলুন” > “ডেটাবেস” থেকে সরাসরি সেখানে যেতে দেয় এবং সাইটটিকে ওই সার্ভার ব্যবহার করা সাইটগুলোর মধ্যে ধরে। চালু থাকা কোনো সার্ভারের একটি ডেটাবেস বেছে নিন, অথবা সার্ভারের পেজে একটি তৈরি করুন। প্রতিটি সাইটের নিজস্ব ডেটাবেস থাকলে ব্যাকআপ ও সরিয়ে ফেলা সহজ থাকে; সার্ভারের পেজের “ব্যাকআপ…” একটি ডেটাবেস সেভ ও রিস্টোর করে।"
-          }
-        }
-      }
-    },
     "%@ does not have the size the list names" : {
       "localizations" : {
         "ar" : {
@@ -1017,6 +1017,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ তালিকায় লেখা চেকসামের সঙ্গে মেলে না"
+          }
+        }
+      }
+    },
+    "%@ ended by itself" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انتهى %@ من تلقاء نفسه"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ নিজে থেকেই শেষ হয়ে গেছে"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ berakhir dengan sendirinya"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ kendiliğinden sona erdi"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 已自行结束"
           }
         }
       }
@@ -1527,6 +1561,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ নাম হিসেবে ব্যবহারযোগ্য নয়: সর্বোচ্চ 63টি অক্ষর, অঙ্ক ও আন্ডারস্কোর ব্যবহার করুন, শুরুতে অঙ্ক নয়।"
+          }
+        }
+      }
+    },
+    "%@ is not installed" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ غير مثبّت"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ইনস্টল করা নেই"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ tidak terinstal"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ yüklü değil"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 未安装"
           }
         }
       }
@@ -2653,6 +2721,40 @@
         }
       }
     },
+    "%@, ports %@ and %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@، المنفذان %2$@ و %3$@"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, পোর্ট %@ ও %@"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, port %@ dan %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, %@ ve %@ portları"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@，端口 %@ 和 %@"
+          }
+        }
+      }
+    },
     "%@, server not running" : {
       "localizations" : {
         "ar" : {
@@ -2751,6 +2853,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@। হোমে এগুলোর তালিকা আছে।"
+          }
+        }
+      }
+    },
+    "%@. It adds %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@. يضيف %@"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@। এতে যোগ হয়েছে %@"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@. Pembaruan ini menambahkan %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@. Eklenen eklentiler: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@。新增 %@"
           }
         }
       }
@@ -3231,40 +3367,6 @@
         }
       }
     },
-    "%lld need attention" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "تحتاج إلى معالجة: %lld"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld 项需要注意"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld öğe dikkat gerektiriyor"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld perlu perhatian"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lldটিতে সমস্যা আছে"
-          }
-        }
-      }
-    },
     "%lld of %lld installed" : {
       "localizations" : {
         "ar" : {
@@ -3469,40 +3571,6 @@
         }
       }
     },
-    "%lld set up" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "مواقع مُعَدّة: %lld"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已配置 %lld 个"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld site kurulu"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld disiapkan"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lldটি সেট আপ করা"
-          }
-        }
-      }
-    },
     "%lld sites and %lld services running" : {
       "localizations" : {
         "ar" : {
@@ -3703,6 +3771,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lldটি হঠাৎ বন্ধ হয়ে গেছে"
+          }
+        }
+      }
+    },
+    "%lld things need attention" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عناصر تحتاج إلى معالجة: %lld"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lldটি সমস্যা আছে"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld hal perlu perhatian"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld öğe dikkat gerektiriyor"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 项需要注意"
           }
         }
       }
@@ -4013,40 +4115,6 @@
         }
       }
     },
-    "1 needs attention" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "واحد يحتاج إلى معالجة"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1 项需要注意"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1 öğe dikkat gerektiriyor"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1 perlu perhatian"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1টিতে সমস্যা আছে"
-          }
-        }
-      }
-    },
     "1 query" : {
       "localizations" : {
         "ar" : {
@@ -4247,6 +4315,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "1টি সাইট চলছে"
+          }
+        }
+      }
+    },
+    "1 thing needs attention" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عنصر واحد يحتاج إلى معالجة"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1টি সমস্যা আছে"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 hal perlu perhatian"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 öğe dikkat gerektiriyor"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 项需要注意"
           }
         }
       }
@@ -4591,6 +4693,40 @@
         }
       }
     },
+    "A few lines in %@ of this folder: the site's address and the commands that tell an agent what %@ can do." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بضعة أسطر في %1$@ في هذا المجلد: عنوان الموقع والأوامر التي تخبر الوكيل بما يستطيع %2$@ فعله."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "এই ফোল্ডারের %1$@ ফাইলে কয়েকটি লাইন: সাইটের ঠিকানা, আর যে কমান্ডগুলো এজেন্টকে জানায় %2$@ কী কী করতে পারে।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beberapa baris di %@ dalam folder ini: alamat situs dan perintah yang memberi tahu agen apa yang dapat dilakukan %@."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu klasördeki %@ dosyasında birkaç satır: sitenin adresi ve bir ajana %@ uygulamasının neler yapabildiğini söyleyen komutlar."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此文件夹的 %@ 中的几行文字：站点的地址，以及告诉智能体 %@ 能做什么的命令。"
+          }
+        }
+      }
+    },
     "A framework that is not here is made in Terminal by its maker's own command, then added as an existing project." : {
       "localizations" : {
         "ar" : {
@@ -4625,36 +4761,36 @@
         }
       }
     },
-    "A line that names one of these keys, also as a comment, gets the new value; the other keys go to the end. Nothing else in the file changes. The file as it is now is kept beside it as %@, in place of an earlier copy. A search, document or file store starts switched off: its lines can replace the keys of a real account." : {
+    "A line that names one of these keys, also as a comment, gets the new value; the other keys go to the end. Nothing else in the file changes. The file as it is now is kept beside it as %@, and no earlier copy is overwritten. A search, document or file store starts switched off: its lines can replace the keys of a real account." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "السطر الذي يذكر أحد هذه المفاتيح، ولو كان تعليقًا، يأخذ القيمة الجديدة؛ والمفاتيح الأخرى تُضاف في النهاية. لا يتغيّر أي شيء آخر في الملف. يُحفظ الملف بحالته الحالية إلى جانبه باسم %@، بدلًا من أي نسخة سابقة. مخزن البحث أو المستندات أو الملفات يبدأ معطَّلًا: قد تحل أسطره محل مفاتيح حساب حقيقي."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "包含其中某个键的行（即使是注释）会获得新值；其余的键添加到末尾。文件中的其他内容不变。文件的当前版本会在旁边保留为 %@，并取代先前的副本。搜索、文档或文件存储默认处于关闭状态：它的行可能会替换真实账户的键。"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bu anahtarlardan birini içeren satır, yorum satırı olsa bile, yeni değeri alır; diğer anahtarlar sona eklenir. Dosyada başka hiçbir şey değişmez. Dosyanın şimdiki hâli, önceki bir kopyanın yerine, yanında %@ adıyla saklanır. Arama, belge veya dosya deposu kapalı olarak başlar: satırları gerçek bir hesabın anahtarlarının yerini alabilir."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Baris yang menyebut salah satu kunci ini, termasuk sebagai komentar, mendapat nilai baru; kunci lainnya ditaruh di akhir. Tidak ada hal lain dalam file yang berubah. File sebagaimana adanya sekarang disimpan di sampingnya sebagai %@, menggantikan salinan sebelumnya. Penyimpanan pencarian, dokumen, atau file awalnya dimatikan: barisnya dapat menggantikan kunci akun sungguhan."
+            "value" : "السطر الذي يذكر أحد هذه المفاتيح، ولو كان تعليقًا، يأخذ القيمة الجديدة؛ والمفاتيح الأخرى تُضاف في النهاية. لا يتغيّر أي شيء آخر في الملف. يُحفظ الملف بحالته الحالية إلى جانبه باسم %@، ولا تُستبدل أي نسخة سابقة. مخزن البحث أو المستندات أو الملفات يبدأ معطَّلًا: قد تحل أسطره محل مفاتيح حساب حقيقي."
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "যে লাইনে এই কী-গুলোর কোনো একটির নাম আছে, কমেন্ট হিসেবে থাকলেও, সেটি নতুন মান পায়; বাকি কী-গুলো শেষে যোগ হয়। ফাইলের আর কিছুই বদলায় না। ফাইলটি এখন যেমন আছে তা এর পাশে %@ নামে রাখা হয়, আগের কপির জায়গায়। সার্চ, ডকুমেন্ট বা ফাইল স্টোর শুরুতে বন্ধ থাকে: এর লাইনগুলো কোনো আসল অ্যাকাউন্টের কী-গুলোর জায়গা নিয়ে নিতে পারে।"
+            "value" : "যে লাইনে এই কী-গুলোর কোনো একটির নাম আছে, কমেন্ট হিসেবে থাকলেও, সেটি নতুন মান পায়; বাকি কী-গুলো শেষে যোগ হয়। ফাইলের আর কিছুই বদলায় না। ফাইলটি এখন যেমন আছে তা এর পাশে %@ নামে রাখা হয়, আর আগের কোনো কপি মুছে যায় না। সার্চ, ডকুমেন্ট বা ফাইল স্টোর শুরুতে বন্ধ থাকে: এর লাইনগুলো কোনো আসল অ্যাকাউন্টের কী-গুলোর জায়গা নিয়ে নিতে পারে।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baris yang menyebut salah satu kunci ini, termasuk sebagai komentar, mendapat nilai baru; kunci lainnya ditaruh di akhir. Tidak ada hal lain dalam file yang berubah. File sebagaimana adanya sekarang disimpan di sampingnya sebagai %@, dan salinan sebelumnya tidak ditimpa. Penyimpanan pencarian, dokumen, atau file awalnya dimatikan: barisnya dapat menggantikan kunci akun sungguhan."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu anahtarlardan birini içeren satır, yorum satırı olsa bile, yeni değeri alır; diğer anahtarlar sona eklenir. Dosyada başka hiçbir şey değişmez. Dosyanın şimdiki hâli yanında %@ adıyla saklanır ve önceki hiçbir kopyanın üzerine yazılmaz. Arama, belge veya dosya deposu kapalı olarak başlar: satırları gerçek bir hesabın anahtarlarının yerini alabilir."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "包含其中某个键的行（即使是注释）会获得新值；其余的键添加到末尾。文件中的其他内容不变。文件的当前版本会在旁边保留为 %@，且不会覆盖先前的副本。搜索、文档或文件存储默认处于关闭状态：它的行可能会替换真实账户的键。"
           }
         }
       }
@@ -4723,6 +4859,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@-এ নতুন একটি"
+          }
+        }
+      }
+    },
+    "A newer build of version %@ is available" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يتوفر بناء أحدث من الإصدار %@"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ভার্সন %@-এর একটি নতুন বিল্ড পাওয়া যাচ্ছে"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Build yang lebih baru dari versi %@ tersedia"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ sürümünün daha yeni bir derlemesi mevcut"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "版本 %@ 有较新的构建版本可用"
           }
         }
       }
@@ -5033,40 +5203,6 @@
         }
       }
     },
-    "A site of the type App with its own server starts with one of these, and %@ gives it an address and HTTPS." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الموقع من النوع \"تطبيق بخادمه الخاص\" يبدأ بإحدى هذه، ويمنحه %@ عنوانًا و HTTPS."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "类型为“自带服务器的应用”的站点使用其中之一启动，%@ 为它提供地址和 HTTPS。"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“Kendi sunucusu olan uygulama” türündeki bir site bunlardan biriyle başlar; %@ ona bir adres ve HTTPS sağlar."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Situs berjenis App dengan servernya sendiri dimulai dengan salah satu dari ini, dan %@ memberinya alamat dan HTTPS."
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“নিজস্ব সার্ভারসহ অ্যাপ” ধরনের সাইট এগুলোর কোনো একটি দিয়ে চালু হয়, আর %@ তাকে একটি ঠিকানা ও HTTPS দেয়।"
-          }
-        }
-      }
-    },
     "A site opens at an address such as shop.local, over HTTPS, on this Mac only until you share it." : {
       "localizations" : {
         "ar" : {
@@ -5131,6 +5267,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "আপনি যে সাইট সরিয়ে ফেলেন, সেটি যা রেখে গেছে তা-সহ এখানে তালিকায় থাকে।"
+          }
+        }
+      }
+    },
+    "A site's values, commands and PHP version, PHP's extensions, a service's settings. You see a question before a command is added or switched on, a php.ini line is added, a project's .env file is written or a project is set up." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قيم الموقع وأوامره وإصدار PHP الخاص به، وملحقات PHP، وإعدادات الخدمة. يظهر لك سؤال قبل إضافة أمر أو تفعيله، أو إضافة سطر إلى php.ini، أو الكتابة في ملف ‎.env لمشروع، أو إعداد مشروع."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "সাইটের মান, কমান্ড ও PHP ভার্সন, PHP-এর এক্সটেনশন, সার্ভিসের সেটিংস। কোনো কমান্ড যোগ বা চালু করা, php.ini-তে লাইন যোগ করা, প্রজেক্টের .env ফাইলে লেখা বা কোনো প্রজেক্ট সেট আপ করার আগে আপনি একটি প্রশ্ন দেখতে পাবেন।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nilai, perintah, dan versi PHP situs, ekstensi PHP, pengaturan layanan. Anda akan ditanya sebelum perintah ditambahkan atau dinyalakan, baris php.ini ditambahkan, file .env proyek ditulis, atau proyek disiapkan."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir sitenin değerleri, komutları ve PHP sürümü, PHP eklentileri, bir servisin ayarları. Bir komut eklenmeden veya açılmadan, bir php.ini satırı eklenmeden, bir projenin .env dosyasına yazılmadan veya bir projenin kurulumu çalıştırılmadan önce bir soru görürsünüz."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "站点的环境变量、命令和 PHP 版本，PHP 的扩展，以及服务的设置。添加或打开命令、添加 php.ini 行、写入项目的 .env 文件或初始化项目之前，会先向你询问。"
           }
         }
       }
@@ -5849,6 +6019,40 @@
         }
       }
     },
+    "Add the project's own queue names, if it has any: --queue=high,default" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أضف أسماء قوائم الانتظار الخاصة بالمشروع، إن وُجدت:‎ --queue=high,default"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "প্রজেক্টের নিজের কিউয়ের নাম থাকলে সেগুলো যোগ করুন: --queue=high,default"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tambahkan nama queue milik proyek sendiri, jika ada: --queue=high,default"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Varsa projenin kendi kuyruk adlarını ekleyin: --queue=high,default"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果项目有自己的队列名称，请加上：--queue=high,default"
+          }
+        }
+      }
+    },
     "Add this to the agent's list of MCP servers." : {
       "localizations" : {
         "ar" : {
@@ -6189,6 +6393,40 @@
         }
       }
     },
+    "Agents may change settings" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يُسمح للوكلاء بتغيير الإعدادات"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "এজেন্টরা সেটিংস বদলাতে পারে"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agen boleh mengubah pengaturan"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajanlar ayarları değiştirebilir"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "智能体可以更改设置"
+          }
+        }
+      }
+    },
     "Agents may create sites and databases" : {
       "localizations" : {
         "ar" : {
@@ -6495,6 +6733,40 @@
         }
       }
     },
+    "Allow" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "السماح"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "অনুমতি দিন"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Izinkan"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İzin Ver"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "允许"
+          }
+        }
+      }
+    },
     "Allow %@ under Privacy & Security, Local Network, then reopen %@." : {
       "localizations" : {
         "ar" : {
@@ -6597,6 +6869,40 @@
         }
       }
     },
+    "Also for editors and scripts" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أيضًا للمحررات والسكربتات"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "এডিটর ও স্ক্রিপ্টের জন্যও"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Juga untuk editor dan skrip"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Düzenleyiciler ve betikler için de"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同时用于编辑器和脚本"
+          }
+        }
+      }
+    },
     "Also in %@" : {
       "localizations" : {
         "ar" : {
@@ -6695,6 +7001,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "সর্বশেষ 1টি রিকোয়েস্টের মধ্যে"
+          }
+        }
+      }
+    },
+    "An AI agent asks to change %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وكيل ذكاء اصطناعي يطلب تغيير %@"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "একটি AI এজেন্ট %@-এ পরিবর্তন করতে চাইছে"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agen AI meminta untuk mengubah %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir yapay zekâ ajanı şunu değiştirmek istiyor: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI 智能体请求更改 %@"
           }
         }
       }
@@ -7991,6 +8331,40 @@
         }
       }
     },
+    "Built from its maker's unpatched source. This app is not endorsed, supported or certified by Redis." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مبني من الشيفرة المصدرية لمطوّره دون تعديل. لا تؤيد Redis هذا التطبيق ولا تدعمه ولا تصادق عليه."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "নির্মাতার সোর্স থেকে কোনো পরিবর্তন ছাড়াই বিল্ড করা। Redis এই অ্যাপকে অনুমোদন, সাপোর্ট বা সার্টিফাই করে না।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dibangun dari kode sumber pembuatnya tanpa patch. App ini tidak direkomendasikan, didukung, atau disertifikasi oleh Redis."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yapımcısının yama uygulanmamış kaynak kodundan derlenmiştir. Bu uygulama Redis tarafından onaylanmamış, desteklenmemiş veya sertifikalandırılmamıştır."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "由官方源代码构建，未打补丁。本 App 未获得 Redis 的认可、支持或认证。"
+          }
+        }
+      }
+    },
     "Bun's cache" : {
       "localizations" : {
         "ar" : {
@@ -8055,6 +8429,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ম্যানুয়ালি"
+          }
+        }
+      }
+    },
+    "Caches" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ذاكرات التخزين المؤقت"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ক্যাশ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cache"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Önbellekler"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "缓存"
           }
         }
       }
@@ -8739,6 +9147,40 @@
         }
       }
     },
+    "Choose All Lines or clear the filter." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختر \"كل الأسطر\" أو امسح نص التصفية."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“সব লাইন” বেছে নিন অথবা ফিল্টারের লেখা মুছে দিন।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pilih Semua Baris atau kosongkan filter."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Tüm Satırlar” seçeneğini seçin veya filtreyi temizleyin."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请选取“所有行”或清除过滤条件。"
+          }
+        }
+      }
+    },
     "Choose Folder…" : {
       "localizations" : {
         "ar" : {
@@ -9279,40 +9721,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@-এর পাবলিক লিংক বন্ধ করুন"
-          }
-        }
-      }
-    },
-    "Comes with" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "يأتي معه"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "附带"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Birlikte gelenler"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dilengkapi dengan"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "সঙ্গে আসে"
           }
         }
       }
@@ -9891,6 +10299,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "কপি করুন"
+          }
+        }
+      }
+    },
+    "Copy %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نسخ %@"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ কপি করুন"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salin %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopyala: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拷贝 %@"
           }
         }
       }
@@ -10541,40 +10983,6 @@
         }
       }
     },
-    "Database server for the sites on this Mac; Oracle's own files without the parts a local server does not use" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "خادم قواعد بيانات للمواقع على هذا الـ Mac؛ ملفات Oracle نفسها دون الأجزاء التي لا يستخدمها خادم محلي"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "供这台 Mac 上的站点使用的数据库服务器；Oracle 的原版文件，去掉了本地服务器用不到的部分"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bu Mac’teki siteler için veritabanı sunucusu; yerel bir sunucunun kullanmadığı parçalar çıkarılmış hâliyle Oracle’ın kendi dosyaları"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Server database untuk situs di Mac ini; file asli dari Oracle tanpa bagian yang tidak digunakan server lokal"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "এই Mac-এর সাইটগুলোর জন্য ডেটাবেস সার্ভার; Oracle-এর নিজস্ব ফাইল, লোকাল সার্ভারে যে অংশগুলো লাগে না সেগুলো বাদে"
-          }
-        }
-      }
-    },
     "Databases" : {
       "localizations" : {
         "ar" : {
@@ -10707,40 +11115,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ডিফল্ট ব্রাউজার"
-          }
-        }
-      }
-    },
-    "Delete" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "حذف"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "删除"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sil"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hapus"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "মুছুন"
           }
         }
       }
@@ -11187,6 +11561,40 @@
         }
       }
     },
+    "Don't Allow" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عدم السماح"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "অনুমতি দেবেন না"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jangan Izinkan"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İzin Verme"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不允许"
+          }
+        }
+      }
+    },
     "Don't Install" : {
       "localizations" : {
         "ar" : {
@@ -11595,6 +12003,40 @@
         }
       }
     },
+    "Edit my.cnf…" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تحرير my.cnf…"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "my.cnf এডিট করুন…"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit my.cnf…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "my.cnf Dosyasını Düzenle…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "编辑 my.cnf…"
+          }
+        }
+      }
+    },
     "Edit php.ini…" : {
       "localizations" : {
         "ar" : {
@@ -11795,6 +12237,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "খালি PHP"
+          }
+        }
+      }
+    },
+    "Ended by itself" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انتهى من تلقاء نفسه"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "নিজে থেকেই শেষ হয়ে গেছে"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berakhir dengan sendirinya"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kendiliğinden sona erdi"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已自行结束"
           }
         }
       }
@@ -12479,36 +12955,36 @@
         }
       }
     },
-    "Extensions and Settings of PHP %@" : {
+    "Extensions of PHP %@" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ملحقات وإعدادات PHP %@"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PHP %@ 的扩展和设置"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PHP %@ Eklentileri ve Ayarları"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ekstensi dan Pengaturan PHP %@"
+            "value" : "ملحقات PHP %@"
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PHP %@-এর এক্সটেনশন ও সেটিংস"
+            "value" : "PHP %@-এর এক্সটেনশন"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ekstensi PHP %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PHP %@ Eklentileri"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PHP %@ 的扩展"
           }
         }
       }
@@ -12819,6 +13295,74 @@
         }
       }
     },
+    "For AI agents" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لوكلاء الذكاء الاصطناعي"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI এজেন্টদের জন্য"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Untuk agen AI"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yapay zekâ ajanları için"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "面向 AI 智能体"
+          }
+        }
+      }
+    },
+    "For a site that runs its own server, use one of these as its start command; %@ gives it an address and HTTPS." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "للموقع الذي يشغّل خادمه الخاص، استخدم أحد هذه الأوامر كأمر تشغيل له؛ ويمنحه %@ عنوانًا و HTTPS."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "যে সাইট নিজের সার্ভার চালায়, তার চালু করার কমান্ড হিসেবে এগুলোর একটি ব্যবহার করুন; %@ সাইটটিকে ঠিকানা ও HTTPS দেয়।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Untuk situs yang menjalankan servernya sendiri, gunakan salah satu perintah ini sebagai perintah mulainya; %@ memberinya alamat dan HTTPS."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kendi sunucusunu çalıştıran bir site için bunlardan birini başlatma komutu olarak kullanın; %@ siteye bir adres ve HTTPS sağlar."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "对于自带服务器的站点，可将其中一个命令用作启动命令；%@ 会为它提供地址和 HTTPS。"
+          }
+        }
+      }
+    },
     "For front-end builds in a site's folder" : {
       "localizations" : {
         "ar" : {
@@ -12853,104 +13397,36 @@
         }
       }
     },
-    "For front-end builds in a site's folder, such as npm install and npm run build, and for a site of the type App with its own server." : {
+    "For front-end builds in a site's folder, such as npm install and npm run build. A site that runs its own server uses one of these as its start command." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لبناء الواجهة الأمامية في مجلد الموقع، مثل npm install و npm run build، وللموقع من النوع \"تطبيق بخادمه الخاص\"."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "用于在站点的文件夹中构建前端（例如 npm install 和 npm run build），以及类型为“自带服务器的应用”的站点。"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bir sitenin klasöründeki npm install ve npm run build gibi ön yüz derlemeleri ve “Kendi sunucusu olan uygulama” türündeki bir site için."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Untuk build front end di folder situs, seperti npm install dan npm run build, dan untuk situs berjenis App dengan servernya sendiri."
+            "value" : "لبناء الواجهة الأمامية في مجلد الموقع، مثل npm install و npm run build. الموقع الذي يشغّل خادمه الخاص يستخدم أحد هذه الأوامر كأمر تشغيل له."
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "সাইটের ফোল্ডারে ফ্রন্ট এন্ড বিল্ডের জন্য, যেমন npm install ও npm run build, এবং “নিজস্ব সার্ভারসহ অ্যাপ” ধরনের সাইটের জন্য।"
-          }
-        }
-      }
-    },
-    "Forget" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "نسيان"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "忽略"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unut"
+            "value" : "সাইটের ফোল্ডারে ফ্রন্ট এন্ড বিল্ডের জন্য, যেমন npm install ও npm run build। যে সাইট নিজের সার্ভার চালায়, তার চালু করার কমান্ড হয় এগুলোর একটি।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lupakan"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ভুলে যান"
-          }
-        }
-      }
-    },
-    "Forget %@" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "نسيان %@"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "忽略 %@"
+            "value" : "Untuk build front end di folder situs, misalnya npm install dan npm run build. Situs yang menjalankan servernya sendiri menggunakan salah satu perintah ini sebagai perintah mulainya."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ sitesini unut"
+            "value" : "Bir sitenin klasöründeki ön yüz derlemeleri için; örneğin npm install ve npm run build. Kendi sunucusunu çalıştıran bir site, bunlardan birini başlatma komutu olarak kullanır."
           }
         },
-        "id" : {
+        "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lupakan %@"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ ভুলে যান"
+            "value" : "用于在站点的文件夹中构建前端，例如 npm install 和 npm run build。自带服务器的站点可将其中一个命令用作启动命令。"
           }
         }
       }
@@ -14077,6 +14553,40 @@
         }
       }
     },
+    "How much of the tables and indexes the server keeps in memory; a big database is faster with more." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مقدار ما يحتفظ به الخادم في الذاكرة من الجداول والفهارس؛ قاعدة البيانات الكبيرة تكون أسرع مع ذاكرة أكبر."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "টেবিল ও ইনডেক্সের কতটা সার্ভার মেমোরিতে রাখে; মেমোরি বেশি হলে বড় ডেটাবেস দ্রুত চলে।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seberapa banyak tabel dan indeks yang disimpan server di memori; database besar lebih cepat dengan memori lebih banyak."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sunucunun tabloların ve indekslerin ne kadarını bellekte tuttuğu; büyük bir veritabanı daha fazlasıyla daha hızlı çalışır."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "服务器在内存中保留多少表和索引；对于大型数据库，内存越多速度越快。"
+          }
+        }
+      }
+    },
     "How to add a site of each kind, and how to use %@." : {
       "localizations" : {
         "ar" : {
@@ -14247,40 +14757,6 @@
         }
       }
     },
-    "In-memory store for caches and sessions, built from its maker's unpatched source; this app is not endorsed, supported or certified by Redis" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "مخزن في الذاكرة للتخزين المؤقت والجلسات، مبني من مصدر مطوّره دون أي تعديل؛ هذا التطبيق غير معتمد ولا مدعوم ولا مصدَّق عليه من Redis"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "用于缓存和会话的内存存储，由其官方未打补丁的源码构建；本 App 未获得 Redis 的认可、支持或认证"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Önbellekler ve oturumlar için bellek içi veri deposu; yapımcısının yamasız kaynağından derlenmiştir; bu uygulama Redis tarafından onaylanmamakta, desteklenmemekte ve sertifikalandırılmamaktadır"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Penyimpanan dalam memori untuk cache dan sesi, dibangun dari kode sumber pembuatnya tanpa patch; app ini tidak mendapat pengesahan, dukungan, atau sertifikasi dari Redis"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ক্যাশ ও সেশনের জন্য ইন-মেমোরি স্টোর, এর নির্মাতার অপরিবর্তিত সোর্স থেকে বিল্ড করা; এই অ্যাপটি Redis অনুমোদন, সাপোর্ট বা সার্টিফাই করেনি"
-          }
-        }
-      }
-    },
     "Install" : {
       "localizations" : {
         "ar" : {
@@ -14379,40 +14855,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "নতুন বিল্ড ইনস্টল করুন"
-          }
-        }
-      }
-    },
-    "Install PHP %@" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "تثبيت PHP %@"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "安装 PHP %@"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PHP %@ Sürümünü Yükle"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Instal PHP %@"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PHP %@ ইনস্টল করুন"
           }
         }
       }
@@ -14689,6 +15131,74 @@
         }
       }
     },
+    "Installed now: %@. Its data stays." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المثبّت الآن: %@. تبقى بياناته كما هي."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "এখন ইনস্টল করা আছে: %@। এর ডেটা থেকে যায়।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terinstal sekarang: %@. Datanya tetap ada."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şu anda yüklü: %@. Verileri korunur."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "当前安装的版本：%@。数据会保留。"
+          }
+        }
+      }
+    },
+    "Installed: %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المثبّت: %@"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ইনস্টল করা আছে: %@"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terinstal: %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yüklü: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已安装：%@"
+          }
+        }
+      }
+    },
     "Installing %@…" : {
       "localizations" : {
         "ar" : {
@@ -14957,6 +15467,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "এর লগ খালি।"
+          }
+        }
+      }
+    },
+    "Its maker's files without the documentation and rust-analyzer." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ملفات مطوّرها نفسها، دون التوثيق و rust-analyzer."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "নির্মাতার নিজের ফাইল, শুধু ডকুমেন্টেশন ও rust-analyzer বাদে।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "File dari pembuatnya, tanpa dokumentasi dan rust-analyzer."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yapımcısının dosyaları; belgeler ve rust-analyzer dahil değildir."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "官方发布的文件，不含文档和 rust-analyzer。"
           }
         }
       }
@@ -15301,40 +15845,6 @@
         }
       }
     },
-    "Last lines of %@" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "آخر أسطر %@"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ 的最后几行"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Son satırlar: %@"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Baris terakhir %@"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@-এর শেষ লাইনগুলো"
-          }
-        }
-      }
-    },
     "Let AI agents use %@" : {
       "localizations" : {
         "ar" : {
@@ -15433,6 +15943,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "লাইসেন্স"
+          }
+        }
+      }
+    },
+    "Lines in my-extra.cnf, such as the memory or the time zone. The server reads them when you come back to %@." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أسطر في my-extra.cnf، مثل الذاكرة أو المنطقة الزمنية. يقرؤها الخادم عند عودتك إلى %@."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "my-extra.cnf-এ আপনার লাইন, যেমন মেমোরি বা টাইম জোন। আপনি %@-এ ফিরে এলে সার্ভার সেগুলো পড়ে।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baris di my-extra.cnf, misalnya memori atau zona waktu. Server membacanya saat Anda kembali ke %@."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "my-extra.cnf içindeki satırlar, örneğin bellek veya saat dilimi. Sunucu bunları %@ uygulamasına geri döndüğünüzde okur."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "my-extra.cnf 中的行，例如内存或时区。当你回到 %@ 时，服务器会读取它们。"
           }
         }
       }
@@ -16219,6 +16763,40 @@
         }
       }
     },
+    "Memory for data" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الذاكرة المخصصة للبيانات"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ডেটার জন্য মেমোরি"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memori untuk data"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veri belleği"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用于数据的内存"
+          }
+        }
+      }
+    },
     "Memory limit" : {
       "localizations" : {
         "ar" : {
@@ -16521,6 +17099,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@-এর ফোল্ডার Trash-এ সরান"
+          }
+        }
+      }
+    },
+    "Move this backup to the Trash?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هل تريد نقل هذه النسخة الاحتياطية إلى سلة المهملات؟"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "এই ব্যাকআপটি Trash-এ সরাবেন?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pindahkan cadangan ini ke Tong Sampah?"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu yedek Çöp Sepeti’ne taşınsın mı?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要将此备份移到废纸篓吗？"
           }
         }
       }
@@ -19415,6 +20027,40 @@
         }
       }
     },
+    "Nothing yet" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا شيء بعد"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "এখনো কিছু নেই"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belum ada"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Henüz bir şey yok"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暂无内容"
+          }
+        }
+      }
+    },
     "Notifications" : {
       "localizations" : {
         "ar" : {
@@ -20843,6 +21489,40 @@
         }
       }
     },
+    "Open to others with APP_DEBUG=true: its error pages show code and values" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "متاح للآخرين مع APP_DEBUG=true: تعرض صفحات الخطأ فيه الشيفرة والقيم"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "APP_DEBUG=true থাকা অবস্থায় অন্যদের জন্য খোলা: এরর পেজে কোড ও মান দেখা যায়"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terbuka untuk orang lain dengan APP_DEBUG=true: halaman kesalahannya menampilkan kode dan nilai"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "APP_DEBUG=true ile başkalarına açık: hata sayfaları kodu ve değerleri gösterir"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已对他人开放，且 APP_DEBUG=true：其错误页面会显示代码和值"
+          }
+        }
+      }
+    },
     "Options" : {
       "localizations" : {
         "ar" : {
@@ -20873,6 +21553,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "অপশন"
+          }
+        }
+      }
+    },
+    "Oracle's own files without the parts a local server does not use." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ملفات Oracle نفسها، دون الأجزاء التي لا يستخدمها خادم محلي."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oracle-এর নিজের ফাইল, শুধু লোকাল সার্ভারে যে অংশগুলো লাগে না সেগুলো বাদে।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "File asli dari Oracle, tanpa bagian yang tidak digunakan server lokal."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oracle’ın kendi dosyaları; yerel bir sunucunun kullanmadığı bölümler dahil değildir."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oracle 官方发布的文件，不含本地服务器用不到的部分。"
           }
         }
       }
@@ -21795,6 +22509,40 @@
         }
       }
     },
+    "Phoenix before 1.8 keeps its port in config/dev.exs, so this site does not answer. There, in place of the number after port:, write String.to_integer(System.get_env(\"PORT\") || \"4000\")." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يحتفظ Phoenix قبل 1.8 بمنفذه في config/dev.exs، لذا لا يستجيب هذا الموقع. اكتب هناك، بدلًا من الرقم الذي يلي port:‎، ما يلي: String.to_integer(System.get_env(\"PORT\") || \"4000\") ‎."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1.8-এর আগের Phoenix তার পোর্ট config/dev.exs-এ রাখে, তাই এই সাইট সাড়া দেয় না। সেখানে port:-এর পরের নম্বরটির জায়গায় String.to_integer(System.get_env(\"PORT\") || \"4000\") লিখুন।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phoenix sebelum 1.8 menyimpan port-nya di config/dev.exs, sehingga situs ini tidak merespons. Di file itu, sebagai ganti angka setelah port:, tulis String.to_integer(System.get_env(\"PORT\") || \"4000\")."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1.8 öncesi Phoenix portunu config/dev.exs dosyasında tutar, bu yüzden bu site yanıt vermiyor. Orada, port: sonrasındaki sayının yerine String.to_integer(System.get_env(\"PORT\") || \"4000\") yazın."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phoenix 1.8 之前的版本将端口写在 config/dev.exs 中，因此此站点没有响应。请在该文件中将 port: 后面的数字替换为 String.to_integer(System.get_env(\"PORT\") || \"4000\")。"
+          }
+        }
+      }
+    },
     "Point the camera of a device on the same network at the code. If its browser asks to find devices on the local network, allow it. The code for the certificate is in Settings, Network." : {
       "localizations" : {
         "ar" : {
@@ -21927,6 +22675,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "পোর্ট %@ অন্য একটি অ্যাপ ব্যবহার করছে। অন্য অ্যাপটি বন্ধ করুন, অথবা Apache-এর পেজে পোর্ট বদলান।"
+          }
+        }
+      }
+    },
+    "Port %@ is used by %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المنفذ %1$@ يستخدمه %2$@"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ পোর্ট %1$@ ব্যবহার করছে"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Port %@ digunakan oleh %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ portunu %2$@ kullanıyor"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "端口 %@ 正被 %@ 使用"
           }
         }
       }
@@ -22233,6 +23015,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@-এর হোমে অথবা এর সেটিংস > নেটওয়ার্ক-এ “বিশ্বাস করুন” চাপুন। এতে একবার Touch ID বা পাসওয়ার্ড চাওয়া হয়।"
+          }
+        }
+      }
+    },
+    "Project Tools" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أدوات المشاريع"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "প্রজেক্ট টুল"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alat Proyek"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proje Araçları"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "项目工具"
           }
         }
       }
@@ -23155,6 +23971,40 @@
         }
       }
     },
+    "Remove %@ from the list" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إزالة %@ من القائمة"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "তালিকা থেকে %@ বাদ দিন"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hapus %@ dari daftar"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ sitesini listeden çıkar"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将 %@ 从列表中移除"
+          }
+        }
+      }
+    },
     "Remove %@?" : {
       "localizations" : {
         "ar" : {
@@ -23325,36 +24175,36 @@
         }
       }
     },
-    "Remove Site only stops serving a site: its folder and its database stay until you clear them here. Forget takes a site off this list and deletes nothing." : {
+    "Remove Site only stops serving a site: its folder and its database stay until you clear them here. Remove from List takes a site off this list and deletes nothing." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "\"إزالة الموقع\" يزيل الموقع من التطبيق فقط: مجلده وقاعدة بياناته يبقيان إلى أن تمسحهما هنا. \"نسيان\" يُخرج الموقع من هذه القائمة ولا يحذف شيئًا."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“移除站点”只是停止为站点提供服务：其文件夹和数据库会一直保留，直到你在这里清除。“忽略”会将站点从此列表中去掉，不删除任何内容。"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“Siteyi Kaldır” yalnızca sitenin sunulmasını durdurur: klasörü ve veritabanı, siz burada temizleyene kadar kalır. “Unut” bir siteyi bu listeden çıkarır ve hiçbir şeyi silmez."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hapus Situs hanya berhenti menyajikan situs: folder dan databasenya tetap ada sampai Anda membersihkannya di sini. Lupakan mengeluarkan situs dari daftar ini dan tidak menghapus apa pun."
+            "value" : "\"إزالة الموقع\" يوقف تشغيل الموقع فقط: يبقى مجلده وقاعدة بياناته إلى أن تمسحهما من هنا. \"إزالة من القائمة\" يُخرج الموقع من هذه القائمة ولا يحذف شيئًا."
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“সাইট সরিয়ে ফেলুন” শুধু একটি সাইট সার্ভ করা বন্ধ করে: আপনি এখানে পরিষ্কার না করা পর্যন্ত এর ফোল্ডার ও ডেটাবেস থেকে যায়। “ভুলে যান” একটি সাইটকে এই তালিকা থেকে বাদ দেয় এবং কিছুই মোছে না।"
+            "value" : "“সাইট সরিয়ে ফেলুন” শুধু সাইটটি সার্ভ করা বন্ধ করে: আপনি এখানে পরিষ্কার না করা পর্যন্ত এর ফোল্ডার ও ডেটাবেস থেকে যায়। “তালিকা থেকে বাদ দিন” সাইটটিকে এই তালিকা থেকে বাদ দেয়, কিছুই মোছে না।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hapus Situs hanya membuat situs tidak lagi disajikan: folder dan databasenya tetap ada sampai Anda membersihkannya di sini. Hapus dari Daftar mengeluarkan situs dari daftar ini dan tidak menghapus apa pun."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Siteyi Kaldır” yalnızca sitenin sunulmasını durdurur: klasörü ve veritabanı, siz onları buradan temizleyene kadar kalır. “Listeden Çıkar” siteyi bu listeden çıkarır ve hiçbir şey silmez."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“移除站点”只会停止为站点提供服务：其文件夹和数据库会保留，直到你在这里清除它们。“从列表中移除”会将站点从此列表中去掉，不删除任何内容。"
           }
         }
       }
@@ -23427,36 +24277,36 @@
         }
       }
     },
-    "Remove anything" : {
+    "Remove a site, a program or a database" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "إزالة أي شيء"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "移除任何内容"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kaldırma işlemleri"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Menghapus apa pun"
+            "value" : "إزالة موقع أو برنامج أو قاعدة بيانات"
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "কোনো কিছু সরিয়ে ফেলা"
+            "value" : "সাইট, প্রোগ্রাম বা ডেটাবেস সরিয়ে ফেলা"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Menghapus situs, program, atau database"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Site, program veya veritabanı kaldırma"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移除站点、程序或数据库"
           }
         }
       }
@@ -23525,6 +24375,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ যা যা ইনস্টল করেছে সব সরিয়ে ফেলবেন?"
+          }
+        }
+      }
+    },
+    "Remove from List" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إزالة من القائمة"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "তালিকা থেকে বাদ দিন"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hapus dari Daftar"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listeden Çıkar"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从列表中移除"
+          }
+        }
+      }
+    },
+    "Remove the Note" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إزالة الملاحظة"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "নোটটি সরিয়ে ফেলুন"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hapus Catatan"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notu Kaldır"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移除说明"
           }
         }
       }
@@ -24073,6 +24991,176 @@
         }
       }
     },
+    "Running on ports %@ and %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قيد التشغيل على المنفذين %1$@ و %2$@"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "পোর্ট %@ ও %@-এ চলছে"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berjalan di port %@ dan %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ve %@ portlarında çalışıyor"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在端口 %@ 和 %@ 上运行"
+          }
+        }
+      }
+    },
+    "Running, served by %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قيد التشغيل، يشغّله %@"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "চলছে, %@ সার্ভ করছে"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berjalan, disajikan oleh %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çalışıyor, %@ tarafından sunuluyor"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在运行，由 %@ 提供服务"
+          }
+        }
+      }
+    },
+    "Running, served by %@, shared on the local network" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قيد التشغيل، يشغّله %@، مشارَك على الشبكة المحلية"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "চলছে, %@ সার্ভ করছে, লোকাল নেটওয়ার্কে শেয়ার করা"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berjalan, disajikan oleh %@, dibagikan di jaringan lokal"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çalışıyor, %@ tarafından sunuluyor, yerel ağda paylaşılıyor"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在运行，由 %@ 提供服务，已在本地网络上共享"
+          }
+        }
+      }
+    },
+    "Running, served by %@, shared on the local network, with a public link" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قيد التشغيل، يشغّله %@، مشارَك على الشبكة المحلية، وله رابط عام"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "চলছে, %@ সার্ভ করছে, লোকাল নেটওয়ার্কে শেয়ার করা, পাবলিক লিংকসহ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berjalan, disajikan oleh %@, dibagikan di jaringan lokal, dengan tautan publik"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çalışıyor, %@ tarafından sunuluyor, yerel ağda paylaşılıyor, herkese açık bağlantısı var"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在运行，由 %@ 提供服务，已在本地网络上共享，并有公开链接"
+          }
+        }
+      }
+    },
+    "Running, served by %@, with a public link" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قيد التشغيل، يشغّله %@، وله رابط عام"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "চলছে, %@ সার্ভ করছে, পাবলিক লিংকসহ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berjalan, disajikan oleh %@, dengan tautan publik"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çalışıyor, %@ tarafından sunuluyor, herkese açık bağlantısı var"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在运行，由 %@ 提供服务，并有公开链接"
+          }
+        }
+      }
+    },
     "Runs on" : {
       "localizations" : {
         "ar" : {
@@ -24617,142 +25705,6 @@
         }
       }
     },
-    "Served by %@" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "يشغّله %@"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "由 %@ 提供服务"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ tarafından sunuluyor"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Disajikan oleh %@"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ সার্ভ করছে"
-          }
-        }
-      }
-    },
-    "Served by %@, shared on the local network" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "يشغّله %@، مشارَك على الشبكة المحلية"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "由 %@ 提供服务，已在本地网络上共享"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ tarafından sunuluyor, yerel ağda paylaşılıyor"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Disajikan oleh %@, dibagikan di jaringan lokal"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ সার্ভ করছে, লোকাল নেটওয়ার্কে শেয়ার করা"
-          }
-        }
-      }
-    },
-    "Served by %@, shared on the local network, with a public link" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "يشغّله %@، مشارَك على الشبكة المحلية، وله رابط عام"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "由 %@ 提供服务，已在本地网络上共享，带有公开链接"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ tarafından sunuluyor, yerel ağda paylaşılıyor, herkese açık bağlantısı var"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Disajikan oleh %@, dibagikan di jaringan lokal, dengan tautan publik"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ সার্ভ করছে, লোকাল নেটওয়ার্কে শেয়ার করা, পাবলিক লিংকসহ"
-          }
-        }
-      }
-    },
-    "Served by %@, with a public link" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "يشغّله %@، وله رابط عام"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "由 %@ 提供服务，带有公开链接"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ tarafından sunuluyor, herkese açık bağlantısı var"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Disajikan oleh %@, dengan tautan publik"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ সার্ভ করছে, পাবলিক লিংকসহ"
-          }
-        }
-      }
-    },
     "Servers" : {
       "localizations" : {
         "ar" : {
@@ -24953,6 +25905,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "সেটিংস"
+          }
+        }
+      }
+    },
+    "Settings of Every PHP Version" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إعدادات كل إصدارات PHP"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "সব PHP ভার্সনের সেটিংস"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pengaturan Semua Versi PHP"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tüm PHP Sürümlerinin Ayarları"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "所有 PHP 版本的设置"
           }
         }
       }
@@ -25161,6 +26147,40 @@
         }
       }
     },
+    "Show" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إظهار"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "দেখান"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tampilkan"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Göster"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "显示"
+          }
+        }
+      }
+    },
     "Show %@ in Finder" : {
       "localizations" : {
         "ar" : {
@@ -25191,6 +26211,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Finder-এ %@ দেখান"
+          }
+        }
+      }
+    },
+    "Show %@ in Logs" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إظهار %@ في السجلات"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "লগে %@ দেখান"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tampilkan %@ di Log"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ dosyasını Günlükler’de göster"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在日志中显示 %@"
           }
         }
       }
@@ -25463,6 +26517,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@-এর পেজ দেখান"
+          }
+        }
+      }
+    },
+    "Show the page of a program with an update" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إظهار صفحة برنامج له تحديث"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "যে প্রোগ্রামের আপডেট আছে, তার পেজ দেখান"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tampilkan halaman program yang memiliki pembaruan"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Güncellemesi olan bir programın sayfasını göster"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "显示有更新的程序的页面"
           }
         }
       }
@@ -26691,6 +27779,40 @@
         }
       }
     },
+    "Starts the project's scheduled tasks on this Mac" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يبدأ مهام المشروع المجدولة على هذا الـ Mac"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "প্রজেক্টের শিডিউল করা টাস্কগুলো এই Mac-এ চালু করে"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memulai tugas terjadwal proyek di Mac ini"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projenin zamanlanmış görevlerini bu Mac’te başlatır"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在这台 Mac 上启动项目的计划任务"
+          }
+        }
+      }
+    },
     "Starts with the site" : {
       "localizations" : {
         "ar" : {
@@ -27235,6 +28357,40 @@
         }
       }
     },
+    "Stores" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المخازن"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "স্টোর"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Penyimpanan Data"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veri Depoları"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "存储服务"
+          }
+        }
+      }
+    },
     "Strict mode" : {
       "localizations" : {
         "ar" : {
@@ -27473,6 +28629,74 @@
         }
       }
     },
+    "System" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "النظام"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "সিস্টেম"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sistem"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sistem"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "系统"
+          }
+        }
+      }
+    },
+    "System Language" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لغة النظام"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "সিস্টেমের ভাষা"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bahasa Sistem"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sistem Dili"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "系统语言"
+          }
+        }
+      }
+    },
     "Take this site off the list. Nothing is deleted." : {
       "localizations" : {
         "ar" : {
@@ -27503,6 +28727,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "এই সাইটটিকে তালিকা থেকে বাদ দিন। কিছুই মোছা হয় না।"
+          }
+        }
+      }
+    },
+    "Takes one Touch ID or password prompt." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يحتاج إلى Touch ID أو كلمة السر مرة واحدة."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "একবার Touch ID বা পাসওয়ার্ড চাওয়া হয়।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cukup sekali Touch ID atau kata sandi."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir kez Touch ID veya parola istenir."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "需要通过一次触控 ID 或密码验证。"
           }
         }
       }
@@ -28085,70 +29343,36 @@
         }
       }
     },
-    "The Rust language with cargo, for apps that run their own server; its maker's files without the documentation and rust-analyzer" : {
+    "The Rust language with cargo, for apps that run their own server" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لغة Rust مع cargo، للتطبيقات التي تشغّل خادمها الخاص؛ ملفات مطوّرها دون التوثيق و rust-analyzer"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rust 语言及 cargo，用于自带服务器的应用；官方文件，不含文档和 rust-analyzer"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kendi sunucusunu çalıştıran uygulamalar için cargo ile birlikte Rust dili; belgeler ve rust-analyzer olmadan yapımcısının dosyaları"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bahasa Rust dengan cargo, untuk app yang menjalankan servernya sendiri; file dari pembuatnya tanpa dokumentasi dan rust-analyzer"
+            "value" : "لغة Rust مع cargo، للتطبيقات التي تشغّل خادمها الخاص"
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "cargo-সহ Rust ল্যাঙ্গুয়েজ, যেসব অ্যাপ নিজের সার্ভার চালায় সেগুলোর জন্য; এর নির্মাতার ফাইল, ডকুমেন্টেশন ও rust-analyzer বাদে"
-          }
-        }
-      }
-    },
-    "The System's" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "لغة النظام"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "সিস্টেমের ভাষা"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "跟随系统"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sistem Dili"
+            "value" : "cargo-সহ Rust ল্যাঙ্গুয়েজ, যেসব অ্যাপ নিজের সার্ভার চালায় সেগুলোর জন্য"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bahasa Sistem"
+            "value" : "Bahasa Rust dengan cargo, untuk app yang menjalankan servernya sendiri"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kendi sunucusunu çalıştıran uygulamalar için cargo ile birlikte Rust dili"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rust 语言及 cargo，用于自带服务器的应用"
           }
         }
       }
@@ -28217,6 +29441,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "সেট আপ হয়ে গেলে এজেন্ট নিজেই %@ mcp চালু করে।"
+          }
+        }
+      }
+    },
+    "The backup of %@ from %@ goes into the Trash. The database is not touched." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تُنقل النسخة الاحتياطية لـ %1$@ بتاريخ %2$@ إلى سلة المهملات. قاعدة البيانات لا تتأثر."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ ডেটাবেসের %2$@-এর ব্যাকআপটি Trash-এ যাবে। ডেটাবেসে হাত দেওয়া হয় না।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cadangan %@ tertanggal %@ dipindahkan ke Tong Sampah. Database tidak diubah."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ veritabanının %2$@ tarihli yedeği Çöp Sepeti’ne taşınır. Veritabanına dokunulmaz."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 于 %@ 创建的备份会被移到废纸篓。数据库不受影响。"
           }
         }
       }
@@ -28901,6 +30159,40 @@
         }
       }
     },
+    "The note adds the database's values to those for the .env file, and does not change the site's own settings. A database of its own for each site keeps backups and removal simple; Backups… on the server's page saves and restores one." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تضيف الملاحظة قيم قاعدة البيانات إلى القيم المخصّصة لملف ‎.env، ولا تغيّر إعدادات الموقع نفسه. تخصيص قاعدة بيانات لكل موقع يسهّل النسخ الاحتياطي والإزالة؛ و\"النسخ الاحتياطية…\" في صفحة الخادم يحفظ قاعدة البيانات ويستعيدها."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ".env ফাইলের জন্য দেওয়া মানগুলোর সঙ্গে এই নোট ডেটাবেসের মানগুলোও যোগ করে, সাইটের নিজের সেটিংস বদলায় না। প্রতিটি সাইটের আলাদা ডেটাবেস থাকলে ব্যাকআপ নেওয়া ও সরিয়ে ফেলা সহজ হয়; সার্ভারের পেজের “ব্যাকআপ…” থেকে একটি ডেটাবেস সেভ ও রিস্টোর করা যায়।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Catatan ini menambahkan nilai database ke nilai untuk file .env, dan tidak mengubah pengaturan situs itu sendiri. Dengan database tersendiri untuk setiap situs, pencadangan dan penghapusan tetap mudah; Cadangan… di halaman server menyimpan dan memulihkan database."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not, veritabanının değerlerini .env dosyası için verilen değerlere ekler ve sitenin kendi ayarlarını değiştirmez. Her sitenin kendi veritabanının olması yedeklemeyi ve kaldırmayı kolaylaştırır; sunucunun sayfasındaki “Yedekler…” tek bir veritabanını yedekler ve geri yükler."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此备注会将数据库的值加入用于 .env 文件的值中，不会更改站点自身的设置。让每个站点使用各自的数据库，备份和移除都会更简单；服务器页面上的“备份…”可备份和恢复单个数据库。"
+          }
+        }
+      }
+    },
     "The one its maker gives for a new project. Let it make a folder of its own." : {
       "localizations" : {
         "ar" : {
@@ -29411,6 +30703,74 @@
         }
       }
     },
+    "The same version, built again. Its data stays." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الإصدار نفسه ببناء جديد. تبقى بياناته كما هي."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "একই ভার্সন, নতুন করে বিল্ড করা। এর ডেটা থেকে যায়।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versi yang sama, dibangun ulang. Datanya tetap ada."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aynı sürüm, yeniden derlenmiş. Verileri korunur."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "版本相同，但重新构建过。数据会保留。"
+          }
+        }
+      }
+    },
+    "The server, site or command it belongs to writes here while it runs." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يكتب هنا الخادم أو الموقع أو الأمر الذي يخصّه هذا السجل ما دام قيد التشغيل."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "লগটি যে সার্ভার, সাইট বা কমান্ডের, সেটি চলার সময় এখানে লেখে।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server, situs, atau perintah pemilik log ini menulis di sini selama berjalan."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Günlüğün ait olduğu sunucu, site veya komut, çalışırken buraya yazar."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此日志所属的服务器、站点或命令在运行时会写入这里。"
+          }
+        }
+      }
+    },
     "The site answers again once it is installed." : {
       "localizations" : {
         "ar" : {
@@ -29819,6 +31179,40 @@
         }
       }
     },
+    "The zone of NOW() and of the times a query shows; a live server is often on UTC." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المنطقة الزمنية للدالة NOW() ‎وللأوقات التي يعرضها الاستعلام؛ كثيرًا ما يعمل خادم الإنتاج بتوقيت UTC."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NOW() এবং কুয়েরিতে দেখানো সময়ের টাইম জোন; লাইভ সার্ভার অনেক সময় UTC-তে চলে।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zona untuk NOW() dan untuk waktu yang ditampilkan kueri; server live sering memakai UTC."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NOW() işlevinin ve bir sorgunun gösterdiği saatlerin dilimi; canlı bir sunucu çoğu zaman UTC kullanır."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NOW() 以及查询所显示时间的时区；线上服务器通常使用 UTC。"
+          }
+        }
+      }
+    },
     "These apply to every PHP version, in sites and in Terminal. Xdebug connects to an editor that listens on port 9003." : {
       "localizations" : {
         "ar" : {
@@ -30125,36 +31519,70 @@
         }
       }
     },
-    "Together" : {
+    "Time zone" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "المجموع"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "合计"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Toplam"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Total"
+            "value" : "المنطقة الزمنية"
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "মোট"
+            "value" : "টাইম জোন"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zona waktu"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saat dilimi"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "时区"
+          }
+        }
+      }
+    },
+    "To hear of a server that stopped while the window is closed." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لتعرف متى يتوقف خادم والنافذة مغلقة."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "উইন্ডো বন্ধ থাকা অবস্থায় কোনো সার্ভার বন্ধ হয়ে গেলে তা জানতে।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agar Anda diberi tahu saat server berhenti ketika jendela tertutup."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pencere kapalıyken duran bir sunucudan haberdar olmak için."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以便在窗口关闭时获知服务器已停止。"
           }
         }
       }
@@ -30189,6 +31617,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "টুল"
+          }
+        }
+      }
+    },
+    "Total" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الإجمالي"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "মোট"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Total"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toplam"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "总计"
           }
         }
       }
@@ -30703,6 +32165,40 @@
         }
       }
     },
+    "Use port %@ for %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استخدام المنفذ %1$@ لـ %2$@"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@-এর জন্য পোর্ট %1$@ ব্যবহার করুন"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gunakan port %@ untuk %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ için %1$@ portunu kullan"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将端口 %@ 用于 %@"
+          }
+        }
+      }
+    },
     "Use the Default" : {
       "localizations" : {
         "ar" : {
@@ -31179,6 +32675,40 @@
         }
       }
     },
+    "Version %@ is available" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يتوفر الإصدار %@"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ভার্সন %@ পাওয়া যাচ্ছে"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versi %@ tersedia"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ sürümü mevcut"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "版本 %@ 可用"
+          }
+        }
+      }
+    },
     "Version %@, %@" : {
       "localizations" : {
         "ar" : {
@@ -31247,6 +32777,40 @@
         }
       }
     },
+    "Version of %@" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إصدار %@"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@-এর ভার্সন"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versi %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ sürümü"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 的版本"
+          }
+        }
+      }
+    },
     "View on GitHub" : {
       "localizations" : {
         "ar" : {
@@ -31311,6 +32875,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ওয়ার্নিং ও এরর"
+          }
+        }
+      }
+    },
+    "Web Servers" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خوادم الويب"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ওয়েব সার্ভার"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server Web"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Web Sunucuları"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Web 服务器"
           }
         }
       }
@@ -32029,6 +33627,40 @@
         }
       }
     },
+    "With a port of its own, %@ runs beside it." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بمنفذ خاص به، يعمل %@ إلى جانبه."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আলাদা পোর্ট দিলে %@-ও একই সঙ্গে চলতে পারবে।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dengan port sendiri, %@ dapat berjalan berdampingan dengannya."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, kendine ait bir portla onunla yan yana çalışır."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用自己的端口后，%@ 可与它同时运行。"
+          }
+        }
+      }
+    },
     "With npm and npx" : {
       "localizations" : {
         "ar" : {
@@ -32131,6 +33763,40 @@
         }
       }
     },
+    "Worth a Look" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يستحق نظرة"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "দেখে নেওয়া ভালো"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Patut Ditinjau"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Göz Atmaya Değer"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "值得留意"
+          }
+        }
+      }
+    },
     "Write" : {
       "localizations" : {
         "ar" : {
@@ -32195,6 +33861,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "wp-config.php-তে %@ লিখবেন?"
+          }
+        }
+      }
+    },
+    "Write a Note" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كتابة ملاحظة"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "নোট লিখুন"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tulis Catatan"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not Yaz"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写入说明"
           }
         }
       }
@@ -32471,36 +34171,36 @@
         }
       }
     },
-    "Your own note of the database this site uses." : {
+    "Your own note of the database this site uses: one of a running server. Make a new one on the server's page." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ملاحظتك الخاصة عن قاعدة البيانات التي يستخدمها هذا الموقع."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "你为此站点所用数据库写的备注。"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bu sitenin kullandığı veritabanına ilişkin kendi notunuz."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Catatan Anda sendiri tentang database yang digunakan situs ini."
+            "value" : "ملاحظتك الخاصة عن قاعدة البيانات التي يستخدمها هذا الموقع: قاعدة على خادم قيد التشغيل. أنشئ قاعدة جديدة في صفحة الخادم."
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "এই সাইট যে ডেটাবেস ব্যবহার করে, সে বিষয়ে আপনার নিজের নোট।"
+            "value" : "এই সাইট কোন ডেটাবেস ব্যবহার করে, তা আপনার নিজের জন্য নোট করে রাখুন। চালু থাকা কোনো সার্ভারের ডেটাবেস বেছে নিন; নতুন একটি তৈরি করতে সার্ভারের পেজে যান।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Catatan Anda sendiri tentang database yang digunakan situs ini: salah satu database di server yang sedang berjalan. Buat database baru di halaman server."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu sitenin kullandığı veritabanı için kendi notunuz: çalışan bir sunucunun veritabanlarından biri. Yeni bir veritabanını sunucunun sayfasında oluşturun."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你自己的备注，标明此站点使用的数据库，可从正在运行的服务器上的数据库中选取。如需新建数据库，请前往服务器的页面。"
           }
         }
       }
@@ -32535,6 +34235,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "আপনার নিজের সেটিংস"
+          }
+        }
+      }
+    },
+    "Your own settings say %@, and they win." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إعداداتك الخاصة تحدد %@، ولها الأولوية."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আপনার নিজের সেটিংসে %@ আছে, আর সেটিই কাজ করে।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pengaturan Anda sendiri menetapkan %@, dan itulah yang berlaku."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kendi ayarlarınızda %@ yazıyor ve o geçerli olur."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你自己的设置中为 %@，并优先生效。"
           }
         }
       }
@@ -33219,40 +34953,6 @@
         }
       }
     },
-    "npm and npx" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "npm و npx"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "npm 和 npx"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "npm ve npx"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "npm dan npx"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "npm ও npx"
-          }
-        }
-      }
-    },
     "npm install puts it back; the site needs it to run." : {
       "localizations" : {
         "ar" : {
@@ -33695,6 +35395,40 @@
         }
       }
     },
+    "server running" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خادم قيد التشغيل"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "সার্ভার চলছে"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "server berjalan"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sunucu çalışıyor"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "运行中的服务器"
+          }
+        }
+      }
+    },
     "servers running" : {
       "localizations" : {
         "ar" : {
@@ -33793,6 +35527,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "shop"
+          }
+        }
+      }
+    },
+    "site running" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "موقع قيد التشغيل"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "সাইট চলছে"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "situs berjalan"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "site çalışıyor"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "运行中的站点"
           }
         }
       }

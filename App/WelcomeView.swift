@@ -27,7 +27,38 @@ struct WelcomeView: View {
       } footer: {
         Text("\(appName) opens again in the language you choose.")
       }
-      Section {
+      if !model.basics.isEmpty {
+        Section {
+          LabeledContent {
+            if model.installing.isEmpty {
+              Button("Install") {
+                Task { await model.install(chosen) }
+              }
+              .buttonStyle(.borderedProminent)
+              .keyboardShortcut(.defaultAction)
+              .disabled(chosen.isEmpty)
+            } else {
+              InstallProgress(model: model, ids: Array(model.installing))
+            }
+          } label: {
+            Text(model.installing.isEmpty ? "Install what is switched on" : "Installing…")
+            if !chosen.isEmpty {
+              Text(
+                """
+                \(chosen.map(\.entry.size).reduce(0, +).formatted(.byteCount(style: .file))) to \
+                download. Add or remove any of these later.
+                """)
+            }
+          }
+        } footer: {
+          if let failure = model.installFailure {
+            Label(failure, systemImage: "exclamationmark.triangle")
+          } else {
+            Text("Nothing asks for a password. Everything stays inside \(appName)'s own folder.")
+          }
+        }
+      }
+      Section("Start With") {
         ForEach(rows) { offer in
           Toggle(
             isOn: Binding(
@@ -41,36 +72,6 @@ struct WelcomeView: View {
         if model.basics.isEmpty {
           Text("The list of programs is not on this Mac. Add a service with the plus button.")
             .foregroundStyle(.secondary)
-        }
-      } header: {
-        Text("Start With")
-      } footer: {
-        if let failure = model.installFailure {
-          Label(failure, systemImage: "exclamationmark.triangle")
-        } else if !chosen.isEmpty {
-          Text(
-            """
-            \(chosen.map(\.entry.size).reduce(0, +).formatted(.byteCount(style: .file))) to \
-            download. Add or remove any of these later.
-            """)
-        }
-      }
-      if !model.basics.isEmpty {
-        Section {
-          LabeledContent {
-            if model.installing.isEmpty {
-              Button("Install") {
-                Task { await model.install(chosen) }
-              }
-              .buttonStyle(.borderedProminent)
-              .disabled(chosen.isEmpty)
-            } else {
-              InstallProgress(model: model, ids: Array(model.installing))
-            }
-          } label: {
-            Text(model.installing.isEmpty ? "Install what is switched on" : "Installing…")
-            Text("Nothing asks for a password. Everything stays inside \(appName)'s own folder.")
-          }
         }
       }
     } trailing: {

@@ -26,10 +26,13 @@ private final class Answer: Sendable {
   }
 }
 
-// note: a name is announced to this Mac only, or, for a shared site, on the network
-// with the Mac's own network address. macOS answers a registration made by an app only after the user
-// allows the app under Local Network; until then the name stays `waiting`. One answer is
-// enough to call a name announced: the second record's answer does not always arrive.
+// note: a name is announced to this Mac only, or, for a shared site, on the network with the
+// Mac's own network address. This Mac alone also hears ::1 for a shared name: a lookup for both
+// families fails now and then when one of them has no answer, and an IPv6 address of the network
+// would reach a project with a zone (fe80::1%en0), which nothing reads as an address. macOS
+// answers a registration made by an app only after the user allows the app under Local Network;
+// until then the name stays `waiting`. One answer is enough to call a name announced: the
+// second record's answer does not always arrive.
 public actor NameAnnouncer {
   public nonisolated let changes: AsyncStream<(name: String, state: Announcement)>
   private nonisolated let report: AsyncStream<(name: String, state: Announcement)>.Continuation
@@ -57,17 +60,16 @@ public actor NameAnnouncer {
       withdraw(name)
     }
     let connection = try open(for: name)
-    let wanted: [(Int, [UInt8])] =
-      network.map { [(kDNSServiceType_A, $0)] } ?? [
-        (kDNSServiceType_A, [127, 0, 0, 1]),
-        (kDNSServiceType_AAAA, [UInt8](repeating: 0, count: 15) + [1]),
+    let here = UInt32(kDNSServiceInterfaceIndexLocalOnly)
+    let wanted: [(Int, [UInt8], UInt32)] =
+      [
+        network.map { (kDNSServiceType_A, $0, UInt32(kDNSServiceInterfaceIndexAny)) }
+          ?? (kDNSServiceType_A, [127, 0, 0, 1], here),
+        (kDNSServiceType_AAAA, [UInt8](repeating: 0, count: 15) + [1], here),
       ]
-    let interface =
-      network == nil
-      ? UInt32(kDNSServiceInterfaceIndexLocalOnly) : UInt32(kDNSServiceInterfaceIndexAny)
     report.yield((name, .waiting))
     var made: [(record: DNSRecordRef, answer: Answer)] = []
-    for (type, address) in wanted {
+    for (type, address, interface) in wanted {
       var record: DNSRecordRef?
       let answer = Answer(name, report)
       let code = DNSServiceRegisterRecord(

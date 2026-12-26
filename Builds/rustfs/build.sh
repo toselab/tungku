@@ -1,7 +1,7 @@
 #!/bin/sh
-VERSION=1.0.7
+VERSION=1.1.0
 URL=https://github.com/rustfs/rustfs/releases/download/$VERSION/rustfs-macos-aarch64-v$VERSION.zip
-SHA256=4b8c7cf06c9b1c640bf48efdb92f0ab6857cac2836f591f3642c81d2d2f0813f
+SHA256=952482d9a68feab924efd9e42ca6c7eecca3235c53f424a1b97a12c63662efb4
 LICENCE_URL=https://raw.githubusercontent.com/rustfs/rustfs/$VERSION/LICENSE
 LICENCE_SHA256=8ef87773cd6df917c9cf75bdb3075d92b78ad4cdf8e51d6c98030292442524d8
 TEST_PORT=16705

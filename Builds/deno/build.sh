@@ -1,7 +1,7 @@
 #!/bin/sh
-VERSION=2.9.9
+VERSION=2.9.10
 URL=https://github.com/denoland/deno/releases/download/v$VERSION/deno-aarch64-apple-darwin.zip
-SHA256=09a92f9c78ae8f6215631156dd5585f038aa81f9e20d185d6f8a7dcfe925e17f
+SHA256=ca251cc3a3e5372d6e3e45fe897f618b85b810996d23397d5c07c2581e7d0b85
 LICENCE_URL=https://raw.githubusercontent.com/denoland/deno/v$VERSION/LICENSE.md
 LICENCE_SHA256=f62497fffecc0852960c8d3e6934b9db86d16396e9b604072e923892cae3a588
 

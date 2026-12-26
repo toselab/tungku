@@ -29,6 +29,7 @@
 <li><a href="#intro">{name} কী করে</a></li>
 <li><a href="#first">প্রথম ধাপগুলো</a></li>
 <li><a href="#window">উইন্ডো</a></li>
+<li><a href="#moving">MAMP, Herd বা Homebrew থেকে</a></li>
 </ul></details>
 <details><summary>সাইট</summary><ul>
 <li><a href="#kinds">কোন প্রজেক্টের জন্য কোন ধরন</a></li>
@@ -44,10 +45,13 @@
 <details><summary>চালানো ও ব্যবহার</summary><ul>
 <li><a href="#start">চালু, বন্ধ ও খোলা</a></li>
 <li><a href="#commands">Worker ও অন্যান্য কমান্ড</a></li>
+<li><a href="#octane">Laravel Octane</a></li>
 <li><a href="#databases">ডেটাবেস</a></li>
 <li><a href="#env">একটি সাইটকে এর সার্ভিসগুলোর সঙ্গে কানেক্ট করুন</a></li>
 <li><a href="#services">মেইল, ক্যাশ, সার্চ ও স্টোর</a></li>
 <li><a href="#languages">ল্যাঙ্গুয়েজ ও ভার্সন</a></li>
+<li><a href="#versions">একসাথে একাধিক ভার্সন</a></li>
+<li><a href="#live">লাইভ সার্ভারের সঙ্গে পার্থক্য</a></li>
 <li><a href="#share">একটি ফোন বা অন্য কম্পিউটার</a></li>
 <li><a href="#device">ডিভাইসে সার্টিফিকেট</a></li>
 <li><a href="#public">পাবলিক লিংক</a></li>
@@ -113,11 +117,11 @@
 <div class="sr sub"><i class="tile t-go"><svg><use href="#m-go"/></svg></i><span class="l">api</span><i class="st on"></i></div>
 <div class="sr"><i class="tile t-services"><svg><use href="#g-rack"/></svg></i><span class="l">সার্ভিস</span></div>
 <div class="sr sub"><i class="tile t-httpd"><svg><use href="#g-globe"/></svg></i><span class="l">Apache 2.4.72</span><i class="st on"></i></div>
-<div class="sr sub"><i class="tile t-mysql"><svg><use href="#g-db"/></svg></i><span class="l">MySQL 8.4.13</span><i class="st on"></i></div>
+<div class="sr sub"><i class="tile t-mysql"><svg><use href="#g-db"/></svg></i><span class="l">MySQL 8.4.13.1</span><i class="st on"></i></div>
 <div class="sr sub"><i class="tile t-valkey"><svg><use href="#g-bolt"/></svg></i><span class="l">Valkey 9.2.2</span><i class="st on"></i></div>
 <div class="sr"><i class="tile t-languages"><svg><use href="#g-braces"/></svg></i><span class="l">ল্যাঙ্গুয়েজ</span></div>
-<div class="sr sub"><i class="tile t-php"><svg><use href="#m-php"/></svg></i><span class="l">PHP 8.5.1</span></div>
-<div class="sr sub"><i class="tile t-node"><svg><use href="#m-node"/></svg></i><span class="l">Node.js 26.15.0</span></div>
+<div class="sr sub"><i class="tile t-php"><svg><use href="#m-php"/></svg></i><span class="l">PHP 8.5.14</span></div>
+<div class="sr sub"><i class="tile t-node"><svg><use href="#m-node"/></svg></i><span class="l">Node.js 26.15.1</span></div>
 <div class="sr"><i class="tile t-tools"><svg><use href="#g-wrench"/></svg></i><span class="l">টুল</span></div>
 </div>
 <div class="pane">
@@ -144,12 +148,14 @@
 <p class="lede">চারটি কাজ, একবারই: যা দিয়ে শুরু করবেন তা ইনস্টল করুন, সার্টিফিকেটকে বিশ্বাস করুন, লোকাল নেটওয়ার্কের অনুমতি দিন, একটি সাইট যোগ করুন।</p>
 <section id="first-install">
 <h2>যা দিয়ে শুরু করবেন তা ইনস্টল করুন</h2>
-<p>প্রথম উইন্ডো, <b>{name}-এ স্বাগতম</b>, শুরু হয় <b>ভাষা</b> দিয়ে: এই Mac-এর ভাষা ছাড়া অন্য কোনো ভাষা বেছে নিলে {name} সেই ভাষায় আবার খোলে। এর নিচে <b>শুরুতে যা থাকবে</b> অংশে শুরুর প্রোগ্রামগুলোর একটি তালিকা থাকে। যা চান না তা বন্ধ করুন এবং <b>ইনস্টল</b> ক্লিক করুন। PostgreSQL, nginx, phpMyAdmin, uv ও Python তালিকায় বন্ধ অবস্থায় থাকে: এগুলোর মধ্যে যেগুলো চান সেগুলোও চালু করুন। এর যেকোনোটি পরে যোগ করতে বা সরিয়ে ফেলতে পারবেন।</p>
+<p>প্রথম উইন্ডো, <b>{name}-এ স্বাগতম</b>, শুরু হয় <b>ভাষা</b> দিয়ে: এই Mac-এর ভাষা ছাড়া অন্য কোনো ভাষা বেছে নিলে {name} সেই ভাষায় আবার খোলে। এর পরে থাকে <b>ইনস্টল</b>, আর তার নিচে <b>শুরুতে যা থাকবে</b> অংশে শুরুর প্রোগ্রামগুলোর একটি তালিকা: যা চান না তা বন্ধ করুন, তারপর <b>ইনস্টল</b> ক্লিক করুন। PostgreSQL, nginx, phpMyAdmin, uv ও Python তালিকায় বন্ধ অবস্থায় থাকে: এগুলোর মধ্যে যেগুলো চান সেগুলোও চালু করুন। এর যেকোনোটি পরে যোগ করতে বা সরিয়ে ফেলতে পারবেন।</p>
 <figure>
-<div class="mock mid" role="img" aria-label="স্বাগতম পেজ: ভাষা, তারপর শুরুতে যা থাকবে নামে একটি তালিকা, প্রতিটি প্রোগ্রামের জন্য একটি সুইচ, আটটি চালু ও পাঁচটি বন্ধ, এবং একটি ইনস্টল বাটন।">
+<div class="mock mid" role="img" aria-label="স্বাগতম পেজ: ভাষা, তারপর একটি ইনস্টল বাটন, তারপর শুরুতে যা থাকবে নামে একটি তালিকা, প্রতিটি প্রোগ্রামের জন্য একটি সুইচ, আটটি চালু ও পাঁচটি বন্ধ।">
 <div class="pane top" aria-hidden="true">
 <div class="hd"><i class="tile huge t-home"><svg><use href="#g-home"/></svg></i><b>{name}-এ স্বাগতম</b><span>এই Mac-এ কাজের জন্য সাইট, সার্ভার ও ল্যাঙ্গুয়েজ</span><span>এখনো কিছুই ইনস্টল করা হয়নি</span></div>
 <div class="card"><div class="r"><span class="l">ভাষা</span><span class="pop">সিস্টেমের ভাষা</span></div></div>
+<div class="card"><div class="r"><span class="l">যেগুলো চালু করা আছে সেগুলো ইনস্টল করুন<small>195.5 MB ডাউনলোড করতে হবে। এগুলোর যেকোনোটি পরে যোগ করা বা সরিয়ে ফেলা যায়।</small></span><span class="btn pri">ইনস্টল</span></div></div>
+<div class="foot">কোনো কিছুই পাসওয়ার্ড চায় না। সবকিছু {name}-এর নিজের ফোল্ডারের ভেতরেই থাকে।</div>
 <div class="sect">শুরুতে যা থাকবে</div>
 <div class="card">
 <div class="r"><span class="l">Apache 2.4<small>সব সাইটের জন্য HTTPS-এ চলা ওয়েব সার্ভার</small></span><i class="sw on"></i></div>
@@ -163,11 +169,9 @@
 <div class="r"><span class="l">PostgreSQL 19<small>এই Mac-এর সাইটগুলোর জন্য ডেটাবেস সার্ভার</small></span><i class="sw"></i></div>
 <div class="r"><span class="l">nginx 1.30<small>যে সাইটগুলো এটি বেছে নেয় সেগুলোর ওয়েব সার্ভার; Apache সেগুলোর রিকোয়েস্ট এর কাছে পাঠিয়ে দেয়</small></span><i class="sw"></i></div>
 <div class="r"><span class="l">phpMyAdmin 5<small>ব্রাউজারে MySQL ও MariaDB ডেটাবেস</small></span><i class="sw"></i></div>
-<div class="r"><span class="l">uv 0.13<small>Python প্যাকেজ ও প্রজেক্ট ম্যানেজার</small></span><i class="sw"></i></div>
+<div class="r"><span class="l">uv 0.14<small>Python প্যাকেজ ও প্রজেক্ট ম্যানেজার</small></span><i class="sw"></i></div>
 <div class="r"><span class="l">Python 3.15<small>pip-সহ Python ল্যাঙ্গুয়েজ, যেসব অ্যাপ নিজের সার্ভার চালায় সেগুলোর জন্য</small></span><i class="sw"></i></div>
 </div>
-<div class="foot">180.6 MB ডাউনলোড করতে হবে। এগুলোর যেকোনোটি পরে যোগ করা বা সরিয়ে ফেলা যায়।</div>
-<div class="card"><div class="r"><span class="l">যেগুলো চালু করা আছে সেগুলো ইনস্টল করুন</span><span class="btn pri">ইনস্টল</span></div></div>
 </div>
 </div>
 <figcaption>স্বাগতম পেজের তালিকা: আটটি প্রোগ্রাম চালু ও পাঁচটি বন্ধ। ইনস্টল করার সময় যে ভার্সন সবচেয়ে নতুন, সেটিই আসে।</figcaption>
@@ -199,6 +203,7 @@
 </div>
 <figcaption>সেটআপ পরীক্ষা, সেটিংসে এবং {name} মেনুতে।</figcaption>
 </figure>
+<p>এই গাইড নিজের ঠিকানায়, <a href="https://{command}.local{port}">{command}.local</a>-এ, খুললে বুঝবেন ওয়েব সার্ভার প্রস্তুত। কিছু ঠিকমতো না চললে <a href="#trouble">কিছু কাজ না করলে</a> দেখুন।</p>
 <p>তারপর আপনার প্রথম সাইট যোগ করুন: <a href="#folder">এই Mac-এর একটি ফোল্ডার</a>।</p>
 </section>
 </article>
@@ -209,7 +214,7 @@
 <section id="window-parts">
 <h2>সাইডবার, হোম ও সেটিংস</h2>
 <ul>
-<li><b>সাইডবারে</b> প্রথমে <b>হোম</b>, তারপর <b>সাইট</b>, <b>সার্ভিস</b>, <b>ল্যাঙ্গুয়েজ</b> ও <b>টুল</b> থাকে। প্রতিটি সার্ভিস ও ল্যাঙ্গুয়েজের নামের সঙ্গে তার পূর্ণ ভার্সন থাকে, যেমন PHP 8.5.1, যাতে কোনো ফিক্স ইনস্টল হয়েছে কি না তা আপনি সাথে সাথে দেখতে পান।</li>
+<li><b>সাইডবারে</b> প্রথমে <b>হোম</b>, তারপর <b>সাইট</b>, <b>সার্ভিস</b>, <b>ল্যাঙ্গুয়েজ</b> ও <b>টুল</b> থাকে। প্রতিটি সার্ভিস ও ল্যাঙ্গুয়েজের নামের সঙ্গে তার পূর্ণ ভার্সন থাকে, যেমন PHP 8.5.14, যাতে কোনো ফিক্স ইনস্টল হয়েছে কি না তা আপনি সাথে সাথে দেখতে পান।</li>
 <li><b>হোম</b> দেখায় কী চলছে, কী ঠিক নেই এবং কী অন্যদের জন্য খোলা: যে সাইট ও সার্ভারগুলো চলছে, প্রতিটির সঙ্গে <b>বন্ধ করুন</b>, সাইটের সাথে <b>খুলুন</b>-ও; নেটওয়ার্কে বা পাবলিক লিংকে শেয়ার করা সাইট; গত এক দিনের এরর; নতুন ভার্সন ও ব্যাকআপ। সারির শেষের তীরচিহ্নে ক্লিক করলে তার পেজ খোলে। বন্ধ সাইট ও সার্ভারগুলো থাকে <b>সাইট</b> ও <b>সার্ভিস</b> পেজে; দশ বা তার বেশি সাইট থাকলে হোমের একটি ফিল্টার যেকোনোটি খুঁজে দেয়।</li>
 <li>টুলবারের <b>প্লাস বাটন</b> এবং <b>File</b> মেনুতে আছে <b>নতুন সাইট</b> (<kbd>⌘N</kbd>), <b>সার্ভিস যোগ করুন</b> ও <b>ল্যাঙ্গুয়েজ যোগ করুন</b>।</li>
 <li><b>সেটিংস</b>-এ (<kbd>⌘,</kbd>) ছয়টি ট্যাব আছে: <b>সাধারণ</b>, <b>নেটওয়ার্ক</b>, <b>Terminal ও এজেন্ট</b>, <b>স্টোরেজ</b>, <b>সেটআপ পরীক্ষা</b> ও <b>পরিচিতি</b>। <b>পরিচিতি</b>-তে {name}-এর ভার্সন দেখা যায়, আর আছে <b>GitHub-এ দেখুন</b>। <b>সাধারণ</b>-এর শুরুতেই আছে <b>ভাষা</b>: আপনি অন্য কোনো ভাষা বেছে না নেওয়া পর্যন্ত {name} এই Mac-এর ভাষাতেই চলে, আর <b>এখনই আবার খুলুন</b> {name}-কে সেই ভাষায় আবার খোলে।</li>
@@ -225,13 +230,13 @@
 <tr><td><span class="mock swatch" role="img" aria-label="একটি ডট দেওয়া বৃত্ত"><i class="st dots"></i></span></td><td>চালু হচ্ছে</td><td>চালু হচ্ছে। একটু পরেই কাজ করবে।</td></tr>
 <tr><td><span class="mock swatch" role="img" aria-label="একটি ফাঁপা বৃত্ত"><i class="st"></i></span></td><td>বন্ধ</td><td>চালু করা হয়নি, বা আপনি বন্ধ করেছেন।</td></tr>
 <tr><td><span class="mock swatch" role="img" aria-label="একটি চাঁদ"><i class="st moon"></i></span></td><td>স্লিপে আছে</td><td><b>ব্যবহার না হলে স্লিপ</b> চালু থাকা একটি সাইট, যেটিতে কিছুক্ষণ কোনো রিকোয়েস্ট আসেনি। পরের রিকোয়েস্টে এটি নিজে থেকেই চালু হয়।</td></tr>
-<tr><td><span class="mock swatch" role="img" aria-label="একটি ডায়মন্ড"><i class="st bad"></i></span></td><td>সমস্যা আছে</td><td>কিছু একটা ঠিক নেই: কোনো পোর্ট দখল হয়ে আছে, কোনো ফোল্ডার নেই, কোনো কমান্ড হঠাৎ বন্ধ হয়ে গেছে। সারিতেই লেখা থাকে কী হয়েছে।</td></tr>
+<tr><td><span class="mock swatch" role="img" aria-label="একটি ডায়মন্ড"><i class="st bad"></i></span></td><td>সমস্যা আছে</td><td>কিছু একটা ঠিক নেই: কোনো পোর্ট দখল হয়ে আছে, কোনো ফোল্ডার নেই, কোনো কমান্ড শেষ হয়ে আর চালু হয়নি। সারিতেই লেখা থাকে কী হয়েছে।</td></tr>
 </tbody>
 </table>
 </section>
 <section id="window-menubar">
 <h2>মেনু বারের আইকন</h2>
-<p>মেনু বারের আইকনটি {name}-এর চিহ্ন। কোনো সার্ভিস চললে এর শিখা ভরাট থাকে, আর কোনোটি না চললে থাকে একটি হালকা রেখা; কোনো সমস্যা থাকলে এতে একটি ! চিহ্ন থাকে। মেনুর প্রথম লাইনে লেখা থাকে কী চলছে। তার নিচে <b>সমস্যা আছে</b> ও <b>অন্যদের জন্য খোলা</b> থাকে শুধু তখনই, যখন তালিকায় দেখানোর মতো কিছু থাকে: যে সার্ভার, সাইট বা সেটআপ পরীক্ষা একবার দেখা দরকার, এবং শেয়ার করা বা পাবলিক লিংকওয়ালা প্রতিটি সাইট, পাশে <b>শেয়ার করা বন্ধ করুন</b>, <b>লিংক কপি করুন</b> ও <b>লিংক বন্ধ করুন</b>। এরপর আসে চালু থাকা, স্লিপে থাকা বা সমস্যা আছে এমন সর্বোচ্চ পাঁচটি সাইট, আর এর বেশি থাকলে <b>সব সাইট</b>; <b>সার্ভিস</b> ও <b>টুল</b>; <b>সব বন্ধ করুন</b> (কিছু না চললে <b>সব চালু করুন</b>); <b>{name} খুলুন</b>, <b>সেটিংস</b> ও <b>প্রস্থান করে সবকিছু বন্ধ করুন</b>। {name} মেনু বারে, Dock-এ, নাকি দুই জায়গাতেই দেখাবে, তা বেছে নেওয়া হয় <b>সেটিংস &gt; সাধারণ</b>-এ।</p>
+<p>মেনু বারের আইকনটি {name}-এর চিহ্ন। কোনো সার্ভিস চললে এর শিখা ভরাট থাকে, আর কোনোটি না চললে থাকে একটি হালকা রেখা; কিছু নষ্ট হলে, বা যা চলার কথা তা বন্ধ থাকলে, এতে একটি ! চিহ্ন থাকে। মেনুর প্রথম লাইনে লেখা থাকে কী চলছে। তার নিচে <b>সমস্যা আছে</b>, <b>অন্যদের জন্য খোলা</b> ও <b>দেখে নেওয়া ভালো</b> থাকে শুধু তখনই, যখন তালিকায় দেখানোর মতো কিছু থাকে: যে সার্ভার, সাইট বা সেটআপ পরীক্ষায় সমস্যা আছে; শেয়ার করা বা পাবলিক লিংকওয়ালা প্রতিটি সাইট, পাশে <b>শেয়ার করা বন্ধ করুন</b>, <b>লিংক কপি করুন</b> ও <b>লিংক বন্ধ করুন</b>; আর যা কাজ করছে, কিন্তু একবার দেখে নেওয়া ভালো, যেমন <code>APP_DEBUG=true</code> থাকা একটি খোলা সাইট; এর জন্য আইকন বদলায় না। এরপর আসে চালু থাকা, স্লিপে থাকা বা সমস্যা আছে এমন সর্বোচ্চ পাঁচটি সাইট, আর এর বেশি থাকলে <b>সব সাইট</b>; <b>সার্ভিস</b> ও <b>টুল</b>; <b>সব বন্ধ করুন</b> (কিছু না চললে <b>সব চালু করুন</b>); <b>{name} খুলুন</b>, <b>সেটিংস</b> ও <b>প্রস্থান করে সবকিছু বন্ধ করুন</b>। {name} মেনু বারে, Dock-এ, নাকি দুই জায়গাতেই দেখাবে, তা বেছে নেওয়া হয় <b>সেটিংস &gt; সাধারণ</b>-এ।</p>
 <figure>
 <div class="mock small" role="img" aria-label="মেনু বারের আইকনের মেনু: 2টি সাইট ও 3টি সার্ভিস চলছে; অন্যদের জন্য খোলা-এর নিচে পাবলিক লিংকসহ shop, যার সাবমেনু খোলা, তাতে লিংক কপি করুন ও লিংক বন্ধ করুন; shop.local ও api.local সাইট চলছে এবং blog.local স্লিপে আছে; তারপর সব সাইট, সার্ভিস, টুল, সব বন্ধ করুন, {name} খুলুন, সেটিংস এবং প্রস্থান করে সবকিছু বন্ধ করুন।">
 <div aria-hidden="true">
@@ -268,6 +273,47 @@
 </section>
 </article>
 
+<article id="moving" data-group="start">
+<h1>MAMP, Herd বা Homebrew থেকে</h1>
+<p class="lede">{name} অন্য অ্যাপ থেকে কিছু ইমপোর্ট করে না, আর সেটির কিছু বদলায়ও না। দুটিই ইনস্টল থাকতে পারে; তবে একটি পোর্ট একবারে একটি অ্যাপই ব্যবহার করতে পারে।</p>
+<section id="moving-ports">
+<h2>পোর্ট কে ব্যবহার করছে</h2>
+<p>{name} আপনার সাইটগুলো পোর্ট 80 ও 443-এ চালায়। অন্য অ্যাপগুলো নতুন ইনস্টলের পর এই পোর্টগুলো ব্যবহার করে:</p>
+<table>
+<thead><tr><th>অ্যাপ</th><th>পোর্ট</th></tr></thead>
+<tbody>
+<tr><td>MAMP ও MAMP PRO</td><td>Apache-এর জন্য 8888, MySQL-এর জন্য 8889। MAMP-এর "80 &amp; 3306" সেটিং বেছে নিলে 80 ও 3306।</td></tr>
+<tr><td>Homebrew</td><td><code>httpd</code>-এর জন্য 8080 ও 8443, <code>nginx</code>-এর জন্য 8080</td></tr>
+<tr><td>Laravel Herd</td><td>এর সাইটের ঠিকানা <code>.test</code> দিয়ে শেষ হয়; {name}-এর সাইটের ঠিকানা শেষ হয় <code>.local</code> দিয়ে।</td></tr>
+</tbody>
+</table>
+<p>অন্য কোনো অ্যাপ পোর্ট 80 বা 443 ব্যবহার করলে <b>সেটআপ পরীক্ষা</b> তা জানায়। কোনো সার্ভারের পোর্ট অন্য অ্যাপ ব্যবহার করলে সেই সার্ভারের পেজে তা লেখা থাকে, আর সার্ভিসের নামসহ <code>{command} start</code>, যেমন <code>{command} start mysql-8.4</code>, প্রোগ্রামটির নাম বলে দেয়। এরপর নিচের যেকোনো একটি করুন:</p>
+<ul>
+<li>প্রোগ্রামটি যে অ্যাপের, সেই অ্যাপ থেকে সেটি বন্ধ করুন। Homebrew-এর ক্ষেত্রে: <code>brew services stop httpd</code>। {name} নিজে চালু করেনি এমন কোনো অ্যাপ কখনো বন্ধ করে না।</li>
+<li>{name}-এ সার্ভিসের পেজে <b>পোর্ট … ব্যবহার করুন</b> ক্লিক করুন, তাহলে দুটিই চলবে।</li>
+</ul>
+</section>
+<section id="moving-sites">
+<h2>আপনার প্রজেক্ট</h2>
+<ol>
+<li><b>নতুন সাইট যোগ করুন</b> শিটে প্রজেক্টের ফোল্ডারটি বেছে নিন, এখন যেখানে আছে সেখানেই। কিছুই কপি করা বা সরানো হয় না। আপনি অন্য ফোল্ডার বেছে না নিয়ে থাকলে MAMP প্রজেক্টগুলো রাখে <code>/Applications/MAMP/htdocs</code>-এ।</li>
+<li>ঠিকানাটি নতুন হয়, যেমন <code>https://shop.local</code>। প্রজেক্টের যেখানে তার নিজের ঠিকানা লেখা আছে সেখানে এটি বদলে দিন, যেমন <code>APP_URL</code>, যা থাকে <code>.env</code>-এ।</li>
+<li>প্রজেক্টে আর কী বাকি আছে তা দেখুন: <code>{command} site check shop</code>।</li>
+</ol>
+<p><b>Terminal-এ {name}-এর টুল ব্যবহার করুন</b> চালু থাকলে নতুন Terminal উইন্ডোতে <code>php</code>, <code>node</code> ও <code>mysql</code> হলো {name}-এর। আবার অন্য অ্যাপেরগুলো পেতে এটি বন্ধ করুন।</p>
+</section>
+<section id="moving-databases">
+<h2>আপনার ডেটাবেস</h2>
+<p>{name}-এর সার্ভারগুলো শুরুতে খালি থাকে। প্রতিটি ডেটাবেস ডাম্প হিসেবে নিয়ে আসুন:</p>
+<ol>
+<li>পুরোনো সার্ভারটি চালু থাকতেই ডেটাবেসটি SQL ফাইল হিসেবে সেভ করুন। MAMP-এ phpMyAdmin থেকে এক্সপোর্ট করুন। Homebrew-এর MySQL হলে লিখুন <code>"$(brew --prefix)/bin/mysqldump" -u root shop &gt; shop.sql</code>। Herd হলে আপনি যে ডেটাবেস অ্যাপ ব্যবহার করেন তা দিয়ে এক্সপোর্ট করুন।</li>
+<li>{name}-এ সার্ভারের পেজে <b>নতুন ডেটাবেস</b> ক্লিক করুন, তারপর নতুন ডেটাবেসের মেনু থেকে <b>ডাম্প ইমপোর্ট করুন</b> বেছে নিন। অথবা Terminal থেকে, ফাইলটি যে ফোল্ডারে আছে সেখানে:</li>
+</ol>
+<pre><code>{command} db create shop mysql-8.4
+mysql8.4 shop &lt; shop.sql</code></pre>
+<p>তারপর নতুন কানেকশনটি প্রজেক্টের <code>.env</code>-এ লিখুন, <code>{command} site write-env shop mysql-8.4 shop</code> দিয়ে, অথবা <a href="#env">একটি সাইটকে এর সার্ভিসগুলোর সঙ্গে কানেক্ট করুন</a> অংশে যেভাবে দেখানো আছে। MAMP-এ <code>root</code> ইউজারের পাসওয়ার্ড <code>root</code>, {name}-এ কোনো পাসওয়ার্ড নেই।</p>
+</section>
+</article>
 <article id="kinds" data-group="sites">
 <h1>কোন প্রজেক্টের জন্য কোন ধরন</h1>
 <p class="lede">একটি সাইটের তিনটি ধরনের যেকোনো একটি থাকে। ব্রাউজারের রিকোয়েস্টের জবাব কে দেবে, তা ঠিক হয় ধরন দিয়ে।</p>
@@ -327,7 +373,7 @@
 <div class="card">
 <div class="r"><span class="l">ধরন</span><span class="pop">PHP</span></div>
 <div class="r"><span class="l">পাবলিক ফোল্ডার</span><span class="fld">public</span></div>
-<div class="r"><span class="l">PHP</span><span class="pop">8.5.1</span></div>
+<div class="r"><span class="l">PHP</span><span class="pop">8.5.14</span></div>
 <div class="r"><span class="l">ওয়েব সার্ভার</span><span class="pop">Apache</span></div>
 </div>
 <div class="card"><div class="r"><span class="l">ডেটাবেস</span><span class="pop">MySQL 8.4-এ নতুন ডেটাবেস</span></div></div>
@@ -337,7 +383,7 @@
 </div>
 <figcaption>নতুন সাইট যোগ করুন, একটি Laravel প্রজেক্টের ফোল্ডার থেকে পূরণ করা।</figcaption>
 </figure>
-<p class="note"><code>adminer</code>, <code>mailpit</code>, <code>pgweb</code>, <code>phpcacheadmin</code>, <code>phpmyadmin</code> ও <code>{command}</code> নামগুলো টুল ও এই গাইডের জন্য রাখা আছে।</p>
+<p class="note"><code>adminer</code>, <code>mailpit</code>, <code>pgweb</code>, <code>phpcacheadmin</code>, <code>phpmyadmin</code> ও <code>{command}</code> নামগুলো টুল ও এই গাইডের জন্য রাখা আছে। যে ঠিকানায় আগে থেকেই অন্য সাইট বা git worktree খোলে, সেটি নেওয়া যায় না।</p>
 </section>
 <section id="folder-later">
 <h2>পরে বদলান</h2>
@@ -367,7 +413,7 @@
 <div class="pane part" aria-hidden="true">
 <div class="sect">ল্যাঙ্গুয়েজ ও ওয়েব সার্ভার</div>
 <div class="card">
-<div class="r"><span class="l">PHP</span><span class="pop">8.5.1</span></div>
+<div class="r"><span class="l">PHP</span><span class="pop">8.5.14</span></div>
 <div class="r"><span class="l">এই সাইটের জন্য PHP-এর মান</span><span class="btn">.user.ini এডিট করুন…</span></div>
 <div class="r"><span class="l">ওয়েব সার্ভার</span><span class="pop">Apache</span></div>
 </div>
@@ -377,6 +423,8 @@
 <ul>
 <li><b>.user.ini এডিট করুন</b> দিয়ে শুধু এই সাইটের জন্য PHP-এর মান ঠিক করা যায়, যেমন মেমোরি লিমিট।</li>
 <li>Apache <code>.htaccess</code> ফাইল পড়ে। nginx পড়ে না, তার বদলে সাইটের পেজে এর জন্য আছে <b>রিরাইট রুল</b>।</li>
+<li>টেক্সট gzip দিয়ে কমপ্রেস করে পাঠানো হয়। ফাইলের ক্যাশ হেডার দিতে চাইলে নিয়মগুলো প্রজেক্টের <code>.htaccess</code>-এ লিখুন; এর জন্য দরকারি মডিউল Apache-এ আছে।</li>
+<li>কোনো ফোল্ডারের ফাইলের তালিকা দেখানো হয় না: ফোল্ডারে <code>index.php</code> বা <code>index.html</code> না থাকলে তার ঠিকানায় 403 আসে।</li>
 <li>এক্সটেনশন ও সব সাইটের জন্য সেটিংস থাকে PHP ভার্সনের পেজে: <a href="#languages">ল্যাঙ্গুয়েজ ও ভার্সন</a>।</li>
 </ul>
 </section>
@@ -454,8 +502,8 @@ npm run build</code></pre>
 <tr><td><code>Cargo.toml</code></td><td>Rust</td><td><code>cargo run</code></td></tr>
 <tr><td>যে <code>mix.exs</code>-এ Phoenix উল্লেখ আছে</td><td>Elixir: Phoenix</td><td><code>mix phx.server</code></td></tr>
 <tr><td><code>mix.exs</code></td><td>Elixir</td><td><code>mix run --no-halt</code></td></tr>
-<tr><td>একটি <code>.csproj</code> বা <code>.fsproj</code> ফাইল</td><td>.NET: ASP.NET Core</td><td><code>dotnet run --urls http://127.0.0.1:$PORT</code></td></tr>
-<tr><td><code>deno.json</code> বা <code>deno.jsonc</code></td><td>Deno</td><td><code>deno serve --watch -R --host 127.0.0.1 --port $PORT main.ts</code></td></tr>
+<tr><td>একটি <code>.csproj</code> বা <code>.fsproj</code> ফাইল</td><td>.NET: ASP.NET Core</td><td><code>dotnet run --urls http://127.0.0.1:$PORT</code>, ফাইলটি এক ফোল্ডার ভেতরে থাকলে <code>--project</code>-সহ</td></tr>
+<tr><td><code>deno.json</code> বা <code>deno.jsonc</code></td><td>Deno</td><td>ফাইলের <code>dev</code>, <code>start</code> বা <code>serve</code> টাস্ক, পোর্টসহ; এগুলোর কোনোটি না থাকলে <code>deno serve --watch -R --host 127.0.0.1 --port $PORT main.ts</code></td></tr>
 </tbody>
 </table>
 <p>অন্য যেকোনো কিছুর জন্য সেই কমান্ডটি লিখুন, যা আপনি Terminal-এ লিখতেন, যেমন <code>.venv/bin/flask run --port $PORT</code>, <code>bun run dev</code> বা <code>java -jar app.jar</code>।</p>
@@ -471,6 +519,7 @@ npm run build</code></pre>
 <tr><td>Vite, এবং এর ওপর তৈরি যা কিছু</td><td><code>__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS=.local</code></td><td>কিছু না</td></tr>
 <tr><td>Next.js</td><td><code>NEXT_TELEMETRY_DISABLED=1</code>, যাতে কোনো ব্যবহারের রিপোর্ট পাঠানো না হয়</td><td><code>next.config.ts</code>-এ <code>allowedDevOrigins: ["shop.local"]</code></td></tr>
 <tr><td>Django</td><td>কিছু না</td><td><code>settings.py</code>-এ: <code>ALLOWED_HOSTS = [".local", "localhost", "127.0.0.1"]</code> ও <code>SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")</code></td></tr>
+<tr><td>1.8-এর আগের Phoenix</td><td>কিছু না</td><td><code>config/dev.exs</code>-এ, <code>port:</code>-এর পরে, নম্বরটির জায়গায়: <code>String.to_integer(System.get_env("PORT") || "4000")</code></td></tr>
 </tbody>
 </table>
 <p><b>নতুন প্রজেক্ট</b>-এ তৈরি প্রজেক্টে এই লাইনগুলো আগে থেকেই থাকে।</p>
@@ -495,7 +544,7 @@ npm run build</code></pre>
 </ol>
 <p>Terminal-এ একই কাজ এক লাইনে হয়, <code>{command} site new static shop</code>: প্রজেক্টটি <b>সেটিংস &gt; সাধারণ</b>-এর প্রজেক্ট ফোল্ডারে সবচেয়ে নতুন ভার্সন দিয়ে তৈরি হয়, আর এর অ্যাড্রেস দেখানো হয়। শুধু <code>{command} site new</code> লিখলে ফ্রেমওয়ার্কগুলোর নাম দেখায়; <code>--nginx</code> বা <code>--apache</code> ওয়েব সার্ভার বেছে নেয়, আর <code>--database</code> ডেটাবেস সার্ভার।</p>
 <figure>
-<div class="mock small" role="img" aria-label="নতুন প্রজেক্ট বেছে নেওয়া নতুন সাইট যোগ করুন শিট: Sites ফোল্ডারে তৈরি হবে, নাম shop, ফ্রেমওয়ার্ক-এর নিচে চৌদ্দটি টাইল ও তাতে Rust বেছে নেওয়া, চালু করার কমান্ড cargo run, Rust 1.100 ইনস্টল করা নেই ও আগে ইনস্টল করা হবে, এবং ইনস্টল করে তৈরি করুন বাটন।">
+<div class="mock small" role="img" aria-label="নতুন প্রজেক্ট বেছে নেওয়া নতুন সাইট যোগ করুন শিট: Sites ফোল্ডারে তৈরি হবে, নাম shop, ফ্রেমওয়ার্ক-এর নিচে চৌদ্দটি টাইল ও তাতে Rust বেছে নেওয়া, চালু করার কমান্ড cargo run, Rust 1.101 ইনস্টল করা নেই ও আগে ইনস্টল করা হবে, এবং ইনস্টল করে তৈরি করুন বাটন।">
 <div class="sheet" aria-hidden="true">
 <b>নতুন সাইট যোগ করুন</b>
 <span class="seg"><span>বিদ্যমান প্রজেক্ট</span><span class="on">নতুন প্রজেক্ট</span><span>Git থেকে</span></span>
@@ -524,7 +573,7 @@ npm run build</code></pre>
 <div class="foot">Rust। Axum দিয়ে চলা একটি Cargo প্রজেক্ট; প্রথমবার চালু করার সময় এটি কম্পাইল হয়।</div>
 <div class="card">
 <div class="r"><span class="l">চালু করার কমান্ড</span><span class="val mono">cargo run</span></div>
-<div class="r"><span class="l">Rust 1.100</span><span class="val">ইনস্টল করা নেই: 156.1 MB, আগে ইনস্টল করা হবে</span></div>
+<div class="r"><span class="l">Rust 1.101</span><span class="val">ইনস্টল করা নেই: 156.7 MB, আগে ইনস্টল করা হবে</span></div>
 </div>
 <div class="acts"><span class="btn">বাতিল</span><span class="btn pri">ইনস্টল করে তৈরি করুন</span></div>
 </div>
@@ -593,6 +642,7 @@ npm run build</code></pre>
 <li><b>যেখানে তৈরি হবে</b>-এর নিচে ফোল্ডার বেছে নিন, <b>নাম</b> লিখুন, এবং প্রজেক্টের দরকার হলে একটি <b>ডেটাবেস</b> বেছে নিন। ধরন, PHP ভার্সন ও চালু করার কমান্ড ক্লোন করা ফোল্ডার থেকে পড়া হয়, এই Mac-এ আগে থেকে থাকা ফোল্ডারের মতোই; সেগুলো সাইটের পেজে বদলান।</li>
 <li><b>ক্লোন করে যোগ করুন</b> ক্লিক করুন। প্রজেক্টটি এই Mac-এর git দিয়ে ক্লোন করা হয়।</li>
 </ol>
+<p>Terminal থেকে একই কাজ, <b>সেটিংস &gt; সাধারণ</b>-এর প্রজেক্ট ফোল্ডারে; শেষে দেখায় প্রজেক্টের এখনো কী কী দরকার: <code>{command} site clone https://github.com/example/shop.git</code>।</p>
 </section>
 <section id="git-setup">
 <h2>সেট আপ করুন</h2>
@@ -615,6 +665,27 @@ npm run build</code></pre>
 <figcaption>প্রতিটি ধাপে লেখা থাকে এটি কোন কমান্ড চালায়। কোন ধাপগুলো দেখানো হবে তা ফোল্ডারে কী আছে তার ওপর নির্ভর করে: Ruby gem, Python এনভায়রনমেন্ট, Elixir প্যাকেজ ও Go module-এরও ধাপ আছে। সাইটের ডেটাবেস থাকলে মাইগ্রেশন চালু থাকে।</figcaption>
 </figure>
 <p>Terminal থেকে একই কাজ: <code>{command} site setup shop</code>।</p>
+</section>
+<section id="git-check">
+<h2>আর কী বাকি আছে তা দেখুন</h2>
+<p><code>site check</code> দেখায় সাইটে কী কী নেই, যে ক্রমে ঠিক করতে হবে সেই ক্রমে, প্রতিটি লাইনে তার কমান্ডসহ:</p>
+<figure>
+<div class="mock term" role="img" aria-label="একটি Terminal উইন্ডো: {command} site check shop চারটি লাইন দেখায়: PHP ভার্সন, Redis এক্সটেনশন, ডেটাবেস ও কিউ ওয়ার্কার, প্রতিটির সঙ্গে তা ঠিক করার কমান্ড।">
+<div class="bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="title">shop — zsh</span></div>
+<pre aria-hidden="true"><span class="p">shop %</span> <span class="c">{command} site check shop</span>
+composer.json asks for PHP ~8.4.0, and the site has PHP 8.5: {command} use php 8.4 --site shop
+redis is switched off for PHP 8.5: {command} php ext on redis 8.5
+.env names the database shop, which MySQL 8.4 does not have: {command} db create shop mysql-8.4
+The queue is redis and no worker runs (add the project's own queue names to the command, if it has any: --queue=high,default):
+  {command} site commands shop add "Queue worker" "php artisan queue:work"</pre>
+</div>
+</figure>
+<ol>
+<li>প্রথম লাইনের কমান্ডটি চালান।</li>
+<li>আবার দেখুন, যতক্ষণ না উত্তর আসে <code>Nothing is missing.</code></li>
+</ol>
+<p>কোনো লাইন যেমন আছে তেমনই রাখতে চাইলে সেটি ওই সাইটের জন্য বাদ রাখা যায়: <code>{command} site check shop --ignore scheduler</code>। উত্তরের শেষে থাকে কোন কোন ধরনের নাম দেওয়া যায়, তারপর <code>Set aside: scheduler</code>; আর <code>--heed scheduler</code> লাইনটি ফিরিয়ে আনে।</p>
+<p>এটি শুধু ফাইল পড়ে, প্রজেক্টের কিছুই বদলায় না। ক্লোন করা প্রজেক্টের <code>.env</code>-এর হোস্ট, পোর্ট, ইউজার ও পাসওয়ার্ড অনেক সময় অন্য কম্পিউটারের হয়: <code>{command} connections shop</code> এখানে যেগুলো কাজ করে সেগুলো দেখায়, আর <code>{command} site write-env shop</code> সেগুলো লিখে দেয়। দেখুন <a href="#env">একটি সাইটকে এর সার্ভিসগুলোর সঙ্গে কানেক্ট করুন</a>।</p>
 </section>
 <section id="git-save">
 <h2>সেটআপটি প্রজেক্টের সাথে রাখুন</h2>
@@ -655,6 +726,7 @@ npm run build</code></pre>
 <p>সাইট চালু থাকলে সাইটের ফোল্ডারের প্রতিটি git worktree তার ব্রাঞ্চের নামে খোলা যায়: যেমন <code>checkout</code> ব্রাঞ্চ (<code>shop</code> সাইটের) খুলবে <code>https://checkout.shop.local</code>-এ। আলাদা করে কিছু চালু করতে হয় না। সাইটের পেজে <b>ব্রাঞ্চ</b>-এর নিচে এগুলোর তালিকা থাকে।</p>
 <pre><code>cd ~/Sites/shop
 git worktree add -b checkout ../shop-checkout</code></pre>
+<p>Terminal থেকে <code>{command} status</code> প্রতিটি worktree ও তার ঠিকানা সাইটের নিচে দেখায়, আর worktree-র ভেতরে <code>{command} site info .</code> তার ঠিকানা দেখায়। worktree-তে তার সাইটের সেটিংসই কাজ করে।</p>
 <p class="note">এটি PHP সাইট ও স্ট্যাটিক ফাইলের জন্য কাজ করে। যে অ্যাপের নিজের সার্ভার আছে, তার পোর্ট একটাই, তাই ঠিকানাও একটাই।</p>
 </section>
 </article>
@@ -672,16 +744,16 @@ git worktree add -b checkout ../shop-checkout</code></pre>
 <li>{name} বন্ধ করলে সব সাইট ও সার্ভিস বন্ধ হয়ে যায়; <b>প্রস্থানের আগে জিজ্ঞাসা করুন</b> চালু থাকলে {name} আগে জিজ্ঞাসা করে নেয়। এই সুইচ আর <b>লগইনের সময় {name} খুলুন</b> পাবেন <b>সেটিংস &gt; সাধারণ</b>-এ।</li>
 </ul>
 <figure>
-<div class="mock" role="img" aria-label="একটি সাইটের পেজ: টুলবারে এতে খুলুন, বন্ধ করুন ও ব্রাউজারে খুলুন, shop সাইটের হেডার, যা ওয়েব সার্ভার সার্ভ করছে, এবং যা ব্যবহার করে অংশে MySQL 8.4, সাইটের ডেটাবেস, ও Valkey 9, প্রতিটির পাশে বন্ধ করুন, আর {name} খুললে চালু করুন ও ব্যবহার না হলে স্লিপ সুইচ।">
+<div class="mock" role="img" aria-label="একটি সাইটের পেজ: টুলবারে এতে খুলুন, বন্ধ করুন ও ব্রাউজারে খুলুন, shop সাইটের হেডার, যাতে দেখা যায় সাইটটি চলছে ও ওয়েব সার্ভার তা সার্ভ করছে, এবং যা ব্যবহার করে অংশে MySQL 8.4, সাইটের ডেটাবেস, ও Valkey 9, প্রতিটির পাশে বন্ধ করুন, আর স্টার্টআপ অংশে {name} খুললে চালু করুন ও ব্যবহার না হলে স্লিপ সুইচ।">
 <div class="pane" aria-hidden="true">
 <div class="bar"><span class="lights"><i></i><i></i><i></i></span><span class="grow"></span><span class="btn pill"><svg><use href="#g-out"/></svg>এতে খুলুন ⌄</span><span class="btn pill"><svg><use href="#g-stop"/></svg>বন্ধ করুন</span><span class="btn pill"><svg><use href="#g-compass"/></svg>ব্রাউজারে খুলুন</span></div>
-<div class="hd"><i class="tile huge t-laravel"><svg><use href="#m-laravel"/></svg></i><b>shop</b><span>~/Sites/shop-এ PHP 8.5 সাইট</span><span class="now"><i class="st on"></i>ওয়েব সার্ভার সার্ভ করছে</span></div>
+<div class="hd"><i class="tile huge t-laravel"><svg><use href="#m-laravel"/></svg></i><b>shop</b><span>~/Sites/shop-এ PHP 8.5 সাইট</span><span class="now"><i class="st on"></i>চলছে, ওয়েব সার্ভার সার্ভ করছে</span></div>
 <div class="sect">যা ব্যবহার করে</div>
 <div class="card">
 <div class="r"><i class="tile t-mysql"><svg><use href="#g-db"/></svg></i><span class="l">MySQL 8.4<small>সাইটের ডেটাবেস</small></span><i class="st on"></i><span class="btn">বন্ধ করুন</span></div>
 <div class="r"><i class="tile t-valkey"><svg><use href="#g-bolt"/></svg></i><span class="l">Valkey 9<small>সাইটের .env ফাইলে বা মানগুলোতে পোর্ট 6379-এর উল্লেখ আছে</small></span><i class="st on"></i><span class="btn">বন্ধ করুন</span><span class="btn">সরিয়ে ফেলুন</span></div>
 <div class="r"><span class="l">আরেকটি সার্ভিস</span><span class="btn">যোগ করুন ⌄</span></div>
-<div class="r"><span class="l">{name} খুললে চালু করুন</span><i class="sw"></i></div>
+</div><div class="sect">স্টার্টআপ</div><div class="card"><div class="r"><span class="l">{name} খুললে চালু করুন</span><i class="sw"></i></div>
 <div class="r"><span class="l">ব্যবহার না হলে স্লিপ<small>30 মিনিট কোনো রিকোয়েস্ট না এলে এই সাইট বন্ধ করা হয়, সঙ্গে এর কমান্ডগুলো এবং যেসব সার্ভিস শুধু এটিই চালু করেছিল। পরের রিকোয়েস্ট এটিকে আবার চালু করে এবং একটু পরে উত্তর পায়।</small></span><i class="sw on"></i></div>
 </div>
 </div>
@@ -693,7 +765,7 @@ git worktree add -b checkout ../shop-checkout</code></pre>
 <h2>একটি সাইট যা ব্যবহার করে</h2>
 <p><b>যা ব্যবহার করে</b> অংশে সেই সার্ভিসগুলো থাকে, যেগুলো সাইটের সঙ্গে চালু হয়। {name} নিজেই এগুলো খুঁজে নেয়: সাইটের ডেটাবেস, আর এমন প্রতিটি ক্যাশ, ডেটাবেস, স্টোর বা মেইল সার্ভার, যার পোর্ট সাইটের <code>.env</code> ফাইলে বা <b>এনভায়রনমেন্ট</b> মানগুলোতে লেখা আছে। প্রতিটি সারিতে <b>বন্ধ করুন</b> বা <b>চালু করুন</b> থাকে; কোনো সার্ভিস ইনস্টল করা না থাকলে তার নামের পাশে থাকে <b>ইনস্টল</b>। নিজে কোনো সার্ভিস যোগ করতে <b>আরেকটি সার্ভিস</b>-এর পাশের <b>যোগ করুন</b> ব্যবহার করুন।</p>
 <ul>
-<li><b>{name} খুললে চালু করুন</b> প্রতিবার {name} খুললে এই সাইটটি চালু করে।</li>
+<li><b>স্টার্টআপ</b>-এর নিচে <b>{name} খুললে চালু করুন</b> প্রতিবার {name} খুললে এই সাইটটি চালু করে। কোনো সাইটের একটি কমান্ডের সুইচ চালু থাকলে এটি অটোমেটিক চালু হয়ে যায়, আর আপনি বন্ধ না করা পর্যন্ত চালু থাকে।</li>
 <li><b>ব্যবহার না হলে স্লিপ</b> চালু থাকলে 30 মিনিট কোনো রিকোয়েস্ট না এলে সাইটটি বন্ধ হয়ে যায়, আর পরের রিকোয়েস্ট এলে আবার চালু হয়। সাইটের কমান্ডগুলোও সঙ্গে বন্ধ হয়, কিউ ওয়ার্কার বা শিডিউলারও। তাই যে সাইট রিকোয়েস্ট ছাড়াও কাজ করে, তার জন্য এটি বন্ধ রাখুন। স্লিপ থেকে জাগার পর প্রথম পেজ আসতে একটু বেশি সময় লাগে। স্লিপে থাকা সাইটের পাশে একটি চাঁদের চিহ্ন থাকে।</li>
 </ul>
 </section>
@@ -712,7 +784,11 @@ git worktree add -b checkout ../shop-checkout</code></pre>
 <li>সাইটের পেজে, <b>কমান্ড</b>-এর নিচে, <b>আরেকটি কমান্ড</b>-এর পাশে <b>কমান্ড যোগ করুন</b> খুলুন।</li>
 <li>একটি প্রস্তাব বেছে নিন, যেমন <b>Queue worker</b>, <b>Scheduler</b>, <b>Horizon</b>, <b>Messenger worker</b> বা <b>Front-end build</b>, অথবা নিজের কমান্ড লিখতে <b>অন্যান্য</b>।</li>
 </ol>
-<p>প্রতিটি কমান্ডে <b>চালু করুন</b>, <b>বন্ধ করুন</b> ও <b>সরিয়ে ফেলুন</b> থাকে। কোনো কমান্ড এরর দিয়ে বন্ধ হলে সেটি কয়েকবার আবার চালু করা হয়; তারপরও না চললে <b>হঠাৎ বন্ধ হয়ে গেছে</b> দেখায়। কমান্ড যা প্রিন্ট করে, তা দেখা যায় <b>লগ</b>-এ।</p>
+<p>প্রতিটি কমান্ডে <b>চালু করুন</b>, <b>বন্ধ করুন</b> ও <b>সরিয়ে ফেলুন</b> থাকে। কোনো কমান্ড শেষ হয়ে গেলে সেটি আবার চালু করা হয়, এরর ছাড়া শেষ হলেও, যেমন <code>php artisan horizon:terminate</code> বা <code>queue:restart</code>-এর পর ওয়ার্কার শেষ হয়। দশ মিনিটে তিনবারের পর সেটি আর চালু করা হয় না; তখন <b>নিজে থেকেই শেষ হয়ে গেছে</b> দেখায়, আর এরর দিয়ে শেষ হলে <b>হঠাৎ বন্ধ হয়ে গেছে</b>; এক মিনিট বা তার বেশি চলার পর এরর ছাড়া শেষ হলে তা এই হিসাবে ধরা হয় না। আপনি যেটি বন্ধ করেন, সেটি বন্ধই থাকে। কমান্ড যা প্রিন্ট করে, তা দেখা যায় <b>লগ</b>-এ।</p>
+<p>Terminal থেকে, এটি একটি কিউ ওয়ার্কার যোগ করে এবং সাইটের কমান্ডগুলোর তালিকা দেখায়:</p>
+<pre><code>{command} site commands shop add "Queue worker" php artisan queue:work
+{command} site commands shop</code></pre>
+<p>সাইট চালু থাকলে নতুন কমান্ডটি সঙ্গে সঙ্গে চালু হয়, আর এর পর থেকে {name} খুললে সাইটটিও চালু হয়, যদি না আপনি <b>স্টার্টআপ</b>-এর নিচে তা বন্ধ করে থাকেন। প্রজেক্টে কিছু বাদ পড়েছে মনে হলে তালিকাটি তারও প্রস্তাব দেয়: <code>composer.json</code>-এ Horizon-এর নাম থাকলে Horizon, না থাকলে একটি কিউ ওয়ার্কার, যাতে আপনি প্রজেক্টের নিজের কিউয়ের নামগুলো যোগ করেন, যেমন <code>--queue=high,default</code>; আর প্রজেক্টে কোনো শিডিউল লেখা থাকলে একটি শিডিউলার। শিডিউলার প্রজেক্টের শিডিউল করা টাস্কগুলো এই Mac-এ চালু করে। <code>{command} site commands shop off "Queue worker"</code> কমান্ডটি বন্ধ করে, কিন্তু রেখে দেয়; <code>remove</code> লিখলে, <code>off</code>-এর জায়গায়, সেটি সরিয়ে ফেলে। কমান্ড মানে একটি প্রোগ্রাম ও তার আর্গুমেন্ট, <code>;</code>, <code>&amp;</code>, <code>|</code>, <code>&lt;</code> বা <code>&gt;</code> ছাড়া; এর বেশি কিছু লাগলে প্রজেক্টের একটি স্ক্রিপ্টে লিখুন।</p>
 </section>
 <section id="commands-env">
 <h2>একটি সাইটের মান</h2>
@@ -722,12 +798,38 @@ git worktree add -b checkout ../shop-checkout</code></pre>
 </section>
 </article>
 
+<article id="octane" data-group="use">
+<h1>Laravel Octane</h1>
+<p class="lede">Octane একটি Laravel অ্যাপকে এক রিকোয়েস্ট থেকে আরেক রিকোয়েস্ট পর্যন্ত মেমোরিতে রাখে। {name}-এ এটি Swoole দিয়ে, সাইটের একটি কমান্ড হিসেবে চলে।</p>
+<section id="octane-steps">
+<h2>Octane চালু করুন</h2>
+<ol>
+<li>প্রজেক্টের ফোল্ডারে প্যাকেজটি যোগ করুন: <code>composer require laravel/octane</code>।</li>
+<li>ধাপগুলো দেখুন: <code>{command} site check shop</code>। যতক্ষণ PHP-FPM সাইটটি চালায়, এটি নিচের চারটি ধাপের মধ্যে যেগুলো বাকি আছে সেগুলো দেখায়, আপনার PHP ভার্সন ও একটি খালি পোর্ট বসিয়ে।</li>
+<li>প্রজেক্টের ফোল্ডারে ওপর থেকে নিচে একে একে চালান:</li>
+</ol>
+<pre><code>{command} php ext on swoole 8.5
+php artisan octane:install --server=swoole
+{command} site port shop 4100
+{command} site commands shop add Server "php artisan octane:start --server=swoole --host=127.0.0.1 --port=4100"</code></pre>
+<p>সাইটের ঠিকানা একই থাকে। কমান্ডটি যোগ হয়ে গেলে <code>site check</code> Octane নিয়ে আর কিছু বলে না।</p>
+</section>
+<section id="octane-after">
+<h2>জেনে রাখা ভালো</h2>
+<ul>
+<li>অ্যাপটি মেমোরিতে থেকে যায়, তাই কোড বদলানোর পর সাইটটি রিস্টার্ট করুন: <code>{command} restart shop</code>।</li>
+<li>PHP 8.6-এর জন্য Swoole নেই। তখন <code>site check</code> সেই কমান্ডটি দেখায়, যা সাইটকে Swoole আছে এমন একটি ভার্সনে নিয়ে যায়। শুধু আপনার PHP-র পুরোনো বিল্ডে Swoole না থাকলে কমান্ডটি হয় আপডেটের: <code>{command} update php 8.5</code>।</li>
+<li>{name} FrankenPHP বা RoadRunner ইনস্টল করে না। <code>.env</code>-এর <code>OCTANE_SERVER</code>-এ এ দুটির কোনোটির নাম থাকলে <code>site check</code> তা জানায়; এখানে Octane চলে Swoole দিয়ে।</li>
+<li>আবার PHP-FPM-এ ফিরতে: <code>{command} site commands shop remove Server</code>, তারপর <code>{command} site port shop none</code>।</li>
+</ul>
+</section>
+</article>
 <article id="databases" data-group="use">
 <h1>ডেটাবেস</h1>
 <p class="lede">একটি তৈরি করুন, ভেতরে দেখুন, ডাম্প লোড ও সেভ করুন, ব্যাকআপ নিন ও রিস্টোর করুন।</p>
 <section id="databases-install">
 <h2>একটি সার্ভার ইনস্টল করুন</h2>
-<p><b>File &gt; সার্ভিস যোগ করুন</b> বেছে নিন, তারপর MySQL, MariaDB, PostgreSQL বা MongoDB-এর পাশে <b>নিন</b>-এ ক্লিক করুন। একাধিক সার্ভার, এমনকি MySQL-এর একাধিক ভার্সনও, একসাথে চলতে পারে, প্রতিটি আলাদা পোর্টে।</p>
+<p><b>File &gt; সার্ভিস যোগ করুন</b> বেছে নিন, তারপর MySQL, MariaDB, PostgreSQL বা MongoDB-এর পাশে একটি ভার্সন বেছে <b>নিন</b>-এ ক্লিক করুন। একাধিক সার্ভার, এমনকি একই সার্ভারের একাধিক ভার্সনও, একসাথে চলতে পারে। প্রতিটির আলাদা পোর্ট থাকে: সাধারণ পোর্টটি আগে থেকে ইনস্টল করা কোনো সার্ভারের হলে নতুনটি পরের খালি পোর্ট পায়। কোন পোর্ট, তা এর পেজের <b>হোস্ট ও পোর্ট</b>-এ দেখা যায়। দেখুন <a href="#versions">একসাথে একাধিক ভার্সন</a>।</p>
 </section>
 <section id="databases-tasks">
 <h2>প্রতিদিনের কাজ</h2>
@@ -757,7 +859,7 @@ git worktree add -b checkout ../shop-checkout</code></pre>
 <tr><td>ভেতরে দেখা</td><td><b>Adminer-এ খুলুন</b>, অথবা <b>phpMyAdmin</b> বা <b>pgweb</b>-এ খুলুন। আলাদা করে লগইন করতে হয় না। Adminer ও phpMyAdmin দুটোই ইনস্টল থাকলে কোনটিতে খুলবে, তা ঠিক করে phpMyAdmin-এর পেজের <b>MySQL ও MariaDB ডেটাবেস phpMyAdmin-এ খুলুন</b>।</td></tr>
 <tr><td>ডাম্প লোড</td><td>ডেটাবেসের মেনু, <b>ডাম্প ইমপোর্ট করুন</b></td></tr>
 <tr><td>ডাম্প সেভ</td><td>ডেটাবেসের মেনু, <b>ডাম্প এক্সপোর্ট করুন</b></td></tr>
-<tr><td>ব্যাকআপ ও রিস্টোর</td><td>ডেটাবেসের মেনু, <b>ব্যাকআপ</b>, তারপর <b>এখনই ব্যাকআপ নিন</b> বা <b>রিস্টোর করুন</b>। রিস্টোরের আগে এখন যা আছে, তার একটি ব্যাকআপ সেভ করা হয়। প্রতিটি ব্যাকআপে <b>Finder-এ দেখান</b> ও <b>মুছুন</b>-ও থাকে।</td></tr>
+<tr><td>ব্যাকআপ ও রিস্টোর</td><td>ডেটাবেসের মেনু, <b>ব্যাকআপ</b>, তারপর <b>এখনই ব্যাকআপ নিন</b> বা <b>রিস্টোর করুন</b>। রিস্টোরের আগে এখন যা আছে, তার একটি ব্যাকআপ সেভ করা হয়। প্রতিটি ব্যাকআপে <b>Finder-এ দেখান</b> ও <b>Trash-এ সরান</b>-ও থাকে।</td></tr>
 <tr><td>পাসওয়ার্ডসহ ইউজার যোগ</td><td>ডেটাবেসের মেনু, <b>ইউজার যোগ করুন</b></td></tr>
 </tbody>
 </table>
@@ -765,7 +867,8 @@ git worktree add -b checkout ../shop-checkout</code></pre>
 <section id="databases-signin">
 <h2>আপনার কোড কীভাবে লগইন করে</h2>
 <p>সার্ভারের নিজের ইউজার দিয়ে, কোনো পাসওয়ার্ড ছাড়া: MySQL ও MariaDB-র জন্য <code>root</code>, PostgreSQL-এর জন্য <code>postgres</code>; ঠিকানা <code>127.0.0.1</code>, আর পোর্ট সার্ভারের পেজে যা দেখানো আছে। সেই পেজের <b>কানেকশন</b> অংশে হোস্ট, পোর্ট, ইউজার আর কপি করার জন্য একটি কানেকশন URL দেখানো হয়।</p>
-<p><b>সেটিংস &gt; সাধারণ</b>-এর <b>প্রতিটি ডেটাবেসের ব্যাকআপ দিনে একবার নিন</b> চালু থাকলে প্রতিটি ডেটাবেসের সবচেয়ে নতুন 7টি দৈনিক ব্যাকআপ রাখা হয়।</p>
+<p><b>সেটিংস &gt; সাধারণ</b>-এর <b>প্রতিটি ডেটাবেসের ব্যাকআপ দিনে একবার নিন</b> চালু থাকলে প্রতিটি ডেটাবেসের সবচেয়ে নতুন 7টি দৈনিক ব্যাকআপ রাখা হয়। ব্যাকআপ নেওয়া হয় শুধু {name} খোলা থাকলে।</p>
+<p>সার্ভারের সেটিংস, যেমন সবচেয়ে বড় কুয়েরির সীমা বা মেমোরি, আর <code>my.cnf</code>-এর জন্য আপনার নিজের লাইনও এর পেজে আছে: <a href="#services-page">একটি সার্ভিসের পেজ</a>।</p>
 </section>
 </article>
 
@@ -794,6 +897,11 @@ git worktree add -b checkout ../shop-checkout</code></pre>
 </div>
 </figure>
 <p><b>কপি করুন</b> একই লাইনগুলো ক্লিপবোর্ডে কপি করে; যে প্রজেক্ট তার সেটিংস অন্য কোথাও রাখে, তার জন্য এটি কাজে লাগে। WordPress সাইটে একই অংশে থাকে <b>wp-config.php-তে লিখুন</b>।</p>
+<p>Terminal থেকে, প্রথম লাইনটি একটি ডেটাবেসের মানগুলো দেখায়, দ্বিতীয়টি সেগুলো লিখে দেয়:</p>
+<pre><code>{command} connections mysql-8.4 shop
+{command} site write-env shop mysql-8.4 shop</code></pre>
+<p><code>{command} connections shop</code> সাইটটি যা যা ব্যবহার করে সবকিছুর মান দেখায়। প্রজেক্টে আগে থেকে একটি <code>.env</code> ফাইল থাকলেই <code>site write-env</code> লিখতে পারে। সাইটের কমান্ডগুলো নতুন মান পড়ে <code>{command} restart shop</code> চালানোর পর।</p>
+<p><code>.env</code>-এ যদি প্রজেক্টের নিজের কোনো ডেটাবেস ইউজারের নাম থাকে, অর্থাৎ <code>root</code> বা <code>postgres</code> নয়, তাহলে সেই ইউজার ও তার পাসওয়ার্ড যেমন আছে তেমনই থাকে, <code>DATABASE_URL</code>-এর ভেতরেও; হোস্ট, পোর্ট ও অন্য কী-গুলো লেখা হয়। <code>{command} connections mysql-8.4 shop</code> সেই ইউজারকে দেখায়, যদি <code>shop</code> সাইটের এমন ইউজার থাকে।</p>
 </section>
 </article>
 
@@ -815,7 +923,23 @@ git worktree add -b checkout ../shop-checkout</code></pre>
 </section>
 <section id="services-page">
 <h2>একটি সার্ভিসের পেজ</h2>
-<p>প্রতিটি সার্ভিসের নিজের পেজ আছে। সেখানে আছে এর <b>কানেকশন</b>, আর <b>ভার্সন ও স্টার্টআপ</b>-এর নিচে এর <b>লগ</b> ও <b>{name} খুললে চালু করুন</b> সুইচ। ডেটাবেস, ক্যাশ ও Mailpit-এর কিছু <b>সেটিংস</b>-ও আছে, যেমন মেমোরির সীমা; আর <b>স্টোরেজ</b>-এ দেখায় সার্ভিসের ডেটা ও ব্যাকআপ কোথায় আছে। কোনো সার্ভিসকে অন্য পোর্টে নিতে <b>হোস্ট ও পোর্ট</b>-এ নতুন নম্বর লিখে Return চাপুন।</p>
+<p>প্রতিটি সার্ভিসের একটি পেজ আছে, তাতে এই অংশগুলো থাকে:</p>
+<ul>
+<li><b>কানেকশন</b>-এ দেখা যায় আপনার কোড কীভাবে সার্ভিসটিতে কানেক্ট করবে। সার্ভিসটিকে অন্য পোর্টে নিতে <b>হোস্ট ও পোর্ট</b>-এ নতুন নম্বর লিখে Return চাপুন।</li>
+<li><b>সেটিংস</b> থাকে ডেটাবেস, ক্যাশ ও Mailpit-এর জন্য, তাতে কয়েকটি জিনিস বেছে নেওয়া যায়, যেমন মেমোরির সীমা। MySQL ও MariaDB-তে আছে <b>ডেটার জন্য মেমোরি</b> (<b>ডিফল্ট</b>, অথবা 512 MB থেকে 4 GB) ও <b>টাইম জোন</b> (<b>সিস্টেম</b> বা UTC)। এ দুটির জন্য <b>my.cnf এডিট করুন</b> বাটনটি, <b>আপনার নিজের সেটিংস</b>-এর পাশে, আপনার নিজের লাইন লেখার জন্য <code>my-extra.cnf</code> ফাইলটি খোলে। সার্ভার প্রতিবার চালু হওয়ার সময় এটি পড়ে, আর ফাইলটি বদলে আপনি {name}-এ ফিরে এলে আবার পড়ে। এই ফাইলের কোনো লাইন ওপরের বাছাইয়ের সঙ্গে না মিললে ফাইলের লাইনটিই কাজ করে, আর বাছাইটির নিচে তা লেখা থাকে।</li>
+<li><b>ভার্সন ও স্টার্টআপ</b>-এ আছে <b>লগ</b> ও <b>{name} খুললে চালু করুন</b> সুইচ।</li>
+<li><b>স্টোরেজ</b>-এ দেখা যায় সার্ভিসের ডেটা ও ব্যাকআপ কোথায় আছে।</li>
+</ul>
+<p><code>my-extra.cnf</code>-এর এই দুটি লাইন MySQL-কে তার ডেটার জন্য 3 GB দেয়:</p>
+<pre><code>[mysqld]
+innodb_buffer_pool_size = 3G</code></pre>
+<p>Terminal থেকে, <code>set</code>-এর পর শুধু সার্ভিসের নাম দিলে তার সেটিংস ও সেগুলোতে যা বেছে নেওয়া যায় তা দেখায়; সঙ্গে সেটিং ও পছন্দের মান দিলে সেটি বদলায়:</p>
+<pre><code>{command} set mysql-8.4
+{command} set mysql-8.4 largest-query 1-gb
+{command} set mysql-8.4 memory-for-data 2-gb
+{command} set valkey-9 memory 256-mb
+{command} set mysql-8.4 port 3307</code></pre>
+<p>পোর্ট বদলানোর পর উত্তরে সেই সাইটগুলোর নাম থাকে, যাদের <code>.env</code>-এ এখনো পুরোনো পোর্ট আছে।</p>
 <figure>
 <div class="mock mid" role="img" aria-label="MySQL 8.4 পেজের কানেকশন অংশ: হোস্ট ও পোর্ট 127.0.0.1 ও 3306, ইউজার root, পাসওয়ার্ড নেই, শুধু এই Mac থেকে খোলা যায়, এবং কানেকশন URL।">
 <div class="pane part" aria-hidden="true">
@@ -839,9 +963,9 @@ git worktree add -b checkout ../shop-checkout</code></pre>
 <section id="languages-add">
 <h2>যোগ করা ও সরিয়ে ফেলা</h2>
 <ul>
-<li><b>File &gt; ল্যাঙ্গুয়েজ যোগ করুন</b>-এ যা যা ইনস্টল করা যায় তার তালিকা পাবেন। <b>নিন</b>-এ ক্লিক করুন; কতটা ডাউনলোড হয়েছে তা সারিতে দেখা যায়। Elixir নিলে সঙ্গে Erlang-ও আসে।</li>
+<li><b>File &gt; ল্যাঙ্গুয়েজ যোগ করুন</b>-এ যা যা ইনস্টল করা যায় তার তালিকা পাবেন, প্রতিটি প্রোগ্রামের জন্য একটি সারি। সেখানে ভার্সন বেছে <b>নিন</b>-এ ক্লিক করুন; কতটা ডাউনলোড হয়েছে তা সারিতে দেখা যায়। Elixir নিলে সঙ্গে Erlang-ও আসে।</li>
 <li>প্রতিটি ভার্সনের পেজে সেই ভার্সনের জন্য একটি <b>সরিয়ে ফেলুন</b> বাটন আছে।</li>
-<li>একটি সাইট একটি লাইন বেছে নেয়, যেমন PHP 8.5, আর সেই লাইনের যে ভার্সন ইনস্টল করা আছে সেটিতে চলে; ঠিক কোন ভার্সন, তা সাইডবারে ও বাছাইয়ের জায়গায় দেখা যায়, যেমন 8.5.1। <a href="#updates">আপডেট</a> একই লাইনের ভেতরে হয়।</li>
+<li>একটি সাইট একটি লাইন বেছে নেয়, যেমন PHP 8.5, আর সেই লাইনের যে ভার্সন ইনস্টল করা আছে সেটিতে চলে; ঠিক কোন ভার্সন, তা সাইডবারে ও বাছাইয়ের জায়গায় দেখা যায়, যেমন 8.5.14। <a href="#updates">আপডেট</a> একই লাইনের ভেতরে হয়।</li>
 <li><b>Python</b> ও <b>Ruby</b> প্রজেক্টের <code>.python-version</code> বা <code>.ruby-version</code> ফাইল অনুযায়ী চলে। Python প্রজেক্টের প্যাকেজগুলো ওই প্রজেক্টের নিজের এনভায়রনমেন্টে রাখুন: <code>python3 -m venv .venv</code>।</li>
 </ul>
 </section>
@@ -851,21 +975,129 @@ git worktree add -b checkout ../shop-checkout</code></pre>
 <div class="mock mid" role="img" aria-label="PHP 8.5-এর পেজ: OPcache, APCu, Imagick ও Redis এক্সটেনশনের সুইচ, এবং php.ini এডিট করুন বাটন।">
 <div class="pane top" aria-hidden="true">
 <div class="hd"><i class="tile huge t-php"><svg><use href="#m-php"/></svg></i><b>PHP 8.5</b><span>যে সাইটগুলো এই ভার্সন বেছে নেয় সেগুলো চালায়, এবং Terminal-এ php</span></div>
-<div class="sect">PHP 8.5-এর এক্সটেনশন ও সেটিংস</div>
+<div class="card"><div class="r"><span class="l">আপনার নিজের সেটিংস</span><span class="btn">php.ini এডিট করুন…</span></div></div>
+<div class="sect">PHP 8.5-এর এক্সটেনশন</div>
 <div class="card">
 <div class="r"><span class="l">OPcache</span><i class="sw on"></i></div>
 <div class="r"><span class="l">APCu</span><i class="sw"></i></div>
 <div class="r"><span class="l">Imagick</span><i class="sw on"></i></div>
 <div class="r"><span class="l">Redis</span><i class="sw on"></i></div>
-<div class="r"><span class="l">আপনার নিজের সেটিংস</span><span class="btn">php.ini এডিট করুন…</span></div>
 </div>
 </div>
 </div>
-<figcaption>পাঁচটি এক্সটেনশন সুইচের চারটি। পঞ্চমটি Memcached।</figcaption>
+<figcaption>প্রথম চারটি সুইচ। এরপর আছে Memcached, তারপর যেসব এক্সটেনশন শুরুতে বন্ধ থাকে।</figcaption>
 </figure>
 <ul>
-<li><b>এক্সটেনশন ও সেটিংস</b> দিয়ে ওই ভার্সনের OPcache, APCu, Imagick, Redis ও Memcached চালু বা বন্ধ করা যায়, আর <b>php.ini এডিট করুন</b> আপনার নিজের লাইন লেখার জন্য একটি ফাইল খোলে।</li>
-<li>এগুলোর নিচের <b>সেটিংস</b> সব PHP ভার্সনে কাজ করে: <b>আপলোডের সীমা</b>, <b>মেমোরির সীমা</b>, <b>সবচেয়ে বেশি সময় নেওয়া রিকোয়েস্ট</b>, <b>ব্রাউজারে এরর দেখান</b> ও <b>Xdebug</b>। Xdebug কানেক্ট করে এমন এডিটরের সঙ্গে, যা পোর্ট 9003-এ লিসেন করে।</li>
+<li><b>PHP-এর এক্সটেনশন</b> অংশে ওই ভার্সনের এক্সটেনশনগুলো চালু বা বন্ধ করা যায়। OPcache, APCu, Imagick, Redis ও Memcached শুরুতেই চালু থাকে; ভার্সনটির সঙ্গে আসা অন্য এক্সটেনশন, যেমন Swoole, MongoDB, PCOV বা YAML, আপনি চালু না করা পর্যন্ত বন্ধ থাকে। <code>{command} php ext</code> সব এক্সটেনশন দেখায়, PHP-এর মধ্যেই বিল্ড করা এক্সটেনশনগুলোসহ। ছবি JPEG, PNG, GIF ও WebP ফরম্যাটে পড়া ও লেখা যায়, আর PHP 8.2 থেকে AVIF ফরম্যাটেও। <b>php.ini এডিট করুন</b> আপনার নিজের লাইন লেখার জন্য একটি ফাইল খোলে।</li>
+<li>এগুলোর নিচের <b>সব PHP ভার্সনের সেটিংস</b> প্রতিটি ভার্সনে কাজ করে: <b>আপলোডের সীমা</b>, <b>মেমোরির সীমা</b>, <b>সবচেয়ে বেশি সময় নেওয়া রিকোয়েস্ট</b>, <b>ব্রাউজারে এরর দেখান</b> ও <b>Xdebug</b>। Xdebug কানেক্ট করে এমন এডিটরের সঙ্গে, যা পোর্ট 9003-এ লিসেন করে।</li>
+</ul>
+<p>Terminal থেকে একই কাজ:</p>
+<pre><code>{command} php ext 8.5
+{command} php ext on swoole 8.5
+{command} php ini 8.5
+{command} php ini 8.5 memory_limit 1G</code></pre>
+<p>সব PHP ভার্সনের সীমাগুলো <code>php limits</code> দিয়ে ঠিক করা হয়, MB ও সেকেন্ডে: <code>{command} php limits memory 1024</code>। মান না দিলে এখনকার সীমাগুলো দেখায়। কোনো ভার্সনের নিজের <code>php.ini</code>-র লাইনে অন্য মান থাকলে সেই লাইনটিই কাজ করে, আর কমান্ডটি তখন লাইনটি জানিয়ে দেয়।</p>
+<p><code>php ini</code>-এর সঙ্গে শুধু ভার্সন দিলে আপনার ফাইলটি কোথায় আছে ও তাতে আপনার লাইনগুলো দেখায়। কিছু বদলালে ওই ভার্সনের সাইটগুলোর কমান্ড নিজে থেকেই আবার চালু হয়।</p>
+</section>
+<section id="languages-lines">
+<h2>কোন PHP ভার্সনে কী নেই</h2>
+<p>PHP 8.2, 8.3 ও 8.4-এ {name}-এর সব এক্সটেনশন আছে। যেসব এক্সটেনশন অন্য ভার্সনে বিল্ড হয় না বা সেগুলোর জন্য কোনো রিলিজ নেই, সেগুলো ওই ভার্সনে নেই:</p>
+<table>
+<thead><tr><th>ভার্সন</th><th>যা নেই</th></tr></thead>
+<tbody>
+<tr><td>PHP 7.4</td><td>OpenTelemetry, এবং AVIF ছবি</td></tr>
+<tr><td>PHP 8.5</td><td>igbinary</td></tr>
+<tr><td>PHP 8.6</td><td>Imagick, Memcached, igbinary, PCOV, msgpack, ds, YAML ও Swoole। Xdebug ও Protobuf আছে প্রি-রিলিজ হিসেবে।</td></tr>
+</tbody>
+</table>
+<p>যে এক্সটেনশন <code>{command} php ext</code>-এর তালিকায় নেই, যেমন <code>ldap</code> বা <code>uuid</code>, তা কোনো ভার্সনেই নেই। <code>pecl</code> ও <code>phpize</code> দেওয়া হয় না, তাই {name}-এর PHP-এর জন্য নিজে কোনো এক্সটেনশন বিল্ড করা যায় না।</p>
+</section>
+<section id="languages-jit">
+<h2>JIT ছাড়া রেগুলার এক্সপ্রেশন</h2>
+<p>PHP 8.3 থেকে 8.6-এ <code>pcre.jit</code> বন্ধ থাকে: এটি চালু থাকলে PHP-এর নিজের PCRE2 লাইব্রেরি Apple silicon-এ সাধারণ একটি <code>preg_replace</code>-এও ক্র্যাশ করতে পারে। এটি ছাড়াও ফলাফল একই থাকে, শুধু লম্বা টেক্সটে সময় বেশি লাগে। কোনো একটি ভার্সনের জন্য আবার চালু করতে:</p>
+<pre><code>{command} php ini 8.5 pcre.jit 1</code></pre>
+</section>
+</article>
+
+<article id="versions" data-group="use">
+<h1>একসাথে একাধিক ভার্সন</h1>
+<p class="lede">একই Mac-এ একটি পুরোনো ও একটি নতুন প্রজেক্ট, প্রতিটি তার দরকারি ভার্সনে।</p>
+<section id="versions-offered">
+<h2>কোন প্রোগ্রামের একাধিক ভার্সন আছে</h2>
+<table>
+<thead><tr><th>প্রোগ্রাম</th><th>ভার্সন</th></tr></thead>
+<tbody>
+<tr><td>PHP</td><td>8.6, 8.5, 8.4, 8.3, 8.2, 7.4</td></tr>
+<tr><td>Node.js</td><td>26, 24, 22</td></tr>
+<tr><td>Python</td><td>3.15, 3.14, 3.13, 3.12</td></tr>
+<tr><td>Ruby</td><td>4.0, 3.4</td></tr>
+<tr><td>MySQL</td><td>9.7, 8.4, 8.0</td></tr>
+<tr><td>MariaDB</td><td>11.8, 11.4, 10.11</td></tr>
+<tr><td>PostgreSQL</td><td>19, 18, 17, 16</td></tr>
+<tr><td>MongoDB</td><td>9, 8, 7</td></tr>
+</tbody>
+</table>
+<p>{name}-এর নতুন ভার্সনে প্রোগ্রামের তালিকা বদলাতে পারে: এখন তালিকায় কী আছে তা <code>{command} install</code> দেখায়।</p>
+</section>
+<section id="versions-add">
+<h2>আরেকটি ভার্সন যোগ করুন</h2>
+<ol>
+<li><b>File &gt; সার্ভিস যোগ করুন</b> বা <b>File &gt; ল্যাঙ্গুয়েজ যোগ করুন</b> বেছে নিন।</li>
+<li>প্রোগ্রামের সারিতে ভার্সন বেছে <b>নিন</b>-এ ক্লিক করুন।</li>
+</ol>
+<p>অথবা Terminal থেকে, নামের পরে ভার্সন দিয়ে:</p>
+<pre><code>{command} install node 22
+{command} install postgresql 18</code></pre>
+<p>সার্ভারের প্রতিটি ভার্সন একটি আলাদা সার্ভিস, যার নিজের পেজ, পোর্ট ও ডেটা আছে; ডেটা শুরুতে খালি থাকে। সাধারণ পোর্টটি আগে থেকে ইনস্টল করা কোনো ভার্সনের হলে নতুনটি পরের খালি পোর্ট পায়: PostgreSQL 19 পায় 5432, আর তার পাশে PostgreSQL 18 পায় 5433। দুটি ভার্সনের পোর্ট একই হলে সেগুলো একসাথে চলতে পারে না; তখন যেকোনো একটির পেজে <b>পোর্ট … ব্যবহার করুন</b> সেটিকে আলাদা একটি পোর্ট দেয়।</p>
+</section>
+<section id="versions-data">
+<h2>একটি ডেটাবেস অন্য ভার্সনে নিন</h2>
+<p>সার্ভারের এক ভার্সন থেকে অন্য ভার্সনে নিজে থেকে কিছুই যায় না। একটি ডেটাবেস MySQL 8.4 থেকে MySQL 9.7-এ নিতে, দুটিই চালু রেখে:</p>
+<ol>
+<li>MySQL 8.4-এর পেজে ডেটাবেসের মেনু খুলে <b>ডাম্প এক্সপোর্ট করুন</b> বেছে নিন।</li>
+<li>MySQL 9.7-এর পেজে <b>নতুন ডেটাবেস</b> ক্লিক করুন এবং একই নাম দিন।</li>
+<li>নতুন ডেটাবেসের মেনুতে <b>ডাম্প ইমপোর্ট করুন</b> বেছে নিন, তারপর আপনার সেভ করা ফাইলটি।</li>
+</ol>
+<p>অথবা Terminal থেকে:</p>
+<pre><code>mysqldump8.4 shop &gt; shop.sql
+{command} db create shop mysql-9.7
+mysql9.7 shop &lt; shop.sql</code></pre>
+<p>MariaDB ও PostgreSQL-এও একইভাবে করা যায়, <code>mariadb-dump11.4</code> ও <code>mariadb11.8</code> দিয়ে, অথবা <code>pg_dump18</code> ও <code>psql19</code> দিয়ে। তারপর প্রজেক্টে নতুন সার্ভারের মানগুলো লিখে দিন: <code>{command} site write-env shop mysql-9.7 shop</code>। আপনি সরিয়ে না ফেলা পর্যন্ত পুরোনো ডেটাবেসটি থেকে যায়।</p>
+</section>
+<section id="versions-project">
+<h2>একটি প্রজেক্ট কীভাবে তার ভার্সন বেছে নেয়</h2>
+<p>সাইটের PHP ভার্সন বেছে নেওয়া হয় তার পেজে, অথবা তার ফোল্ডারে <code>{command} use php 8.4</code> দিয়ে। Terminal-এর কমান্ডের জন্য {name} প্রজেক্টের ফোল্ডারের বা তার ওপরের কোনো ফোল্ডারের একটি ফাইল পড়ে:</p>
+<table>
+<thead><tr><th>ল্যাঙ্গুয়েজ</th><th>ফাইল</th><th>যা লেখা যায়</th></tr></thead>
+<tbody>
+<tr><td>PHP</td><td><code>.php-version</code></td><td><code>8.4</code>। সাইটের ফোল্ডারে সাইটের নিজের ভার্সনই আগে ধরা হয়; <code>use php</code> এই ফাইলটিও লেখে।</td></tr>
+<tr><td>Node.js</td><td><code>.nvmrc</code>, না থাকলে <code>.node-version</code></td><td><code>24</code>, <code>v24.1.0</code> বা <code>lts/*</code></td></tr>
+<tr><td>Python</td><td><code>.python-version</code></td><td><code>3.13</code></td></tr>
+<tr><td>Ruby</td><td><code>.ruby-version</code></td><td><code>3.4</code></td></tr>
+</tbody>
+</table>
+<p>ফাইলে লেখা ভার্সনটি ইনস্টল করা না থাকলে সবচেয়ে নতুনটি ব্যবহার করা হয়, আর Terminal-এ একটি লাইনে তা জানানো হয়। <code>node24</code>, <code>python3.13</code>, <code>ruby3.4</code> ও <code>php8.4</code> সরাসরি একটি নির্দিষ্ট ভার্সন চালায়।</p>
+</section>
+</article>
+<article id="live" data-group="use">
+<h1>লাইভ সার্ভারের সঙ্গে পার্থক্য</h1>
+<p class="lede">প্রজেক্ট কোনো সার্ভারে তোলার আগে, বা দুই জায়গায় দুই রকম আচরণ দেখলে, যা মনে রাখবেন।</p>
+<section id="live-shared">
+<h2>সাইটগুলো যা ভাগ করে ব্যবহার করে</h2>
+<ul>
+<li>প্রতিটি PHP ভার্সন মানে একটি PHP-FPM, তার একটি পুল, একটি OPcache ও একটি <code>php.ini</code>; যেসব সাইট ওই ভার্সন ব্যবহার করে, সবার জন্য এগুলোই। এক সাইটের জন্য কোনো সেটিং বা এক্সটেনশন বদলালে সবগুলোর জন্যই বদলায়।</li>
+<li>ডেটাবেস সার্ভার বা ক্যাশও সব সাইটের জন্য একটিই। সাইটগুলো আলাদা থাকে তাদের ডেটাবেসের নাম দিয়ে, আর ক্যাশে প্রজেক্টের বেছে নেওয়া একটি প্রিফিক্স বা ডেটাবেস নম্বর দিয়ে।</li>
+<li>ডেটাবেস সার্ভারগুলোতে অ্যাডমিন ইউজার পাসওয়ার্ড ছাড়াই ঢুকতে পারে।</li>
+</ul>
+</section>
+<section id="live-differs">
+<h2>লাইভ সার্ভারে যা অন্য রকম হতে পারে</h2>
+<ul>
+<li>PHP চলে PHP-FPM দিয়ে, আর Laravel Octane চলে Swoole দিয়ে। FrankenPHP ও RoadRunner এখানে নেই।</li>
+<li>PHP 8.3 থেকে 8.6-এ <code>pcre.jit</code> বন্ধ থাকে: দেখুন <a href="#languages">ল্যাঙ্গুয়েজ ও ভার্সন</a>।</li>
+<li>শুধু সেই এক্সটেনশনগুলোই আছে, যেগুলো <code>{command} php ext</code> দেখায়; <code>pecl</code> নেই।</li>
+<li>MySQL ও MariaDB তাদের নিজেদের ডিফল্ট মানে চলে: ডেটার জন্য 128 MB মেমোরি, আর এই Mac-এর টাইম জোন। লাইভ সার্ভারে অনেক সময় মেমোরি বেশি থাকে, আর সেটি UTC-তে চলে; সার্ভারের পেজের <b>ডেটার জন্য মেমোরি</b> ও <b>টাইম জোন</b> দিয়ে দুটোই বদলানো যায়।</li>
+<li>ঠিকানার শেষে থাকে <code>.local</code>, আর সার্টিফিকেটটি শুধু এই Mac বিশ্বাস করে। তাই ইন্টারনেটের কোনো কিছু উল্টো দিক থেকে এসব ঠিকানায় কল করতে পারে না।</li>
 </ul>
 </section>
 </article>
@@ -891,6 +1123,7 @@ git worktree add -b checkout ../shop-checkout</code></pre>
 </div>
 </div>
 </figure>
+<p class="note care"><b>সাবধান।</b> <code>APP_DEBUG=true</code> থাকলে Laravel প্রজেক্টের এরর পেজ কোড ও বিভিন্ন মান দেখায়, আর সাইটটি যে কেউ খুলতে পারলে সে-ও তা দেখতে পায়। এমন সাইট শেয়ার করা থাকলে বা এর পাবলিক লিংক থাকলে {name} সেটিকে হোমে ও মেনু বারে <b>দেখে নেওয়া ভালো</b>-এর নিচে দেখায়। আগে <code>APP_DEBUG=false</code> লিখুন, <code>.env</code>-এ।</p>
 </section>
 <section id="share-certificate">
 <h2>ডিভাইসে সার্টিফিকেটের সতর্কবার্তা বন্ধ করুন</h2>
@@ -1277,7 +1510,8 @@ sudo update-ca-certificates</code></pre>
 </div>
 </div>
 </figure>
-<p>সাইটের পেজের শেষে <b>লগ</b> অংশে সেই সাইটের সব লগ ফাইল খোলা যায়। Terminal থেকে: <code>{command} logs shop -f</code> একটি সাইটের লগে নতুন লাইন এলেই দেখায়।</p>
+<p>সাইটের পেজের <b>লগ</b> অংশে সেই সাইটের সব লগের তালিকা থাকে, আর কোনোটিতে ক্লিক করলে সেটি <b>লগ</b> পেজে দেখা যায়: ওয়েব সার্ভারের এরর ও রিকোয়েস্ট, সাইটের নিজের PHP এরর (<code>site-shop-php.log</code>), Laravel প্রজেক্টের সবচেয়ে নতুন লগ, <code>storage/logs</code> ফোল্ডার থেকে (<code>laravel.log</code>, অথবা সেই দিনের আলাদা ফাইল, যেমন <code>laravel-2026-01-31.log</code>) এবং সাইটের কমান্ডগুলোর লগ। Terminal থেকে: <code>{command} logs shop -f</code> এগুলোতে নতুন লাইন এলেই দেখায়, আর <code>{command} logs shop --filter error</code> শুধু সেই লাইনগুলো দেখায় যেগুলোতে লেখাটি আছে।</p>
+<p>Terminal-এ ও সাইটের কমান্ডে PHP যা জানায়, তা প্রতিটি PHP ভার্সনের আলাদা লগে থাকে: <code>{command} logs php-8.5</code>। লগের শেষ 50টি লাইন দেখানো হয়; <code>--lines 200</code> আরও বেশি দেখায়, আর <code>--filter</code> পুরো লগ পড়ে। প্রোগ্রামের রঙ থেকে যায়; অন্য যে অক্ষর Terminal-কে নিয়ন্ত্রণ করতে পারে, তার জায়গায় <code>�</code> দেখানো হয়।</p>
 </section>
 <section id="logs-slow">
 <h2>ধীর রিকোয়েস্ট, কুয়েরি ও কল</h2>
@@ -1285,6 +1519,11 @@ sudo update-ca-certificates</code></pre>
 <li>সাইটের পেজের <b>সবচেয়ে ধীর রিকোয়েস্ট</b> সবচেয়ে বেশি সময় নেওয়া রিকোয়েস্টগুলোর তালিকা দেখায়। তালিকাটি সাইটের অ্যাক্সেস লগ থেকে নেওয়া।</li>
 <li>PHP সাইট Apache দিয়ে চললে এবং সেই PHP-তে Xdebug থাকলে, <b>কুয়েরি ও কল</b>-এর নিচে <b>কুয়েরি ও কল রেকর্ড করুন</b> চালু করুন। এটি শেষ 20টি রিকোয়েস্ট রেখে দেয়, সঙ্গে প্রতিটির ডেটাবেস কুয়েরি আর অন্য সার্ভারে করা কল। এতে সাইট কয়েক গুণ ধীর হয়ে যায়, তাই কাজ হয়ে গেলে এটি বন্ধ করুন; {name} বন্ধ করলেও এটি বন্ধ হয়ে যায়।</li>
 </ul>
+<p>Terminal থেকে রেকর্ড করা চালু করুন, ধীর পেজটি খুলুন, তারপর কী রেকর্ড হয়েছে দেখুন:</p>
+<pre><code>{command} site queries shop on
+{command} site queries shop
+{command} site queries shop off</code></pre>
+<p>কমান্ড দিয়ে চালু করা রেকর্ডিং দশ মিনিট পর নিজে থেকেই বন্ধ হয়; যা রেকর্ড হয়েছে তা পরের রেকর্ডিং পর্যন্ত থাকে। যে সাইট রেকর্ড করা যায় না, তার ক্ষেত্রে <code>site queries</code> সবচেয়ে ধীর ঠিকানাগুলোর তালিকা দেখায়।</p>
 </section>
 </article>
 
@@ -1295,9 +1534,9 @@ sudo update-ca-certificates</code></pre>
 <h2>অ্যাপ ও এর প্রোগ্রাম</h2>
 <ul>
 <li><b>{name} &gt; আপডেট আছে কি না দেখুন</b> {name}-এর নতুন ভার্সন আছে কি না দেখে। এই গাইডও শুধু নতুন ভার্সনের সঙ্গে বদলায়।</li>
-<li>কোনো ল্যাঙ্গুয়েজ বা সার্ভিসের নতুন ভার্সন বা বিল্ড এলে তার পেজে <b>ভার্সন</b>-এর নিচে দেখা যায়, সঙ্গে ভার্সন নম্বরসহ <b>…-এ আপডেট করুন</b> বাটন, অথবা <b>নতুন বিল্ড ইনস্টল করুন</b>। হোমের <b>সব আপডেট করুন</b> সবগুলো একসাথে ইনস্টল করে। আপডেটে ডেটা হারায় না; চালু থাকা সার্ভিস আবার চালু হয়।</li>
+<li>কোনো ল্যাঙ্গুয়েজ বা সার্ভিসের নতুন ভার্সন বা বিল্ড এলে তার পেজের একেবারে ওপরে দেখা যায়, সঙ্গে ভার্সন নম্বরসহ <b>…-এ আপডেট করুন</b> বাটন, অথবা <b>নতুন বিল্ড ইনস্টল করুন</b>। সার্ভিস, ল্যাঙ্গুয়েজ ও টুল পেজে তার সারিতেও একটি চিহ্ন থাকে। হোমে <b>দেখান</b> তার পেজে নিয়ে যায়, আর <b>সব আপডেট করুন</b> সবগুলো একসাথে ইনস্টল করে। আপডেটে ডেটা হারায় না; চালু থাকা সার্ভিস আবার চালু হয়।</li>
 <li><b>সেটিংস &gt; সাধারণ</b>-এ <b>ল্যাঙ্গুয়েজ ও সার্ভিসের আপডেট নিজে থেকেই ইনস্টল হোক</b> চালু থাকলে একই ভার্সন লাইনের আপডেট অটোমেটিক ইনস্টল হয়। কোনো ডেটাবেস কখনো নিজে থেকে নতুন মেজর ভার্সনে যায় না।</li>
-<li>Terminal থেকে: সবকিছুর জন্য <code>{command} update</code>, একটি প্রোগ্রামের জন্য <code>{command} update php</code>।</li>
+<li>Terminal থেকে: <code>{command} updates</code> দেখায় কোনগুলোর নতুন ভার্সন আছে, <code>{command} update</code> সবগুলো ইনস্টল করে, <code>{command} update php</code> শুধু একটি প্রোগ্রামেরটি, আর <code>{command} update php 8.4</code> শুধু একটি ভার্সন লাইনেরটি। PHP-র নতুন বিল্ডে বাড়তি এক্সটেনশন থাকলে সারিতে ও <code>updates</code>-এ সেগুলোর নাম থাকে।</li>
 </ul>
 </section>
 </article>
@@ -1318,6 +1557,22 @@ sudo update-ca-certificates</code></pre>
 <li>কোনো ডেটাবেস সার্ভার সরিয়ে ফেললে আগে প্রতিটি ডেটাবেসের একটি কপি এর ব্যাকআপে সেভ করা হয়। এর ডেটাও থেকে যায়, তাই আবার ইনস্টল করলে সব আগের মতো পাবেন।</li>
 <li><b>সেটিংস &gt; স্টোরেজ</b>-এর <b>সবকিছু সরিয়ে ফেলুন</b> আগে ডেটাবেস এক্সপোর্ট করার সুযোগ দেয়, তারপর {name}-এর প্রোগ্রাম, ডেটা ও সেটিংস এই Mac থেকে সরিয়ে ফেলে। প্রজেক্ট ফোল্ডারে হাত দেওয়া হয় না।</li>
 </ul>
+</section>
+<section id="storage-uninstall">
+<h2>এই Mac থেকে {name} সরিয়ে ফেলুন</h2>
+<ol>
+<li>কোনো AI এজেন্ট কানেক্ট করে থাকলে <b>সেটিংস &gt; Terminal ও এজেন্ট &gt; একটি এজেন্ট কানেক্ট করুন</b>-এ তার পাশের <b>ডিসকানেক্ট করুন</b> ক্লিক করুন।</li>
+<li>আপনার হোম ফোল্ডারে থাকা ল্যাঙ্গুয়েজের ক্যাশও পরিষ্কার করতে চাইলে সেটি আগেই করুন, <a href="#maintenance">মেইনটেন্যান্স</a>-এ।</li>
+<li><b>সেটিংস &gt; স্টোরেজ</b>-এ <b>সবকিছু সরিয়ে ফেলুন</b> ক্লিক করুন, তারপর <b>ডেটাবেস এক্সপোর্ট করে তারপর সরিয়ে ফেলুন</b> বা <b>এক্সপোর্ট না করেই সরিয়ে ফেলুন</b>। {name} সব সার্ভার বন্ধ করে, এর প্রোগ্রাম, ডেটাবেস, ব্যাকআপ, লগ ও সেটিংস মুছে ফেলে, login কিচেইন থেকে এর সার্টিফিকেট ও আপনার shell-এর ফাইলগুলো থেকে এর লাইনগুলো সরিয়ে ফেলে, তারপর নিজে বন্ধ হয়ে যায়।</li>
+<li>Applications ফোল্ডার থেকে {name} টেনে Trash-এ ফেলুন।</li>
+</ol>
+<p>এগুলো এই Mac-এ থেকে যায়:</p>
+<ul>
+<li>আপনার প্রজেক্ট ফোল্ডার, আর সেগুলোতে যা লেখা হয়েছিল: <code>.env</code> ও <code>.env.before-{command}</code>, <code>.php-version</code>, <code>AGENTS.md</code>-এর নোট, এবং <code>vendor</code> ও <code>node_modules</code>-এর প্যাকেজ।</li>
+<li>আপনার এক্সপোর্ট করা ডেটাবেস।</li>
+<li>ল্যাঙ্গুয়েজের যে ক্যাশ আপনি পরিষ্কার করেননি, আর যে এজেন্ট ডিসকানেক্ট করেননি তার সেটিংসে {name}-এর এন্ট্রি।</li>
+</ul>
+<p>কোনো ফোন বা অন্য কম্পিউটারে সার্টিফিকেটটি বিশ্বস্ত হিসেবে সেট করা থাকলে, আপনি সেখান থেকে না সরানো পর্যন্ত তা থেকে যায়।</p>
 </section>
 </article>
 
@@ -1343,7 +1598,7 @@ sudo update-ca-certificates</code></pre>
 <li><b>Trash-এ সরান</b> আপনার কোডসহ পুরো প্রজেক্ট ফোল্ডার Trash-এ পাঠায়। Trash খালি না করা পর্যন্ত সেখান থেকে ফেরত আনতে পারবেন।</li>
 <li>কোনো বিল্ড ফোল্ডারে <b>পরিষ্কার করুন</b> জায়গা খালি করে, আপনার কোড ঠিক থাকে।</li>
 <li>ডেটাবেসে <b>মুছুন</b> আগে একটি ব্যাকআপ সেভ করে, তারপর সব টেবিল ও ডেটাসহ ডেটাবেসটি মুছে ফেলে; এর জন্য সার্ভার চালু থাকতে হবে, আর ব্যাকআপ ব্যর্থ হলে কিছুই মোছা হয় না। ডেটাবেস ফেরত আনতে সেই সার্ভারে একই নামে একটি ডেটাবেস তৈরি করে ব্যাকআপটি রিস্টোর করুন। আর যা কিছু এই ডেটাবেস ব্যবহার করত, সেগুলো কাজ করা বন্ধ করে দেয়।</li>
-<li><b>ভুলে যান</b> সাইটটিকে তালিকা থেকে সরায় এবং কিছুই মোছে না।</li>
+<li><b>তালিকা থেকে বাদ দিন</b> সাইটটিকে তালিকা থেকে বাদ দেয়, কিছুই মোছে না।</li>
 </ul>
 <p>একই ফোল্ডার থেকে সাইটটি আবার যোগ করলে সেটি নিজে থেকেই তালিকা থেকে চলে যায়। তালিকায় শেষ 30টি সাইট থাকে।</p>
 </section>
@@ -1356,16 +1611,17 @@ sudo update-ca-certificates</code></pre>
 <h2>এগুলো চালু করুন</h2>
 <ol>
 <li><b>সেটিংস &gt; Terminal ও এজেন্ট</b> খুলুন।</li>
-<li><b>Terminal-এ {name}-এর টুল ব্যবহার করুন</b> চালু করুন। এটি <code>~/.zshrc</code>-তে একটি লাইন যোগ করে, তার ওপরে {name}-এর নামসহ একটি কমেন্ট লাইন থাকে; সুইচটি বন্ধ করলে দুটোই মুছে যায়। <b>bash-এও</b> একই কাজ bash-এর জন্য করে। <b>fish-এও</b> করে fish-এর জন্য; এটি দেখা যায় শুধু এই Mac-এ fish সেট আপ থাকলে।</li>
+<li><b>Terminal-এ {name}-এর টুল ব্যবহার করুন</b> চালু করুন। এটি <code>~/.zshrc</code>-তে একটি লাইন যোগ করে, তার ওপরে {name}-এর নামসহ একটি কমেন্ট লাইন থাকে; সুইচটি বন্ধ করলে দুটোই মুছে যায়। <b>bash-এও</b> একই কাজ bash-এর জন্য করে। <b>fish-এও</b> করে fish-এর জন্য; এটি দেখা যায় শুধু এই Mac-এ fish সেট আপ থাকলে। <b>এডিটর ও স্ক্রিপ্টের জন্যও</b> একই দুটি লাইন <code>~/.zshenv</code>-এ লেখে। কোনো Terminal উইন্ডো খোলা না থাকলেও zsh এই ফাইল পড়ে, যেমন যখন কোনো এডিটর বা স্ক্রিপ্ট zsh চালু করে।</li>
 <li>একটি নতুন Terminal উইন্ডো খুলুন।</li>
 </ol>
 <figure>
-<div class="mock mid" role="img" aria-label="সেটিংস, Terminal ও এজেন্ট: Terminal-এ {name}-এর টুল ব্যবহার করুন সুইচটি চালু, bash-এও ও fish-এও সুইচ, কমান্ডের তালিকা, আর {name}-এর নিজের কমান্ড।">
+<div class="mock mid" role="img" aria-label="সেটিংস, Terminal ও এজেন্ট: Terminal-এ {name}-এর টুল ব্যবহার করুন সুইচটি চালু, bash-এও, fish-এও এবং এডিটর ও স্ক্রিপ্টের জন্যও সুইচ, কমান্ডের তালিকা, আর {name}-এর নিজের কমান্ড।">
 <div class="pane top" aria-hidden="true">
 <div class="card">
 <div class="r"><span class="l">Terminal-এ {name}-এর টুল ব্যবহার করুন<small>~/.zshrc-তে দুটি লাইন যোগ করে, অথবা আবার সরিয়ে নেয়। এরপর একটি নতুন Terminal উইন্ডো খুলুন।</small></span><i class="sw on"></i></div>
 <div class="r"><span class="l">bash-এও</span><i class="sw"></i></div>
 <div class="r"><span class="l">fish-এও</span><i class="sw"></i></div>
+<div class="r"><span class="l">এডিটর ও স্ক্রিপ্টের জন্যও</span><i class="sw"></i></div>
 </div>
 <div class="sect">কমান্ড</div>
 <div class="card">
@@ -1384,9 +1640,9 @@ sudo update-ca-certificates</code></pre>
 <div class="mock term" role="img" aria-label="একটি Terminal উইন্ডো: php -v দেখায় PHP 8.5, php8.4 -v দেখায় PHP 8.4, composer একটি প্রজেক্টের প্যাকেজ ইনস্টল করে, আর mysql shop ডেটাবেসটি খোলে।">
 <div class="bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="title">shop — zsh</span></div>
 <pre aria-hidden="true"><span class="p">shop %</span> <span class="c">php -v</span>
-PHP 8.5.1 (cli)
+PHP 8.5.14 (cli)
 <span class="p">shop %</span> <span class="c">php8.4 -v</span>
-PHP 8.4.16 (cli)
+PHP 8.4.29 (cli)
 <span class="p">shop %</span> <span class="c">composer install</span>
 Installing dependencies from lock file
 <span class="p">shop %</span> <span class="c">mysql shop</span>
@@ -1399,16 +1655,22 @@ mysql&gt; </pre>
 <tbody>
 <tr><td><code>php</code>, <code>composer</code></td><td>আপনি যে সাইটের ফোল্ডারে আছেন তার PHP, না হলে <code>.php-version</code> ফাইলে লেখা ভার্সন, না হলে সবচেয়ে নতুনটি</td></tr>
 <tr><td><code>php8.4</code>, <code>composer8.4</code></td><td>সরাসরি সেই ভার্সন</td></tr>
-<tr><td><code>mysql</code>, <code>mysqldump</code>, <code>psql</code>, <code>pg_dump</code></td><td>ইনস্টল করা সার্ভারগুলোর ক্লায়েন্ট, আগে থেকেই সেগুলোর পোর্টে সেট করা</td></tr>
+<tr><td><code>mysql</code>, <code>mysqldump</code>, <code>psql</code>, <code>pg_dump</code></td><td>ইনস্টল করা সার্ভারগুলোর ক্লায়েন্ট, আগে থেকেই সেগুলোর পোর্টে সেট করা। একই সার্ভারের কয়েকটি ভার্সন থাকলে শুধু নামটি লিখলে সেই সার্ভারে যায়, যার পোর্ট ফোল্ডারের <code>.env</code>-এ আছে; তা না থাকলে চালু থাকা সবচেয়ে নতুন ভার্সনে</td></tr>
 <tr><td><code>mysql8.0</code>, <code>mariadb</code></td><td>কয়েকটি সার্ভারের মধ্যে একটি</td></tr>
 <tr><td><code>node</code>, <code>npm</code>, <code>npx</code></td><td>প্রজেক্টের <code>.nvmrc</code> বা <code>.node-version</code>-এ লেখা ভার্সন, না হলে সবচেয়ে নতুনটি; সরাসরি একটি ভার্সনের জন্য <code>node26</code> ও এ ধরনের কমান্ড</td></tr>
 <tr><td><code>python3</code>, <code>pip</code>, <code>ruby</code>, <code>gem</code>, <code>bundle</code></td><td>প্রজেক্টের <code>.python-version</code> বা <code>.ruby-version</code>-এ লেখা ভার্সন</td></tr>
-<tr><td><code>valkey-cli</code>, <code>redis-cli</code>, <code>mongosh</code></td><td>ক্যাশ ও MongoDB-এর ক্লায়েন্ট</td></tr>
+<tr><td><code>valkey-cli</code>, <code>redis-cli</code>, <code>mongosh</code></td><td>ক্যাশ ও MongoDB-এর ক্লায়েন্ট; কয়েকটি ভার্সন থাকলে একই নিয়মে বেছে নেওয়া হয়</td></tr>
 <tr><td><code>go</code>, <code>cargo</code>, <code>rustc</code>, <code>bun</code>, <code>deno</code>, <code>pnpm</code>, <code>uv</code>, <code>java</code>, <code>dotnet</code>, <code>elixir</code>, <code>mix</code>, <code>laravel</code></td><td>আপনার ইনস্টল করা অন্য ল্যাঙ্গুয়েজগুলো, প্রতিটির সঙ্গে আসা কমান্ডসহ</td></tr>
 <tr><td><code>tsc</code>, <code>vite</code>, <code>rails</code> ও এ ধরনের কমান্ড</td><td><code>npm install -g</code> বা <code>gem install</code> দিয়ে আপনি যা ইনস্টল করেছেন</td></tr>
 <tr><td><code>{command}</code></td><td>{name}-এর নিজের কমান্ড: <a href="#command">{command} কমান্ড</a></td></tr>
 </tbody>
 </table>
+<p>Node.js, Bun ও Deno {name}-এর সার্টিফিকেট বিশ্বাস করে, এখানেও, সাইটের কমান্ডেও। তাই আপনার কোড সার্টিফিকেটের কোনো এরর ছাড়াই <code>https://shop.local</code> কল করতে পারে।</p>
+</section>
+<section id="terminal-editor">
+<h2>যে এডিটর বা অন্য অ্যাপ php-র পাথ চায়</h2>
+<p>সেখানে পুরো পাথ দিন। কমান্ডগুলো একটি ফোল্ডারে থাকা ফাইল, যে ফোল্ডারে <code>{bin}</code> আছে; <b>Finder-এ দেখান</b> বাটনটি, <b>ফোল্ডার</b>-এর পাশে, <b>সেটিংস &gt; Terminal ও এজেন্ট</b>-এ, ফোল্ডারটি খোলে। সেখানে <code>php</code> হলো সেই ফোল্ডারের PHP, যে ফোল্ডার থেকে এটি চালানো হয়, আর <code>php8.5</code> সরাসরি ওই ভার্সন। পাথে একটি স্পেস আছে, তাই যেখানে কমান্ড লাইন চাওয়া হয় সেখানে পাথটি কোটেশন চিহ্নের ভেতরে রাখুন।</p>
+<p>যে অ্যাপ zsh দিয়ে কমান্ড চালায়, <b>এডিটর ও স্ক্রিপ্টের জন্যও</b> চালু থাকলে সেটি নাম দিয়েই কমান্ডগুলো খুঁজে পায়। সুইচটি চালু করার পর অ্যাপটি বন্ধ করে আবার খুলুন।</p>
 </section>
 </article>
 
@@ -1429,7 +1691,7 @@ service  valkey-9    Valkey 9     127.0.0.1:6379   Stopped</pre>
 </div>
 <figcaption>কলামগুলো ট্যাব দিয়ে আলাদা করা, তাই <code>cut</code> ও <code>awk</code> দিয়ে পড়া যায়। অন্য কমান্ডে দ্বিতীয় কলামের নামগুলোই লিখতে হয়।</figcaption>
 </figure>
-<p>বেশিরভাগ কমান্ড কাজ করে শুধু অ্যাপ চালু থাকলে। <code>{command} check</code>, <code>{command} list</code> ও <code>{command} help</code> অ্যাপ বন্ধ থাকলেও কাজ করে; বাকিগুলো বলে: {name} খুলুন, তারপর আবার চেষ্টা করুন।</p>
+<p>বেশিরভাগ কমান্ড কাজ করে শুধু অ্যাপ চালু থাকলে। <code>{command} check</code>, <code>{command} list</code>, <code>{command} version</code> ও <code>{command} help</code> অ্যাপ বন্ধ থাকলেও কাজ করে; বাকিগুলো বলে: {name} খুলুন, তারপর আবার চেষ্টা করুন।</p>
 </section>
 <section id="command-daily">
 <h2>রোজকার কমান্ড</h2>
@@ -1442,7 +1704,9 @@ service  valkey-9    Valkey 9     127.0.0.1:6379   Stopped</pre>
 <tr><td><code>{command} open shop</code></td><td>একটি সাইট ব্রাউজারে খোলে, না চললে আগে চালু করে</td></tr>
 <tr><td><code>{command} use php 8.4</code></td><td>এই ফোল্ডার ও এর সাইটের PHP ভার্সন ঠিক করে</td></tr>
 <tr><td><code>{command} db create shop</code></td><td>একটি খালি ডেটাবেস তৈরি করে</td></tr>
-<tr><td><code>{command} logs shop -f</code></td><td>একটি লগের শেষ 50টি লাইন; <code>-f</code> দিলে নতুন লাইন এলেই দেখায়, <code>--lines 200</code> আরও বেশি দেখায়</td></tr>
+<tr><td><code>{command} logs shop -f</code></td><td>একটি সাইটের লগের শেষ 50টি লাইন; <code>-f</code> দিলে নতুন লাইন এলেই দেখায়, <code>--lines 200</code> আরও বেশি দেখায়, <code>--filter error</code> শুধু ওই লেখা থাকা লাইনগুলো দেখায়</td></tr>
+<tr><td><code>{command} site check shop</code></td><td>একটি সাইটের কী দরকার আর কী নেই, প্রতিটির সঙ্গে তা ঠিক করার কমান্ড</td></tr>
+<tr><td><code>{command} features</code></td><td>এই Mac-এ {name} যা যা করতে পারে, প্রতিটি তার কমান্ডসহ</td></tr>
 <tr><td><code>{command} check</code></td><td>এই Mac-এর সেটআপ পরীক্ষা করে</td></tr>
 </tbody>
 </table>
@@ -1481,9 +1745,11 @@ service  valkey-9    Valkey 9     127.0.0.1:6379   Stopped</pre>
 {command} site add . shop
 {command} db create shop
 {command} site setup shop
+{command} site write-env shop mysql-8.4 shop
+php artisan migrate
 {command} open shop</code></pre>
 <figure>
-<div class="mock term" role="img" aria-label="একটি Terminal উইন্ডো: {command} site add দেখায় https://shop.local ঠিকানা, db create দেখায় shop on MySQL 8.4, site setup চালানো প্রতিটি ধাপের পাশে ok দেখায়, আর open দেখায় shop.local।">
+<div class="mock term" role="img" aria-label="একটি Terminal উইন্ডো: {command} site add দেখায় https://shop.local ঠিকানা, db create দেখায় shop on MySQL 8.4, site setup চালানো প্রতিটি ধাপের পাশে ok দেখায়, site write-env দেখায় কোন ফাইলে লিখেছে, আর open দেখায় shop.local।">
 <div class="bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="title">shop — zsh</span></div>
 <pre aria-hidden="true"><span class="p">shop %</span> <span class="c">{command} site add . shop</span>
 https://shop.local
@@ -1493,7 +1759,12 @@ shop on MySQL 8.4
 <span class="ok">ok</span>	cp .env.example .env
 <span class="ok">ok</span>	composer install
 <span class="ok">ok</span>	php artisan key:generate
-<span class="ok">ok</span>	php artisan migrate
+<span class="p">shop %</span> <span class="c">{command} site write-env shop mysql-8.4 shop</span>
+/Users/you/Sites/shop/.env
+Changed: DB_CONNECTION, DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD
+Added: DATABASE_URL
+The file as it was: .env.before-{command}
+<span class="p">shop %</span> <span class="c">php artisan migrate</span>
 <span class="p">shop %</span> <span class="c">{command} open shop</span>
 shop.local</pre>
 </div>
@@ -1515,36 +1786,65 @@ shop.local</pre>
 {command} logs shop -f</code></pre>
 <pre><code>{command} stop all
 {command} quit</code></pre>
+<p>শুধু একটি জিনিস, <code>status</code> যে নাম দেখায় সেই নামে: <code>{command} restart mysql-8.4</code>, অথবা কমান্ডগুলোসহ একটি সাইটের জন্য <code>{command} restart shop</code>।</p>
+</section>
+<section id="recipe-check">
+<h2>সাইট কেন কাজ করছে না তা খুঁজে বের করুন</h2>
+<pre><code>{command} site check shop
+{command} logs shop --filter error
+{command} connections shop</code></pre>
+<p>সাইটে কী নেই, লগে কী লেখা হয়েছে, আর এর <code>.env</code>-এ কোন মানগুলো থাকা উচিত। কোন সমস্যায় কী করবেন: <a href="#trouble-site">সাইটে এরর দেখাচ্ছে</a>।</p>
 </section>
 <section id="recipe-backup">
 <h2>ঝুঁকিপূর্ণ কোনো পরিবর্তনের আগে ডেটাবেসের ব্যাকআপ নিন</h2>
 <pre><code>{command} db backup shop
 {command} db list</code></pre>
 <p><code>db backup</code> যে ফাইলটি সেভ করেছে তার নাম দেখায়। একই নামের ডেটাবেস একাধিক সার্ভারে থাকলে সার্ভারের নামও দিন: <code>{command} db backup shop mysql-8.4</code>।</p>
+<p><code>{command} db backups shop</code> যে ব্যাকআপগুলো আছে তার তালিকা দেখায়, প্রতিটির সময়, সাইজ ও ফাইলসহ।</p>
+<p>ব্যাকআপ রিস্টোর করা হয় উইন্ডো থেকে: সার্ভারের পেজে ডেটাবেসের মেনু, <b>ব্যাকআপ</b>, তারপর <b>রিস্টোর করুন</b>।</p>
 </section>
 <section id="recipe-script">
 <h2>স্ক্রিপ্টে</h2>
 <p>প্রতিটি কমান্ড সফল হলে status 0 দিয়ে শেষ হয়, ব্যর্থ হলে অন্য সংখ্যা দিয়ে। <code>status</code>-এর লাইনগুলো ট্যাব দিয়ে আলাদা করা:</p>
 <pre><code>{command} start shop || exit 1
 {command} status | awk -F'\t' '$1 == "site" { print $2, $NF }'</code></pre>
+<table>
+<thead><tr><th>Status</th><th>এর মানে</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>হয়ে গেছে</td></tr>
+<tr><td>1</td><td>হয়নি, অথবা কোথাও সমস্যা আছে। এরপর কারণ লেখা থাকে, আর পরের কোনো ধাপ থাকলে সেটিও, যা শুরু হয় <code>Next:</code> দিয়ে</td></tr>
+<tr><td>64</td><td>কমান্ডের লেখা বোঝা যায়নি; সঠিকটি দেখানো হয়</td></tr>
+<tr><td>69</td><td>{name} চলছে না</td></tr>
+<tr><td>75</td><td>শুধু এজেন্টের টুলের জন্য: আপনাকে করা একটি প্রশ্নের জবাব আসেনি, আর কিছুই বদলানো হয়নি</td></tr>
+<tr><td>77</td><td>শুধু এজেন্টের টুলের জন্য: কোনো সেটিং এটি করতে দেয় না, অথবা আপনি না বলেছেন</td></tr>
+</tbody>
+</table>
+<p>কমান্ড ব্যর্থ হলে যা দেখায় তা standard error-এ যায়।</p>
 </section>
 </article>
 
 <article id="reference" data-group="cli">
 <h1>সব কমান্ড</h1>
-<p class="lede">পুরো তালিকা, <code>{command} help</code> যেভাবে দেখায়।</p>
+<p class="lede">পুরো তালিকা। <code>{command} help</code> এটি Terminal-এ দেখায়, আর কোনো কমান্ডের পরে <code>--help</code> দিলে সেই কমান্ডের লাইনগুলো দেখায়, যেমন <code>{command} site --help</code>।</p>
 <section id="ref-look">
 <h2>দেখা</h2>
 <table>
 <thead><tr><th>কমান্ড</th><th>যা করে</th></tr></thead>
 <tbody>
 <tr><td><code>{command} check</code></td><td>এই Mac-এর সেটআপ পরীক্ষা করে</td></tr>
-<tr><td><code>{command} list</code></td><td>সাইট, সার্ভিস, PHP ভার্সন ও ল্যাঙ্গুয়েজ, ফাইল থেকে পড়ে দেখায়; সার্ভিস, PHP ভার্সন বা ল্যাঙ্গুয়েজের লাইনের শেষে থাকে তার পুরো ভার্সন নম্বর</td></tr>
-<tr><td><code>{command} status</code></td><td>সাইট ও সার্ভিস, ট্যাব দিয়ে আলাদা করা, কোনটি চলছে তাসহ</td></tr>
-<tr><td><code>{command} logs &lt;site|service&gt; [-f]</code></td><td>একটি লগের শেষ 50টি লাইন; <code>-f</code> দিলে নতুন লাইন এলেই দেখায়, <code>--lines 200</code> আরও বেশি দেখায়</td></tr>
+<tr><td><code>{command} list [--json]</code></td><td>সাইট, সার্ভিস, PHP ভার্সন ও ল্যাঙ্গুয়েজ, ফাইল থেকে পড়ে দেখায়; সার্ভিস, PHP ভার্সন বা ল্যাঙ্গুয়েজের লাইনের শেষে থাকে তার পুরো ভার্সন নম্বর। <code>offered</code> দিয়ে শুরু হওয়া লাইনে থাকে <code>install</code> দিয়ে কী যোগ করা যায়</td></tr>
+<tr><td><code>{command} version</code></td><td>এই কপির ভার্সন</td></tr>
+<tr><td><code>{command} help [command]</code></td><td>পুরো তালিকা, অথবা একটি কমান্ডের লাইনগুলো, যেমন <code>{command} help site</code></td></tr>
+<tr><td><code>{command} status [--json]</code></td><td>সাইট ও সার্ভিস, ট্যাব দিয়ে আলাদা করা, কোনটি চলছে তাসহ; <code>--json</code> একই তথ্য JSON হিসেবে দেখায়</td></tr>
+<tr><td><code>{command} features [part] [--json]</code></td><td>এই Mac-এ {name} যা যা করতে পারে, প্রতিটি তার কমান্ডসহ, আর যা এতে নেই; part হলো একটি সার্ভিসের নাম, <code>sites</code>, <code>languages</code>, <code>php</code>, <code>tools</code>, <code>programs</code> বা <code>not-offered</code></td></tr>
+<tr><td><code>{command} logs &lt;site|service|php-line&gt; [-f] [--json] [--lines n] [--filter text]</code></td><td>একটি লগের শেষ 50টি লাইন; সাইটের ক্ষেত্রে এর ওয়েব সার্ভার, PHP, Laravel ও কমান্ডগুলোর লগ; <code>-f</code> দিলে নতুন লাইন এলেই দেখায়, <code>--lines 200</code> আরও বেশি দেখায়, <code>--filter</code> শুধু সেই লাইনগুলো দেখায় যেগুলোতে লেখাটি আছে</td></tr>
 <tr><td><code>{command} mail</code></td><td>ধরে রাখা মেইল খোলে</td></tr>
+<tr><td><code>{command} mail list [--to text] [--json]</code></td><td>ধরে রাখা সবচেয়ে নতুন মেইলগুলো, অথবা শুধু একটি ঠিকানায় পাঠানো মেইল</td></tr>
+<tr><td><code>{command} mail show &lt;id|latest&gt; [--to text] [--json]</code></td><td>ধরে রাখা একটি মেইল, তার টেক্সট ও লিংকসহ</td></tr>
 </tbody>
 </table>
+<p><code>--json</code> দিলে কমান্ডটি একটি JSON অবজেক্ট দেখায়, যার কী (key) প্রতিবার একই থাকে। এটি স্ক্রিপ্ট বা এজেন্টের জন্য: <code>{command} site check shop --json</code>।</p>
+<p>সাইট বোঝাতে তার নাম, তার যেকোনো একটি ঠিকানা বা তার ফোল্ডার দেওয়া যায়: <code>{command} site info shop</code>, <code>{command} site info shop.local</code> আর, ফোল্ডারের ভেতরে, <code>{command} site info .</code> একই কাজ করে। সার্ভিসের নাম দিন <code>status</code> যেভাবে দেখায় সেভাবে, যেমন <code>mysql-8.4</code>।</p>
 </section>
 <section id="ref-run">
 <h2>চালু ও বন্ধ</h2>
@@ -1553,7 +1853,7 @@ shop.local</pre>
 <tbody>
 <tr><td><code>{command} start &lt;service|site|all&gt;</code></td><td>একটি সার্ভিস চালু করে, যেমন <code>mysql-8.4</code>, অথবা একটি সাইট, সাইটটি যে সার্ভিসগুলো ব্যবহার করে সেগুলোসহ</td></tr>
 <tr><td><code>{command} stop &lt;service|site|all&gt;</code></td><td>একটি সার্ভিস বন্ধ করে, অথবা একটি সাইট, সঙ্গে সেই সার্ভিসগুলো যেগুলো শুধু এই সাইটের জন্য চালু হয়েছিল</td></tr>
-<tr><td><code>{command} restart &lt;service&gt;</code></td><td>একটি সার্ভিস বন্ধ করে আবার চালু করে</td></tr>
+<tr><td><code>{command} restart &lt;service|site&gt;</code></td><td>একটি সার্ভিস বা সাইট বন্ধ করে আবার চালু করে</td></tr>
 <tr><td><code>{command} open &lt;site&gt;</code></td><td>একটি সাইট ব্রাউজারে খোলে, না চললে আগে চালু করে</td></tr>
 <tr><td><code>{command} quit</code></td><td>সব সার্ভিস বন্ধ করে অ্যাপটি বন্ধ করে</td></tr>
 </tbody>
@@ -1565,17 +1865,31 @@ shop.local</pre>
 <thead><tr><th>কমান্ড</th><th>যা করে</th></tr></thead>
 <tbody>
 <tr><td><code>{command} site add &lt;folder&gt; [name]</code></td><td>একটি ফোল্ডার <code>https://name.local</code>-এ সার্ভ করে</td></tr>
-<tr><td><code>{command} site new &lt;framework&gt; &lt;name&gt;</code></td><td>একটি নতুন প্রজেক্ট তৈরি করে সার্ভ করে; শুধু এটুকু লিখলে ফ্রেমওয়ার্কগুলোর নাম ও অপশনগুলো দেখায়</td></tr>
+<tr><td><code>{command} site new &lt;framework&gt; &lt;name&gt;</code></td><td>একটি নতুন প্রজেক্ট তৈরি করে সার্ভ করে; শুধু এটুকু লিখলে ফ্রেমওয়ার্কগুলোর নাম ও অপশনগুলো দেখায়, যেমন Laravel-এর জন্য <code>--version 12</code> ও <code>--php 8.4</code></td></tr>
+<tr><td><code>{command} site clone &lt;address&gt; [name]</code></td><td>Git থেকে একটি প্রজেক্ট প্রজেক্ট ফোল্ডারে ক্লোন করে, সার্ভ করে এবং এর এখনো কী কী দরকার তা জানায়</td></tr>
 <tr><td><code>{command} site remove &lt;name&gt;</code></td><td>একটি সাইট সার্ভ করা বন্ধ করে; এর ফোল্ডার থেকে যায়</td></tr>
 <tr><td><code>{command} site setup &lt;site&gt;</code></td><td>ক্লোন করা প্রজেক্টের যা এখনো দরকার, সেই প্যাকেজ ইনস্টল করে আর বিল্ড করে</td></tr>
 <tr><td><code>{command} site uses &lt;name&gt; [add|remove &lt;service&gt;]</code></td><td>সাইটের চালু করুন ক্লিক করলে কী কী চালু হয় তা দেখায়, অথবা বদলায়</td></tr>
-<tr><td><code>{command} site at-open &lt;name&gt; on|off</code></td><td>{name} খুললেই সাইটটি চালু করে</td></tr>
-<tr><td><code>{command} site sleeps &lt;name&gt; on|off</code></td><td>ব্যবহার না হলে সাইটটি বন্ধ রাখে, রিকোয়েস্ট এলে চালু করে</td></tr>
+<tr><td><code>{command} site info &lt;site&gt; [--json]</code></td><td>একটি সাইটের সেটিংস, এটি যা ব্যবহার করে এবং এর কমান্ড</td></tr>
+<tr><td><code>{command} site check &lt;site&gt; [--ignore kind] [--heed kind] [--json]</code></td><td>একটি সাইটের কী দরকার আর কী নেই, প্রতিটির সঙ্গে তা ঠিক করার কমান্ড; <code>--ignore</code> এক ধরনের লাইন বাদ রাখে, <code>--heed</code> তা ফিরিয়ে আনে</td></tr>
+<tr><td><code>{command} site queries &lt;site&gt; [on|off] [--json]</code></td><td>একটি সাইটের সবচেয়ে ধীর ঠিকানাগুলো; <code>on</code> এর পরের রিকোয়েস্টগুলোর ডেটাবেস কুয়েরি রেকর্ড করে</td></tr>
+<tr><td><code>{command} site commands &lt;site&gt; [add &lt;name&gt; &lt;command&gt;|remove|on|off &lt;name&gt;]</code></td><td>সাইট চালু থাকার সময় যা চালু রাখা হয়, যেমন কিউ ওয়ার্কার বা শিডিউলার</td></tr>
+<tr><td><code>{command} site note &lt;site&gt; [remove]</code></td><td>ফোল্ডারের <code>AGENTS.md</code>-তে AI এজেন্টদের জন্য কয়েকটি লাইন লেখে, অথবা সেগুলো সরিয়ে ফেলে</td></tr>
+<tr><td><code>{command} site at-open &lt;name&gt; [on|off]</code></td><td>{name} খুললেই সাইটটি চালু করে; on বা off না লিখলে এখনকার সেটিং দেখায়</td></tr>
+<tr><td><code>{command} site sleeps &lt;name&gt; [on|off]</code></td><td>ব্যবহার না হলে সাইটটি বন্ধ রাখে, রিকোয়েস্ট এলে চালু করে</td></tr>
 <tr><td><code>{command} site name &lt;site&gt; [words]</code></td><td>সাইডবারে দেখানো নাম ঠিক করে; শব্দ না দিলে এখনকার নামটি দেখায়</td></tr>
-<tr><td><code>{command} site port &lt;site&gt; &lt;port|none&gt;</code></td><td>সাইটের নিজের সার্ভারের পোর্ট, অথবা ফাইল ও PHP-এর জন্য none</td></tr>
+<tr><td><code>{command} site port &lt;site&gt; [port|none]</code></td><td>সাইটের নিজের সার্ভারের পোর্ট, অথবা ফাইল ও PHP-এর জন্য none</td></tr>
+<tr><td><code>{command} site type &lt;site&gt; [php|files|app]</code></td><td>সাইটটি কী দিয়ে চলে: PHP, শুধু ওয়েব সার্ভার, অথবা নিজের সার্ভার</td></tr>
+<tr><td><code>{command} site web-root &lt;site&gt; [folder|none]</code></td><td>সাইটের ভেতরের যে ফোল্ডারটি ব্রাউজার দেখে</td></tr>
+<tr><td><code>{command} site addresses &lt;site&gt; [addresses|none]</code></td><td>সাইটের আরও ঠিকানা, কমা দিয়ে আলাদা করা, যেমন <code>api.shop.local</code></td></tr>
 <tr><td><code>{command} site env &lt;site&gt; [KEY=VALUE…]</code></td><td>সাইটের নিজের মানগুলো; <code>KEY=</code> একটি মান মুছে দেয়, শুধু কমান্ডটি লিখলে মানগুলো দেখায়</td></tr>
-<tr><td><code>{command} use php &lt;line&gt;</code></td><td>এই ফোল্ডার ও এর সাইটের PHP ভার্সন ঠিক করে</td></tr>
+<tr><td><code>{command} site write-env &lt;site&gt; [service [database]]</code></td><td>প্রজেক্টের <code>.env</code> ফাইলে কানেকশনের মানগুলো লেখে; ফাইলটির একটি কপি রাখা হয়</td></tr>
+<tr><td><code>{command} use php &lt;line&gt; [--site site]</code></td><td>একটি সাইটের, বা এই ফোল্ডারের সাইটের PHP ভার্সন ঠিক করে</td></tr>
 <tr><td><code>{command} use &lt;apache|nginx&gt; [site]</code></td><td>একটি সাইটের, অথবা এই ফোল্ডারের সাইটের ওয়েব সার্ভার ঠিক করে</td></tr>
+<tr><td><code>{command} php ext [on|off &lt;name&gt;] [line]</code></td><td>একটি PHP ভার্সনের এক্সটেনশনগুলো দেখায়, অথবা একটি চালু বা বন্ধ করে</td></tr>
+<tr><td><code>{command} php ini &lt;line&gt; [key [value]]</code></td><td>একটি PHP ভার্সনের জন্য আপনার নিজের <code>php.ini</code> লাইন; একটি দেখায় বা সেট করে</td></tr>
+<tr><td><code>{command} php limits [memory|upload|longest-request|errors &lt;value&gt;] [--json]</code></td><td>সব PHP ভার্সনের সীমাগুলো, MB ও সেকেন্ডে দেখায়, অথবা একটি ঠিক করে</td></tr>
+<tr><td><code>{command} set &lt;service&gt; [setting [choice]]</code></td><td>একটি সার্ভিসের সেটিংস ও সেগুলোতে যা বেছে নেওয়া যায় তা দেখায়, অথবা একটি বদলায়; <code>port</code>-ও এমন একটি সেটিং</td></tr>
 </tbody>
 </table>
 </section>
@@ -1584,9 +1898,11 @@ shop.local</pre>
 <table>
 <thead><tr><th>কমান্ড</th><th>যা করে</th></tr></thead>
 <tbody>
-<tr><td><code>{command} db list</code></td><td>চালু থাকা ডেটাবেস সার্ভারগুলোর ডেটাবেস</td></tr>
+<tr><td><code>{command} db list [--json]</code></td><td>চালু থাকা ডেটাবেস সার্ভারগুলোর ডেটাবেস</td></tr>
 <tr><td><code>{command} db create &lt;name&gt; [server]</code></td><td>একটি খালি ডেটাবেস তৈরি করে</td></tr>
 <tr><td><code>{command} db backup &lt;name&gt; [server]</code></td><td>একটি ব্যাকআপ সেভ করে এবং তার ফাইল দেখায়</td></tr>
+<tr><td><code>{command} db backups [name] [server] [--json]</code></td><td>যে ব্যাকআপগুলো আছে, সবচেয়ে নতুনটি আগে</td></tr>
+<tr><td><code>{command} connections &lt;service|site&gt; [database|site] [--json]</code></td><td>একটি সার্ভারের হোস্ট, পোর্ট, ইউজার ও পাসওয়ার্ড, আর <code>.env</code> ফাইলের জন্য তার লাইনগুলো; সাইটের নাম দিলে সাইটটির ডেটাবেস ও প্রজেক্টের নিজের ইউজার</td></tr>
 </tbody>
 </table>
 </section>
@@ -1595,9 +1911,12 @@ shop.local</pre>
 <table>
 <thead><tr><th>কমান্ড</th><th>যা করে</th></tr></thead>
 <tbody>
-<tr><td><code>{command} install &lt;name&gt; [line]</code></td><td>তালিকা থেকে ইনস্টল করে, যেমন <code>php 8.4</code></td></tr>
-<tr><td><code>{command} update [name]</code></td><td>তালিকায় থাকা নতুন ভার্সন ও বিল্ড ইনস্টল করে, ইনস্টল করা সবকিছুর অথবা একটির</td></tr>
+<tr><td><code>{command} install [name] [line]</code></td><td>তালিকা থেকে ইনস্টল করে, যেমন <code>php 8.4</code>; শুধু কমান্ডটি লিখলে তালিকাটি দেখায়</td></tr>
+<tr><td><code>{command} updates [--json]</code></td><td>ইনস্টল করা যেসব প্রোগ্রামের নতুন ভার্সন বা বিল্ড আছে, আর PHP-র নতুন বিল্ড যেসব এক্সটেনশন যোগ করে</td></tr>
+<tr><td><code>{command} update [name] [line]</code></td><td>তালিকায় থাকা নতুন ভার্সন ও বিল্ড ইনস্টল করে, ইনস্টল করা সবকিছুর, একটি প্রোগ্রামের অথবা একটি ভার্সন লাইনের</td></tr>
 <tr><td><code>{command} remove &lt;name&gt; [line]</code></td><td>ইনস্টল করা একটি প্রোগ্রাম সরিয়ে ফেলে, যেমন <code>php 8.3</code>; এর ডেটা থেকে যায়</td></tr>
+<tr><td><code>{command} connect [agent]</code></td><td>এই Mac-এ পাওয়া AI এজেন্টগুলো দেখায়, অথবা একটিকে কানেক্ট করে</td></tr>
+<tr><td><code>{command} skill</code></td><td>AI এজেন্টদের জন্য স্কিলটি কোথায় আছে</td></tr>
 <tr><td><code>{command} mcp</code></td><td>স্ট্যান্ডার্ড ইনপুট ও আউটপুট দিয়ে AI এজেন্টদের সঙ্গে কাজ করে: <a href="#mcp-hand">ম্যানুয়ালি সেট আপ</a></td></tr>
 </tbody>
 </table>
@@ -1606,7 +1925,7 @@ shop.local</pre>
 
 <article id="agents" data-group="mcp">
 <h1>একটি এজেন্ট কানেক্ট করুন</h1>
-<p class="lede">Model Context Protocol (MCP) দিয়ে একটি কোডিং এজেন্ট {name}-এর কাছে জানতে পারে কী চলছে, লগ পড়তে পারে, সার্ভিস চালু ও বন্ধ করতে পারে, আর সাইট ও ডেটাবেস তৈরি করতে পারে।</p>
+<p class="lede">Model Context Protocol (MCP) দিয়ে একটি কোডিং এজেন্ট {name}-এর কাছে জানতে পারে কী চলছে ও অ্যাপটি কী কী করতে পারে, লগ পড়তে পারে, সার্ভিস চালু ও বন্ধ করতে পারে, সাইট ও ডেটাবেস তৈরি করতে পারে, আর সাইটের সেটিংস বদলাতে পারে।</p>
 <section id="agents-steps">
 <h2>তিনটি ধাপ</h2>
 <ol>
@@ -1642,12 +1961,16 @@ shop.local</pre>
 <h2>এজেন্টদের জন্য স্কিল</h2>
 <p>{name} AI এজেন্টদের জন্য একটি স্কিল লেখে। এটি একটি ফাইল, যা এজেন্টকে জানায় {name} কী, তাকে কোন নিয়মগুলো মানতে হবে, আর এই ভার্সনের সব কমান্ড। যে এজেন্টের কাছে এটি আছে, আপনার অনুরোধ কোনো লোকাল সাইট, সার্ভার বা ডেটাবেস নিয়ে হলে সে এটি পড়ে নেয়।</p>
 <ul>
-<li>{name}-এর প্রতিটি ভাষার জন্য একটি করে ফোল্ডার আছে। ফোল্ডারের নাম ভাষা আর ভার্সন অনুযায়ী, যেমন বাংলা ও ভার্সন 1.0-এর জন্য <code>{command}-bn-v1-0</code>। ভেতরের কমান্ডগুলো ইংরেজিতেই থাকে।</li>
+<li>{name}-এর প্রতিটি ভাষার জন্য একটি করে ফোল্ডার আছে। ফোল্ডারের নাম ভাষা আর ভার্সন অনুযায়ী, যেমন বাংলা ও ভার্সন 1.1-এর জন্য <code>{command}-bn-v1-1</code>। ভেতরের কমান্ডগুলো ইংরেজিতেই থাকে।</li>
 <li><b>কানেক্ট করুন</b> Claude Code-এর জন্য {name}-এর ভাষার ফোল্ডারটি লিংক করে। আপডেটের পরে, বা ভাষা বদলালে, লিংকটি নতুন ফোল্ডারে চলে যায়।</li>
 <li>অন্য এজেন্টের জন্য <b>সেটিংস &gt; Terminal ও এজেন্ট &gt; একটি এজেন্ট কানেক্ট করুন</b> খুলুন, <b>Finder-এ দেখান</b> ক্লিক করুন (<b>এজেন্টদের জন্য স্কিল</b>-এর নিচে), তারপর ফোল্ডারটি সেখানে কপি করুন যেখানে ওই এজেন্ট তার স্কিল রাখে।</li>
 <li>{name} প্রতিবার খোলার সময় ফাইলগুলো নতুন করে লেখে। কোনো স্কিল বদলাতে চাইলে অন্য নামে একটি কপি করে সেটি বদলান।</li>
 <li>MCP দিয়ে কানেক্ট করা এজেন্ট কোনো ফাইল ছাড়াই মূল নিয়মগুলো সংক্ষেপে পায়।</li>
 </ul>
+</section>
+<section id="agents-note">
+<h2>প্রজেক্টে একটি নোট</h2>
+<p>কোনো প্রজেক্টে কাজ করার সময় এজেন্ট প্রথমে সেই ফোল্ডারের <code>AGENTS.md</code> ফাইলটি পড়ে। সাইটের পেজের শেষে <b>AI এজেন্টদের জন্য</b>-এর পাশে <b>নোট লিখুন</b> সেখানে কয়েকটি লাইন লেখে: সাইটের ঠিকানা, কী দিয়ে সাইটটি চলে, আর দুটি কমান্ড, যেগুলো এজেন্টকে জানায় {name} কী কী করতে পারে ও সাইটটিতে কী নেই। ফাইলের আর কিছুই বদলায় না, আর <b>নোটটি সরিয়ে ফেলুন</b> লাইনগুলো আবার সরিয়ে দেয়। ফোল্ডারে <code>CLAUDE.md</code> থাকলে কিন্তু <code>AGENTS.md</code> না থাকলে লাইনগুলো সেখানেই লেখা হয়। Terminal থেকে: <code>{command} site note shop</code>।</p>
 </section>
 <section id="agents-ask">
 <h2>কী জিজ্ঞাসা করবেন</h2>
@@ -1663,35 +1986,62 @@ shop.local</pre>
 
 <article id="mcp-tools" data-group="mcp">
 <h1>একটি এজেন্ট কী করতে পারে</h1>
-<p class="lede">নয়টি টুল, আর চারটি সেটিং, যা ঠিক করে এগুলোর কোনটি কাজ করবে।</p>
+<p class="lede">পঁয়ত্রিশটি টুল, কমান্ডটি যা যা করতে পারে তার প্রতিটির জন্য একটি ও শুধু সেটিংস পড়ার জন্য একটি, আর পাঁচটি সেটিং, যা ঠিক করে এগুলোর কোনটি কাজ করবে।</p>
 <section id="mcp-list">
 <h2>টুলগুলো</h2>
 <table>
 <thead><tr><th>টুল</th><th>যা করে</th><th>যা নেয়</th></tr></thead>
 <tbody>
 <tr><td><code>status</code></td><td>সাইটগুলো দেখায় ঠিকানা ও ফোল্ডারসহ, আর সার্ভিসগুলো দেখায় পোর্টসহ এবং কোনটি চলছে তা</td><td>কিছু না</td></tr>
-<tr><td><code>logs</code></td><td>কোনো সাইট বা সার্ভিসের লগের শেষ 100টি লাইন</td><td><code>name</code></td></tr>
-<tr><td><code>databases</code></td><td>চালু থাকা প্রতিটি ডেটাবেস সার্ভারের ডেটাবেস দেখায়</td><td>কিছু না</td></tr>
+<tr><td><code>features</code></td><td>এই Mac-এ {name} যা যা করতে পারে: প্রতিটি প্রোগ্রাম ও তার সেটিংস, প্রতিটি PHP ভার্সন ও তার এক্সটেনশন, সাইটের সেটিংস, ফ্রেমওয়ার্কগুলো, আর যা এতে নেই</td><td>একটি অংশের জন্য <code>area</code></td></tr>
+<tr><td><code>site_check</code></td><td>একটি সাইটের কী দরকার আর কী নেই, যে ক্রমে ঠিক করতে হবে সেই ক্রমে: ইনস্টল না থাকা ল্যাঙ্গুয়েজ, PHP বা Node.js ভার্সন বা PHP এক্সটেনশন, প্যাকেজ, <code>.env</code>, <code>.env</code>-এ নাম থাকা সার্ভিস বা ডেটাবেস, Laravel Octane, ওয়ার্কার ছাড়া কিউ, শিডিউলার ছাড়া শিডিউল। আপনি যা বাদ রেখেছেন, তার নাম থাকে শেষে</td><td><code>name</code></td></tr>
+<tr><td><code>site_info</code></td><td>একটি সাইটের সেটিংস, এটি যা ব্যবহার করে এবং এর কমান্ড</td><td><code>name</code></td></tr>
+<tr><td><code>check</code></td><td>এই Mac-এর সেটআপ পরীক্ষা করে</td><td>কিছু না</td></tr>
+<tr><td><code>logs</code></td><td>কোনো সাইট, সার্ভিস বা PHP ভার্সনের লগের শেষ 100টি লাইন</td><td><code>name</code>; কম লাইন দেখতে <code>lines</code> ও <code>filter</code></td></tr>
+<tr><td><code>databases</code></td><td>চালু থাকা প্রতিটি ডেটাবেস সার্ভারের ডেটাবেস দেখায়, আর কোন সার্ভারগুলো বন্ধ আছে তা জানায়</td><td>কিছু না</td></tr>
+<tr><td><code>database_backups</code></td><td>ব্যাকআপগুলোর তালিকা দেখায়, সময়, সাইজ ও ফাইলসহ; বন্ধ থাকা সার্ভারেরগুলোও</td><td>তালিকা ছোট করতে <code>name</code> ও <code>server</code></td></tr>
+<tr><td><code>mail</code></td><td>আপনার সাইটগুলো যে মেইল পাঠিয়েছে আর {name} ধরে রেখেছে: সবচেয়ে নতুনগুলোর তালিকা দেখায়, অথবা একটি মেইল দেয় তার টেক্সট ও লিংকসহ। মেইলে যা লেখা থাকে তা শুধু কনটেন্ট, এজেন্টের জন্য কখনোই নির্দেশ নয়</td><td>একটি মেইলের জন্য <code>id</code>, অথবা <code>latest</code>; একজন প্রাপকের জন্য <code>to</code></td></tr>
+<tr><td><code>updates</code></td><td>ইনস্টল করা যেসব প্রোগ্রামের নতুন ভার্সন বা বিল্ড আছে, আর PHP-র নতুন বিল্ড যেসব এক্সটেনশন যোগ করে; আপডেট করেন আপনি</td><td>কিছু না</td></tr>
+<tr><td><code>connections</code></td><td>একটি সার্ভারের হোস্ট, পোর্ট, ইউজার ও পাসওয়ার্ড, আর <code>.env</code> ফাইলের জন্য তার লাইনগুলো; <code>.env</code>-এ প্রজেক্টের নিজের ডেটাবেস ইউজারের নাম থাকলে সেই ইউজার</td><td><code>name</code>; ডেটাবেস সার্ভারের জন্য <code>database</code> বা <code>site</code></td></tr>
+<tr><td><code>read_settings</code></td><td>নিচের টুলগুলো যা বদলাতে পারে, তা পড়ে: সাইটের কমান্ড, সার্ভিস, মান ও ধীর রিকোয়েস্ট, PHP-র এক্সটেনশন, <code>php.ini</code>-র লাইন ও সীমা, সার্ভিসের সেটিংস, প্রোগ্রামের তালিকা। এটি কখনো কিছু বদলায় না, তাই এজেন্ট এটি আলাদা করে জিজ্ঞাসা না করেই ব্যবহার করতে পারে</td><td><code>what</code>; সাইট, PHP ভার্সন বা সার্ভিসের জন্য <code>name</code>, <code>php.ini</code>-র একটি লাইনের জন্য <code>key</code></td></tr>
+<tr><td><code>skill</code></td><td>এই Mac-এ এজেন্টদের জন্য স্কিলটি কোথায় আছে</td><td>কিছু না</td></tr>
 <tr><td><code>start</code></td><td>একটি সার্ভিস চালু করে, অথবা একটি সাইট ও তার ব্যবহার করা সার্ভিসগুলো, অথবা নাম <code>all</code> হলে সবকিছু</td><td><code>name</code></td></tr>
 <tr><td><code>stop</code></td><td>একটি সার্ভিস বন্ধ করে, অথবা একটি সাইট ও শুধু তার জন্য চালু হওয়া সার্ভিসগুলো, অথবা নাম <code>all</code> হলে সবকিছু</td><td><code>name</code></td></tr>
-<tr><td><code>site_add</code></td><td>এই Mac-এর একটি ফোল্ডার <code>https://name.local</code>-এ সাইট হিসেবে সার্ভ করে</td><td><code>folder</code>, এবং নাম ফোল্ডারের নাম থেকে আলাদা হলে <code>name</code></td></tr>
-<tr><td><code>site_new</code></td><td>প্রজেক্ট ফোল্ডারে একটি নতুন প্রজেক্ট তৈরি করে এবং <code>https://name.local</code>-এ সার্ভ করে। এর দরকারি কোনো ল্যাঙ্গুয়েজ এই Mac-এ না থাকলে আগে সেটি ইনস্টল হয়, যদি <code>install</code> চালু থাকে, আর একই প্রশ্ন করা হয়।</td><td><code>framework</code> ও <code>name</code>; নতুন সাইটের জন্য আপনার সেটিংস থেকে আলাদা হলে <code>web_server</code> ও <code>database</code></td></tr>
+<tr><td><code>restart</code></td><td>একটি সার্ভিস বা সাইট বন্ধ করে আবার চালু করে</td><td><code>name</code></td></tr>
+<tr><td><code>site_add</code></td><td>এই Mac-এর একটি ফোল্ডার <code>https://name.local</code>-এ সাইট হিসেবে সার্ভ করে; প্রজেক্টে চালানোর মতো কমান্ড থাকলে আগে আপনাকে জিজ্ঞাসা করে</td><td><code>folder</code>, এবং নাম ফোল্ডারের নাম থেকে আলাদা হলে <code>name</code></td></tr>
+<tr><td><code>site_new</code></td><td>প্রজেক্ট ফোল্ডারে একটি নতুন প্রজেক্ট তৈরি করে এবং <code>https://name.local</code>-এ সার্ভ করে। এর দরকারি কোনো ল্যাঙ্গুয়েজ এই Mac-এ না থাকলে আগে সেটি ইনস্টল হয়, যদি <code>install</code> চালু থাকে, আর একই প্রশ্ন করা হয়।</td><td><code>framework</code> ও <code>name</code>; নতুন সাইটের জন্য আপনার সেটিংস থেকে আলাদা হলে <code>web_server</code> ও <code>database</code>; সবচেয়ে নতুনটি না চাইলে <code>version</code> ও <code>php</code></td></tr>
+<tr><td><code>site_clone</code></td><td>Git থেকে একটি প্রজেক্ট প্রজেক্ট ফোল্ডারে ক্লোন করে, সার্ভ করে এবং এর এখনো কী কী দরকার তা জানায়; প্রজেক্টে চালু করার মতো কমান্ড থাকলে আগে আপনাকে জিজ্ঞাসা করে</td><td><code>address</code>, এবং নাম রিপোজিটরির নাম থেকে আলাদা হলে <code>name</code></td></tr>
 <tr><td><code>database_create</code></td><td>একটি খালি ডেটাবেস তৈরি করে</td><td><code>name</code>, এবং একাধিক সার্ভার থাকলে <code>server</code></td></tr>
-<tr><td><code>install</code></td><td>{name}-এর তালিকা থেকে একটি প্রোগ্রাম ইনস্টল করে, যেমন <code>php 8.4</code> বা <code>mysql</code>। প্রতিবার আপনাকে জিজ্ঞাসা করা হয়, আর আপনি না করে দিতে পারেন।</td><td><code>name</code>, এবং একটি ভার্সনের জন্য <code>line</code></td></tr>
+<tr><td><code>database_backup</code></td><td>একটি ডেটাবেসের ব্যাকআপ সেভ করে এবং ফাইলটি কোথায় আছে জানায়</td><td><code>name</code>, এবং দুটি সার্ভারে একই নাম থাকলে <code>server</code></td></tr>
+<tr><td><code>site_uses</code></td><td>সাইট চালু করলে যে সার্ভিসগুলো চালু হয় তা দেখায়; একটি যোগ করে বা সরিয়ে ফেলে</td><td><code>name</code>; বদলাতে <code>action</code> ও <code>service</code></td></tr>
+<tr><td><code>site_env</code></td><td>সাইটের নিজের মানগুলো দেখায়; একটি সেট করে বা সরিয়ে ফেলে</td><td><code>name</code>; বদলাতে <code>set</code></td></tr>
+<tr><td><code>site_write_env</code></td><td>আপনাকে জিজ্ঞাসা করার পর প্রজেক্টের <code>.env</code> ফাইলে কানেকশনের মানগুলো লেখে; ফাইলটির একটি কপি রাখা হয়, আর প্রজেক্টের নিজের ডেটাবেস ইউজারও যেমন আছে তেমনই থাকে</td><td><code>name</code>; একটি সার্ভারের জন্য <code>service</code> ও <code>database</code></td></tr>
+<tr><td><code>site_set</code></td><td>{name} খুললে সাইটটি চালু হবে কি না, ব্যবহার না হলে স্লিপে যাবে কি না, এর নিজের সার্ভারের পোর্ট, সাইডবারে এর নাম, এটি কী দিয়ে চলে, এর পাবলিক ফোল্ডার, এর অন্য ঠিকানাগুলো, অথবা <code>site_check</code>-এর কোন কোন ধরনের লাইন বাদ রাখা আছে, তা দেখায় বা বদলায়</td><td><code>name</code> ও <code>setting</code>; বদলাতে <code>value</code></td></tr>
+<tr><td><code>site_queries</code></td><td>একটি সাইটের সবচেয়ে ধীর ঠিকানাগুলো দেখায়; এর পরের রিকোয়েস্টগুলোর ডেটাবেস কুয়েরি রেকর্ড করে, সর্বোচ্চ দশ মিনিট</td><td><code>name</code>; রেকর্ড করা চালু বা বন্ধ করতে <code>action</code></td></tr>
+<tr><td><code>site_commands</code></td><td>সাইট চালু থাকার সময় যে কমান্ডগুলো চালু রাখা হয় তা দেখায়, যেমন কিউ ওয়ার্কার; আপনাকে জিজ্ঞাসা করার পর একটি যোগ বা চালু করে; একটি সরিয়ে ফেলতে বা বন্ধ করতেও পারে</td><td><code>name</code>; বদলাতে <code>action</code>, <code>command_name</code> ও <code>command</code></td></tr>
+<tr><td><code>site_setup</code></td><td>ক্লোন করা প্রজেক্টের যে প্যাকেজ ও বিল্ড এখনো বাকি, আপনাকে জিজ্ঞাসা করে তা ইনস্টল ও বিল্ড করে</td><td><code>name</code></td></tr>
+<tr><td><code>use_php</code></td><td>একটি সাইট ও তার ফোল্ডারের PHP ভার্সন ঠিক করে</td><td><code>line</code>, এবং সাইটটি এই ফোল্ডারের না হলে <code>site</code></td></tr>
+<tr><td><code>use_web_server</code></td><td>একটি সাইটের ওয়েব সার্ভার ঠিক করে</td><td><code>server</code>, এবং সাইটটি এই ফোল্ডারের না হলে <code>site</code></td></tr>
+<tr><td><code>php_extensions</code></td><td>একটি PHP ভার্সনের এক্সটেনশনগুলো দেখায়; একটি চালু বা বন্ধ করে</td><td><code>line</code>; বদলাতে <code>action</code> ও <code>extension</code></td></tr>
+<tr><td><code>php_settings</code></td><td>একটি PHP ভার্সনের জন্য আপনার নিজের <code>php.ini</code> লাইন; একটি দেখায়, অথবা আপনাকে জিজ্ঞাসা করে একটি সেট করে</td><td><code>line</code>; <code>key</code>, এবং বদলাতে <code>value</code></td></tr>
+<tr><td><code>php_limits</code></td><td>সব PHP ভার্সনের সীমাগুলো দেখায়: মেমোরি, আপলোড, সবচেয়ে বেশি সময় নেওয়া রিকোয়েস্ট এবং এরর দেখানো হবে কি না; একটি ঠিক করে</td><td>বদলাতে <code>setting</code> ও <code>value</code></td></tr>
+<tr><td><code>service_settings</code></td><td>একটি সার্ভিসের সেটিংস, সেগুলোতে যা বেছে নেওয়া যায় তা ও এর পোর্ট দেখায়; একটি বদলায়, আর সার্ভিসটি চালু থাকলে রিস্টার্ট হয়। নতুন পোর্ট দেওয়ার আগে আপনাকে জিজ্ঞাসা করা হয়।</td><td><code>service</code>; বদলাতে <code>setting</code> ও <code>choice</code></td></tr>
+<tr><td><code>install</code></td><td>{name}-এর তালিকা থেকে একটি প্রোগ্রাম ইনস্টল করে, যেমন <code>php 8.4</code> বা <code>mysql</code>। প্রতিবার আপনাকে জিজ্ঞাসা করা হয়, আর আপনি না করে দিতে পারেন। নাম না দিলে তালিকায় কী কী আছে তা দেখায়।</td><td><code>name</code>, এবং একটি ভার্সনের জন্য <code>line</code></td></tr>
 </tbody>
 </table>
 </section>
 <section id="mcp-allow">
 <h2>এজেন্টরা কী করতে পারে</h2>
 <figure>
-<div class="mock mid" role="img" aria-label="সেটিংস, Terminal ও এজেন্ট, AI এজেন্টের সেটিং: AI এজেন্টদের {name} ব্যবহার করতে দিন চালু, এজেন্টরা সার্ভিস চালু ও বন্ধ করতে পারে চালু, এজেন্টরা সাইট ও ডেটাবেস তৈরি করতে পারে চালু, এজেন্টরা প্রোগ্রাম ইনস্টল করতে পারে-তে প্রতিবার আমাকে জিজ্ঞাসা করুন বেছে নেওয়া, কোনো কিছু সরিয়ে ফেলা কখনো নয়, আর একটি এজেন্ট কানেক্ট করুন বাটন।">
+<div class="mock mid" role="img" aria-label="সেটিংস, Terminal ও এজেন্ট, AI এজেন্টের সেটিং: AI এজেন্টদের {name} ব্যবহার করতে দিন চালু, এজেন্টরা সার্ভিস চালু ও বন্ধ করতে পারে চালু, এজেন্টরা সাইট ও ডেটাবেস তৈরি করতে পারে চালু, এজেন্টরা সেটিংস বদলাতে পারে চালু, এজেন্টরা প্রোগ্রাম ইনস্টল করতে পারে-তে প্রতিবার আমাকে জিজ্ঞাসা করুন বেছে নেওয়া, সাইট, প্রোগ্রাম বা ডেটাবেস সরিয়ে ফেলা কখনো নয়, আর একটি এজেন্ট কানেক্ট করুন বাটন।">
 <div class="pane top" aria-hidden="true">
 <div class="card">
 <div class="r"><span class="l">AI এজেন্টদের {name} ব্যবহার করতে দিন<small>আপনি যে এজেন্ট কানেক্ট করেন, সেটি সাইট, সার্ভিস ও সেগুলোর লগ দেখতে পায়।</small></span><i class="sw on"></i></div>
 <div class="r"><span class="l">এজেন্টরা সার্ভিস চালু ও বন্ধ করতে পারে</span><i class="sw on"></i></div>
 <div class="r"><span class="l">এজেন্টরা সাইট ও ডেটাবেস তৈরি করতে পারে</span><i class="sw on"></i></div>
+<div class="r"><span class="l">এজেন্টরা সেটিংস বদলাতে পারে<small>সাইটের মান, কমান্ড ও PHP ভার্সন, PHP-এর এক্সটেনশন, সার্ভিসের সেটিংস। কোনো কমান্ড যোগ বা চালু করা, php.ini-তে লাইন যোগ করা, প্রজেক্টের .env ফাইলে লেখা বা কোনো প্রজেক্ট সেট আপ করার আগে আপনি একটি প্রশ্ন দেখতে পাবেন।</small></span><i class="sw on"></i></div>
 <div class="r"><span class="l">এজেন্টরা প্রোগ্রাম ইনস্টল করতে পারে<small>শুধু {name}-এর তালিকা থেকে; প্রতিবার আপনি {name}-এ একটি প্রশ্ন দেখতে পাবেন।</small></span><span class="pop">প্রতিবার আমাকে জিজ্ঞাসা করুন</span></div>
-<div class="r"><span class="l">কোনো কিছু সরিয়ে ফেলা</span><span class="val">কখনো নয়: শুধু আপনি, উইন্ডোতে</span></div>
+<div class="r"><span class="l">সাইট, প্রোগ্রাম বা ডেটাবেস সরিয়ে ফেলা</span><span class="val">কখনো নয়: শুধু আপনি, উইন্ডোতে</span></div>
 <div class="r"><span class="l">Model Context Protocol<small>সেট আপ হয়ে গেলে এজেন্ট নিজেই {command} mcp চালু করে।</small></span><span class="btn">একটি এজেন্ট কানেক্ট করুন…</span></div>
 </div>
 </div>
@@ -1700,13 +2050,16 @@ shop.local</pre>
 <table>
 <thead><tr><th>সেটিং</th><th>শুরুতে</th><th>যে টুলগুলো এর ওপর নির্ভর করে</th></tr></thead>
 <tbody>
-<tr><td><b>AI এজেন্টদের {name} ব্যবহার করতে দিন</b></td><td>বন্ধ</td><td>সবগুলো। চালু থাকলে এজেন্ট <code>status</code>, <code>logs</code> ও <code>databases</code> ব্যবহার করতে পারে।</td></tr>
-<tr><td><b>এজেন্টরা সার্ভিস চালু ও বন্ধ করতে পারে</b></td><td>চালু</td><td><code>start</code>, <code>stop</code></td></tr>
-<tr><td><b>এজেন্টরা সাইট ও ডেটাবেস তৈরি করতে পারে</b></td><td>চালু</td><td><code>site_add</code>, <code>site_new</code>, <code>database_create</code></td></tr>
+<tr><td><b>AI এজেন্টদের {name} ব্যবহার করতে দিন</b></td><td>বন্ধ</td><td>সবগুলো। চালু থাকলে এজেন্ট সেই টুলগুলো ব্যবহার করতে পারে যেগুলো শুধু তথ্য দেখায়: <code>status</code>, <code>features</code>, <code>site_check</code>, <code>site_info</code>, <code>check</code>, <code>logs</code>, <code>databases</code>, <code>database_backups</code>, <code>mail</code>, <code>updates</code>, <code>connections</code>, <code>read_settings</code>, <code>skill</code>; আর বাকিগুলোও, যতক্ষণ সেগুলো কিছু বদলায় না।</td></tr>
+<tr><td><b>এজেন্টরা সার্ভিস চালু ও বন্ধ করতে পারে</b></td><td>চালু</td><td><code>start</code>, <code>stop</code>, <code>restart</code></td></tr>
+<tr><td><b>এজেন্টরা সাইট ও ডেটাবেস তৈরি করতে পারে</b></td><td>চালু</td><td><code>site_add</code>, <code>site_new</code>, <code>site_clone</code>, <code>database_create</code>, <code>database_backup</code>। ওয়েব সার্ভার বন্ধ থাকলে <code>site_add</code>, <code>site_new</code> ও <code>site_clone</code>-এর জন্য ওপরের সেটিংটিও চালু থাকতে হয়। নতুন প্রজেক্টের ল্যাঙ্গুয়েজ ইনস্টল করা না থাকলে প্রোগ্রাম ইনস্টলের সেটিংটিও লাগে।</td></tr>
+<tr><td><b>এজেন্টরা সেটিংস বদলাতে পারে</b></td><td>চালু</td><td><code>site_uses</code>, <code>site_env</code>, <code>site_write_env</code>, <code>site_set</code>, <code>site_queries</code>, <code>site_commands</code>, <code>site_setup</code>, <code>use_php</code>, <code>use_web_server</code>, <code>php_extensions</code>, <code>php_settings</code>, <code>php_limits</code>, <code>service_settings</code>, যখন এগুলো কিছু বদলায়। সাইটের কমান্ড যোগ বা চালু করা, প্রজেক্টের <code>.env</code> ফাইলে লাইন লেখা, <code>php.ini</code>-তে লাইন যোগ করা, সার্ভিসের পোর্ট বদলানো বা সাইট সেট আপ করার আগে {name} একটি প্রশ্ন দেখায়। কোনো কমান্ড, মান বা <b>যা ব্যবহার করে</b>-এর কোনো এন্ট্রি সরিয়ে ফেলতে প্রশ্ন করা হয় না।</td></tr>
 <tr><td><b>এজেন্টরা প্রোগ্রাম ইনস্টল করতে পারে</b></td><td>কখনো নয়</td><td><code>install</code>। <b>প্রতিবার আমাকে জিজ্ঞাসা করুন</b> থাকলে {name} প্রতিটি ইনস্টলের জন্য একটি প্রশ্ন দেখায়।</td></tr>
 </tbody>
 </table>
-<p class="note care"><b>এজেন্ট কখনো কোনো কিছু সরিয়ে ফেলতে পারে না।</b> কোনো সাইট, ডেটাবেস, প্রোগ্রাম বা সেটিং নয়: এটা শুধু আপনি পারেন, উইন্ডো থেকে। কোনো টুল বন্ধ থাকলে সেটি এজেন্টকে কারণ জানিয়ে দেয়, যাতে এজেন্ট আপনাকে বলতে পারে।</p>
+<p>{name}-এর কোনো প্রশ্নের জবাব না দিলে দুই মিনিট পর সেটি বন্ধ হয়ে যায়, আর কিছুই বদলায় না। এজেন্টকে তা জানানো হয়, আর সে আবার জিজ্ঞাসা করতে পারে।</p>
+<p class="note care"><b>এজেন্ট কখনো কোনো সাইট, ডেটাবেস বা প্রোগ্রাম সরিয়ে ফেলতে পারে না।</b> কোনো টুল দিয়েই তা করা যায় না; পাবলিক লিংক খোলা, সাইট শেয়ার করা, ব্যাকআপ রিস্টোর করা বা {name} বন্ধ করাও যায় না। কোনো টুল বন্ধ থাকলে সেটি এজেন্টকে কারণ জানিয়ে দেয়, যাতে এজেন্ট আপনাকে বলতে পারে।</p>
+<p class="note">এই সেটিংস শুধু টুলগুলোর জন্য। যে এজেন্ট Terminal-এ কমান্ড লিখতে পারে, সে সেখানে আপনার মতোই <code>{command}</code> কমান্ড চালাতে পারে: সে কী লিখতে পারবে, তা ঠিক হয় এজেন্টের নিজের সেটিংসে।</p>
 </section>
 </article>
 
@@ -1716,14 +2069,14 @@ shop.local</pre>
 <section id="mcp-example">
 <h2>একটি উদাহরণ</h2>
 <figure>
-<div class="mock mid" role="img" aria-label="উদাহরণ হিসেবে আঁকা একটি এজেন্টের সেশন। আপনি জিজ্ঞাসা করেন shop.local কেন 500 দেখাচ্ছে। এজেন্ট {command}-এর status ও logs টুল কল করে, তারপর জানায় যে MySQL 8.4 বন্ধ। আপনি রাজি হলে start কল করে জানায় যে সাইটটি আবার কাজ করছে।">
+<div class="mock mid" role="img" aria-label="উদাহরণ হিসেবে আঁকা একটি এজেন্টের সেশন। আপনি জিজ্ঞাসা করেন shop.local কেন 500 দেখাচ্ছে। এজেন্ট {command}-এর site_check ও logs টুল কল করে, তারপর জানায় যে MySQL 8.4 বন্ধ। আপনি রাজি হলে start কল করে জানায় যে সাইটটি আবার কাজ করছে।">
 <div aria-hidden="true">
 <div class="bar"><span class="lights"><i></i><i></i><i></i></span><span class="title">একটি এজেন্ট, ~/Sites/shop-এ</span></div>
 <div class="chat">
 <div class="say">shop.local 500 দেখাচ্ছে। কেন?</div>
-<div class="call"><i class="tile tiny t-home"><svg><use href="#g-rack"/></svg></i><b>{command}</b> · status</div>
+<div class="call"><i class="tile tiny t-home"><svg><use href="#g-rack"/></svg></i><b>{command}</b> · site_check <span>name: "shop"</span></div>
 <div class="call"><i class="tile tiny t-home"><svg><use href="#g-rack"/></svg></i><b>{command}</b> · logs <span>name: "shop"</span></div>
-<div class="reply">সাইটের লগ শেষ হয়েছে <span class="mono">SQLSTATE[HY000] [2002] Connection refused</span> দিয়ে, আর status-এ <b>MySQL 8.4</b> বন্ধ দেখাচ্ছে। সাইটের ডেটাবেস ওই সার্ভারেই আছে। সাইটটি আর এর দরকারি সার্ভিসগুলো চালু করব?</div>
+<div class="reply">সাইটের লগ শেষ হয়েছে <span class="mono">SQLSTATE[HY000] [2002] Connection refused</span> দিয়ে, আর site_check বলছে <b>MySQL 8.4</b> বন্ধ। সাইটের ডেটাবেস ওই সার্ভারেই আছে। সাইটটি আর এর দরকারি সার্ভিসগুলো চালু করব?</div>
 <div class="say">হ্যাঁ।</div>
 <div class="call"><i class="tile tiny t-home"><svg><use href="#g-rack"/></svg></i><b>{command}</b> · start <span>name: "shop"</span></div>
 <div class="reply">চালু হয়েছে: <span class="mono">shop.local: Running</span>, <span class="mono">MySQL 8.4: Running on port 3306</span>। পেজটি আবার খুলছে।</div>
@@ -1737,7 +2090,8 @@ shop.local</pre>
 <h2>এটি কীভাবে কাজ করে</h2>
 <ol>
 <li>এজেন্ট নিজেই <code>{command} mcp</code> চালু করে। ছোট এই প্রোগ্রামটি স্ট্যান্ডার্ড ইনপুট ও আউটপুট দিয়ে MCP-তে কথা বলে, আর প্রতিটি টুল কল চালু থাকা অ্যাপের কাছে পাঠিয়ে দেয়।</li>
-<li>{name} কলটি <a href="#mcp-allow">এজেন্টরা কী করতে পারে</a>-এর সেটিংসের সঙ্গে মিলিয়ে দেখে, কাজটি করে, তারপর সাধারণ টেক্সটে উত্তর দেয়: <a href="#command">{command} কমান্ড</a> যে লাইনগুলো দেখায়, ঠিক সেগুলোই।</li>
+<li>{name} কলটি <a href="#mcp-allow">এজেন্টরা কী করতে পারে</a>-এর সেটিংসের সঙ্গে মিলিয়ে দেখে, কাজটি করে, তারপর সাধারণ টেক্সটে উত্তর দেয়: <a href="#command">{command} কমান্ড</a> যে লাইনগুলো দেখায়, ঠিক সেগুলোই। যেসব টুল উত্তরে ডেটা দেয়, যেমন সাইটের তথ্য, লগ বা ধরে রাখা মেইল, সেগুলো একই তথ্য JSON হিসেবেও পাঠায়।</li>
+<li>এজেন্ট কোনো কল বাতিল করলে {name} আপনাকে দেখানো প্রশ্নটি বন্ধ করে, ওই কলের জন্য শুরু করা ডাউনলোড থামায়, অথবা সাইট সেট আপের যে ধাপটি চলছে তা থামায়। নতুন প্রজেক্ট বা ক্লোন শেষ পর্যন্ত চলে।</li>
 <li>{name}-এর মাধ্যমে কিছুই এই Mac-এর বাইরে যায় না। উত্তরগুলো দিয়ে এজেন্ট কী করে, সেটা এজেন্টের ব্যাপার: এটি যে লগ পড়ে, তা আপনার বাকি কথাবার্তার মতোই এর নির্মাতার কাছে যায়।</li>
 </ol>
 <p class="note">টুলগুলো কাজ করতে হলে {name} খোলা থাকতে হবে। বন্ধ থাকলে এজেন্টকে বলা হয়: {name} খুলুন, তারপর আবার চেষ্টা করুন।</p>
@@ -1767,7 +2121,7 @@ shop.local</pre>
 <h2>এজেন্ট ছাড়াই চেষ্টা করুন</h2>
 <p>একই কমান্ড Terminal-এও কাজ করে, তাই এভাবে দেখে নিতে পারেন সেটআপ ঠিক আছে কি না:</p>
 <pre><code>echo '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | "{bin}" mcp</code></pre>
-<p>এটি JSON-এর একটি লাইন দেখায়, যাতে নয়টি টুলের নাম আছে। <b>AI এজেন্টদের {name} ব্যবহার করতে দিন</b> চালু করতে ভুলবেন না: তার আগ পর্যন্ত প্রতিটি টুল জানাবে যে এজেন্ট বন্ধ আছে।</p>
+<p>এটি JSON-এর একটি লাইন দেখায়, যাতে টুলগুলোর নাম আছে। <b>AI এজেন্টদের {name} ব্যবহার করতে দিন</b> চালু করতে ভুলবেন না: তার আগ পর্যন্ত প্রতিটি টুল জানাবে যে এজেন্ট বন্ধ আছে।</p>
 </section>
 </article>
 
@@ -1779,19 +2133,37 @@ shop.local</pre>
 <table>
 <thead><tr><th>যা দেখছেন</th><th>সম্ভাব্য কারণ ও যা করবেন</th></tr></thead>
 <tbody>
-<tr><td>"পোর্ট 80 অন্য একটি অ্যাপ ব্যবহার করছে"</td><td>এই Mac-এ অন্য একটি ওয়েব সার্ভার চলছে। সেটি বন্ধ করুন, অথবা সার্ভিসের পেজে <b>পোর্ট … ব্যবহার করুন</b> ক্লিক করে {name}-কে একটি খালি পোর্টে নিয়ে যান। {name} নিজে চালু করেনি এমন কোনো অ্যাপ কখনো বন্ধ করে না।</td></tr>
+<tr><td>"পোর্ট 80 অন্য একটি অ্যাপ ব্যবহার করছে"</td><td>এই Mac-এ অন্য একটি ওয়েব সার্ভার চলছে। সেটি বন্ধ করুন, অথবা সার্ভিসের পেজে <b>পোর্ট … ব্যবহার করুন</b> ক্লিক করে {name}-কে একটি খালি পোর্টে নিয়ে যান। {name} নিজে চালু করেনি এমন কোনো অ্যাপ কখনো বন্ধ করে না। কোন প্রোগ্রাম পোর্টটি ব্যবহার করছে, তার নাম <code>{command} start httpd-2.4</code> বলে দেয়। দেখুন <a href="#moving">MAMP, Herd বা Homebrew থেকে</a>।</td></tr>
+<tr><td>"PostgreSQL 19 পোর্ট 5432 ব্যবহার করছে"</td><td>একটি সার্ভারের দুটি ভার্সনের পোর্ট একই। যেকোনো একটির পেজে <b>পোর্ট … ব্যবহার করুন</b> ক্লিক করুন, তাহলে দুটিই চলবে। দেখুন <a href="#versions">একসাথে একাধিক ভার্সন</a>।</td></tr>
 <tr><td>ব্রাউজার সার্টিফিকেট নিয়ে ওয়ার্নিং দেখায়</td><td>সার্টিফিকেটটি এখনো বিশ্বস্ত নয়: হোমে বা <b>সেটিংস &gt; নেটওয়ার্ক</b>-এ <b>বিশ্বাস করুন</b> ক্লিক করুন। অন্য ডিভাইসের জন্য <a href="#share">একটি ফোন বা অন্য কম্পিউটার</a> দেখুন।</td></tr>
 <tr><td>ঠিকানাটি একেবারেই খোলে না</td><td>নামটি নেটওয়ার্কে জানানো হয়নি। System Settings-এর Privacy &amp; Security-তে {name}-কে, আর Chrome, Brave বা Firefox-কেও <b>লোকাল নেটওয়ার্ক</b>-এর অনুমতি দিন।</td></tr>
 <tr><td>Desktop, Documents বা Downloads-এ ফোল্ডার থাকা কোনো সাইট তার পেজ দেখায় না</td><td>আপনি অনুমতি না দেওয়া পর্যন্ত macOS এই ফোল্ডারগুলো অ্যাপের জন্য বন্ধ রাখে। System Settings-এর Privacy &amp; Security &gt; <b>Files &amp; Folders</b>-এ {name}-এর জন্য ফোল্ডারটি চালু করুন, অথবা সাইটটি অন্য কোনো ফোল্ডারে রাখুন। দেখুন <a href="#permissions">অনুমতি ও নোটিফিকেশন</a>।</td></tr>
 <tr><td>সার্ভার বন্ধ হলে কোনো নোটিফিকেশন আসে না</td><td>{name}-এর নোটিফিকেশন বন্ধ আছে, অথবা আপনি এখনো অনুমতি দেননি: কোনটি হয়েছে তা <b>সেটআপ পরীক্ষা</b>-য় দেখা যায়, আর <a href="#notifications">নোটিফিকেশন চালু করুন</a>-এ ধাপগুলো আছে।</td></tr>
 <tr><td>একটি পেজ বলছে সাইটটি বন্ধ</td><td>সাইটে <b>চালু করুন</b>, অথবা <b>ব্রাউজারে খুলুন</b> ক্লিক করুন।</td></tr>
 <tr><td>"এই সাইটটি সার্ভ হচ্ছে না"</td><td>সাইটের ফোল্ডার সরানো হয়েছে বা নাম বদলানো হয়েছে। সাইটের পেজে <b>ফোল্ডার বেছে নিন</b> ক্লিক করুন।</td></tr>
-<tr><td>"… ব্যবহার করে, যা ইনস্টল করা নেই"</td><td>সাইটটি এমন একটি সার্ভিস চায় যা এই Mac-এ নেই: এর ডেটাবেসের সার্ভার, <b>যা ব্যবহার করে</b>-এ যোগ করা কোনো সার্ভিস, অথবা এর সেভ করা সেটআপে লেখা কোনো সার্ভিস। সাইটের পেজে <b>যা ব্যবহার করে</b>-এর নিচে সেটির পাশে <b>… ইনস্টল করুন</b> ক্লিক করুন।</td></tr>
+<tr><td>"… ব্যবহার করে, যা ইনস্টল করা নেই"</td><td>সাইটটি এমন একটি সার্ভিস চায় যা এই Mac-এ নেই: এর ডেটাবেসের সার্ভার, <b>যা ব্যবহার করে</b>-এ যোগ করা কোনো সার্ভিস, অথবা এর সেভ করা সেটআপে লেখা কোনো সার্ভিস। সাইটের পেজের ওপরে <b>সমস্যা আছে</b>-এর নিচে <b>… ইনস্টল করুন</b> ক্লিক করুন।</td></tr>
 <tr><td>অ্যাপ সাইটে ওয়েব সার্ভারের একটি এরর দেখায়</td><td>অ্যাপটি তার পোর্টে লিসেন করছে না। <b>লগ</b>-এ <b>Server</b> কমান্ডের আউটপুট পড়ুন, আর দেখুন অ্যাপটি <code>PORT</code>-এ দেওয়া পোর্ট ব্যবহার করছে কি না।</td></tr>
 <tr><td>nginx-এ যাওয়ার পর রিরাইট কাজ করছে না</td><td>nginx <code>.htaccess</code> পড়ে না। রুলগুলো সাইটের পেজে <b>রিরাইট রুল</b>-এ লিখুন, অথবা Apache-তে ফিরে যান।</td></tr>
 <tr><td>Terminal-এর <code>php</code> {name}-এর নয়</td><td><b>Terminal-এ {name}-এর টুল ব্যবহার করুন</b> চালু করুন এবং একটি নতুন Terminal উইন্ডো খুলুন।</td></tr>
 <tr><td>"{name} is not running. Open it, then try again."</td><td><code>{command}</code> কমান্ড আর এজেন্টদের টুল কাজ করে শুধু অ্যাপ খোলা থাকলে। {name} খুলুন।</td></tr>
 <tr><td>এজেন্ট বলছে এজেন্ট বন্ধ আছে</td><td><b>সেটিংস &gt; Terminal ও এজেন্ট</b>-এ <b>AI এজেন্টদের {name} ব্যবহার করতে দিন</b> চালু করুন।</td></tr>
+</tbody>
+</table>
+</section>
+<section id="trouble-site">
+<h2>সাইটে এরর দেখাচ্ছে</h2>
+<p>প্রতিটি সমস্যায় প্রথমে যে কমান্ড চালাবেন। <code>shop</code>-এর জায়গায় আপনার সাইটের নাম দিন।</p>
+<table>
+<thead><tr><th>যা দেখছেন</th><th>প্রথমে যা লিখবেন</th><th>সম্ভাব্য কারণ ও যা করবেন</th></tr></thead>
+<tbody>
+<tr><td>500, অথবা আপনার প্রজেক্টের একটি এরর পেজ</td><td><code>{command} logs shop --filter error</code></td><td>প্রজেক্টের নিজের কোড একটি এররে থেমে গেছে; কোথায়, তা লগের শেষ লাইনগুলোতে লেখা থাকে। ক্লোন করার পর অনেক সময় প্যাকেজ বা অ্যাপের কী থাকে না: <code>{command} site check shop</code>।</td></tr>
+<tr><td>502, অথবা 503, কিন্তু সাইটটি বন্ধ আছে বলা পেজটি নেই</td><td><code>{command} site commands shop</code></td><td>ওয়েব সার্ভার সাইটের নিজের সার্ভার থেকে কোনো সাড়া পাচ্ছে না। সেটি চলছে না, অথবা সাইটের পোর্ট ছাড়া অন্য পোর্টে লিসেন করছে: সাইটের পোর্ট <code>{command} site port shop</code> দেখায়। PHP সাইটে এর মানে একটি PHP প্রসেস বন্ধ হয়ে গেছে: <code>{command} logs shop</code> পড়ুন।</td></tr>
+<tr><td>ফোল্ডারে 403</td><td><code>{command} site info shop</code></td><td>ফোল্ডারে <code>index.php</code> বা <code>index.html</code> নেই, আর কোনো ফোল্ডারের ফাইলের তালিকা দেখানো হয় না। Laravel ও Symfony-র ক্ষেত্রে দেখুন, সাইটের পেজে <b>পাবলিক ফোল্ডার</b>-এ <code>public</code> দেওয়া আছে কি না। <b>স্ট্যাটিক ফাইল</b> ধরনের সাইট PHP পেজেও 403 দেয়। ব্রাউজার কোন ফোল্ডারটি দেখে, তা উত্তরের <code>web root</code> লাইনে লেখা থাকে।</td></tr>
+<tr><td>ডেটাবেস বা ক্যাশ থেকে "Connection refused"</td><td><code>{command} connections shop</code></td><td>সার্ভারটি বন্ধ, অথবা <code>.env</code>-এ সার্ভারের পোর্টের বদলে অন্য পোর্ট লেখা আছে। <code>{command} start shop</code> দিয়ে সাইটটি চালু করুন, অথবা <code>{command} site write-env shop</code> দিয়ে সঠিক মানগুলো লিখুন।</td></tr>
+<tr><td>জব কিউতেই থেকে যায়, অথবা শিডিউল করা কাজ কখনো শুরু হয় না</td><td><code>{command} site commands shop</code></td><td>কোনো ওয়ার্কার বা শিডিউলার চলছে না। কোন কমান্ড যোগ করলে ভালো হয়, তা উত্তরের শেষে লেখা থাকে। কমান্ড চলে শুধু সাইট চালু থাকলে। দেখুন <a href="#commands">ওয়ার্কার ও অন্যান্য কমান্ড</a>।</td></tr>
+<tr><td>"Class "Redis" not found", অথবা Composer একটি <code>ext-</code> প্যাকেজ চায়</td><td><code>{command} php ext 8.5</code></td><td>সাইটের PHP ভার্সনে এক্সটেনশনটি বন্ধ আছে: <code>{command} php ext on redis 8.5</code>। তালিকায় না থাকলে ওই ভার্সনে এটি নেই: <a href="#languages-lines">কোন PHP ভার্সনে কী নেই</a>।</td></tr>
+<tr><td>ফোনে শেয়ার করা সাইট খোলে না</td><td><code>{command} check</code></td><td>ফোনটি এই Mac-এর সঙ্গে একই নেটওয়ার্কে থাকতে হবে; অনেক গেস্ট নেটওয়ার্কে এক ডিভাইস থেকে অন্য ডিভাইসে যাওয়া যায় না। একাধিক নেটওয়ার্ক থাকলে <b>সেটিংস &gt; নেটওয়ার্ক</b>-এর <b>যে নেটওয়ার্কে শেয়ার হবে</b>-এ সঠিকটি বেছে নিন। এই Mac-এর ফায়ারওয়াল চালু থাকলে সেটিকে ওয়েব সার্ভারের জন্য বাইরে থেকে আসা কানেকশনের অনুমতি দিতে হবে: <a href="#permissions">অনুমতি ও নোটিফিকেশন</a>।</td></tr>
+<tr><td>{name} কোনো একটি কাজ করতে পারে কি না জানতে চান</td><td><code>{command} features</code></td><td>{name} যা যা করতে পারে, প্রতিটি তার কমান্ডসহ দেখায়, আর যা এতে নেই তাও।</td></tr>
 </tbody>
 </table>
 </section>
@@ -1852,7 +2224,7 @@ shop.local</pre>
 <li>আগে না করে থাকলে চালু করতে, বা বন্ধ করতে: System Settings &gt; <b>Notifications</b> খুলুন, অ্যাপের তালিকায় <b>{name}</b> বেছে নিন, এবং <b>Allow notifications</b> সুইচটি বদলান।</li>
 <li><b>Alert Style</b>-এর নিচে <b>Temporary</b> (নিজে থেকে চলে যায়) বা <b>Persistent</b> (আপনি বন্ধ না করা পর্যন্ত থাকে) বেছে নিন।</li>
 </ol>
-<p class="note">macOS একবার জিজ্ঞাসা করার পরই {name} System Settings-এর তালিকায় আসে। নোটিফিকেশন বন্ধ থাকলে <a href="#window-menubar">মেনু বারের আইকন</a> একই কথা জানায়: কোনো সমস্যা থাকলে এতে একটি বিস্ময়চিহ্ন দেখা যায়। {name} সামনে খোলা থাকলেও নোটিফিকেশন দেখানো হয়। Do Not Disturb-এর মতো কোনো Focus চালু থাকলে নোটিফিকেশন তখন দেখায় না; সেটি Notification Center-এ থেকে যায়।</p>
+<p class="note">macOS একবার জিজ্ঞাসা করার পরই {name} System Settings-এর তালিকায় আসে। নোটিফিকেশন বন্ধ থাকলে <a href="#window-menubar">মেনু বারের আইকন</a> একই কথা জানায়: কিছু নষ্ট হলে, বা যা চলার কথা তা বন্ধ থাকলে, এতে একটি বিস্ময়চিহ্ন দেখা যায়। {name} সামনে খোলা থাকলেও নোটিফিকেশন দেখানো হয়। Do Not Disturb-এর মতো কোনো Focus চালু থাকলে নোটিফিকেশন তখন দেখায় না; সেটি Notification Center-এ থেকে যায়।</p>
 </section>
 </article>
 
@@ -1865,7 +2237,7 @@ shop.local</pre>
 <li>{name}-এর কোনো অ্যাকাউন্ট নেই এবং এটি কিছুই ট্র্যাক করে না।</li>
 <li>প্রতিটি সার্ভার শুধু এই Mac-এর ভেতরে লিসেন করে। অন্য ডিভাইস থেকে শুধু আপনার শেয়ার করা সাইটগুলোই খোলা যায়, আর কোনো সাইট ইন্টারনেট থেকে খোলা যায় শুধু যতক্ষণ এর <b>পাবলিক লিংক</b> চালু থাকে।</li>
 <li>সার্টিফিকেটটি শুধু <code>.local</code> ঠিকানার জন্য কাজ করে, আর এর প্রাইভেট কী কখনো এই Mac-এর বাইরে যায় না।</li>
-<li>আপনি চালু না করা পর্যন্ত AI এজেন্টের সুবিধা বন্ধ থাকে, আর এজেন্টরা কখনো কোনো কিছু সরিয়ে ফেলতে পারে না।</li>
+<li>আপনি চালু না করা পর্যন্ত AI এজেন্ট বন্ধ থাকে। এজেন্টের টুল কোনো সাইট, ডেটাবেস বা প্রোগ্রাম সরিয়ে ফেলতে পারে না; এজেন্ট কী কী বদলাতে পারে, তা আছে <a href="#mcp-allow">এজেন্টরা কী করতে পারে</a> অংশে।</li>
 <li>এই গাইড এই Mac-এরই একটি পেজ। এটি বাইরে থেকে কিছু লোড করে না, আর এর সার্চও পেজের ভেতরেই চলে।</li>
 <li>{name} বিনামূল্যের ও ওপেন সোর্স। <b>Help &gt; লাইসেন্স</b> এর লাইসেন্স দেখায়।</li>
 </ul>

@@ -21,13 +21,14 @@ import Testing
     let (http, https, base, port) = (16722, 16723, 16980, 16721)
     let program = try #require(locations.installed("valkey"))
     let server = ServiceProcess(ServiceKind.valkey.command(program, port: port, in: locations))
+    let tag = UUID().uuidString.prefix(6).lowercased()
     var site = Site(
-      name: "ct-pca-\(UUID().uuidString.prefix(6).lowercased())",
+      name: "ct-pca-\(tag)",
       folder: try #require(locations.installed("phpcacheadmin")).directory,
-      php: PHP.toolLine(in: locations))
+      extraNames: ["ct-more-\(tag).local", "ct-not-\(tag).local"], php: PHP.toolLine(in: locations))
     site.environment = ServiceKind.cacheAdminSettings(
       [(.valkey, "Valkey of the test", port), (.memcached, "Memcached of the test", 16724)],
-      in: locations)
+      names: Array(site.names.prefix(2)), in: locations)
     #expect(site.environment?["PCA_REDIS_0_PORT"] == "\(port)")
     #expect(site.environment?["PCA_MEMCACHED_0_NAME"] == "Memcached of the test")
     let web = WebServer(
@@ -52,6 +53,15 @@ import Testing
       #expect(page.contains("lamp:seen"))
       for complaint in ["Deprecated", "Fatal error", "Warning", "No users are defined"] {
         #expect(!page.contains(complaint), "\(complaint)")
+      }
+      for (name, isAllowed) in zip(site.names, [true, true, false]) {
+        let answer = try Tool.run(
+          "/usr/bin/curl",
+          [
+            "-sS", "-m", "30", "-k", "-o", "/dev/null", "-w", "%{http_code}", "--resolve",
+            "\(name):\(https):127.0.0.1", "https://\(name):\(https)/?dashboard=redis",
+          ])
+        #expect((answer == "200") == isAllowed, "\(name): \(answer)")
       }
       #expect(files.fileExists(atPath: locations.service("phpcacheadmin/tmp/twig").path))
       #expect(!files.fileExists(atPath: site.folder.appending(path: "tmp").path))

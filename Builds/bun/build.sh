@@ -1,9 +1,9 @@
 #!/bin/sh
-VERSION=1.4.5
+VERSION=1.5.0
 URL=https://github.com/oven-sh/bun/releases/download/bun-v$VERSION/bun-darwin-aarch64.zip
-SHA256=b5d6bc2e13caf14e57c89661e89efd073ff16165b41bfe43882616410609cd10
+SHA256=f194c2c97c18cf3b1e55b5be86bcc6f31d8fb614e196da266986df44027e6e67
 LICENCE_URL=https://raw.githubusercontent.com/oven-sh/bun/bun-v$VERSION/LICENSE.md
-LICENCE_SHA256=362fe32c954ec829240bd7429c53d705eef08c6bfa45ffc2d02005f857cba4dd
+LICENCE_SHA256=16f24303cf09bbea532339982d76693e126fc8baa86238279419fa86926eb1ff
 
 . "$(dirname "$0")/../common.sh"
 

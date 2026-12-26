@@ -1,5 +1,6 @@
 import CryptoKit
 import Foundation
+import Synchronization
 
 // note: one download of a program. An archive is unpacked into `into`, without its first `strip`
 // folders, taking `only` and leaving out `without`; with `name` the download is kept as that one
@@ -130,6 +131,7 @@ public struct Catalog: Sendable {
     let whole = sizes.values.reduce(0, +)
     var before: Int64 = 0
     for (number, part) in parts.enumerated() {
+      if Task.isCancelled { throw URLError(.cancelled) }
       let folder = try Self.place(part.into ?? "", in: made)
       try files.createDirectory(at: folder, withIntermediateDirectories: true)
       if let text = part.text, let name = part.name {
@@ -225,24 +227,30 @@ public struct Catalog: Sendable {
   ) async throws -> URL {
     guard let url = Self.remote(address) else { return try Self.place(address, in: folder) }
     let watch = Watch()
-    let response: URLResponse = try await withCheckedThrowingContinuation { going in
-      let task = URLSession.shared.downloadTask(with: url) { downloaded, response, error in
-        watch.seen = nil
-        going.resume(
-          with: Result {
-            guard let downloaded, let response else { throw error ?? URLError(.unknown) }
-            try FileManager.default.moveItem(at: downloaded, to: file)
-            return response
-          })
+    let response: URLResponse = try await withTaskCancellationHandler {
+      try await withCheckedThrowingContinuation { going in
+        let task = URLSession.shared.downloadTask(with: url) { downloaded, response, error in
+          watch.seen = nil
+          going.resume(
+            with: Result {
+              guard let downloaded, let response else { throw error ?? URLError(.unknown) }
+              try FileManager.default.moveItem(at: downloaded, to: file)
+              return response
+            })
+        }
+        watch.seen = task.observe(\.countOfBytesReceived) { task, _ in
+          let received = task.countOfBytesReceived
+          guard received - watch.last >= 1 << 18 || received == task.countOfBytesExpectedToReceive
+          else { return }
+          watch.last = received
+          told(received)
+        }
+        watch.download.withLock { $0 = task }
+        task.resume()
+        if Task.isCancelled { task.cancel() }
       }
-      watch.seen = task.observe(\.countOfBytesReceived) { task, _ in
-        let received = task.countOfBytesReceived
-        guard received - watch.last >= 1 << 18 || received == task.countOfBytesExpectedToReceive
-        else { return }
-        watch.last = received
-        told(received)
-      }
-      task.resume()
+    } onCancel: {
+      watch.download.withLock { $0?.cancel() }
     }
     guard (response as? HTTPURLResponse).map({ $0.statusCode == 200 }) ?? true else {
       throw CatalogError.changedOrMoved(url.host() ?? address)
@@ -258,5 +266,6 @@ public struct Catalog: Sendable {
   private final class Watch: @unchecked Sendable {
     var seen: NSKeyValueObservation?
     var last = Int64(-1 << 18)
+    let download = Mutex<URLSessionDownloadTask?>(nil)
   }
 }

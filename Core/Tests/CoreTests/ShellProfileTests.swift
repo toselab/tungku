@@ -42,13 +42,14 @@ import Testing
     defer { try? files.removeItem(at: home) }
     try files.createDirectory(at: home, withIntermediateDirectories: true)
     let first = ShellProfile.others(home: home, appName: "App")
-    #expect(first.map(\.file.lastPathComponent) == [".bash_profile"])
+    #expect(first.map(\.file.lastPathComponent) == [".bash_profile", ".zshenv"])
     try "export A=1\n".write(
       to: home.appending(path: ".profile"), atomically: true, encoding: .utf8)
     try files.createDirectory(
       at: home.appending(path: ".config/fish"), withIntermediateDirectories: true)
     let shells = ShellProfile.others(home: home, appName: "App")
-    #expect(shells.map(\.id) == ["bash", "fish"])
+    #expect(shells.map(\.id) == ["bash", "fish", "zshenv"])
+    #expect(shells[2].file.path == home.appending(path: ".zshenv").path)
     #expect(shells[0].file.lastPathComponent == ".profile")
     #expect(shells[1].file.path.hasSuffix(".config/fish/conf.d/app.fish"))
     let folder = URL(filePath: "/a b/bin")
@@ -60,10 +61,14 @@ import Testing
     #expect(
       try String(contentsOf: shells[1].file, encoding: .utf8)
         .contains("set -gx PATH \"/a b/bin\" $PATH"))
+    let path = try Tool.run(
+      "/usr/bin/env", ["ZDOTDIR=\(home.path)", "/bin/zsh", "-c", "print -r -- $PATH"])
+    #expect(path.hasPrefix("/a b/bin:"), "a shell that is not interactive")
     for shell in shells {
       try ShellProfile.set(false, shell.lines(for: folder, appName: "App"), in: shell.file)
     }
     #expect(try String(contentsOf: shells[0].file, encoding: .utf8) == "export A=1\n")
     #expect(!files.fileExists(atPath: shells[1].file.path))
+    #expect(!ShellProfile.has(shells[2].lines(for: folder, appName: "App"), in: shells[2].file))
   }
 }

@@ -13,7 +13,7 @@ One free, open-source app for all your local development: it runs the web server
 Tungku runs your sites on your own Mac. Pick a folder and it becomes a site at its own `.local` address, over HTTPS, with the web server, language and database it needs.
 
 - **More than thirty programs:** Apache and nginx; PHP, Node.js, Python, Ruby, Go, Rust, Java and more; PostgreSQL, MySQL, MariaDB, MongoDB, Valkey and Redis.
-- **Several versions side by side:** one site on PHP 8.3, the next on 8.5.
+- **Several versions side by side:** one site on PHP 8.3, the next on 8.5. Node.js, Python, Ruby, MySQL, MariaDB, PostgreSQL and MongoDB come in several versions too, and each version of a server has its own port and its own data.
 - **New projects in one step:** Laravel, Symfony, WordPress, Next.js, Vite, Django, Phoenix, ASP.NET Core, Deno, Go or Rust, or an empty PHP or static HTML site, with a missing language installed on the same click.
 - **A native Mac app:** everything runs directly on macOS; install Tungku and you need nothing else.
 - **Private:** no account, no tracking, and nothing answers another device until you share a site.

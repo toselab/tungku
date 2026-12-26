@@ -15,6 +15,11 @@ enum Apache {
     "\"\(text.replacing("\\", with: "\\\\").replacing("\"", with: "\\\""))\""
   }
 
+  static let compressed = [
+    "text/html", "text/plain", "text/css", "text/javascript", "text/xml", "application/javascript",
+    "application/json", "application/xml", "application/manifest+json", "image/svg+xml",
+  ]
+
   static let localNetwork = [
     "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "169.254.0.0/16", "fe80::/10", "fc00::/7",
   ]
@@ -42,9 +47,16 @@ enum Apache {
   static let authorityPath = "/.well-known/local-authority.crt"
 
   static func stoppedPage(_ address: String, _ hint: String) -> String {
-    let (title, text) = Wording.$isPlain.withValue(false) {
-      (localized("\(address) is stopped"), localized("\(hint) This page then opens the site."))
+    Wording.$isPlain.withValue(false) {
+      page(localized("\(address) is stopped"), localized("\(hint) This page then opens the site."))
     }
+  }
+
+  static func page(withoutPHP line: String, _ address: String) -> String {
+    Wording.$isPlain.withValue(false) { page(address, localized("PHP \(line) is not installed.")) }
+  }
+
+  private static func page(_ title: String, _ text: String) -> String {
     let page =
       "<!doctype html><meta name=color-scheme content='light dark'>"
       + "<meta http-equiv=refresh content=3><title>\(title)</title>"
@@ -78,15 +90,17 @@ enum Apache {
     }
     lines += [
       "TypesConfig conf/mime.types",
+      "AddType application/manifest+json .webmanifest",
       "LogFormat \"%v %h %l %u %t \\\"%r\\\" %>s %b %D\" site",
       "CustomLog \(quoted(logs.appending(path: "apache-access.log").path)) site",
       "DirectoryIndex index.php index.html",
       "SSLSessionCache \(quoted("shmcb:\(instance.appending(path: "run/ssl_scache").path)(512000)"))",
       "Protocols h2 http/1.1",
       "ServerTokens Prod",
+      "DeflateAlterETag NoChange",
       "ProxyTimeout 300",
       "LimitRequestBody \(uploadMegabytes * 1_048_576)",
-      "<If \"%{HTTP:Content-Length} -gt \(uploadMegabytes * 1_048_576)\">",
+      "<If \"req_novary('Content-Length') -gt \(uploadMegabytes * 1_048_576)\">",
       "  Redirect 413 /",
       "</If>",
       "<Directory />",
@@ -114,7 +128,9 @@ enum Apache {
     for site in sites {
       let folder = quoted(site.documentRoot.path)
       let isStopped = stopped.contains(site.name)
-      let passedOn = isStopped ? nil : site.proxy ?? (site.usesNginx ? nginxPort : nil)
+      let missing = site.proxy == nil ? site.php.flatMap { phpPorts[$0] == nil ? $0 : nil } : nil
+      let passedOn =
+        isStopped || missing != nil ? nil : site.proxy ?? (site.usesNginx ? nginxPort : nil)
       let own = "balancer://\(site.name)/"
       let ownLogs = ["error", "access"].map {
         quoted(logs.appending(path: "site-\(site.name)-\($0).log").path)
@@ -135,7 +151,7 @@ enum Apache {
           ]
         }
         ?? ["  DocumentRoot \(folder)", "  RedirectMatch 403 \"/\\.(?!well-known(/|$))\""]
-        + (site.php.flatMap { phpPorts[$0] } == nil
+        + (site.php == nil
           ? ["  RedirectMatch 403 \"(?i)\\.php$\""] : [])
         + (site.environment ?? [:]).sorted { $0.key < $1.key }.map {
           "  SetEnv \($0.key) \(quoted($0.value))"
@@ -144,10 +160,10 @@ enum Apache {
       let serve =
         wakes.map { ["  ProxyPreserveHost On", "  ProxyPass / http://127.0.0.1:\($0)/"] }
         ?? (isStopped
-          ? [
-            "  ErrorDocument 503 \(quoted(stoppedPage(site.address, stoppedHint)))",
-            "  Redirect 503 /",
-          ] : whenStarted)
+        ? stoppedPage(site.address, stoppedHint)
+        : missing.map {
+          page(withoutPHP: $0, site.address)
+        }).map { ["  ErrorDocument 503 \(quoted($0))", "  Redirect 503 /"] } ?? whenStarted
       let offered = site.isShared && !isStopped ? deviceCertificate : nil
       let certificateLines =
         offered.map {
@@ -186,7 +202,8 @@ enum Apache {
       if passedOn != nil { continue }
       lines += [
         "<Directory \(quoted(literal(site.documentRoot.path)))>",
-        "  Options FollowSymLinks Indexes",
+        "  Options FollowSymLinks",
+        "  AddOutputFilterByType DEFLATE \(compressed.joined(separator: " "))",
         "  AllowOverride All",
         "  Require local",
       ]
@@ -196,6 +213,7 @@ enum Apache {
           "  DirectoryIndex index.php index.html",
           "  CGIPassAuth On",
           "  SetEnv proxy-sendcl 1",
+          "  SetEnv PHP_ADMIN_VALUE \(quoted("error_log=\(PHP.log(of: site, in: logs).path)"))",
           "  <FilesMatch \"(?i)\\.php$\">",
           "    <If \"-f %{REQUEST_FILENAME}\">",
           "      SetHandler \"proxy:fcgi://127.0.0.1:\(port)\"",

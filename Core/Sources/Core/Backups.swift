@@ -19,6 +19,20 @@ public enum Backups {
       .compactMap { list(in: folder.appending(path: $0)).first?.date }.max()
   }
 
+  public static func all(
+    in locations: Locations
+  ) -> [(server: String, database: String, backup: Backup)] {
+    let names = { (folder: URL) in
+      ((try? FileManager.default.contentsOfDirectory(atPath: folder.path)) ?? []).sorted()
+    }
+    return names(locations.backups).flatMap { server in
+      names(locations.backups.appending(path: server)).flatMap { database in
+        list(in: folder(server: server, database: database, in: locations))
+          .map { (server, database, $0) }
+      }
+    }
+  }
+
   public static func list(in folder: URL) -> [Backup] {
     let files = FileManager.default
     return ((try? files.contentsOfDirectory(atPath: folder.path)) ?? [])

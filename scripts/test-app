@@ -15,7 +15,7 @@ if [ -n "${TEXTS_LANGUAGE:-}" ]; then
   defaults write "$suite" language "$TEXTS_LANGUAGE"
   rm -rf .work/build/snapshots
   xcodebuild test -project App.xcodeproj -scheme App \
-    -derivedDataPath .work/build/DerivedData "$@" >"$log" 2>&1
+    -derivedDataPath .work/build/DerivedData -packageAuthorizationProvider netrc "$@" >"$log" 2>&1
   defaults delete "$suite" language
   rm -rf ".work/build/snapshots-$TEXTS_LANGUAGE"
   cp -R .work/build/snapshots ".work/build/snapshots-$TEXTS_LANGUAGE"
@@ -23,7 +23,7 @@ if [ -n "${TEXTS_LANGUAGE:-}" ]; then
   exit 0
 fi
 if xcodebuild test -project App.xcodeproj -scheme App \
-  -derivedDataPath .work/build/DerivedData "$@" >"$log" 2>&1; then
+  -derivedDataPath .work/build/DerivedData -packageAuthorizationProvider netrc "$@" >"$log" 2>&1; then
   grep -E "Test run with" "$log" | tail -1
 else
   grep -E "error:|recorded an issue|failed|Test run with" "$log" | head -40

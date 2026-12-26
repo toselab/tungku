@@ -11,13 +11,25 @@ public struct SetupStep: Identifiable, Equatable, Sendable {
 // files in its folder. Each step is one command run in that folder with the app's commands; a
 // step whose result is already there (vendor, node_modules, .env) is left out.
 public enum ProjectSetup {
+  // note: a project of Yarn, which the app does not bring, gets its packages from npm.
+  public static func packageManager(of folder: URL) -> (name: String, lockFile: String?) {
+    let known = [
+      ("pnpm", "pnpm-lock.yaml"), ("bun", "bun.lock"), ("bun", "bun.lockb"),
+      ("npm", "package-lock.json"), ("npm", "yarn.lock"),
+    ]
+    let found = known.first {
+      FileManager.default.fileExists(atPath: folder.appending(path: $0.1).path)
+    }
+    return found.map { ($0.0, $0.1) } ?? ("npm", nil)
+  }
+
   public static func steps(in folder: URL, hasDatabase: Bool) -> [SetupStep] {
     let files = FileManager.default
     let has = { (name: String) in files.fileExists(atPath: folder.appending(path: name).path) }
     let text = { (name: String) in
       try? String(contentsOf: folder.appending(path: name), encoding: .utf8)
     }
-    let node = has("pnpm-lock.yaml") ? "pnpm" : has("bun.lock") || has("bun.lockb") ? "bun" : "npm"
+    let node = packageManager(of: folder).name
     let scripts =
       (text("package.json")?.data(using: .utf8))
       .flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: Any] }
@@ -82,9 +94,67 @@ public enum ProjectSetup {
     process.environment = environment
     (process.standardOutput, process.standardError) = (output, output)
     process.standardInput = FileHandle.nullDevice
-    return await withCheckedContinuation { done in
-      process.terminationHandler = { done.resume(returning: $0.terminationStatus) }
-      do { try process.run() } catch { done.resume(returning: -1) }
+    return await withTaskCancellationHandler {
+      await withCheckedContinuation { done in
+        guard !Task.isCancelled else { return done.resume(returning: -1) }
+        process.terminationHandler = { done.resume(returning: $0.terminationStatus) }
+        do { try process.run() } catch { return done.resume(returning: -1) }
+        if Task.isCancelled { process.terminate() }
+      }
+    } onCancel: {
+      if process.isRunning { process.terminate() }
+    }
+  }
+}
+
+// note: the ranges composer.json and package.json write: ^ ~ comparisons, 8.2.*, 7.4 - 8.3, a
+// comma or a space for "and", || for "or". Read a little wider than their own tools read them
+// (a bare 8.2 is every 8.2), and nil for what is not understood: no answer is better than a
+// false one.
+public enum VersionRange {
+  public static func allows(
+    _ version: String, by range: String, isNode: Bool = false
+  ) -> Bool? {
+    let own = numbers(version)
+    var isAllowed = false
+    for part in range.replacing("||", with: "|").split(
+      separator: "|", omittingEmptySubsequences: false)
+    {
+      let text = part.replacing(/(\S+)\s+-\s+(\S+)/) { ">=\($0.1) <=\($0.2)" }
+        .replacing(/(>=|<=|!=|==|[<>=^~])\s+/) { "\($0.1)" }
+      let asked = text.split { $0 == "," || $0.isWhitespace }
+      let met = asked.map { holds($0, own, isNode: isNode) }
+      guard !met.isEmpty, met.allSatisfy({ $0 != nil }) else { return nil }
+      isAllowed = isAllowed || met.allSatisfy { $0 == true }
+    }
+    return isAllowed
+  }
+
+  private static func numbers(_ version: some StringProtocol) -> [Int] {
+    version.split(separator: ".").prefix { $0.allSatisfy(\.isNumber) }.compactMap { Int($0) }
+  }
+
+  private static func holds(_ asked: Substring, _ own: [Int], isNode: Bool) -> Bool? {
+    if asked == "*" || asked == "x" { return true }
+    let form = /(>=|<=|!=|==|[<>=^~])?v?(\d+(?:\.\d+)*)(\.[*xX])*(?:[-@+][\w.-]+)?/
+    guard let match = asked.wholeMatch(of: form) else { return nil }
+    let wanted = numbers(match.2)
+    let isFrom = { (low: [Int]) in !own.lexicographicallyPrecedes(low) || own.starts(with: low) }
+    let starts = own.starts(with: wanted)
+    let isBelow = { (count: Int) in
+      let kept = Array(wanted.prefix(max(1, count)))
+      return own.lexicographicallyPrecedes(kept.dropLast() + [kept.last! + 1])
+    }
+    return switch match.1 {
+    case ">=": isFrom(wanted)
+    case ">": isFrom(wanted) && own != wanted
+    case "<": own.lexicographicallyPrecedes(wanted) && !starts
+    case "<=": own.lexicographicallyPrecedes(wanted) || starts
+    case "!=": !starts
+    case "^": isFrom(wanted) && isBelow(wanted.first == 0 ? 2 : 1)
+    case "~":
+      isFrom(wanted) && isBelow(isNode ? min(2, wanted.count) : wanted.count - 1)
+    default: starts
     }
   }
 }

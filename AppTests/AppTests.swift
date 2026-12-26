@@ -120,6 +120,12 @@ import Testing
       "MySQL 8.4", id: "mysql-8.4", ran: false, log: file.appendingPathExtension("none"),
       service: "mysql-8.4")
     #expect(never.title == "MySQL 8.4 did not start" && never.body == "Its log is empty.")
+    let clean = own.replacing("Stopped unexpectedly (status 1)", with: "Ended by itself (status 0)")
+    try Data("done\n\(clean)\n".utf8).write(to: file)
+    let done = Notice.ended(
+      "Worker of shop", id: "command shop-worker", ran: false, cleanly: true, log: file)
+    #expect(done.title == "Worker of shop ended by itself")
+    #expect(done.body == "\(appName) did not start it again. Last in its log: done")
     let other = Notice(id: "link shop", what: "shop", title: "ended", body: "")
     #expect(Notices.gathered([ran, other]) == [ran, other])
     let both = Notices.gathered([ran, other, never])
@@ -205,10 +211,16 @@ import Testing
       LogsView.merged(sampled, least: .error).lines.map(\.text)
         == ["sample  PHP Fatal error:  Uncaught Exception in /site/index.php:3"])
     #expect(LogsView.merged(sampled, least: .error, since: .now).lines.isEmpty)
+    #expect(LogsView.lastWritten(of: model.logSources)?.title == "a-sample.log")
     try await snapshot(MainView(model: model), named: "main-logs-levels", settle: .seconds(1))
     let empty = model.logFolder.appending(path: "a-empty.log")
     try Data().write(to: empty)
+    #expect(LogsView.lastWritten(of: model.logSources)?.title == "a-sample.log")
+    model.selection = .home
+    model.show(log: empty)
+    #expect(model.selection == .logs && model.wantedLog == empty)
     try await snapshot(MainView(model: model), named: "main-logs-empty", settle: .seconds(1))
+    #expect(model.wantedLog == nil)
     try FileManager.default.removeItem(at: sample)
     try FileManager.default.removeItem(at: empty)
     model.selection = .service(valkey.id)
@@ -225,7 +237,7 @@ import Testing
     #expect(started.status == 0 && started.text == "Valkey 9: Running on port 16382")
     #expect(await ask("status").text.contains("service\tvalkey-9\tValkey 9\t127.0.0.1:16382"))
     let followed = await ask("logs", "valkey-9", "-f")
-    #expect(followed.run == ["/usr/bin/tail", "-n", "50", "-f", valkey.log.path])
+    #expect(followed.run?.suffix(5) == ["/usr/bin/tail", "-n", "50", "-f", valkey.log.path])
     #expect(await ask("stop", "nothing").status == 1)
     #expect(await ask("status", isAgent: true).status == 77)
     defaults.set(true, forKey: "agentsAllowed")
@@ -339,8 +351,13 @@ import Testing
     await wait(for: "Running on port 16386", of: valkey)
     let entry = try #require(model.update(for: .valkey, version: "9.0.0"))
     #expect(model.availableUpdates == ["Valkey \(entry.version)"])
+    #expect(model.updates.map(\.shown) == [.service(valkey.id)])
+    #expect(model.updates.first?.words == "Version \(entry.version) is available")
+    model.selection = .section(.services)
+    try await snapshot(MainView(model: model), named: "main-section-services-update")
     model.selection = .home
-    try await snapshot(MainView(model: model), named: "main-home-update", settle: .seconds(1))
+    try await snapshot(
+      MainView(model: model), named: "main-home-update", height: 900, settle: .seconds(1))
     model.selection = .service(valkey.id)
     try await snapshot(MainView(model: model), named: "main-update")
     await model.update(.valkey, from: "9.0.0", to: entry)
@@ -577,6 +594,8 @@ import Testing
     let php = try #require(model.basics.first { $0.kind == .php })
     #expect(model.extensionNote(of: php) == nil)
     try await snapshot(MainView(model: model), named: "main-empty")
+    try await snapshot(
+      MainView(model: model), named: "main-empty-smallest", width: 760, height: 428)
     try await snapshot(WelcomeView(model: model), named: "welcome", width: 620, height: 1280)
     #expect(
       model.toolRows.map(\.id) == ["adminer", "phpmyadmin", "phpcacheadmin", "mailpit", "pgweb"])
@@ -601,12 +620,23 @@ import Testing
         [.webServer, .database, .cache, .store].contains($0.kind.category)
       })
     try await snapshot(
-      AddServiceSheet(model: model, adding: .language), named: "add-language", width: 460,
-      height: 360)
+      AddServiceSheet(model: model, adding: .language), named: "add-language", width: 520,
+      height: 560)
     try await snapshot(
-      AddServiceSheet(model: model, adding: .service), named: "add-service", width: 460,
-      height: 360)
-    await model.install(offer)
+      AddServiceSheet(model: model, adding: .service), named: "add-service", width: 520,
+      height: 560)
+    let programs = model.programs(for: .service) + model.programs(for: .language)
+    #expect(Set(programs.map(\.id)).count == programs.count)
+    #expect(programs.allSatisfy { $0.installed.isEmpty && !$0.offers.isEmpty })
+    #expect(programs.first { $0.kind == .php }?.first?.id == php.id)
+    #expect(programs.first { $0.kind == .mysql }?.first?.title == "MySQL 8.4")
+    #expect(
+      programs.first { $0.kind == .postgresql }?.first?.id
+        == model.offers.first { $0.kind == .postgresql }?.id)
+    #expect(
+      ServiceKind.grouped(model.programs(for: .service), by: \.kind).map(\.title)
+        == ["Web Servers", "Databases", "Caches", "Stores"])
+    await model.install(try #require(programs.first { $0.kind == .valkey }?.first))
     #expect(model.installFailure == nil)
     #expect(model.services.map(\.id) == ["valkey-9"])
     #expect(model.selectedService?.title == "Valkey 9")
@@ -1094,11 +1124,10 @@ import Testing
     #expect(!web.isRunning && !valkey.isRunning)
     if let thrown { throw thrown }
 
-    defaults.removeObject(forKey: "sitesHaveStartSwitch")
     let reopened = AppModel(defaults: defaults, dataRoot: root)
     let one = try #require(self.model(reopened, siteNamed: "apptest-one"))
     #expect(one.startsAtOpen == true)
-    #expect(self.model(reopened, siteNamed: "apptest-two")?.startsAtOpen == nil)
+    #expect(self.model(reopened, siteNamed: "apptest-two")?.startsAtOpen == false)
     for _ in 0..<200 where reopened.status(of: one).level != .running {
       try await Task.sleep(for: .milliseconds(100))
     }
@@ -1159,6 +1188,7 @@ import Testing
     await model.addUse(id, to: try #require(self.model(model, siteNamed: "apptest-missing")))
     let site = try #require(self.model(model, siteNamed: "apptest-missing"))
     #expect(model.status(of: site).text == "Uses \(offer.title), which is not installed")
+    #expect(model.needs(of: site).map(\.id) == [id])
     #expect(model.offer(forUse: id) != nil)
     model.selection = .site(site.name)
     try await snapshot(
@@ -1257,6 +1287,9 @@ import Testing
     #expect(await model.start(two))
     await valkey.toggle()
     #expect(model.status(of: two).text == "Stopped: Valkey 9 is not running")
+    #expect(model.needs(of: two).map(\.id) == [valkey.id] && model.needs(of: one).isEmpty)
+    model.selection = .site(two.name)
+    try await snapshot(MainView(model: model), named: "main-site-needs-start")
     await model.stop(two)
 
     await valkey.toggle()
@@ -1273,25 +1306,25 @@ import Testing
     #expect(model.uses(of: without).isEmpty && without.usesNot == [valkey.id])
     #expect(await model.start(without))
     #expect(!valkey.isRunning)
-    await model.addUse("memcached-0.1", to: without)
+    await model.addUse("mysql-0.1", to: without)
     let missing = try #require(self.model(model, siteNamed: "apptest-one"))
     #expect(
       model.status(of: missing)
-        == SiteStatus(level: .attention, text: "Uses memcached-0.1, which is not installed"))
-    #expect(model.offer(forUse: "memcached-0.1") == nil)
+        == SiteStatus(level: .attention, text: "Uses MySQL 0.1, which is not installed"))
+    #expect(model.offer(forUse: "mysql-0.1") == nil)
     #expect(
       model.troubles.filter { $0.shown != nil }
         == [
           Trouble(
             id: "site apptest-one", title: "apptest-one",
-            text: "Uses memcached-0.1, which is not installed", shown: .site("apptest-one"))
+            text: "Uses MySQL 0.1, which is not installed", shown: .site("apptest-one"))
         ])
     #expect(
       model.byNeed(model.sites, asked: ["apptest-two": .now]).map(\.0.name)
         == ["apptest-one", "apptest-two"])
     try await snapshot(
       MainView(model: model), named: "main-site-uses-missing", width: 1000, height: 1500)
-    await model.removeUse("memcached-0.1", of: missing)
+    await model.removeUse("mysql-0.1", of: missing)
     #expect(self.model(model, siteNamed: "apptest-one")?.uses == nil)
     await model.addUse(valkey.id, to: without)
     #expect(self.model(model, siteNamed: "apptest-one")?.usesNot == nil)
@@ -1316,8 +1349,9 @@ import Testing
     #expect(await ask("site", "at-open", "apptest-two", "on").status == 0)
     #expect(self.model(model, siteNamed: "apptest-two")?.startsAtOpen == true)
     #expect(await ask("site", "at-open", "apptest-two.local", "off").status == 0)
-    #expect(self.model(model, siteNamed: "apptest-two")?.startsAtOpen == nil)
-    #expect(await ask("site", "at-open", "apptest-two").status == 64)
+    #expect(self.model(model, siteNamed: "apptest-two")?.startsAtOpen == false)
+    #expect(await ask("site", "at-open", "apptest-two").text == "off")
+    #expect(await ask("site", "at-open", "apptest-two", "maybe").status == 64)
   }
 
   @Test(.enabled(if: !ServiceKind.mysql.installed(in: Locations(root: dataRoot)).isEmpty))
@@ -1405,6 +1439,19 @@ import Testing
     try await snapshot(
       BackupsSheet(service: mysql, database: "apptest_shop"), named: "backups", width: 520,
       height: 420)
+    let listed = try #require(mysql.backups["apptest_shop"])
+    let oldest = try #require(listed.last)
+    model.movesToTrash = { _ in throw CocoaError(.fileWriteNoPermission) }
+    mysql.moveToTrash(oldest, of: "apptest_shop")
+    #expect(mysql.databaseFailure != nil && mysql.backups["apptest_shop"] == listed)
+    var trashed: [URL] = []
+    model.movesToTrash = { file in
+      trashed.append(file)
+      try files.removeItem(at: file)
+    }
+    mysql.moveToTrash(oldest, of: "apptest_shop")
+    #expect(trashed == [oldest.file] && mysql.databaseFailure == nil)
+    #expect(mysql.backups["apptest_shop"] == Array(listed.dropLast()))
     for (tab, name) in [
       (SettingsTab.network, "network"), (.storage, "storage"), (.general, "general-all"),
       (.about, "about"),
@@ -1751,6 +1798,11 @@ import Testing
     try? await snapshot(MainView(model: model), named: "main-mongodb", height: 1100)
     model.selection = .service(meilisearch.id)
     try? await snapshot(MainView(model: model), named: "main-meilisearch", height: 1100)
+    for section in [SidebarSection.languages, .tools] {
+      model.selection = .section(section)
+      try? await snapshot(
+        MainView(model: model), named: "main-section-\(section.rawValue)", height: 1300)
+    }
     #expect(try await curl(["http://127.0.0.1:16731/health"]).contains("available"))
     let key = ["--header", "X-TYPESENSE-API-KEY: xyz", "http://127.0.0.1:16733/collections"]
     #expect(try await curl(key) == "[]")

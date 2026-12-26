@@ -1,9 +1,8 @@
 #!/bin/sh
-VERSION=1.100.1
-URL=https://static.rust-lang.org/dist/2026-11-27/rust-$VERSION-aarch64-apple-darwin.tar.xz
-SHA256=d3ef86b9c27587497485824d8d485146c6759041c6f343e81f962213b3ea6752
+VERSION=1.101.0
+URL=https://static.rust-lang.org/dist/2026-12-24/rust-$VERSION-aarch64-apple-darwin.tar.xz
+SHA256=c0fdffa51b000e7f7a4bb80d3d230a83cf2da4d7161793093d379fe8c1ec2a9e
 COMPONENTS=rustc,cargo,rust-std-aarch64-apple-darwin,rustfmt-preview,clippy-preview
-BUILD=3
 
 . "$(dirname "$0")/../common.sh"
 

@@ -56,10 +56,13 @@ public struct ServiceCommand: Sendable {
   public var setup: ServiceSetup?
   public var leftoverByStartTime = false
   public var revivesAfter: Duration?
+  public var revivesCleanExit = false
+  public var sparesCleanExitAfter = Duration.seconds(60)
   public var stopsGroup = false
   public var otherPorts: [Int] = []
   public var startArguments: (@Sendable () throws -> [String])?
   public var isReady: (@Sendable () async -> Bool)?
+  public func argumentsNow() throws -> [String] { try arguments + (startArguments?() ?? []) }
 
   public init(
     executable: URL,
@@ -101,6 +104,7 @@ public actor ServiceProcess {
   private var started = ContinuousClock.now
   private var revivals: [ContinuousClock.Instant] = []
   private var revival: Task<Void, Never>?
+  private var awaitsRevival = false
 
   public init(_ command: ServiceCommand) {
     self.command = command
@@ -138,7 +142,7 @@ public actor ServiceProcess {
 
     let process = Process()
     process.executableURL = command.executable
-    process.arguments = try command.arguments + (command.startArguments?() ?? [])
+    process.arguments = try command.argumentsNow()
     process.environment = command.environment
     process.currentDirectoryURL = command.workingDirectory
     process.standardInput = FileHandle.nullDevice
@@ -218,7 +222,11 @@ public actor ServiceProcess {
 
   public func stop(killAfter: Duration = .seconds(10)) async {
     revival?.cancel()
-    guard let process else { return }
+    guard let process else {
+      if awaitsRevival, state.isUp { state = .stopped }
+      awaitsRevival = false
+      return
+    }
     stopping = true
     let pid = process.processIdentifier
     let stopSignal = command.stopSignal
@@ -250,37 +258,50 @@ public actor ServiceProcess {
   }
 
   private func exited(_ status: Int32) {
+    let ended = process?.processIdentifier ?? 0
     process = nil
     readiness?.cancel()
     if let pidFile = command.pidFile { try? FileManager.default.removeItem(at: pidFile) }
-    let died = !stopping
-    state = stopping ? .stopped : .exited(status: status)
+    let comesAgain = !stopping && revive(status)
+    state =
+      stopping
+      ? .stopped : comesAgain && status == 0 ? .starting(pid: ended) : .exited(status: status)
     stopping = false
     for waiter in exitWaiters { waiter.resume() }
     exitWaiters = []
-    if died { revive(status) }
   }
 
   // note: a server that ran for a while and then died is started again after two seconds, at
   // most three times in ten minutes; after that it stays stopped. Its log says what happened.
-  // One that ended by itself without an error (asked to by its own client) stays stopped.
-  private func revive(_ status: Int32) {
+  // One that ended by itself without an error (asked to by its own client) stays stopped,
+  // unless it is a command that ends so to be started again (revivesCleanExit); such an end
+  // after a minute's run is an asked one (`queue:restart`) and does not count toward the three.
+  private func revive(_ status: Int32) -> Bool {
     let now = ContinuousClock.now
     revivals.removeAll { now - $0 > .seconds(600) }
-    guard status != 0, let least = command.revivesAfter, now - started >= least else { return }
-    guard revivals.count < 3 else {
-      return record("Stopped unexpectedly (status \(status)) for the fourth time in ten minutes.")
+    guard status != 0 || command.revivesCleanExit, let least = command.revivesAfter,
+      now - started >= least
+    else { return false }
+    let what = status == 0 ? "Ended by itself" : "Stopped unexpectedly"
+    let counts = status != 0 || now - started < command.sparesCleanExitAfter
+    guard !counts || revivals.count < 3 else {
+      record("\(what) (status \(status)) for the fourth time in ten minutes.")
+      return false
     }
-    revivals.append(now)
-    record("Stopped unexpectedly (status \(status)). Starting it again.")
+    if counts { revivals.append(now) }
+    record("\(what) (status \(status)). Starting it again.")
+    awaitsRevival = true
     revival = Task { [weak self] in
       try? await Task.sleep(for: .seconds(2))
-      if !Task.isCancelled { await self?.startAgain() }
+      if !Task.isCancelled { await self?.startAgain(after: status) }
     }
+    return true
   }
 
-  private func startAgain() async {
-    if case .exited = state { try? await start() }
+  private func startAgain(after status: Int32) async {
+    guard awaitsRevival else { return }
+    awaitsRevival = false
+    do { try await start() } catch { state = .exited(status: status) }
   }
 
   private func record(_ text: String) {

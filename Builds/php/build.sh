@@ -1,6 +1,6 @@
 #!/bin/sh
 TEST_PORT=16470
-BUILD=4
+BUILD=6
 
 . "$(dirname "$0")/../common.sh"
 
@@ -8,7 +8,8 @@ MINOR=${1:-}
 [ -f "$ROOT/Builds/php/pins-$MINOR" ] || { echo "usage: build.sh <minor> (one of: $(ls "$ROOT/Builds/php" | sed -n 's/^pins-//p' | tr '\n' ' '))"; exit 2; }
 . "$ROOT/Builds/php/pins-$MINOR"
 case $MINOR in 7.*) openssl=openssl11 libpq=libpq-openssl11 ;; *) openssl=openssl libpq=libpq ;; esac
-LIBRARIES="$openssl icu oniguruma libsodium libpng jpeg libzip $libpq imagemagick libmemcached"
+LIBRARIES="$openssl icu oniguruma libsodium libpng jpeg libzip $libpq libwebp freetype imagemagick libmemcached gmp libyaml zstd"
+case $MINOR in 7.*) avif= ;; *) avif=--with-avif LIBRARIES="$LIBRARIES libaom libavif" ;; esac
 
 started=$(date +%s)
 dep $LIBRARIES
@@ -18,7 +19,8 @@ PKG_CONFIG_LIBDIR=${PKG_CONFIG_LIBDIR%:}
 PKG_CONFIG="$WORK/tools/pkg-config --static"
 library_versions=$(for library in $LIBRARIES; do
   stamp=$(ls "$DEPS/$library"/.built-*)
-  printf '"%s": "%s", ' "$library" "${stamp##*.built-}"
+  stamp=${stamp##*.built-}
+  printf '"%s": "%s", ' "$library" "${stamp%%+*}"
 done)
 
 source_archive=$(fetch "$PHP_URL" "php-$PHP_VERSION.tar.xz" "$PHP_SHA256")
@@ -50,12 +52,15 @@ step php-$MINOR-configure ./configure --prefix="$prefix" \
   --with-openssl --with-zlib --with-curl --with-libedit --with-iconv="$SDK/usr" --with-bz2="$SDK/usr" \
   --enable-mbstring --enable-bcmath --enable-pcntl --enable-sockets --enable-exif --enable-soap \
   --enable-mysqlnd --with-mysqli --with-pdo-mysql=mysqlnd \
-  --with-sodium --enable-gd --with-jpeg --enable-intl --with-zip --with-xsl \
+  --with-sodium --enable-gd --with-jpeg --with-webp --with-freetype $avif --enable-intl --with-zip --with-xsl \
+  --enable-calendar --enable-ftp --enable-shmop --enable-sysvmsg --enable-sysvsem --enable-sysvshm \
+  --enable-dba --with-ffi --with-gmp="$DEPS/gmp" \
   PKG_CONFIG="$PKG_CONFIG" \
   LIBXML_CFLAGS="-I$SDK/usr/include/libxml2" LIBXML_LIBS=-lxml2 \
   XSL_CFLAGS="-I$SDK/usr/include" XSL_LIBS=-lxslt EXSLT_CFLAGS="-I$SDK/usr/include" EXSLT_LIBS=-lexslt \
   ZLIB_CFLAGS="-I$SDK/usr/include" ZLIB_LIBS=-lz SQLITE_CFLAGS="-I$SDK/usr/include" SQLITE_LIBS=-lsqlite3 \
-  CURL_CFLAGS="-I$SDK/usr/include" CURL_LIBS=-lcurl EDIT_CFLAGS="-I$SDK/usr/include" EDIT_LIBS=-ledit "$@"
+  CURL_CFLAGS="-I$SDK/usr/include" CURL_LIBS=-lcurl EDIT_CFLAGS="-I$SDK/usr/include" EDIT_LIBS=-ledit \
+  FFI_CFLAGS="-I$SDK/usr/include/ffi" FFI_LIBS=-lffi "$@"
 case $MINOR in 7.*) sed -i '' 's/-std=c++11/-std=c++17/g' Makefile ;; esac
 step php-$MINOR-make make -j"$JOBS"
 # note: 7.x's FPM tests share one port, and one that finds no php-fpm signals its whole process
@@ -90,36 +95,71 @@ api=$(basename "$("$prefix/bin/php-config" --extension-dir)")
 mkdir -p "$stage/lib/php/extensions/$api"
 [ ! -d "$prefix/lib/php/extensions/$api" ] || cp "$prefix/lib/php/extensions/$api"/*.so "$stage/lib/php/extensions/$api/"
 
-extensions=
+extensions= built=
 extension() {
-  ext=$1 ext_version=$2 ext_url=$3 ext_sha256=$4
-  shift 4
+  ext=$1 pin=$(echo "$1" | tr a-z A-Z)
+  shift
+  eval "ext_version=\$${pin}_VERSION ext_url=\$${pin}_URL ext_sha256=\$${pin}_SHA256"
   [ -n "$ext_version" ] || return 0
   case $MINOR in 7.*) set -- "$@" CFLAGS="-g -O2 -std=gnu17" ;; esac
   extensions="$extensions\"$ext\": \"$ext_version\", "
+  built="$built $ext:$ext_version"
   extension_archive=$(fetch "$ext_url" "$ext-$ext_version.tgz" "$ext_sha256")
   mkdir "$src/$ext"
   tar -xf "$extension_archive" -C "$src/$ext" --strip-components=1
   cd "$src/$ext"
+  if [ -f LICENSE ]; then cp LICENSE "$stage/LICENSES/$ext"; else cp COPYING "$stage/LICENSES/$ext"; fi
+  [ ! -f THIRD_PARTY_NOTICES ] || cp THIRD_PARTY_NOTICES "$stage/LICENSES/$ext-third-party"
+  find . \( -path './thirdparty/*' -o -path './third_party/*' \) \( -name 'LICENSE*' -o -name COPYING \) |
+    while read -r notice; do
+      cp "$notice" "$stage/LICENSES/$ext-$(echo "${notice#./third*party/}" | tr / -)"
+    done
+  [ -f config.m4 ] || cd extension
   step php-$MINOR-$ext-phpize "$prefix/bin/phpize"
   step php-$MINOR-$ext-configure ./configure --with-php-config="$prefix/bin/php-config" "$@"
   step php-$MINOR-$ext-make make -j"$JOBS"
   cp modules/*.so "$stage/lib/php/extensions/$api/"
-  cp LICENSE "$stage/LICENSES/$ext"
 }
-extension xdebug "$XDEBUG_VERSION" "$XDEBUG_URL" "$XDEBUG_SHA256" --enable-xdebug \
-  ZLIB_CFLAGS="-I$SDK/usr/include" ZLIB_LIBS=-lz
-extension imagick "$IMAGICK_VERSION" "$IMAGICK_URL" "$IMAGICK_SHA256" \
-  --with-imagick="$DEPS/imagemagick"
-extension apcu "$APCU_VERSION" "$APCU_URL" "$APCU_SHA256" --enable-apcu
-extension redis "$REDIS_VERSION" "$REDIS_URL" "$REDIS_SHA256" --enable-redis
-extension memcached "$MEMCACHED_VERSION" "$MEMCACHED_URL" "$MEMCACHED_SHA256" --enable-memcached \
-  --with-libmemcached-dir="$DEPS/libmemcached" --with-zlib-dir="$SDK/usr" --enable-memcached-session \
-  --disable-memcached-sasl --disable-memcached-igbinary --disable-memcached-msgpack LDFLAGS=-lc++
+case $MINOR in 7.*) swoole="--enable-openssl --enable-http2" ;; *) swoole= ;; esac
+extension xdebug --enable-xdebug ZLIB_CFLAGS="-I$SDK/usr/include" ZLIB_LIBS=-lz
+extension imagick --with-imagick="$DEPS/imagemagick"
+extension apcu --enable-apcu
+extension redis --enable-redis
+extension memcached --enable-memcached --with-libmemcached-dir="$DEPS/libmemcached" \
+  --with-zlib-dir="$SDK/usr" --enable-memcached-session --disable-memcached-sasl \
+  --disable-memcached-igbinary --disable-memcached-msgpack LDFLAGS=-lc++
+extension pcov --enable-pcov
+extension igbinary --enable-igbinary
+extension msgpack --with-msgpack
+extension ast --enable-ast
+extension excimer --enable-excimer
+extension xhprof --enable-xhprof
+extension uuid --with-uuid="$SDK/usr"
+extension yaml --with-yaml="$DEPS/libyaml"
+extension zstd --enable-zstd --with-libzstd
+extension mailparse --enable-mailparse
+extension ds --enable-ds
+extension timezonedb --enable-timezonedb
+extension mongodb --enable-mongodb --with-mongodb-ssl=openssl --with-mongodb-sasl=no \
+  --with-mongodb-snappy=no --with-mongodb-zlib=bundled --with-mongodb-zstd=yes \
+  --with-mongodb-utf8proc=bundled --with-mongodb-client-side-encryption=yes PKG_CONFIG="$PKG_CONFIG"
+extension swoole --enable-swoole --enable-sockets --enable-mysqlnd --disable-brotli \
+  --with-openssl-dir="$DEPS/$openssl" LDFLAGS="-L$DEPS/$openssl/lib -lssl -lcrypto" $swoole
+extension opentelemetry --enable-opentelemetry
+extension protobuf --enable-protobuf
+echo "php and php-fpm contain GMP, used under the GNU Lesser General Public License, version 3 (the file gmp holds its text); its source is https://ftp.gnu.org/gnu/gmp/, the version that BUILD-INFO.json names." >"$stage/LICENSES/lgpl-3-notice"
 if [ -n "$MEMCACHED_VERSION" ]; then
   sed '/\*\/$/q' "$src/memcached/fastlz/fastlz.c" >"$stage/LICENSES/memcached-fastlz"
   sed '/\*\/$/q' "$src/memcached/g_fmt.c" >"$stage/LICENSES/memcached-g_fmt"
 fi
+for pair in mongodb:utf8proc.c mongodb:jsonsl.h mongodb:common-b64.c swoole:multipart_parser.c; do
+  bundled=${pair#*:} notice=$stage/LICENSES/${pair%:*}-${bundled%.*}
+  [ -d "$src/${pair%:*}" ] || continue
+  find "$src/${pair%:*}" -name "$bundled" -exec sed '/^#/,$d' {} + >"$notice"
+  [ -s "$notice" ] || { echo "FAIL licences: no notice in $pair"; exit 1; }
+done
+parser=$(find "$src" -name swoole_http_parser.c)
+[ -z "$parser" ] || sed '/^#/,$d' "$parser" >"$stage/LICENSES/swoole-http_parser"
 
 programs_in "$stage" | while read -r program; do strip -x "$program"; done
 extensions=${extensions%, }
@@ -156,9 +196,9 @@ php -m | diff - "$test/modules-$MINOR" || { echo "FAIL test: php -m differs from
   { echo "FAIL test: php-fpm -m differs from $test/modules-$MINOR plus cgi-fcgi"; exit 1; }
 php "$test/smoke.php" "$run" || { echo "FAIL test: smoke.php"; exit 1; }
 loadable=0
-for entry in "xdebug zend_extension $XDEBUG_VERSION" "imagick extension $IMAGICK_VERSION" "apcu extension $APCU_VERSION" "redis extension $REDIS_VERSION" "memcached extension $MEMCACHED_VERSION"; do
-  set -- $entry
-  [ $# = 3 ] || continue
+for entry in $built; do
+  set -- "${entry%%:*}" extension "${entry#*:}"
+  [ "$1" != xdebug ] || set -- xdebug zend_extension "$3"
   loadable=$((loadable + 1))
   [ "$(php -r "echo (int) extension_loaded('$1');")" = 0 ] || { echo "FAIL test: $1 is on without its ini line"; exit 1; }
   echo "$2=$1" >"$run/conf.d/$1.ini"
@@ -189,6 +229,6 @@ wait $pid 2>/dev/null || true
 trap - EXIT
 rm -rf "$run" "$prefix.moved"
 rmdir "$WORK/test run" 2>/dev/null || true
-echo "ok   test (php -m, php-fpm -m, intl gd zip sodium mbstring openssl pdo mysqli, $loadable loadable extensions on and off, FastCGI request; path with a space, build prefix moved away)"
+echo "ok   test (php -m, php-fpm -m, intl gd zip sodium mbstring openssl pdo mysqli calendar gmp ffi dba sysv ftp, $loadable loadable extensions on and off, FastCGI request; path with a space, build prefix moved away)"
 echo "ok   php $PHP_VERSION total $(($(date +%s) - started))s"
 cat "$manifest"

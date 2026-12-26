@@ -2,6 +2,7 @@
 VERSION=2.4.72
 URL=https://archive.apache.org/dist/httpd/httpd-$VERSION.tar.bz2
 SHA256=da1f6afbe82a8f4425a0b1990c7faf1f8dc0432e12ed540680c6d9054ec37051
+BUILD=2
 TEST_PORT=16430
 TEST_TLS_PORT=16431
 

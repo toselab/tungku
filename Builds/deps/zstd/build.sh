@@ -13,5 +13,6 @@ step zstd-make make -C lib -j"$JOBS" libzstd.a
 step zstd-install make -C lib install-static install-includes install-pc PREFIX="$DEP"
 mkdir -p "$DEP/LICENSES"
 cp LICENSE "$DEP/LICENSES/zstd"
+cp LICENSE "$DEP/LICENSES/libzstd"
 dep_done
 echo "ok   dep zstd $VERSION: static in $DEP"

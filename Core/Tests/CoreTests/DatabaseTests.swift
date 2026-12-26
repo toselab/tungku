@@ -82,6 +82,9 @@ import Testing
       let server = kind.instance(program)
       #expect(Backups.newest(server: server, in: locations) == Backups.list(in: folder)[0].date)
       #expect(Backups.newest(server: "none-1", in: locations) == nil)
+      let all = Backups.all(in: locations)
+      #expect(all.map(\.server) == [server] && all.map(\.database) == ["shop"])
+      #expect(all.map(\.backup) == Backups.list(in: folder))
       #expect(Backups.newFile(in: folder).lastPathComponent != backup.lastPathComponent)
       let stamp = Date(timeIntervalSince1970: 0)
       #expect(

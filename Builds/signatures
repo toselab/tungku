@@ -4,10 +4,13 @@
 # Checked by Builds/verify-sources. The line above each group says where the fingerprint was read.
 
 # https://mariadb.com/kb/en/gpg/
+mariadb-10.11.20.tar.gz https://archive.mariadb.org/mariadb-10.11.20/source/mariadb-10.11.20.tar.gz.asc 177F4010FE56CA3336300305F1656F24C74CD1D8
+mariadb-11.4.14.tar.gz https://archive.mariadb.org/mariadb-11.4.14/source/mariadb-11.4.14.tar.gz.asc 177F4010FE56CA3336300305F1656F24C74CD1D8
 mariadb-11.8.10.tar.gz https://archive.mariadb.org/mariadb-11.8.10/source/mariadb-11.8.10.tar.gz.asc 177F4010FE56CA3336300305F1656F24C74CD1D8
 
 # https://www.php.net/gpg-keys.php
 php-7.4.33.tar.xz https://www.php.net/distributions/php-7.4.33.tar.xz.asc 5A52880781F755608BF815FC910DEB46F53EA312
+php-8.2.37.tar.xz https://www.php.net/distributions/php-8.2.37.tar.xz.asc E60913E4DF209907D8E30D96659A97C9CF2A795A
 php-8.3.38.tar.xz https://www.php.net/distributions/php-8.3.38.tar.xz.asc AFD8691FDAEDF03BDF6E460563F15A9B715376CA
 php-8.4.29.tar.xz https://www.php.net/distributions/php-8.4.29.tar.xz.asc 9D7F99A0CB8F05C8A6958D6256A97AF7600A39A6
 php-8.5.14.tar.xz https://www.php.net/distributions/php-8.5.14.tar.xz.asc D95C03BC702BE9515344AE3374E44BC9067701A5
@@ -41,52 +44,76 @@ openssl-1.1.1w.tar.gz https://github.com/openssl/openssl/releases/download/OpenS
 openssl-3.5.10.tar.gz https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz.asc B146647E45A7B33947AB226B2A2C87D161692D40
 
 # https://doc.libsodium.org/installation (the key printed there; the page prints no fingerprint)
-libsodium-1.0.22.tar.gz https://github.com/jedisct1/libsodium/releases/download/1.0.22-RELEASE/libsodium-1.0.22.tar.gz.sig 54A2B8892CC3D6A597B92B6C210627AABA709FE1
+libsodium-1.0.23.tar.gz https://github.com/jedisct1/libsodium/releases/download/1.0.23-RELEASE/libsodium-1.0.23.tar.gz.sig 54A2B8892CC3D6A597B92B6C210627AABA709FE1
 
 # https://github.com/PCRE2Project/pcre2/blob/master/SECURITY.md
-pcre2-10.49.tar.bz2 https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.49/pcre2-10.49.tar.bz2.sig A95536204A3BB489715231282A98E77EB6F24CA8
+pcre2-10.50.tar.bz2 https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.50/pcre2-10.50.tar.bz2.sig A95536204A3BB489715231282A98E77EB6F24CA8
 
 # https://github.com/unicode-org/icu/blob/main/KEYS
 icu4c-79.1-sources.tgz https://github.com/unicode-org/icu/releases/download/release-79.1/icu4c-79.1-sources.tgz.asc E52F07877A5805F9AF4AB0ACD46C5610D06E7001
 
 # https://legacy.imagemagick.org/script/download.php ("Public Key" names the last 16 digits only)
-ImageMagick-7.1.2-38.tar.xz https://download.imagemagick.org/archive/ImageMagick-7.1.2-38.tar.xz.asc D8272EF51DA223E4D05B466989AB63D48277377A
+ImageMagick-7.1.2-38.tar.xz https://download.imagemagick.org/archive/releases/ImageMagick-7.1.2-38.tar.xz.asc D8272EF51DA223E4D05B466989AB63D48277377A
 
 # No page of the maker prints these three: each is the key that signs the release's tag in the
 # maker's own repository (nghttp2's is also the key of the maintainer's GitHub account).
-nghttp2-1.71.0.tar.xz https://github.com/nghttp2/nghttp2/releases/download/v1.71.0/nghttp2-1.71.0.tar.xz.asc F4F3B91474D1EB29889BD0EF7E8403D5D673C366
+nghttp2-1.72.0.tar.xz https://github.com/nghttp2/nghttp2/releases/download/v1.72.0/nghttp2-1.72.0.tar.xz.asc F4F3B91474D1EB29889BD0EF7E8403D5D673C366
 zstd-1.6.0.tar.gz https://github.com/meta/zstd/releases/download/v1.6.0/zstd-1.6.0.tar.gz.sig 4EF4AC63455FC9F4545D9B7DEF8FE99528B52FFD
 libevent-2.1.13-stable.tar.gz https://github.com/libevent/libevent/releases/download/release-2.1.13-stable/libevent-2.1.13-stable.tar.gz.asc 2133BC600AB133E1D826D173FE43009C4607B1FB
+
+# https://pgp.mongodb.com/php-driver.asc (named in the README of https://github.com/mongodb/mongo-php-driver; the same key
+# signs that repository's release tags). The signatures lie beside the release on GitHub, whose archive is PECL's.
+mongodb-1.20.1.tgz https://github.com/mongodb/mongo-php-driver/releases/download/1.20.1/mongodb-1.20.1.tgz.sig 601D541630731A78FB0F686B26E6D074F11FCDFB
+mongodb-2.6.0.tgz https://github.com/mongodb/mongo-php-driver/releases/download/2.6.0/mongodb-2.6.0.tgz.sig 601D541630731A78FB0F686B26E6D074F11FCDFB
+
+# https://lists.nongnu.org/archive/html/freetype-announce/2026-10/msg00000.html and docs/release in FreeType's repository
+# (both name the last 16 digits only; the key was fetched from a keyserver, as the announcement says, by its full fingerprint)
+freetype-2.15.0.tar.xz https://download.savannah.gnu.org/releases/freetype/freetype-2.15.0.tar.xz.sig E30674707856409FF1948010BE6C3AAC63AD8E3F
+
+# No page of the maker prints these two either: each is the key that signs the release's tag in the maker's
+# own repository, fetched from a keyserver by its full fingerprint.
+libwebp-1.6.0.tar.gz https://storage.googleapis.com/downloads.webmproject.org/releases/webp/libwebp-1.6.0.tar.gz.asc 6B0E6B70976DE303EDF2F601F9C3D6BDB8232B5D
+libaom-3.15.3.tar.gz https://storage.googleapis.com/aom-releases/libaom-3.15.3.tar.gz.asc B002F08B74A148DAA01F7123A48E86DB0B830498
 
 # The makers' ready releases whose makers sign the file itself.
 # https://www.google.com/linuxrepositories/
 go1.27.5.darwin-arm64.tar.gz https://go.dev/dl/go1.27.5.darwin-arm64.tar.gz.asc EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796
 # https://static.rust-lang.org/rust-key.gpg.ascii
-rust-1.100.1-aarch64-apple-darwin.tar.xz https://static.rust-lang.org/dist/2026-11-27/rust-1.100.1-aarch64-apple-darwin.tar.xz.asc 108F66205EAEB0AAA8DD5E1C85AB96E6FA1BE5FE
+rust-1.101.0-aarch64-apple-darwin.tar.xz https://static.rust-lang.org/dist/2026-12-24/rust-1.101.0-aarch64-apple-darwin.tar.xz.asc 108F66205EAEB0AAA8DD5E1C85AB96E6FA1BE5FE
 # https://github.com/composer/composer/blob/main/.github/workflows/release.yml
 composer-2.11.4.phar https://getcomposer.org/download/2.11.4/composer.phar.asc 161DFBE342889F01DDAC4E61CBB3D576F2A0946F
 # https://adoptium.net/blog/2022/07/gpg-signed-releases/
 OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5.1_2.tar.gz https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5.1_2.tar.gz.sig 3B04D753C9050D9A5D343F39843C48A565F8F04B
 # https://pgp.mongodb.com/server-9.asc
 mongodb-macos-arm64-9.0.9.tgz https://fastdl.mongodb.org/osx/mongodb-macos-arm64-9.0.9.tgz.sig B3B42B6C39E5CDDEC0A27E3CF366D55B602E502D
+# https://www.mongodb.com/docs/v8.0/tutorial/verify-mongodb-packages/
+mongodb-macos-arm64-8.0.40.tgz https://fastdl.mongodb.org/osx/mongodb-macos-arm64-8.0.40.tgz.sig 4B0752C1BCA238C0B4EE14DC41DE058A4E7DCA05
+# https://pgp.mongodb.com/server-7.0.asc (https://www.mongodb.com/docs/v7.0/tutorial/verify-mongodb-packages/ names
+# the last 16 digits of this key; the full fingerprint in its sample output is that of an older line's key)
+mongodb-macos-arm64-7.0.50.tgz https://fastdl.mongodb.org/osx/mongodb-macos-arm64-7.0.50.tgz.sig E58830201F7DD82CD808AA84160D26BB1785BA38
 # https://dev.mysql.com/doc/refman/8.4/en/checking-gpg-signature.html
 mysql-8.0.46-macos15-arm64.tar.gz https://cdn.mysql.com/Downloads/MySQL-8.0/mysql-8.0.46-macos15-arm64.tar.gz.asc BCA43417C3B485DD128EC6D4B7B3B788A8D3785C
 mysql-8.4.13.1-macos15-arm64.tar.gz https://cdn.mysql.com/Downloads/MySQL-8.4/mysql-8.4.13.1-macos15-arm64.tar.gz.asc BCA43417C3B485DD128EC6D4B7B3B788A8D3785C
 mysql-9.7.4.1-macos15-arm64.tar.gz https://cdn.mysql.com/Downloads/MySQL-9.7/mysql-9.7.4.1-macos15-arm64.tar.gz.asc BCA43417C3B485DD128EC6D4B7B3B788A8D3785C
 
 # Sources we compile or pack that have no PGP signature of their maker (the SHA-256 pin stands alone):
-# postgresql-19.0.tar.bz2: the maker publishes MD5 and SHA-256 files only
+# postgresql-16.16.tar.bz2, postgresql-17.12.tar.bz2, postgresql-18.7.tar.bz2, postgresql-19.0.tar.bz2: the maker publishes MD5 and SHA-256 files only
 # redis-8.12.2.tar.gz: no signature beside the archive
 # valkey-9.2.2.tar.gz: GitHub tag archive, no signature
 # memcached-1.6.47.tar.gz: the maker publishes a SHA-1 file only
-# fmt-12.2.0.zip: GitHub release with a build attestation, no PGP signature
-# adminer-6.3.2.zip: GitHub release, no signature
-# phpCacheAdmin-2.7.3.tar.gz: GitHub tag archive, no signature
+# fmt-12.2.1.zip: GitHub release with a build attestation, no PGP signature
+# adminer-6.3.3.zip: GitHub release, no signature
+# phpCacheAdmin-2.8.0.tar.gz: GitHub tag archive, no signature
 # xdebug-3.1.6.tgz, xdebug-3.5.3.tgz, xdebug-3.6.0alpha1.tgz: no signature beside the archive
 # imagick-3.8.1.tgz, apcu-5.1.28.tgz, memcached-3.4.0.tgz: PECL publishes no signatures
 # redis-6.0.2.tgz, redis-6.3.0.tgz, redis-6.4.0RC3.tgz: PECL publishes no signatures
+# apcu-5.2.0.tgz, ast-1.1.4.tgz, ds-1.6.0.tgz, ds-2.0.0.tgz, igbinary-3.2.16.tgz, mailparse-3.2.3.tgz, msgpack-3.0.1.tgz, opentelemetry-1.5.0.tgz, pcov-1.0.12.tgz, protobuf-3.24.4.tgz, protobuf-5.37.1.tgz, protobuf-5.38.0RC1.tgz, redis-6.4.0.tgz, swoole-4.8.13.tgz, swoole-6.3.2.tgz, timezonedb-2026.6.tgz, xhprof-2.3.10.tgz, yaml-2.3.0.tgz: PECL publishes no signatures and no checksums; the pin is the SHA-256 of PECL's file
+# zstd-0.19.1.tgz (the PHP extension): PECL publishes no signatures; the pin equals GitHub's digest of the same file in the maker's release
+# excimer-1.2.8.tgz: GitHub tag archive, no signature; the pin is the SHA-256 of that archive
+# yaml-0.2.7.tar.gz (libyaml): GitHub release, no signature; the pin equals GitHub's digest of the file
+# libavif-1.4.2.tar.gz: GitHub tag archive, no signature; the pin is the SHA-256 of that archive
 # libpng-1.6.59.tar.xz: no signature among the release's files
-# lz4-1.11.1.tar.gz: GitHub release, no signature
+# lz4-1.12.0.tar.gz: GitHub release with a sigstore bundle, no PGP signature
 # onig-6.9.10.tar.gz: GitHub release, no signature
 # libzip-1.12.1.tar.xz: GitHub release, no signature
 # libmemcached-1.2.0.tar.gz: GitHub tag archive, no signature
@@ -95,7 +122,7 @@ mysql-9.7.4.1-macos15-arm64.tar.gz https://cdn.mysql.com/Downloads/MySQL-9.7/mys
 # IPC-Run-20260402.0.tar.gz: CPAN signs its list of checksums, not the archive (used for tests only)
 #
 # The makers' ready releases with no PGP signature of the file itself:
-# node-v26.15.0-darwin-arm64.tar.xz, bun-1.4.5-darwin-aarch64.zip: the signature is on the list of checksums
+# node-v22.24.0-darwin-arm64.tar.xz, node-v24.24.0-darwin-arm64.tar.xz, node-v26.15.1-darwin-arm64.tar.xz, bun-1.5.0-darwin-aarch64.zip: the signature is on the list of checksums
 # dotnet-sdk-10.0.405-osx-arm64.tar.gz, typesense-server-30.2-darwin-arm64.tar.gz: no signature
 # mongosh-2.14.4-darwin-arm64.zip, mongodb-database-tools-macos-arm64-100.20.1.zip: no signature for the macOS files
 # deno, pnpm, uv, mailpit, pgweb, meilisearch, rustfs, elixir, otp (Erlang), cpython, ruby, laravel-cli: GitHub releases, no PGP signature

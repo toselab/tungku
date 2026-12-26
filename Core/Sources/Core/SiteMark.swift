@@ -49,7 +49,14 @@ extension Site {
       "vite": Framework(
         name: "Vite", start: "npm run dev -- --host 127.0.0.1 --port $PORT",
         values: ["__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS": ".local"]),
-      "phoenix": Framework(name: "Phoenix", start: "mix phx.server"),
+      "phoenix": Framework(
+        name: "Phoenix", start: "mix phx.server",
+        advice: localized(
+          """
+          Phoenix before 1.8 keeps its port in config/dev.exs, so this site does not answer. \
+          There, in place of the number after port:, write \
+          String.to_integer(System.get_env("PORT") || "4000").
+          """)),
       "dotnet": Framework(name: ".NET", start: "dotnet run --urls http://127.0.0.1:$PORT"),
       "deno": Framework(
         name: "Deno", start: "deno serve --watch -R --host 127.0.0.1 --port $PORT main.ts"),
@@ -75,12 +82,74 @@ extension Site {
     SiteCommand(name: "Assets", command: "npm run build -- --watch", runs: true),
   ]
 
-  public var framework: Framework? { Self.frameworks[mark] }
+  public var framework: Framework? {
+    let mark = mark
+    var found = Self.frameworks[mark]
+    if mark == "deno", let start = denoStart { found?.start = start }
+    if let project = mark == "dotnet" ? dotNetProject : nil, project != "." {
+      found?.start = "dotnet run --project \"\(project)\" --urls http://127.0.0.1:$PORT"
+    }
+    return found
+  }
+
+  private func text(of file: String) -> String? {
+    try? String(contentsOf: folder.appending(path: file), encoding: .utf8)
+  }
+
+  // note: a task of deno.json that opens its server in its own code takes the address from
+  // DENO_SERVE_ADDRESS (tried with Deno 2.9.10); `deno serve` may listen only at the address
+  // its own flags name, so there the task's command is written with ours.
+  private var denoStart: String? {
+    let settings = (text(of: "deno.json") ?? text(of: "deno.jsonc")).flatMap {
+      try? JSONSerialization.jsonObject(with: Data($0.utf8), options: .json5Allowed)
+        as? [String: Any]
+    }
+    let tasks = settings?["tasks"] as? [String: Any] ?? [:]
+    let command = { (name: String) in
+      tasks[name] as? String ?? (tasks[name] as? [String: Any])?["command"] as? String
+    }
+    guard let name = ["dev", "start", "serve"].first(where: { command($0) != nil }),
+      let task = command(name)
+    else {
+      return ["main.ts", "server.ts", "main.js", "server.js", "mod.ts"].first {
+        text(of: $0) != nil
+      }.map { "deno serve --watch -R --host 127.0.0.1 --port $PORT \($0)" }
+    }
+    if task.hasPrefix("deno serve "), SiteCommand(name: "Server", command: task).problem == nil {
+      return "deno serve --host 127.0.0.1 --port $PORT"
+        + task.dropFirst(10).replacing(/\ --(host|port)[= ]\S+/, with: "")
+    }
+    return task.contains("vite")
+      ? "deno task \(name) --host 127.0.0.1 --port $PORT"
+      : "env DENO_SERVE_ADDRESS=tcp:127.0.0.1:$PORT deno task \(name)"
+  }
+
+  // note: the project file of the folder, or of a folder one level below it, where a web
+  // project comes first; one that lies deeper is not found.
+  private var dotNetProject: String? {
+    let names = { (place: URL) in
+      ((try? FileManager.default.contentsOfDirectory(atPath: place.path)) ?? []).sorted()
+    }
+    let projects = { (names: [String]) in
+      names.filter { $0.hasSuffix(".csproj") || $0.hasSuffix(".fsproj") }
+    }
+    let here = names(folder)
+    if !projects(here).isEmpty { return "." }
+    guard !here.contains("index.html") else { return nil }
+    let below = here.filter { !$0.hasPrefix(".") && $0 != "node_modules" }.prefix(50)
+      .flatMap { place in projects(names(folder.appending(path: place))).map { "\(place)/\($0)" } }
+      .filter { $0.wholeMatch(of: /[^"$`\\;&|<>]+/) != nil }
+    return below.first { text(of: $0)?.contains("Microsoft.NET.Sdk.Web") == true } ?? below.first
+  }
 
   // note: the advice of the site's framework, left out once a settings file in the folder,
   // or in a folder one level below it, names what the advice asks for.
   public var advice: String? {
     guard let framework, let advice = framework.advice else { return nil }
+    if mark == "phoenix" {
+      let fixed = text(of: "config/dev.exs")?.contains(/http:\s*\[[^\]]*\bport:\s*\d/)
+      return fixed == true ? advice : nil
+    }
     let below =
       (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil))
       ?? []
@@ -111,10 +180,7 @@ extension Site {
       [folder, documentRoot].contains { files.fileExists(atPath: $0.appending(path: file).path) }
     }
     let found = Self.marks.first { $0.files.contains(where: has) }?.name
-    let holds = { (file: String, words: String) in
-      (try? String(contentsOf: folder.appending(path: file), encoding: .utf8))?.contains(words)
-        == true
-    }
+    let holds = { (file: String, words: String) in text(of: file)?.contains(words) == true }
     if found == "elixir", holds("mix.exs", "{:phoenix,") { return "phoenix" }
     if found == "go", holds("go.mod", "go.laravel.com") { return "laravelgo" }
     if found == "rust", holds("Cargo.toml", "laravel-rust") { return "laravelrust" }
@@ -122,8 +188,6 @@ extension Site {
     if php != nil { return "php" }
     if ["ts", "js", "mjs"].contains(where: { has("vite.config.\($0)") }) { return "vite" }
     if has("package.json") { return "node" }
-    let isDotNet = (try? files.contentsOfDirectory(atPath: folder.path))?
-      .contains { $0.hasSuffix(".csproj") || $0.hasSuffix(".fsproj") }
-    return isDotNet == true ? "dotnet" : "html5"
+    return dotNetProject == nil ? "html5" : "dotnet"
   }
 }

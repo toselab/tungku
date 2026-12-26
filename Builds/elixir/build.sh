@@ -23,7 +23,7 @@ bad=$(for command in "$stage"/bin/*; do sed -n '1{/^#!/p;q;}' "$command"; done |
 [ -z "$bad" ] || { echo "FAIL a command in bin starts with $bad"; exit 1; }
 if grep -r -q -F "$WORK" "$stage"; then echo "FAIL the build folder's path is in the archive"; exit 1; fi
 cat >"$stage/BUILD-INFO.json" <<JSON
-{"name": "elixir", "version": "$VERSION", "source": "$URL", "sourceSha256": "$SHA256", "built": "by its maker", "testedWith": "$(basename "$erlang" -arm64.tar.gz)"}
+{"name": "elixir", "version": "$VERSION", "source": "$URL", "sourceSha256": "$SHA256", "built": "by its maker", "testedWith": "$(basename "$erlang" -arm64.tar.gz | sed 's/-b[0-9]*$//')"}
 JSON
 echo "ok   checked (scripts and compiled modules only, no program to sign, for Erlang $OTP)"
 PARTS=$(

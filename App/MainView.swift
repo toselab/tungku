@@ -139,15 +139,26 @@ struct MainView: View {
 }
 
 struct LogButton: View {
+  let model: AppModel
   let file: URL
 
   var body: some View {
-    Button(file.lastPathComponent) {
-      if !NSWorkspace.shared.open(file) {
-        NSWorkspace.shared.open(file.deletingLastPathComponent())
-      }
-    }
-    .help("Open \(file.lastPathComponent)")
+    Button(file.lastPathComponent) { model.show(log: file) }
+      .help("Show \(file.lastPathComponent) in Logs")
+  }
+}
+
+func copyText(_ text: String) {
+  NSPasteboard.general.clearContents()
+  NSPasteboard.general.setString(text, forType: .string)
+}
+
+struct CopyButton: View {
+  let text: String
+
+  var body: some View {
+    Button("Copy \(text)", systemImage: "doc.on.doc") { copyText(text) }
+      .labelStyle(.iconOnly).buttonStyle(.borderless).help("Copy \(text)")
   }
 }
 
@@ -161,6 +172,7 @@ struct StateMark: View {
         service.needsAttention ? Color.orange : service.isRunning ? Color.green : Color.secondary
       )
       .accessibilityLabel(service.status)
+      .help(service.status)
   }
 }
 
@@ -214,6 +226,44 @@ struct UpdateButton: View {
   }
 }
 
+struct UpdateSection: View {
+  let model: AppModel
+  let kind: ServiceKind
+  let version: String
+
+  var body: some View {
+    if let entry = model.update(for: kind, version: version) {
+      Section {
+        LabeledContent {
+          UpdateButton(model: model, kind: kind, version: version)
+        } label: {
+          Label(
+            ProgramUpdate(kind: kind, installed: version, version: entry.version, shown: .home)
+              .words, systemImage: "arrow.down.circle")
+          Text(
+            entry.version == version
+              ? "The same version, built again. Its data stays."
+              : "Installed now: \(version). Its data stays.")
+        }
+      }
+    }
+  }
+}
+
+struct FreePortButton: View {
+  let model: AppModel
+  let service: ServiceModel
+  let taken: Int
+
+  var body: some View {
+    let free = model.freePort(for: service, insteadOf: taken)
+    Button("Use Port \(String(free))") {
+      Task { await model.useFreePort(free, insteadOf: taken, for: service) }
+    }
+    .accessibilityLabel("Use port \(String(free)) for \(service.title)")
+  }
+}
+
 struct ServiceDetail: View {
   @Bindable var model: AppModel
   let service: ServiceModel
@@ -226,25 +276,25 @@ struct ServiceDetail: View {
       title: service.title, summary: service.kind.summary, status: service.pageStatus,
       service: service, tile: Tile(service.kind)
     ) {
-      if let taken = service.takenPort {
-        let free = model.freePort(for: service, insteadOf: taken)
+      UpdateSection(model: model, kind: service.kind, version: service.version)
+      let sharer = model.sharer(ofPortOf: service)
+      if let taken = service.takenPort ?? sharer?.port {
+        let own = model.holder(ofPort: taken, wantedBy: service) ?? sharer
         Section {
           LabeledContent {
-            Button("Use Port \(String(free))") {
-              Task {
-                let key = service.kind == .apache && taken == model.httpsPort ? "httpsPort" : nil
-                await model.setPort(free, key: key, of: service)?.toggle()
-              }
-            }
+            FreePortButton(model: model, service: service, taken: taken)
           } label: {
             Label(
-              "Port \(String(taken)) is used by another app",
+              own.map { localized("Port \(String(taken)) is used by \($0.title)") }
+                ?? localized("Port \(String(taken)) is used by another app"),
               systemImage: "exclamationmark.triangle")
             Text(
               (taken == service.port || service.kind == .apache
                 ? ""
                 : localized("\(service.title) needs it beside port \(String(service.port)).") + " ")
-                + localized("\(appName) did not start that app and will not stop it."))
+                + (own == nil
+                  ? localized("\(appName) did not start that app and will not stop it.")
+                  : localized("With a port of its own, \(service.title) runs beside it.")))
           }
         }
       }
@@ -305,6 +355,7 @@ struct ServiceDetail: View {
             ) {
               await model.setPort($0, of: service)
             }
+            CopyButton(text: "127.0.0.1:\(service.port)").padding(.leading, 6)
           }
         }
         if service.kind == .apache {
@@ -315,10 +366,13 @@ struct ServiceDetail: View {
           }
         }
         if let user = service.kind.user {
-          LabeledContent("User", value: localized("\(user), no password"))
+          LabeledContent("User") {
+            Text("\(user), no password")
+            CopyButton(text: user)
+          }
         }
         ForEach(service.kind.keys) { key in
-          LabeledContent(key.title) { address(key.value) }
+          LabeledContent(key.title) { copied(key.value) }
         }
         if service.kind == .typesense {
           LabeledContent(
@@ -335,7 +389,7 @@ struct ServiceDetail: View {
             : service.kind == .nginx
               ? localized("Apache on this Mac only") : localized("This Mac only"))
         if let url = service.connectionURL {
-          LabeledContent("Connection URL") { address(url) }
+          LabeledContent("Connection URL") { copied(url) }
         }
       }
       if !service.kind.options.isEmpty {
@@ -350,6 +404,27 @@ struct ServiceDetail: View {
             } label: {
               Text(option.title)
               Text(option.detail)
+              if let own = service.kind.ownValue(
+                of: option, for: service.program, in: model.locations)
+              {
+                Text("Your own settings say \(own), and they win.")
+              }
+            }
+          }
+          if service.kind.extraSettings(of: service.program, in: model.locations) != nil {
+            LabeledContent {
+              Button("Edit my.cnf…") {
+                guard let file = model.extraSettings(of: service) else { return }
+                OpenIn.open(
+                  file, with: OpenIn.editor ?? URL(filePath: "/System/Applications/TextEdit.app"))
+              }
+            } label: {
+              Text("Your own settings")
+              Text(
+                """
+                Lines in my-extra.cnf, such as the memory or the time zone. The server reads \
+                them when you come back to \(appName).
+                """)
             }
           }
         } header: {
@@ -372,13 +447,14 @@ struct ServiceDetail: View {
             }
           })
       }
-      Section("Version and Startup") {
-        LabeledContent("Version") {
-          Text(service.version)
-          UpdateButton(model: model, kind: service.kind, version: service.version)
-        }
-        LabeledContent("Log") { LogButton(file: service.log) }
+      Section {
+        LabeledContent("Version", value: service.version)
+        LabeledContent("Log") { LogButton(model: model, file: service.log) }
         StartsAtOpenToggle(title: localized("Start when \(appName) opens"), service: service)
+      } header: {
+        Text("Version and Startup")
+      } footer: {
+        if let origin = service.kind.origin { Text(origin) }
       }
       if let storage {
         Section("Storage") {
@@ -436,13 +512,20 @@ struct ServiceDetail: View {
     -> some View
   {
     LabeledContent {
-      Text(bytes.formatted(.byteCount(style: .file)))
+      Text(bytes == 0 ? localized("Nothing yet") : bytes.formatted(.byteCount(style: .file)))
       Button("Show in Finder") { NSWorkspace.shared.open(folder) }
         .disabled(!FileManager.default.fileExists(atPath: folder.path))
         .accessibilityLabel("Show \(title.lowercased()) in Finder")
     } label: {
       Text(title)
       if let detail { Text(detail) }
+    }
+  }
+
+  private func copied(_ text: String) -> some View {
+    HStack {
+      address(text)
+      CopyButton(text: text)
     }
   }
 

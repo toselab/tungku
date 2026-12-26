@@ -65,6 +65,9 @@ enum Nginx {
       "  }",
       "  include \(quoted(program.appending(path: "conf/mime.types").path));",
       "  default_type application/octet-stream;",
+      "  types {", "    application/manifest+json webmanifest;", "  }",
+      "  gzip on;",
+      "  gzip_types \(Apache.compressed.dropFirst().joined(separator: " "));",
       "  log_format site '$host $remote_addr - $remote_user [$time_local] \"$request\" "
         + "$status $body_bytes_sent';",
       "  access_log \(quoted(logs.appending(path: "nginx-access.log").path)) site;",
@@ -102,7 +105,6 @@ enum Nginx {
         "    server_name \(site.names.joined(separator: " "));",
         "    root \(value(site.documentRoot.path));",
         "    index index.php index.html;",
-        "    autoindex on;",
         "    error_log \(quoted(logs.appending(path: "site-\(site.name)-error.log").path));",
         "    location ~ /\\.(?!well-known(/|$)) {", "      return 403;", "    }",
       ]
@@ -124,6 +126,8 @@ enum Nginx {
         "      fastcgi_param PATH_INFO $path_info if_not_empty;",
       ]
       lines += parameters.map { "      fastcgi_param \($0);" }
+      let ownLog = value("error_log=\(PHP.log(of: site, in: logs).path)")
+      lines += ["      fastcgi_param PHP_ADMIN_VALUE \(ownLog);"]
       lines += (site.environment ?? [:]).sorted { $0.key < $1.key }.map {
         "      fastcgi_param \($0.key) \(value($0.value));"
       }

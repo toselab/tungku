@@ -4,6 +4,7 @@ import SwiftUI
 struct NodeView: View {
   let model: AppModel
   let version: String
+  @State private var users: [String]?
 
   var body: some View {
     let line = ServiceKind.node.line(ofVersion: version)
@@ -13,12 +14,10 @@ struct NodeView: View {
       title: "Node.js \(line)", summary: ServiceKind.node.summary,
       status: localized("With npm and npx"), tile: Tile(.node)
     ) {
-      Section("Version") {
-        LabeledContent("Version") {
-          Text(version)
-          UpdateButton(model: model, kind: .node, version: version)
-        }
-        LabeledContent("Comes with", value: localized("npm and npx"))
+      UpdateSection(model: model, kind: .node, version: version)
+      Section {
+        LabeledContent("Version", value: version)
+        UsersRow(users: users)
       }
     } trailing: {
       Section {
@@ -30,13 +29,25 @@ struct NodeView: View {
       } footer: {
         Text(
           """
-          For front-end builds in a site's folder, such as npm install and npm run build, \
-          and for a site of the type App with its own server.
+          For front-end builds in a site's folder, such as npm install and npm run build. A \
+          site that runs its own server uses one of these as its start command.
           """)
       }
       RemoveVersionSection(model: model, kind: .node, version: version)
     }
     .pageToolbar()
+    .task(id: version) { users = model.sites(using: .node, line: line) }
+  }
+}
+
+struct UsersRow: View {
+  let users: [String]?
+
+  var body: some View {
+    if let users {
+      LabeledContent(
+        "Used by", value: users.isEmpty ? localized("No site") : users.formatted())
+    }
   }
 }
 
@@ -44,6 +55,7 @@ struct RuntimeView: View {
   let model: AppModel
   let kind: ServiceKind
   let version: String
+  @State private var users: [String]?
 
   private var note: String? {
     switch kind {
@@ -73,11 +85,12 @@ struct RuntimeView: View {
       title: "\(kind.name) \(line)", summary: kind.summary,
       status: localized("In Terminal and in a site's commands"), tile: Tile(kind)
     ) {
-      Section("Version") {
-        LabeledContent("Version") {
-          Text(version)
-          UpdateButton(model: model, kind: kind, version: version)
-        }
+      UpdateSection(model: model, kind: kind, version: version)
+      Section {
+        LabeledContent("Version", value: version)
+        UsersRow(users: users)
+      } footer: {
+        if let origin = kind.origin { Text(origin) }
       }
     } trailing: {
       Section {
@@ -89,12 +102,13 @@ struct RuntimeView: View {
           (note.map { "\($0) " } ?? "")
             + localized(
               """
-              A site of the type App with its own server starts with one of these, \
-              and \(appName) gives it an address and HTTPS.
+              For a site that runs its own server, use one of these as its start command; \
+              \(appName) gives it an address and HTTPS.
               """))
       }
       RemoveVersionSection(model: model, kind: kind, version: version)
     }
     .pageToolbar()
+    .task(id: "\(kind.id) \(version)") { users = model.sites(using: kind, line: line) }
   }
 }

@@ -269,7 +269,7 @@ struct MaintenanceView: View {
             Text(
               """
               Remove Site only stops serving a site: its folder and its database stay until \
-              you clear them here. Forget takes a site off this list and deletes nothing.
+              you clear them here. Remove from List takes a site off this list and deletes nothing.
               """)
           }
         }
@@ -329,8 +329,8 @@ struct MaintenanceView: View {
 
   @ViewBuilder private func card(of removed: RemovedRow) -> some View {
     LabeledContent {
-      Button("Forget") { model.forget(removed) }
-        .accessibilityLabel("Forget \(removed.site.name)")
+      Button("Remove from List") { model.forget(removed) }
+        .accessibilityLabel("Remove \(removed.site.name) from the list")
         .help("Take this site off the list. Nothing is deleted.")
     } label: {
       Text(removed.site.name)

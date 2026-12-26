@@ -66,7 +66,10 @@ enum NoticePermission: Equatable, Sendable {
 
   nonisolated static func lastLine(of log: URL) -> String? {
     LogsView.tail(of: log, count: 20).lines.map { $0.text.trimmingCharacters(in: .whitespaces) }
-      .last { !$0.isEmpty && !$0.contains("Z [notice] Stopped unexpectedly (status ") }
+      .last { line in
+        !line.isEmpty
+          && !line.contains(/Z \[notice\] (Stopped unexpectedly|Ended by itself) \(status/)
+      }
       .map { String($0.prefix(160)) }
   }
 
@@ -149,7 +152,8 @@ extension Notice {
   static let aWhile = Duration.seconds(5)
 
   static func ended(
-    _ what: String, id: String, ran: Bool, log: URL, site: String? = nil, service: String? = nil
+    _ what: String, id: String, ran: Bool, cleanly: Bool = false, log: URL, site: String? = nil,
+    service: String? = nil
   ) -> Notice {
     Wording.$isPlain.withValue(false) {
       let last =
@@ -157,10 +161,12 @@ extension Notice {
         ?? localized("Its log is empty.")
       return Notice(
         id: id, what: what,
-        title: ran
-          ? localized("\(what) stopped unexpectedly") : localized("\(what) did not start"),
-        body: ran ? localized("\(appName) did not start it again. \(last)") : last, site: site,
-        service: service, log: log.path, canStartAgain: true)
+        title: cleanly
+          ? localized("\(what) ended by itself")
+          : ran ? localized("\(what) stopped unexpectedly") : localized("\(what) did not start"),
+        body: ran || cleanly
+          ? localized("\(appName) did not start it again. \(last)") : last,
+        site: site, service: service, log: log.path, canStartAgain: true)
     }
   }
 
@@ -208,8 +214,7 @@ extension AppModel {
       if let service, !service.isRunning { await service.toggle() }
       if let site { await start(site) }
     case "log":
-      wantedLog = log.map { URL(filePath: $0) }
-      selection = .logs
+      show(log: log.map { URL(filePath: $0) })
       showWindow?()
     default:
       selection = site.map { .site($0.name) } ?? service.map { .service($0.id) } ?? .home

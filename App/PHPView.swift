@@ -15,18 +15,26 @@ struct PHPView: View {
         ? localized("Not used by any site") : localized("Used by \(users.count) of your sites"),
       tile: Tile(.php)
     ) {
+      UpdateSection(model: model, kind: .php, version: version)
       Section("Version") {
-        LabeledContent("Version") {
-          Text(version)
-          UpdateButton(model: model, kind: .php, version: version)
-        }
+        LabeledContent("Version", value: version)
         LabeledContent(
           "Used by", value: users.isEmpty ? localized("No site") : users.formatted())
         LabeledContent("Log") {
-          LogButton(file: model.logFolder.appending(path: "php-\(line).log"))
+          LogButton(model: model, file: model.logFolder.appending(path: "php-\(line).log"))
+        }
+        LabeledContent {
+          Button("Edit php.ini…") {
+            let file = model.extraSettings(ofPHP: line)
+            let editor =
+              OpenIn.editor ?? URL(filePath: "/System/Applications/TextEdit.app")
+            OpenIn.open(file, with: editor)
+          }
+        } label: {
+          Text("Your own settings")
+          Text("Lines in php-extra.ini come last. They are used when you come back to \(appName).")
         }
       }
-      RemoveVersionSection(model: model, kind: .php, version: version)
       Section {
         LabeledContent(
           "Commands",
@@ -55,19 +63,8 @@ struct PHPView: View {
               get: { model.phpOptions.uses(name, in: line) },
               set: { model.phpOptions.set(name, on: $0, in: line) }))
         }
-        LabeledContent {
-          Button("Edit php.ini…") {
-            let file = model.extraSettings(ofPHP: line)
-            let editor =
-              OpenIn.editor ?? URL(filePath: "/System/Applications/TextEdit.app")
-            OpenIn.open(file, with: editor)
-          }
-        } label: {
-          Text("Your own settings")
-          Text("Lines in php-extra.ini come last. They are used when you come back to \(appName).")
-        }
       } header: {
-        Text("Extensions and Settings of PHP \(line)")
+        Text("Extensions of PHP \(line)")
       } footer: {
         if let note = model.extensionNote(ofPHP: line) { Text(note) }
       }
@@ -86,12 +83,13 @@ struct PHPView: View {
           Text("When a request asks").tag(true)
         }
       } header: {
-        Text("Settings")
+        Text("Settings of Every PHP Version")
       } footer: {
         Text(
           "These apply to every PHP version, in sites and in Terminal. Xdebug connects to an editor that listens on port 9003."
         )
       }
+      RemoveVersionSection(model: model, kind: .php, version: version)
     }
     .pageToolbar()
   }

@@ -36,18 +36,9 @@ public enum Meilisearch {
     guard !files.fileExists(atPath: services.appending(path: now).path),
       let old = ((try? files.contentsOfDirectory(atPath: services.path)) ?? [])
         .filter({ $0.hasPrefix(now + ".") })
-        .max(by: { $0.compare($1, options: .numeric) == .orderedAscending }),
-      (try? files.moveItem(at: services.appending(path: old), to: services.appending(path: now)))
-        != nil
+        .max(by: { $0.compare($1, options: .numeric) == .orderedAscending })
     else { return nil }
-    try? files.moveItem(
-      at: locations.logs.appending(path: "\(old).log"),
-      to: locations.logs.appending(path: "\(now).log"))
-    let key = old.replacing(".", with: "_")
-    for (name, value) in defaults.dictionaryRepresentation() where name.hasPrefix(key) {
-      defaults.set(value, forKey: now + name.dropFirst(key.count))
-      defaults.removeObject(forKey: name)
-    }
+    ServiceKind.move(old, to: now, in: locations, defaults: defaults)
     return old
   }
 }

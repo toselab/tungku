@@ -21,8 +21,11 @@ import Observation
   private(set) var isWorkingOnDatabases = false
   let database: Database?
   var backupsFolder: (@Sendable (String) -> URL)?
+  var movesToTrash: ((URL) throws -> Void)?
   private(set) var backups: [String: [Backup]] = [:]
   let log: URL
+  var ownSettings: URL?
+  var ownSettingsRead: Date?
   private let process: ServiceProcess
   private let startProcess: @Sendable () async throws -> Void
   private let stopProcess: @Sendable () async -> Void
@@ -88,7 +91,7 @@ import Observation
 
   var startsAtOpenKey: String { "\(id.replacing(".", with: "_"))StartsAtOpen" }
 
-  var portKey: String { "\(id.replacing(".", with: "_"))Port" }
+  var portKey: String { ServiceKind.portKey(of: id) }
 
   var connectionURL: String? { kind.connectionURL(port: port) }
 
@@ -158,7 +161,10 @@ import Observation
   }
 
   private func become(_ new: ServiceState) {
-    if new.isUp, !state.isUp { upSince = .now }
+    if new.isUp, !state.isUp {
+      upSince = .now
+      ownSettingsRead = ownSettings.map(AppModel.changed)
+    }
     if !new.isUp, state.isUp, let upSince { ranFor = .now - upSince }
     state = new
   }
@@ -238,6 +244,16 @@ import Observation
     refreshBackups(of: name)
   }
 
+  func moveToTrash(_ backup: Backup, of name: String) {
+    do {
+      try movesToTrash?(backup.file)
+      databaseFailure = nil
+    } catch {
+      databaseFailure = error.localizedDescription
+    }
+    refreshBackups(of: name)
+  }
+
   private func onDatabase<Result: Sendable>(
     _ action: @escaping @Sendable (Database) throws -> Result
   ) async throws -> Result {
@@ -258,7 +274,8 @@ import Observation
       try await action(self)
       databaseFailure = nil
     } catch {
-      databaseFailure = error.localizedDescription
+      let said = (error as? ToolFailure)?.output.trimmingCharacters(in: .whitespacesAndNewlines)
+      databaseFailure = said.flatMap { $0.isEmpty ? nil : $0 } ?? error.localizedDescription
     }
   }
 }

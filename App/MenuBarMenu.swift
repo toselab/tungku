@@ -13,16 +13,7 @@ struct MenuBarMenu: View {
     let sites = model.byNeed(model.sites, asked: model.lastAsked)
     let recent = Array(sites.filter { $0.1.level != .stopped }.prefix(5))
     Text(model.runningSummary)
-    let troubles = model.troubles
-    if !troubles.isEmpty {
-      Section("Needs Attention") {
-        ForEach(troubles) { trouble in
-          Button("\(trouble.title): \(trouble.text)") {
-            if let shown = trouble.shown { show(shown) } else { showCheckSetup() }
-          }
-        }
-      }
-    }
+    if !model.faults.isEmpty { Section("Needs Attention") { rows(of: model.faults) } }
     let open = model.openToOthers
     if !open.isEmpty {
       Section("Open to Others") {
@@ -31,8 +22,7 @@ struct MenuBarMenu: View {
           Menu("\(site.label): \(Self.words(isShared: site.isShared, hasLink: link != nil))") {
             if let address = link?.address {
               Button("Copy Link") {
-                NSPasteboard.general.clearContents()
-                NSPasteboard.general.setString(address.absoluteString, forType: .string)
+                copyText(address.absoluteString)
               }
             }
             if link != nil {
@@ -47,6 +37,7 @@ struct MenuBarMenu: View {
         }
       }
     }
+    if !model.advices.isEmpty { Section("Worth a Look") { rows(of: model.advices) } }
     if !sites.isEmpty {
       Section {
         ForEach(recent, id: \.0.id) { site, status in
@@ -116,6 +107,14 @@ struct MenuBarMenu: View {
         }
       }
       Button("Logs") { show(.logs) }
+    }
+  }
+
+  private func rows(of troubles: [Trouble]) -> some View {
+    ForEach(troubles) { trouble in
+      Button("\(trouble.title): \(trouble.text)") {
+        if let shown = trouble.shown { show(shown) } else { showCheckSetup() }
+      }
     }
   }
 

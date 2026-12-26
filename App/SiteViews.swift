@@ -14,14 +14,11 @@ struct SiteDetail: View {
   @State private var isAddingValue = false
   @State private var isWritingEnv = false
   @State private var isWritingWordPress = false
+  @State private var noteChanges = 0
+  @State private var showsValues = false
   @State private var isSettingUp = false
   @State private var entryName = ""
   @State private var entryText = ""
-
-  private func copy(_ text: String) {
-    NSPasteboard.general.clearContents()
-    NSPasteboard.general.setString(text, forType: .string)
-  }
 
   private var values: [String: String] { site.environment ?? [:] }
 
@@ -49,15 +46,111 @@ struct SiteDetail: View {
     }
   }
 
+  @ViewBuilder private var needsSection: some View {
+    let needs = model.needs(of: site)
+    let database = model.databaseInEnv(of: site)
+    let unmade = database.flatMap { $0.link == nil && $0.server?.isRunning == true ? $0 : nil }
+    let troubles = model.troubles.filter {
+      $0.shown == .site(site.name) && $0.id != "site \(site.name)"
+    }
+    if site.problem != nil || !needs.isEmpty || unmade != nil || !troubles.isEmpty {
+      Section("Needs Attention") {
+        if let problem = site.problem {
+          LabeledContent {
+            Button("Choose Folder…") { isChoosingFolder = true }
+          } label: {
+            Label("This site is not served", systemImage: "exclamationmark.triangle")
+            Text(problem)
+          }
+        }
+        ForEach(needs) { row(of: $0) }
+        if let unmade, let server = unmade.server {
+          LabeledContent {
+            Button("Create") {
+              Task { await model.makeDatabase(unmade.name, on: server, for: site) }
+            }
+            .help("Make an empty database named \(unmade.name) on \(server.title)")
+          } label: {
+            Label("\(unmade.text): not made yet", systemImage: "exclamationmark.triangle")
+            Text("Named in the site's .env file")
+          }
+        }
+        ForEach(troubles) { Label($0.text, systemImage: "exclamationmark.triangle") }
+      }
+    }
+  }
+
+  @ViewBuilder private func row(of need: SiteNeed) -> some View {
+    switch need {
+    case .php(let line): phpRow(line)
+    case .program(let use):
+      LabeledContent {
+        if let offer = model.offer(forUse: use.id) {
+          installButton(offer) { await model.installUse(use.id, for: site) }
+        }
+      } label: {
+        Label(
+          "\(model.title(ofUse: use.id)) is not installed",
+          systemImage: "exclamationmark.triangle")
+        Text(
+          model.offer(forUse: use.id) == nil
+            ? localized("Not installed, and not on the list of programs") : use.reason)
+      }
+    case .service(let service):
+      LabeledContent {
+        Button("Start") { Task { await service.toggle() } }
+          .disabled(service.isChanging)
+          .accessibilityLabel("Start \(service.title)")
+        Button("Details") { model.selection = .service(service.id) }
+          .accessibilityLabel("Details of \(service.title)")
+      } label: {
+        Label(service.title, systemImage: "exclamationmark.triangle")
+        Text(service.status)
+      }
+    case .command(let command):
+      LabeledContent {
+        Button("Show Log") {
+          model.show(
+            log: model.logFolder.appending(path: "\(WebServer.commandID(site, command)).log"))
+        }
+      } label: {
+        Label(
+          model.trouble(of: command, in: site), systemImage: "exclamationmark.triangle")
+        Text(command.command).monospaced()
+      }
+    }
+  }
+
+  private func phpRow(_ line: String) -> some View {
+    LabeledContent {
+      if let offer = model.offer(forPHP: line) {
+        installButton(offer) { await model.installPHP(for: site) }
+      }
+    } label: {
+      Label("PHP \(line) is not installed", systemImage: "exclamationmark.triangle")
+      Text(
+        model.offer(forPHP: line) == nil
+          ? "It is not on the list of programs. Choose another version."
+          : "The site answers again once it is installed.")
+    }
+  }
+
+  @ViewBuilder private func installButton(
+    _ offer: ServiceOffer, install: @escaping () async -> Void
+  ) -> some View {
+    if model.installing.contains(offer.id) {
+      InstallProgress(model: model, ids: [offer.id])
+    } else {
+      Button("Install \(offer.title)") { Task { await install() } }
+    }
+  }
+
   @ViewBuilder private var serverSection: some View {
     if let port = site.proxy {
       Section {
         LabeledContent {
           PortField(label: localized("Port"), port: port, lowest: 1) { chosen in
-            await model.change(site.name) {
-              $0.proxy = chosen
-              if $0.environment?["PORT"] == "\(port)" { $0.environment?["PORT"] = "\(chosen)" }
-            }
+            await model.change(site.name) { $0.setServerPort(chosen) }
           }
         } label: {
           Text("Port of the app")
@@ -80,21 +173,7 @@ struct SiteDetail: View {
             get: { site.php },
             set: { line in Task { await model.change(site.name) { $0.php = line } } }))
         if let line = site.php, !model.phpLines.contains(line) {
-          LabeledContent {
-            if let offer = model.offer(forPHP: line) {
-              if model.installing.contains(offer.id) {
-                InstallProgress(model: model, ids: [offer.id])
-              } else {
-                Button("Install PHP \(line)") { Task { await model.installPHP(for: site) } }
-              }
-            }
-          } label: {
-            Label("PHP \(line) is not installed", systemImage: "exclamationmark.triangle")
-            Text(
-              model.offer(forPHP: line) == nil
-                ? "It is not on the list of programs. Choose another version."
-                : "The site answers again once it is installed.")
-          }
+          phpRow(line)
         } else if site.php != nil {
           LabeledContent {
             Button("Edit .user.ini…") { model.editPHPValues(of: site) }
@@ -155,7 +234,11 @@ struct SiteDetail: View {
         }
       } label: {
         Text("Database")
-        Text("Your own note of the database this site uses.")
+        Text(
+          """
+          Your own note of the database this site uses: one of a running server. Make a new \
+          one on the server's page.
+          """)
       }
       if let found = model.databaseInEnv(of: site), found.link == nil || found.link != site.database
       {
@@ -177,16 +260,22 @@ struct SiteDetail: View {
       }
       let lines = model.connectionLines(for: site)
       if !lines.isEmpty {
-        LabeledContent {
-          if FileManager.default.fileExists(atPath: site.folder.appending(path: ".env").path) {
-            Button("Write to .env…") { isWritingEnv = true }
-              .help("Put these values into the site's .env file; a copy of the file is kept")
-          }
-          Button("Copy") { copy(lines.joined(separator: "\n")) }
-            .help("Copy these lines for the site's .env file")
-        } label: {
-          Text("Values for the site's .env file")
+        DisclosureGroup(isExpanded: $showsValues) {
           Text(lines.joined(separator: "\n")).monospaced().textSelection(.enabled)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        } label: {
+          LabeledContent {
+            if FileManager.default.fileExists(atPath: site.folder.appending(path: ".env").path) {
+              Button("Write to .env…") { isWritingEnv = true }
+                .help("Put these values into the site's .env file; a copy of the file is kept")
+            }
+            Button("Copy") { copyText(lines.joined(separator: "\n")) }
+              .help("Copy these lines for the site's .env file")
+          } label: {
+            Text("Values for the site's .env file")
+          }
+          .contentShape(.rect)
+          .onTapGesture { withAnimation { showsValues.toggle() } }
         }
       }
       if let database = model.wordPressDatabase(of: site) {
@@ -215,13 +304,9 @@ struct SiteDetail: View {
     } footer: {
       Text(
         """
-        \(appName) does not connect the site: the site's own settings do, and the note does \
-        not change them; Write to .env… does, when you ask. The note adds the database's \
-        values to the lines above, lets \
-        Open In, Database go straight to it, and counts the site among its server's users. \
-        Choose a database of a running server, or make one on the server's page. A \
-        database of its own for each site keeps backups and removal simple; Backups… on \
-        the server's page saves and restores one.
+        The note adds the database's values to those for the .env file, and does not change \
+        the site's own settings. A database of its own for each site keeps backups and \
+        removal simple; Backups… on the server's page saves and restores one.
         """)
     }
   }
@@ -255,7 +340,7 @@ struct SiteDetail: View {
   @ViewBuilder private var usesSection: some View {
     Section {
       ForEach(model.uses(of: site)) { use in
-        let title = use.service?.title ?? model.offer(forUse: use.id)?.title ?? use.id
+        let title = use.service?.title ?? model.title(ofUse: use.id)
         LabeledContent {
           if let service = use.service {
             StateMark(service: service)
@@ -264,13 +349,7 @@ struct SiteDetail: View {
               .accessibilityLabel(
                 service.isRunning ? "Stop \(service.title)" : "Start \(service.title)")
           } else if let offer = model.offer(forUse: use.id) {
-            if model.installing.contains(offer.id) {
-              InstallProgress(model: model, ids: [offer.id])
-            } else {
-              Button("Install \(offer.title)") {
-                Task { await model.installUse(use.id, for: site) }
-              }
-            }
+            installButton(offer) { await model.installUse(use.id, for: site) }
           } else {
             Text("Not installed, and not on the list of programs")
           }
@@ -294,12 +373,27 @@ struct SiteDetail: View {
           .fixedSize()
         }
       }
+    } header: {
+      Text("Uses")
+    } footer: {
+      Text(
+        """
+        Start on this site starts these services, the web server and the site's commands, \
+        and nothing else. Open in Browser does the same first when the site is not \
+        running. Stop leaves a service that you started yourself, or that another started \
+        site uses.
+        """)
+    }
+  }
+
+  @ViewBuilder private var startupSection: some View {
+    Section("Startup") {
       Toggle(
         "Start when \(appName) opens",
         isOn: Binding(
           get: { site.startsAtOpen == true },
           set: { isOn in
-            Task { await model.change(site.name) { $0.startsAtOpen = isOn ? true : nil } }
+            Task { await model.change(site.name) { $0.startsAtOpen = isOn } }
           }))
       Toggle(
         isOn: Binding(
@@ -320,16 +414,6 @@ struct SiteDetail: View {
               ? " " + localized("A queue worker or a scheduler among its commands stops with it.")
               : ""))
       }
-    } header: {
-      Text("Uses")
-    } footer: {
-      Text(
-        """
-        Start on this site starts these services, the web server and the site's commands, \
-        and nothing else. Open in Browser does the same first when the site is not \
-        running. Stop leaves a service that you started yourself, or that another started \
-        site uses.
-        """)
     }
   }
 
@@ -362,7 +446,12 @@ struct SiteDetail: View {
       LabeledContent("Another command") {
         Menu("Add Command") {
           ForEach(model.suggestedCommands(for: site)) { command in
-            Button("\(command.name): \(command.command)") { add(command) }
+            Button {
+              add(command)
+            } label: {
+              Text("\(command.name): \(command.command)")
+              if let note = model.note(onSuggested: command) { Text(note) }
+            }
           }
           Button("Other…") {
             (entryName, entryText) = ("", "")
@@ -409,10 +498,10 @@ struct SiteDetail: View {
     let by = model.server(of: site) ?? localized("the web server")
     return switch (site.isShared, model.hasPublicLink(site)) {
     case (true, true):
-      localized("Served by \(by), shared on the local network, with a public link")
-    case (true, false): localized("Served by \(by), shared on the local network")
-    case (false, true): localized("Served by \(by), with a public link")
-    case (false, false): localized("Served by \(by)")
+      localized("Running, served by \(by), shared on the local network, with a public link")
+    case (true, false): localized("Running, served by \(by), shared on the local network")
+    case (false, true): localized("Running, served by \(by), with a public link")
+    case (false, false): localized("Running, served by \(by)")
     }
   }
 
@@ -432,16 +521,7 @@ struct SiteDetail: View {
           Label(failure, systemImage: "exclamationmark.triangle")
         }
       }
-      if let problem = site.problem {
-        Section {
-          LabeledContent {
-            Button("Choose Folder…") { isChoosingFolder = true }
-          } label: {
-            Label("This site is not served", systemImage: "exclamationmark.triangle")
-            Text(problem)
-          }
-        }
-      }
+      needsSection
       Section("Address") {
         LabeledContent {
           ValueField(title: site.name, value: site.title ?? "") { entry in
@@ -456,7 +536,7 @@ struct SiteDetail: View {
           LabeledContent("Address") {
             Link(address.absoluteString, destination: address).monospaced()
               .help("Open in the browser")
-            Button("Copy") { copy(address.absoluteString) }.help("Copy the address")
+            Button("Copy") { copyText(address.absoluteString) }.help("Copy the address")
             Button("Change…") {
               newName = site.name
               isRenaming = true
@@ -501,6 +581,18 @@ struct SiteDetail: View {
               "Allow \(appName) under Privacy & Security, Local Network, then reopen \(appName).")
           }
         }
+        CommittedField(
+          title: localized("More addresses"), prompt: localized("None"),
+          value: site.extraNames.joined(separator: ", "),
+          detail: localized(
+            """
+            Other addresses that open this site, such as api.\(site.address). \
+            Separate them with commas, then press Return.
+            """)
+        ) { entry in
+          let names = AppModel.addresses(in: entry)
+          Task { await model.change(site.name) { $0.extraNames = names } }
+        }
       }
       Section("Folder") {
         LabeledContent("Folder") {
@@ -523,35 +615,20 @@ struct SiteDetail: View {
           }
         }
       }
-      Section {
-        CommittedField(
-          title: localized("More addresses"), prompt: localized("None"),
-          value: site.extraNames.joined(separator: ", "),
-          detail: localized(
-            """
-            Other addresses that open this site, such as api.\(site.address). \
-            Separate them with commas, then press Return.
-            """)
-        ) { entry in
-          let names = entry.split { ", ،，、".contains($0) }.map {
-            $0.hasSuffix(".local") ? String($0) : "\($0).local"
-          }
-          Task { await model.change(site.name) { $0.extraNames = names } }
-        }
-      }
       branchesSection
     } trailing: {
       serverSection
       connectionsSection
       usesSection
+      startupSection
       commandsSection
-      environmentSection
-      RequestsSection(model: model, site: site)
       Section("Logs") {
         LabeledContent("Open") {
-          ForEach(model.logs(of: site), id: \.self) { LogButton(file: $0) }
+          ForEach(model.logs(of: site), id: \.self) { LogButton(model: model, file: $0) }
         }
       }
+      environmentSection
+      RequestsSection(model: model, site: site)
       Section {
         LabeledContent {
           Button("Duplicate…") {
@@ -570,6 +647,20 @@ struct SiteDetail: View {
             """
             Writes \(AppModel.setupFile): PHP version, web server, rules, commands and the \
             names of the environment values. New Site reads it on another Mac.
+            """)
+        }
+        LabeledContent {
+          let _ = noteChanges
+          Button(model.hasNote(for: site) ? "Remove the Note" : "Write a Note") {
+            model.setNote(!model.hasNote(for: site), for: site)
+            noteChanges += 1
+          }
+        } label: {
+          Text("For AI agents")
+          Text(
+            """
+            A few lines in \(AgentSkill.noteFile(in: site.folder).lastPathComponent) of this \
+            folder: the site's address and the commands that tell an agent what \(appName) can do.
             """)
         }
         Button("Remove Site…", role: .destructive) { model.isRemovingSite = true }

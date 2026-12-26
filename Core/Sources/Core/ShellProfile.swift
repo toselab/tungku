@@ -21,7 +21,8 @@ public enum ShellProfile {
   public static let file = URL.homeDirectory.appending(path: ".zshrc")
 
   // note: bash reads only the first of its three files that exists, so the line goes there;
-  // fish gets a file of its own, and only when fish has a settings folder.
+  // fish gets a file of its own, and only when fish has a settings folder. zsh reads .zshenv
+  // also when it is not interactive, as when an editor or a script starts it.
   public static func others(home: URL = .homeDirectory, appName: String) -> [Shell] {
     let has = { (name: String) in
       FileManager.default.fileExists(atPath: home.appending(path: name).path)
@@ -30,6 +31,7 @@ public enum ShellProfile {
     let fish = ".config/fish/conf.d/\(appName.lowercased()).fish"
     return [Shell(id: "bash", file: home.appending(path: bash))]
       + (has(".config/fish") ? [Shell(id: "fish", file: home.appending(path: fish))] : [])
+      + [Shell(id: "zshenv", file: home.appending(path: ".zshenv"))]
   }
 
   public static func lines(for folder: URL, appName: String) -> [String] {

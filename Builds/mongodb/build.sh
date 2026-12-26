@@ -1,7 +1,13 @@
 #!/bin/sh
-VERSION=9.0.9
+BUILD=1
+case ${1:-9.0} in
+9.0) VERSION=9.0.9 BUILD=2 SHA256=7d56e21e2f1bc5557baac54baeb77ee43886f4201dff68a7f202178b67145a7c ;;
+8.0) VERSION=8.0.40 SHA256=fce61aed3543cbd0cf1578130742b2df21d384bc7ceae3a310f2109c716bf015 ;;
+7.0) VERSION=7.0.50 SHA256=1f1b71e1d8b288de8d854ca38f7a176d1d024dfb1fffe2015e11857232599097 ;;
+*) echo "usage: build.sh [9.0|8.0|7.0]"; exit 2 ;;
+esac
+LINE=${VERSION%.*}
 URL=https://fastdl.mongodb.org/osx/mongodb-macos-arm64-$VERSION.tgz
-SHA256=7d56e21e2f1bc5557baac54baeb77ee43886f4201dff68a7f202178b67145a7c
 SHELL_VERSION=2.14.4
 SHELL_URL=https://github.com/mongodb-js/mongosh/releases/download/v$SHELL_VERSION/mongosh-$SHELL_VERSION-darwin-arm64.zip
 SHELL_SHA256=6da40b1799e4879eecfe32f430ec6e8076c1397860ccb6c7c636d0cf4da4b59e
@@ -9,14 +15,13 @@ TOOLS_VERSION=100.20.1
 TOOLS_URL=https://fastdl.mongodb.org/tools/db/mongodb-database-tools-macos-arm64-$TOOLS_VERSION.zip
 TOOLS_SHA256=2d49b4bd58477ce7ffbad2c4d1a686f2befa3ce27e8c7cf8fcd2869d8f73063a
 TEST_PORT=16704
-BUILD=2
 
 . "$(dirname "$0")/../common.sh"
 
 release=$(fetch "$URL" "mongodb-macos-arm64-$VERSION.tgz" "$SHA256")
 shell=$(fetch "$SHELL_URL" "mongosh-$SHELL_VERSION-darwin-arm64.zip" "$SHELL_SHA256")
 tools_archive=$(fetch "$TOOLS_URL" "mongodb-database-tools-macos-arm64-$TOOLS_VERSION.zip" "$TOOLS_SHA256")
-src=$WORK/src/mongodb
+src=$WORK/src/mongodb-$LINE
 stage=$WORK/stage/mongodb-$VERSION
 rm -rf "$src" "$stage"
 mkdir -p "$src/server" "$src/shell" "$src/tools" "$stage/bin" "$stage/LICENSES"
@@ -61,7 +66,7 @@ PARTS=$(
 MOVES='"LICENSE-Community.txt": "LICENSES/mongodb", "MPL-2": "LICENSES/mongodb-MPL-2", "THIRD-PARTY-NOTICES": "LICENSES/mongodb-THIRD-PARTY-NOTICES", "LICENSE-mongosh": "LICENSES/mongosh", "THIRD_PARTY_NOTICES": "LICENSES/mongosh-THIRD_PARTY_NOTICES", "LICENSES/LICENSE.md": "LICENSES/mongodb-database-tools", "LICENSES/THIRD-PARTY-NOTICES": "LICENSES/mongodb-database-tools-THIRD-PARTY-NOTICES"'
 pack mongodb "$VERSION" "SSPL-1.0 (mongod), Apache-2.0 (mongosh, mongodump, mongorestore)"
 
-run="$WORK/test run mongodb"
+run="$WORK/test run mongodb-$LINE"
 rm -rf "$run"
 mkdir -p "$run/data" "$run/home/.mongodb/mongosh"
 tar -xf "$OUT/mongodb-$VERSION-arm64.tar.gz" -C "$run"
@@ -71,7 +76,7 @@ if lsof -nP -iTCP:$TEST_PORT -sTCP:LISTEN >/dev/null; then
   exit 1
 fi
 "$run/mongodb-$VERSION/bin/mongod" --bind_ip 127.0.0.1 --port $TEST_PORT --dbpath "$run/data" --nounixsocket \
-  >"$WORK/logs/mongodb-test.log" 2>&1 &
+  >"$WORK/logs/mongodb-$LINE-test.log" 2>&1 &
 pid=$!
 trap 'kill $pid 2>/dev/null' EXIT
 tries=0

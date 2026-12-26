@@ -1,7 +1,7 @@
 #!/bin/sh
-VERSION=0.13.15
+VERSION=0.14.0
 URL=https://github.com/astral-sh/uv/releases/download/$VERSION/uv-aarch64-apple-darwin.tar.gz
-SHA256=fd5de59c5e2bb987ee79ecfc4176973a0ad0befa8a8833e2dbf09a17678a6c21
+SHA256=9f29a3f22aff771cb5695eb5e3f77e359177e6d09ea0278b0aa3928ec6b63fb1
 LICENCE_URL=https://raw.githubusercontent.com/astral-sh/uv/$VERSION
 LICENCE_MIT_SHA256=1cc45f0d9906624c92d834f7890c75f1f6fc6e5216743a8a26cb089dd0ca72b3
 LICENCE_APACHE_SHA256=c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4

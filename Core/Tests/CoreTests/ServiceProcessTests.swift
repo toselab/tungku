@@ -93,6 +93,84 @@ import Testing
     #expect(await clean.state == .exited(status: 0))
   }
 
+  @Test(.timeLimit(.minutes(1))) func aCommandThatEndsWithoutAnErrorIsStartedAgain() async throws {
+    let marker = log.appendingPathExtension("marker")
+    defer { for file in [log, marker] { try? FileManager.default.removeItem(at: file) } }
+    var command = ServiceCommand(
+      executable: URL(filePath: "/bin/sh"),
+      arguments: [
+        "-c", "if [ -e \"$0\" ]; then exec sleep 30; fi; : >\"$0\"; sleep 0.3", marker.path,
+      ], log: log)
+    command.revivesAfter = .milliseconds(100)
+    command.revivesCleanExit = true
+    let service = ServiceProcess(command)
+    try await service.start()
+    var seen: [ServiceState] = [await service.state]
+    for await state in service.states {
+      seen.append(state)
+      if seen.contains(where: \.isStarting), isRunning(state) { break }
+      if case .exited = state { break }
+    }
+    #expect(seen.last.map(isRunning) == true && seen.allSatisfy(\.isUp), "\(seen)")
+    await service.stop()
+    #expect(await service.state == .stopped)
+    let said = try String(contentsOf: log, encoding: .utf8)
+    #expect(said.contains("Ended by itself (status 0). Starting it again."), "\(said)")
+
+    try FileManager.default.removeItem(at: marker)
+    let stopped = ServiceProcess(command)
+    try await stopped.start()
+    #expect(await next(stopped) { $0.isStarting } != nil)
+    await stopped.stop()
+    #expect(await stopped.state == .stopped)
+    try await Task.sleep(for: .milliseconds(2500))
+    #expect(await stopped.state == .stopped)
+
+    command.arguments = ["-c", ":"]
+    let oneShot = ServiceProcess(command)
+    try await oneShot.start()
+    try await Task.sleep(for: .milliseconds(2500))
+    #expect(await oneShot.state == .exited(status: 0))
+
+    command.arguments = ["-c", "echo run; sleep 0.2"]
+    try Data().write(to: log)
+    let often = ServiceProcess(command)
+    try await often.start()
+    #expect(await next(often) { $0 == .exited(status: 0) } != nil)
+    let runs = try String(contentsOf: log, encoding: .utf8)
+    #expect(runs.split(separator: "\n").filter { $0 == "run" }.count == 4, "\(runs)")
+    #expect(runs.contains("Ended by itself (status 0) for the fourth time in ten minutes."))
+  }
+
+  @Test(.timeLimit(.minutes(1))) func aCleanEndAfterALongRunIsAlwaysStartedAgain() async throws {
+    defer { try? FileManager.default.removeItem(at: log) }
+    var command = ServiceCommand(
+      executable: URL(filePath: "/bin/sh"), arguments: ["-c", "echo run; sleep 0.3"], log: log)
+    command.revivesAfter = .milliseconds(100)
+    command.revivesCleanExit = true
+    command.sparesCleanExitAfter = .milliseconds(200)
+    let runs = { [log] in
+      try String(contentsOf: log, encoding: .utf8).split(separator: "\n").count { $0 == "run" }
+    }
+    let service = ServiceProcess(command)
+    try await service.start()
+    while try runs() < 6, await service.state.isUp {
+      try await Task.sleep(for: .milliseconds(50))
+    }
+    #expect(try runs() >= 6)
+    await service.stop()
+
+    command.arguments = ["-c", "echo run; sleep 0.3; exit 1"]
+    try Data().write(to: log)
+    let crashing = ServiceProcess(command)
+    try await crashing.start()
+    let limit = "(status 1) for the fourth time in ten minutes."
+    while try !String(contentsOf: log, encoding: .utf8).contains(limit) {
+      try await Task.sleep(for: .milliseconds(50))
+    }
+    #expect(try runs() == 4)
+  }
+
   @Test func aLongLogKeepsItsLastWholeLines() throws {
     let folder = FileManager.default.temporaryDirectory
       .appending(path: "core-logs-\(UUID().uuidString)")
@@ -210,6 +288,10 @@ import Testing
     await service.stopLeftover()
     #expect(!FileManager.default.fileExists(atPath: pidFile.path))
   }
+}
+
+extension ServiceState {
+  fileprivate var isStarting: Bool { if case .starting = self { true } else { false } }
 }
 
 private func isRunning(_ state: ServiceState) -> Bool {

@@ -69,7 +69,7 @@ public struct CertificateAuthority: Sendable {
       ])
   }
 
-  public func issue(for names: [String]) throws -> SiteCertificate {
+  public func issue(for names: [String], days: Int = 397) throws -> SiteCertificate {
     let first = try require(names.first)
     let site = SiteCertificate(
       certificate: folder.appending(path: "\(first).pem"),
@@ -95,7 +95,7 @@ public struct CertificateAuthority: Sendable {
       [
         "x509", "-req", "-in", request.path, "-CA", certificate.path, "-CAkey", key.path,
         "-CAserial", folder.appending(path: "authority.srl").path, "-CAcreateserial", "-sha256",
-        "-days", "397", "-extfile", settings.path,
+        "-days", "\(days)", "-extfile", settings.path,
         "-extensions", "site", "-out", site.certificate.path,
       ])
     return site
@@ -155,6 +155,15 @@ public struct CertificateAuthority: Sendable {
     try Tool.run(
       openssl, ["ecparam", "-genkey", "-name", "prime256v1", "-noout", "-out", url.path])
     try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: url.path)
+  }
+
+  // note: one that ends within thirty days counts as not issued, so it is made again.
+  func isIssued(for names: [String]) -> Bool {
+    guard let first = names.first else { return false }
+    return covers(
+      SiteCertificate(
+        certificate: folder.appending(path: "\(first).pem"),
+        key: folder.appending(path: "\(first).key")), names)
   }
 
   private func covers(_ site: SiteCertificate, _ names: [String]) -> Bool {

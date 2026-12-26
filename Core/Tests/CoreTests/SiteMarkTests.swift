@@ -69,6 +69,42 @@ import Testing
         && kept.contains("\nQUEUE_CONNECTION=sync\nDB_QUEUE_CONNECTION=\nAPP_KEY=k"))
   }
 
+  @Test func aFoundDenoOrDotNetProjectIsStartedAsItSays() throws {
+    let files = FileManager.default
+    let root = files.temporaryDirectory.appending(path: "d n \(UUID().uuidString.prefix(8))")
+    defer { try? files.removeItem(at: root) }
+    let start = { (name: String, texts: [String: String]) in
+      for (path, text) in texts {
+        let place = root.appending(path: "\(name)/\(path)")
+        try files.createDirectory(
+          at: place.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try Data(text.utf8).write(to: place)
+      }
+      let site = Site(name: name, folder: root.appending(path: name))
+      #expect(SiteCommand(name: "Server", command: site.framework?.start ?? "x").problem == nil)
+      return site.framework?.start
+    }
+    let flags = "--host 127.0.0.1 --port $PORT"
+    #expect(
+      try start("plain", ["deno.json": "{}", "server.ts": ""])
+        == "deno serve --watch -R \(flags) server.ts")
+    #expect(
+      try start("task", ["deno.json": #"{"tasks":{"dev":"deno run -A --watch main.ts"}}"#])
+        == "env DENO_SERVE_ADDRESS=tcp:127.0.0.1:$PORT deno task dev")
+    let served =
+      #"{ /* own */ "tasks": {"start": {"command": "deno serve --port 80 -R app.ts"}}, }"#
+    #expect(try start("served", ["deno.jsonc": served]) == "deno serve \(flags) -R app.ts")
+
+    #expect(
+      try start("flat", ["flat.csproj": ""]) == "dotnet run --urls http://127.0.0.1:$PORT")
+    let web = #"<Project Sdk="Microsoft.NET.Sdk.Web">"#
+    #expect(
+      try start(
+        "deep", ["deep.sln": "", "A.Lib/A.Lib.csproj": "<Project>", "My Web/My Web.csproj": web])
+        == "dotnet run --project \"My Web/My Web.csproj\" --urls http://127.0.0.1:$PORT")
+    #expect(try start("page", ["index.html": "", "tool/tool.csproj": web]) == nil)
+  }
+
   @Test func aFoundFrameworkSaysWhatItNeedsUntilItsSettingsHoldIt() throws {
     let files = FileManager.default
     let root = files.temporaryDirectory.appending(path: "c f \(UUID().uuidString.prefix(8))")
@@ -98,6 +134,13 @@ import Testing
     try write("", "plain/go.mod")
     let plain = Site(name: "plain", folder: root.appending(path: "plain"))
     #expect(plain.framework?.start == "go run ." && plain.advice == nil)
+
+    try write("{:phoenix, \"~> 1.7\"}", "older/mix.exs")
+    try write("http: [ip: {127, 0, 0, 1}, port: 4000],", "older/config/dev.exs")
+    let older = Site(name: "older", folder: root.appending(path: "older"))
+    #expect(older.advice?.contains("config/dev.exs") == true)
+    try write("http: [ip: {127, 0, 0, 1}],", "older/config/dev.exs")
+    #expect(older.advice == nil)
     #expect(Site.frameworks["rails"]?.values == ["RAILS_DEVELOPMENT_HOSTS": ".local"])
     #expect(SiteTemplate.next.values == ["NEXT_TELEMETRY_DISABLED": "1"])
     #expect(SiteTemplate.vite.values == ["__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS": ".local"])

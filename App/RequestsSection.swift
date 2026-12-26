@@ -150,14 +150,15 @@ extension AppModel {
 
   func records(_ site: Site) -> Bool { phpOptions.tracedSites?.contains(site.name) == true }
 
-  func setRecords(_ site: Site, _ isOn: Bool) {
+  func setRecords(_ site: Site, _ isOn: Bool, keeping: Bool = false) {
+    recordingEnds.removeValue(forKey: site.name)?.cancel()
     var traced = phpOptions.tracedSites ?? []
     if isOn { traced.insert(site.name) } else { traced.remove(site.name) }
     let files = FileManager.default
+    if !keeping { recordedRequests[site.name] = nil }
     if isOn {
       try? files.createDirectory(at: traceFolder, withIntermediateDirectories: true)
     } else {
-      recordedRequests[site.name] = nil
       try? files.removeItem(at: RequestTrace.log(of: site, in: locations.logs))
     }
     (phpOptions.tracedSites, phpOptions.traceFolder) =

@@ -1,12 +1,17 @@
 #!/bin/sh
-VERSION=26.15.0
+case ${1:-26} in
+26) VERSION=26.15.1 SHA256=6c0bb15defe2f5ce840456c1fbb47a9e53a5783ae6a6da0014b73bb81f0d2d20 ;;
+24) VERSION=24.24.0 SHA256=b44dda7ea8b483f634fc68905757ce3f75f20a52467d748a12dfc364eb605960 ;;
+22) VERSION=22.24.0 SHA256=f9ae3f7a1f6b2824904a30a5c9bb0b9cd9ef0d8fbc1f1c9545adaa5bc8f071b8 ;;
+*) echo "usage: build.sh [26|24|22]"; exit 2 ;;
+esac
+LINE=${VERSION%%.*}
 URL=https://nodejs.org/dist/v$VERSION/node-v$VERSION-darwin-arm64.tar.xz
-SHA256=301ba5407ac685098145d542eebcba79937595064d4b65a57a94321821c2cf1f
 
 . "$(dirname "$0")/../common.sh"
 
 release=$(fetch "$URL" "node-v$VERSION-darwin-arm64.tar.xz" "$SHA256")
-src=$WORK/src/node
+src=$WORK/src/node-$LINE
 stage=$WORK/stage/node-$VERSION
 rm -rf "$src" "$stage"
 mkdir -p "$src"
@@ -35,7 +40,7 @@ PARTS=$(
 MOVES='"LICENSES/LICENSE": "LICENSES/node"'
 pack node "$VERSION" "MIT and others, see LICENSES/node"
 
-run="$WORK/test run node"
+run="$WORK/test run node-$LINE"
 rm -rf "$run"
 mkdir -p "$run"
 tar -xf "$OUT/node-$VERSION-arm64.tar.gz" -C "$run"

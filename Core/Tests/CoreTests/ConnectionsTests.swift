@@ -106,6 +106,23 @@ import Testing
     try "SESSION_DRIVER=redis\nCACHE_STORE=file\nREDIS_PORT=6379\nDSN=pgsql://[::1]:5433/x\n"
       .write(to: file, atomically: true, encoding: .utf8)
     #expect(Connections.ports(namedBy: site) == [6379, 5433])
+    try """
+    APP_URL=http://localhost:8000
+    FRONTEND_URL=http://localhost:3000
+    SANCTUM_STATEFUL_DOMAINS=localhost:5173
+    DB_HOST=127.0.0.1
+    DB_PORT=3308 # main
+    REDIS_HOST=cache.example.com
+    REDIS_PORT=6379
+    MAIL_MAILER=log
+    MAIL_HOST=127.0.0.1
+    MAIL_PORT=2525
+    MEILISEARCH_HOST=http://localhost:7700
+    DATABASE_URL="postgresql://postgres:x@localhost:5433/shop"
+    """.write(to: file, atomically: true, encoding: .utf8)
+    #expect(
+      Connections.portsHere(namedBy: site)
+        == ["DB_PORT": 3308, "MEILISEARCH_HOST": 7700, "DATABASE_URL": 5433])
   }
 
   @Test func valuesAreWrittenIntoAnEnvFileAndACopyIsKept() throws {
@@ -136,5 +153,34 @@ import Testing
     try Connections.write(lines, toEnvOf: folder, copyNamed: ".env.before-test")
     #expect(
       try String(contentsOf: folder.appending(path: ".env.before-test"), encoding: .utf8) == before)
+
+    let read = { (name: String) in
+      try String(contentsOf: folder.appending(path: name), encoding: .utf8)
+    }
+    let second = try Connections.write(
+      ["DB_NEW=2"], toEnvOf: folder, copyNamed: ".env.before-test")
+    #expect(second?.lastPathComponent == ".env.before-test-2")
+    #expect(try read(".env.before-test") == before && read(".env.before-test-2") == merged.text)
+    try before.write(to: file, atomically: true, encoding: .utf8)
+    let third = try Connections.write(lines, toEnvOf: folder, copyNamed: ".env.before-test")
+    #expect(third?.lastPathComponent == ".env.before-test")
+    #expect(
+      try !FileManager.default.contentsOfDirectory(atPath: folder.path).contains {
+        $0.hasSuffix("-3")
+      })
+  }
+
+  @Test func theFileALinkPointsAtIsKeptAndNotTheLink() throws {
+    let folder = FileManager.default.temporaryDirectory.appending(path: "k \(UUID().uuidString)")
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let shared = folder.appending(path: "shared.env")
+    try "A=1\n".write(to: shared, atomically: true, encoding: .utf8)
+    try FileManager.default.createSymbolicLink(
+      at: folder.appending(path: ".env"), withDestinationURL: shared)
+    let kept = try #require(
+      try Connections.write(["A=2"], toEnvOf: folder, copyNamed: ".env.before-test"))
+    #expect(try String(contentsOf: shared, encoding: .utf8) == "A=2\n")
+    #expect(try String(contentsOf: kept, encoding: .utf8) == "A=1\n")
   }
 }

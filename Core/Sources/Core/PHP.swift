@@ -9,26 +9,36 @@ public struct PHPOptions: Sendable, Equatable, Codable {
   public var mysqlSocket: URL?
   public var mailCommand: String?
   public var extensionsOff: [String: [String]]?
+  public var extensionsOn: [String: [String]]?
   public var traceFolder: URL?
   public var tracedSites: Set<String>?
 
   private enum CodingKeys: String, CodingKey {
     case uploadMegabytes, memoryMegabytes, longestRequestSeconds, showsErrors, usesXdebug
-    case mysqlSocket, mailCommand, extensionsOff
+    case mysqlSocket, mailCommand, extensionsOff, extensionsOn
   }
 
   public init() {}
 
+  // note: the five of `PHP.switchable` are on until switched off; every other loadable
+  // extension is off until switched on.
   public func uses(_ name: String, in line: String) -> Bool {
-    extensionsOff?[line]?.contains(name) != true
+    PHP.switchable.contains(name)
+      ? extensionsOff?[line]?.contains(name) != true
+      : extensionsOn?[line]?.contains(name) == true
   }
 
   public mutating func set(_ name: String, on: Bool, in line: String) {
-    var off = Set(extensionsOff?[line] ?? [])
-    if on { off.remove(name) } else { off.insert(name) }
-    var all = extensionsOff ?? [:]
-    all[line] = off.isEmpty ? nil : off.sorted()
-    extensionsOff = all.isEmpty ? nil : all
+    let atFirst = PHP.switchable.contains(name)
+    var all = (atFirst ? extensionsOff : extensionsOn) ?? [:]
+    var named = Set(all[line] ?? [])
+    if on == atFirst { named.remove(name) } else { named.insert(name) }
+    all[line] = named.isEmpty ? nil : named.sorted()
+    if atFirst {
+      extensionsOff = all.isEmpty ? nil : all
+    } else {
+      extensionsOn = all.isEmpty ? nil : all
+    }
   }
 }
 
@@ -64,6 +74,11 @@ public enum PHP {
     locations.service("php-\(line)")
   }
 
+  // note: these lines carry a PCRE2 whose JIT compiler crashes on Apple silicon in an ordinary
+  // preg_replace (GHSA-43gg, measured 2026-12-25); a line leaves the list when its maker's
+  // release carries the fix.
+  public static let linesWithoutPatternJIT = ["8.3", "8.4", "8.5", "8.6"]
+
   public static let switchable = ["opcache", "apcu", "imagick", "redis", "memcached"]
 
   public static func loadable(_ program: InstalledProgram) -> Set<String> {
@@ -76,9 +91,19 @@ public enum PHP {
     return Set((found ?? []).filter { $0.hasSuffix(".so") }.map { String($0.dropLast(3)) })
   }
 
+  public static func switchable(of program: InstalledProgram) -> [String] {
+    let found = loadable(program).subtracting(["xdebug"])
+    return switchable.filter { $0 == "opcache" || found.contains($0) }
+      + found.subtracting(switchable).sorted()
+  }
+
   public static let extensionNames = [
     "opcache": "OPcache", "apcu": "APCu", "imagick": "Imagick", "redis": "Redis",
-    "memcached": "Memcached", "xdebug": "Xdebug",
+    "memcached": "Memcached", "xdebug": "Xdebug", "pcov": "PCOV", "msgpack": "MessagePack",
+    "excimer": "Excimer", "xhprof": "XHProf", "uuid": "UUID", "yaml": "YAML",
+    "zstd": "Zstandard", "mailparse": "Mailparse", "ds": "Data Structures",
+    "mongodb": "MongoDB", "swoole": "Swoole", "opentelemetry": "OpenTelemetry", "ast": "AST",
+    "protobuf": "Protobuf",
   ]
 
   // note: what a PHP line lacks or has only as its maker's pre-release, as a sentence for the
@@ -132,6 +157,7 @@ public enum PHP {
       "error_reporting = E_ALL",
       "log_errors = On",
       "error_log = \(Apache.quoted(locations.logs.appending(path: "php-\(line).log").path))",
+      "expose_php = Off",
       "memory_limit = \(options.memoryMegabytes)M",
       "upload_max_filesize = \(options.uploadMegabytes)M",
       "post_max_size = \(options.uploadMegabytes)M",
@@ -140,14 +166,17 @@ public enum PHP {
       "session.save_path = \(Apache.quoted(sessions(of: line, in: locations).path))",
       "opcache.revalidate_freq = 0",
       "opcache.interned_strings_buffer = 32",
+      "opcache.memory_consumption = 512",
+      "opcache.max_accelerated_files = 100000",
     ]
+    if linesWithoutPatternJIT.contains(line) { lines.append("pcre.jit = 0") }
     if let folder { lines.append("extension_dir = \(Apache.quoted(folder.path))") }
     if let roots = CertificateAuthority(folder: locations.root.appending(path: "certs"))
       .writeRoots()
     {
       lines.append("openssl.cafile = \(Apache.quoted(roots.path))")
     }
-    let wanted = switchable.filter {
+    let wanted = switchable(of: program).filter {
       loadable.contains("\($0).so") && options.uses($0, in: line)
     }
     lines += wanted.map { "\($0 == "opcache" ? "zend_extension" : "extension") = \($0)" }
@@ -183,13 +212,19 @@ public enum PHP {
     listen = 127.0.0.1:\(port)
     listen.allowed_clients = 127.0.0.1
     pm = ondemand
-    pm.max_children = 8
+    pm.max_children = 24
     pm.process_idle_timeout = 120s
     catch_workers_output = yes
     decorate_workers_output = no
     clear_env = no
 
     """
+  }
+
+  // note: a site's PHP errors go to a file of its own: php-fpm takes the value with each
+  // request. What PHP says in Terminal and in a site's commands stays in the line's file.
+  public static func log(of site: Site, in logs: URL) -> URL {
+    logs.appending(path: "site-\(site.name)-php.log")
   }
 
   static func sessions(of line: String, in locations: Locations) -> URL {
@@ -261,9 +296,10 @@ public enum PHP {
         "--nodaemonize", "-p", instance.path, "-y", instance.appending(path: "php-fpm.conf").path,
         "-c", instance.appending(path: "php.ini").path,
       ],
-      environment: withoutTracing.merging(
-        ["OPENSSL_CONF": instance.appending(path: keySettings).path]
-      ) { $1 }, workingDirectory: instance,
+      environment: withoutTracing.merging([
+        "OPENSSL_CONF": instance.appending(path: keySettings).path,
+        "PATH": Launchers.path(in: locations),
+      ]) { $1 }, workingDirectory: instance,
       log: locations.logs.appending(path: "php-\(line)-fpm.log"),
       port: port,
       pidFile: locations.root.appending(path: "run/php-\(line).pid"))

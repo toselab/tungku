@@ -32,6 +32,21 @@ import Testing
     """.write(to: claude, atomically: true, encoding: .utf8)
     try files.setAttributes([.posixPermissions: 0o755], ofItemAtPath: claude.path)
 
+    let inEditor = { (version: String) in
+      home.appending(
+        path: ".vscode-oss/extensions/anthropic.claude-code-\(version)/resources/native-binary")
+    }
+    for version in ["2.1.9", "2.1.357-darwin-arm64", "2.1.40"] {
+      try files.createDirectory(at: inEditor(version), withIntermediateDirectories: true)
+      try files.copyItem(at: claude, to: inEditor(version).appending(path: "claude"))
+    }
+    let withoutTheCommand = AgentConnection.found(home: home, programFolders: [])
+    #expect(withoutTheCommand.first?.title == "Claude Code")
+    #expect(
+      withoutTheCommand.first?.means
+        == .command(inEditor("2.1.357-darwin-arm64").appending(path: "claude")))
+    try files.removeItem(at: home.appending(path: ".vscode-oss"))
+
     let found = AgentConnection.found(home: home, programFolders: [bin])
     #expect(found.map(\.title) == ["Claude Code", "Cursor", "Claude desktop app"])
     for agent in found {
@@ -168,5 +183,40 @@ import Testing
     let without = AgentConnection(title: "Other", means: .command(URL(filePath: "/usr/bin/true")))
     try without.link(first, of: ours)
     #expect(without.links(into: ours).isEmpty)
+  }
+}
+
+@Suite struct AgentNoteTests {
+  @Test func aNoteForAgentsIsKeptBetweenItsMarksAndTakenOutAlone() throws {
+    let files = FileManager.default
+    let folder = files.temporaryDirectory.appending(path: "a n \(UUID().uuidString.prefix(8))")
+    defer { try? files.removeItem(at: folder) }
+    try files.createDirectory(at: folder, withIntermediateDirectories: true)
+    let note = AgentSkill.note(
+      app: "App", command: "app", bin: "/a b/bin", site: "shop",
+      address: "https://shop.local", served: "PHP 8.5")
+    #expect(note.contains("`app site check shop`") && note.contains("`\"/a b/bin/app\"`"))
+    #expect(AgentSkill.noteFile(in: folder).lastPathComponent == "AGENTS.md")
+    try AgentSkill.write(note, marked: "app", in: folder)
+    #expect(AgentSkill.hasNote(marked: "app", in: folder))
+    #expect(
+      try String(contentsOf: folder.appending(path: "AGENTS.md"), encoding: .utf8)
+        .hasPrefix("<!-- app:start"))
+    try AgentSkill.write(nil, marked: "app", in: folder)
+    #expect(!files.fileExists(atPath: folder.appending(path: "AGENTS.md").path))
+
+    let own = folder.appending(path: "CLAUDE.md")
+    try "# Rules\n\nBe kind.\n".write(to: own, atomically: true, encoding: .utf8)
+    #expect(AgentSkill.noteFile(in: folder) == own)
+    try AgentSkill.write(note, marked: "app", in: folder)
+    try AgentSkill.write(note.replacing("PHP 8.5", with: "PHP 8.4"), marked: "app", in: folder)
+    let written = try String(contentsOf: own, encoding: .utf8)
+    #expect(written.hasPrefix("# Rules\n\nBe kind.\n\n<!-- app:start"))
+    #expect(written.contains("PHP 8.4") && !written.contains("PHP 8.5"))
+    #expect(written.components(separatedBy: "<!-- app:start").count == 2)
+    #expect(!files.fileExists(atPath: folder.appending(path: "AGENTS.md").path))
+    try AgentSkill.write(nil, marked: "app", in: folder)
+    #expect(try String(contentsOf: own, encoding: .utf8) == "# Rules\n\nBe kind.\n")
+    #expect(!AgentSkill.hasNote(marked: "app", in: folder))
   }
 }

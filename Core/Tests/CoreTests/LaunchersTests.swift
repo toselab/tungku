@@ -45,6 +45,13 @@ import Testing
     }
     let newest = try #require(lines.last)
     #expect(try Tool.run(folder.appending(path: "php").path, ["-r", code]) == "\(newest) 1")
+    let child =
+      "passthru(escapeshellarg(PHP_BINARY) . ' -r ' . escapeshellarg("
+      + "'echo (int) extension_loaded(\"redis\"), ini_get(\"memory_limit\");'));"
+    for line in lines {
+      let said = try Tool.run(folder.appending(path: "php\(line)").path, ["-r", child])
+      #expect(said == "1512M", "a PHP started by PHP \(line)")
+    }
     let key = """
       $key = openssl_pkey_new();
       $request = openssl_csr_new(['commonName' => 'a.local'], $key, ['req_extensions' => 'v3_req']);
@@ -71,6 +78,7 @@ import Testing
       let program = try #require(PHP.lines(in: locations)[line])
       let server = PHP.command(program, line: line, port: 1, locations: locations)
       #expect(server.environment["OS_ACTIVITY_MODE"] == "disable")
+      #expect(server.environment["PATH"]?.hasPrefix("\(folder.path):/usr/bin:") == true)
       #expect(
         server.environment["OPENSSL_CONF"]
           == PHP.instance(of: line, in: locations).appending(path: PHP.keySettings).path)
@@ -94,7 +102,11 @@ import Testing
       let php = folder.appending(path: "php").path
       #expect(
         try Tool.run("/bin/sh", ["-c", "\"$0\" -r 'echo 1;' 2>&1", php], in: unknown)
-          == "PHP 5.6 is not installed here: using \(newest).\n1")
+          .hasSuffix(
+            "/Sites/unknown/.php-version asks for 5.6, which no installed PHP answers: "
+              + "using \(newest).\n1"))
+      try "".write(to: unknown.appending(path: ".php-version"), atomically: true, encoding: .utf8)
+      #expect(try Tool.run(php, ["-r", "echo 1;"], in: unknown) == "1")
       #expect(try Tool.run(php, ["-r", code], in: site.appending(path: "app")) == "\(oldest) 1")
       #expect(try Tool.run(php, ["-r", code], in: versioned) == "\(oldest) 1")
       #expect(try Tool.run(php, ["-r", code], in: root) == "\(newest) 1")
@@ -122,6 +134,213 @@ import Testing
     options.set("redis", on: true, in: newest)
     options.set("opcache", on: true, in: newest)
     #expect(options.extensionsOff == nil)
+    #expect(!options.uses("pcov", in: newest))
+    options.set("pcov", on: true, in: newest)
+    #expect(options.uses("pcov", in: newest) && !options.uses("pcov", in: "0.0"))
+    #expect(options.extensionsOn == [newest: ["pcov"]] && options.extensionsOff == nil)
+    options.set("pcov", on: false, in: newest)
+    #expect(options.extensionsOn == nil && !options.uses("pcov", in: newest))
+  }
+
+  @Test func regularExpressionsRunWithoutTheirJITWhereItCrashes() throws {
+    let files = FileManager.default
+    let root = files.temporaryDirectory.appending(path: "c j \(UUID().uuidString.prefix(8))")
+    defer { try? files.removeItem(at: root) }
+    let locations = Locations(root: root)
+    let versions = ["7.4.33", "8.2.37", "8.3.38", "8.4.29", "8.5.14", "8.6.1"]
+    for version in versions {
+      try files.createDirectory(
+        at: locations.programs.appending(path: "php-\(version)"), withIntermediateDirectories: true)
+    }
+    let write = {
+      try Launchers.write(in: locations)
+      for (line, program) in PHP.lines(in: locations) {
+        _ = try PHP.write(
+          program, line: line, port: 16999, locations: locations, options: PHPOptions())
+      }
+    }
+    try write()
+    for line in PHP.lines(in: locations).keys {
+      for name in ["php.ini", "php-cli.ini"] {
+        let file = PHP.instance(of: line, in: locations).appending(path: name)
+        let isOff = try String(contentsOf: file, encoding: .utf8).contains("\npcre.jit = 0\n")
+        #expect(isOff == !["7.4", "8.2"].contains(line), "\(line) \(name)")
+      }
+    }
+    try "pcre.jit = 1\n".write(
+      to: PHP.extraSettings(of: "8.5", in: locations), atomically: true, encoding: .utf8)
+    try write()
+    let settings = try String(
+      contentsOf: PHP.instance(of: "8.5", in: locations).appending(path: "php.ini"), encoding: .utf8
+    )
+    let own = try #require(settings.range(of: "pcre.jit = 1"))
+    let ours = try #require(settings.range(of: "pcre.jit = 0"))
+    #expect(ours.upperBound < own.lowerBound)
+  }
+
+  @Test(.enabled(if: builtPrograms.map(PHP.lines)?["8.5"] != nil))
+  func anOrdinaryPatternOverManyStringsDoesNotCrashPHP() throws {
+    let files = FileManager.default
+    let root = files.temporaryDirectory.appending(path: "c j \(UUID().uuidString.prefix(8))")
+    defer { try? files.removeItem(at: root) }
+    try files.createDirectory(at: root, withIntermediateDirectories: true)
+    try files.createSymbolicLink(
+      at: root.appending(path: "programs"),
+      withDestinationURL: try #require(builtPrograms).programs)
+    let locations = Locations(root: root)
+    try Launchers.write(in: locations)
+    let script = """
+      $c = FFI::cdef('void *signal(int, void *); void *dlsym(void *, const char *);');
+      $out = $c->dlsym($c->cast('void *', -2), '_exit');
+      $c->signal(11, $out);
+      $c->signal(10, $out);
+      ini_set('memory_limit', '-1');
+      foreach ([7, 39, 103, 231, 1255] as $len) {
+        for ($i = 0, $n = intdiv(12000000, $len + 25); $i < $n; $i++) {
+          $keep[] = $s = str_pad(' .' . $i, $len, 'a');
+          preg_replace('/([\\>\\+\\~\\s]{1})([\\.]{1})([^\\>\\+\\~\\s]*)/si', '\\\\1*.\\\\3', $s);
+        }
+      }
+      echo 'ok';
+      """
+    let php = Launchers.folder(in: locations).appending(path: "php8.5").path
+    #expect(try Tool.run(php, ["-r", script]) == "ok")
+  }
+
+  @Test func nodeFollowsTheNamesAVersionFileMayUse() throws {
+    let files = FileManager.default
+    let root = files.temporaryDirectory.appending(path: "l n \(UUID().uuidString.prefix(8))")
+    defer { try? files.removeItem(at: root) }
+    let locations = Locations(root: root)
+    for (version, name) in [("26.1.0", nil), ("24.24.0", "Krypton"), ("22.24.0", "Jod")] {
+      let program = locations.programs.appending(path: "node-\(version)")
+      for folder in ["bin", "include/node"] {
+        try files.createDirectory(
+          at: program.appending(path: folder), withIntermediateDirectories: true)
+      }
+      let node = program.appending(path: "bin/node")
+      try "#!/bin/sh\necho \(version)\n".write(to: node, atomically: true, encoding: .utf8)
+      try files.setAttributes([.posixPermissions: 0o755], ofItemAtPath: node.path)
+      try
+        (name.map {
+          "#define NODE_VERSION_IS_LTS 1\n#define NODE_VERSION_LTS_CODENAME \"\($0)\"\n"
+        } ?? "#define NODE_VERSION_IS_LTS 0\n#define NODE_VERSION_LTS_CODENAME \"\"\n")
+        .write(
+          to: program.appending(path: "include/node/node_version.h"), atomically: true,
+          encoding: .utf8)
+    }
+    _ = try Launchers.write(in: locations)
+    let project = root.appending(path: "project/src")
+    try files.createDirectory(at: project, withIntermediateDirectories: true)
+    let node = Launchers.folder(in: locations).appending(path: "node").path
+    let run = { (file: String, text: String) in
+      let file = project.deletingLastPathComponent().appending(path: file)
+      try text.write(to: file, atomically: true, encoding: .utf8)
+      defer { try? files.removeItem(at: file) }
+      return try Tool.run(
+        "/bin/sh", ["-c", "cd \"$1\" && exec \"$2\" 2>&1", "sh", project.path, node]
+      )
+      .split(separator: "\n").map(String.init)
+    }
+    for (text, version) in [
+      ("22\n", "22.24.0"), ("v24.1.0", "24.24.0"), ("lts/*\r\n", "24.24.0"), ("lts/jod", "22.24.0"),
+      ("node\n", "26.1.0"), ("# ours\n\n lts/krypton # the server's\n", "24.24.0"),
+    ] {
+      #expect(try run(".nvmrc", text) == [version], "\(text)")
+      #expect(try run(".node-version", text) == [version], "\(text)")
+      #expect(
+        Launchers.nodeLine(askedBy: text, in: locations).map { version.hasPrefix($0) } == true)
+    }
+    for (text, asked) in [
+      ("20.1\n", "20.1"), ("lts/iron", "lts/iron"), (">=18", ">=18"), ("lts/-1", "lts/-1"),
+      ("# only a comment", "no version"),
+    ] {
+      let said = try run(".nvmrc", text)
+      #expect(said.last == "26.1.0" && said.count == 2, "\(said)")
+      #expect(said.first?.contains(".nvmrc") == true && said.first?.contains(asked) == true)
+      #expect(said.first?.hasSuffix("using 26.") == true, "\(said)")
+      #expect(Launchers.nodeLine(askedBy: text, in: locations) == nil)
+    }
+  }
+
+  @Test func noVersionFileMakesALauncherCallItselfOrRunAnotherLineWithoutAWord() throws {
+    let files = FileManager.default
+    let root = files.temporaryDirectory.appending(path: "l v \(UUID().uuidString.prefix(8))")
+    defer { try? files.removeItem(at: root) }
+    let locations = Locations(root: root)
+    let kinds: [(ServiceKind, [String], [String])] = [
+      (.python, ["3.15.3", "3.14.2", "3.13.9", "2.7.18"], ["python3", "python", "pip", "pip3"]),
+      (.ruby, ["4.0.1", "3.4.6"], ["ruby", "gem", "bundle"]),
+      (.php, ["8.6.1", "8.2.29", "7.4.33"], ["php"]),
+      (.node, ["26.1.0", "24.2.0"], ["node", "npx"]),
+    ]
+    for (kind, versions, _) in kinds {
+      for version in versions {
+        let bin = locations.programs.appending(path: "\(kind.id)-\(version)/bin")
+        try files.createDirectory(at: bin, withIntermediateDirectories: true)
+        for tool in ["python3", "ruby", "gem", "bundle", "php", "node", "npx"] {
+          let file = bin.appending(path: tool)
+          try "#!/bin/sh\necho \(version)\n".write(to: file, atomically: true, encoding: .utf8)
+          try files.setAttributes([.posixPermissions: 0o755], ofItemAtPath: file.path)
+        }
+      }
+    }
+    let tool = Launchers.global(ofNode: "26", in: locations).appending(path: "bin/nodemon")
+    try files.createDirectory(
+      at: tool.deletingLastPathComponent(), withIntermediateDirectories: true)
+    try "#!/bin/sh\necho nodemon\n".write(to: tool, atomically: true, encoding: .utf8)
+    try files.setAttributes([.posixPermissions: 0o755], ofItemAtPath: tool.path)
+    #expect(try Launchers.write(in: locations).contains("nodemon"))
+    let project = root.appending(path: "project")
+    try files.createDirectory(at: project, withIntermediateDirectories: true)
+    let run = { (kind: ServiceKind, tool: String, text: String) -> [String] in
+      let names = Launchers.versionFiles.filter { $0.kind == kind }.map(\.file)
+      let file = project.appending(path: names.first ?? ".nvmrc")
+      try text.write(to: file, atomically: true, encoding: .utf8)
+      defer { try? files.removeItem(at: file) }
+      let launcher = Launchers.folder(in: locations).appending(path: tool).path
+      let limit = """
+        use POSIX; sigprocmask(SIG_SETMASK, POSIX::SigSet->new);
+        if ($p = fork) { $SIG{ALRM} = sub { print "did not end\n"; kill 9, $p }; alarm 20; 1 until waitpid($p, 0) == $p; exit !!$? }
+        exec {$ARGV[0]} @ARGV
+        """
+      let script = "cd \"$1\" && exec /usr/bin/perl -e '\(limit)' \"$2\" 2>&1"
+      return try Tool.run("/bin/sh", ["-c", script, "sh", project.path, launcher])
+        .split(separator: "\n").map(String.init)
+    }
+    for (kind, _, tools) in kinds {
+      let lines = kind.installed(in: locations).map(kind.line)
+      for tool in tools {
+        for text in ["", "3", "3\n", "\n", "# only", "x", "on3", "mon", ".", "../\(tool)", "3t"] {
+          #expect(try run(kind, tool, text).count <= 2, "\(tool) \(text)")
+        }
+      }
+      guard let file = Launchers.versionFiles.first(where: { $0.kind == kind })?.file else {
+        continue
+      }
+      for (text, asked) in [("system", "system"), ("jython-9.9", "jython-9.9"), ("9.9.9", "9.9.9")]
+      {
+        let said = try run(kind, tools[0], text)
+        #expect(said.count == 2 && said[0].hasPrefix("\(project.path)/\(file) asks for \(asked), "))
+        #expect(
+          said.first?.hasSuffix("no installed \(kind.name) answers: using \(lines[0]).") == true)
+        #expect(Launchers.line(askedBy: text, of: kind, among: lines) == nil)
+      }
+    }
+    for (kind, text, version) in [
+      (ServiceKind.python, "3", "3.15.3"), (.python, "v3.13", "3.13.9"),
+      (.python, "python3.14", "3.14.2"), (.python, "# ours\n\n3.13 # why", "3.13.9"),
+      (.python, "2\r\n", "2.7.18"), (.python, "3.14.0rc2", "3.14.2"),
+      (.ruby, "ruby-3.4.1", "3.4.6"), (.ruby, "3", "3.4.6"), (.php, "v8.2", "8.2.29"),
+      (.php, "php-8.2", "8.2.29"), (.php, "# x\n8.2", "8.2.29"), (.php, "7", "7.4.33"),
+      (.php, "8", "8.6.1"), (.php, "8.2.1", "8.2.29"),
+    ] {
+      let tool = kind == .python ? "python3" : kind.id
+      #expect(try run(kind, tool, text) == [version], "\(kind.id) \(text)")
+      let lines = kind.installed(in: locations).map(kind.line)
+      #expect(
+        Launchers.line(askedBy: text, of: kind, among: lines).map { version.hasPrefix($0) } == true)
+    }
   }
 
   @Test(.enabled(if: builtPrograms?.installed("node") != nil))
@@ -143,6 +362,17 @@ import Testing
       folder.appending(path: "node").path, ["-p", "process.version + ' ' + process.execPath"])
     #expect(version.trimmingCharacters(in: .newlines).hasPrefix("v\(node.version) "))
     #expect(version.contains("/programs/node-\(node.version)/bin/node"))
+    let trusted = { (own: [String: String]) in
+      try Tool.run(
+        folder.appending(path: "node").path, ["-p", "process.env.NODE_EXTRA_CA_CERTS"],
+        environment: own
+      ).trimmingCharacters(in: .newlines)
+    }
+    #expect(try trusted([:]) == "undefined")
+    let authority = CertificateAuthority(folder: root.appending(path: "certs"))
+    try authority.create(named: "Launchers Test")
+    #expect(try trusted([:]) == authority.certificate.path)
+    #expect(try trusted(["NODE_EXTRA_CA_CERTS": "/their/own.pem"]) == "/their/own.pem")
     let package = root.appending(path: "a package")
     try files.createDirectory(at: package, withIntermediateDirectories: true)
     try """
@@ -292,7 +522,7 @@ import Testing
     where built.installed(kind) != nil {
       #expect(try Tool.run(folder.appending(path: tool).path, ["--version"]).contains(tool))
     }
-    if built.installed("mongodb") != nil {
+    if let mongodb = built.installed("mongodb") {
       let shell = folder.appending(path: "mongosh")
       let version = try Tool.run(shell.path, ["--version"], environment: ["HOME": root.path])
       #expect(version.contains("."))
@@ -300,9 +530,107 @@ import Testing
         contentsOf: root.appending(path: ".mongodb/mongosh/config"), encoding: .utf8)
       #expect(settings.contains("\"enableTelemetry\":false"))
       #expect(
-        try String(contentsOf: shell, encoding: .utf8)
-          .hasSuffix("\"${@:-mongodb://127.0.0.1:16999}\"\n"))
+        try String(
+          contentsOf: folder.appending(path: "mongosh\(mongodb.majorVersion)"), encoding: .utf8
+        )
+        .hasSuffix("${o:+\"$o\"} \"$@\"\n"))
     }
+  }
+
+  @Test func mongoshGoesToOurServerUnlessItsWordsNameAnother() throws {
+    let files = FileManager.default
+    let root = files.temporaryDirectory.appending(path: "m g \(UUID().uuidString.prefix(8))")
+    defer { try? files.removeItem(at: root) }
+    let program = root.appending(path: "programs/mongodb-8.0.40")
+    try files.createDirectory(
+      at: program.appending(path: "bin"), withIntermediateDirectories: true)
+    let shell = program.appending(path: "bin/mongosh")
+    try "#!/bin/sh\nprintf '%s|' \"$@\"\n".write(to: shell, atomically: true, encoding: .utf8)
+    try files.setAttributes([.posixPermissions: 0o755], ofItemAtPath: shell.path)
+    let target = ClientTarget(
+      kind: .mongodb,
+      program: InstalledProgram(name: "mongodb", version: "8.0.40", directory: program),
+      port: 16999)
+    try Launchers.write(in: Locations(root: root), clients: [target])
+    let launcher = Launchers.folder(in: Locations(root: root)).appending(path: "mongosh").path
+    let run = { (words: [String]) in
+      try Tool.run(launcher, words, environment: ["HOME": root.path])
+        .split(separator: "|").map(String.init)
+    }
+    for words in [
+      [], ["shop"], ["--eval", "db.a.b/2 ? 'x:y' : 1"], ["--quiet", "shop", "a/b.js"],
+      ["--file", "/a/b c.txt"], ["-u", "me", "-p", "a:b/c"], ["--tlsCAFile=/a/b", "shop"],
+    ] {
+      #expect(try run(words) == ["--port=16999"] + words, "\(words)")
+    }
+    for words in [
+      ["mongodb://db.example.com/x"], ["mongodb+srv://db.example.com"], ["--host", "a", "shop"],
+      ["--host=a"], ["shop", "--port", "1"], ["--port=1"], ["--nodb"], ["127.0.0.1:27017"],
+      ["--quiet", "db.example.com/shop"], ["--eval", "1", "db.example.com:1/shop"],
+    ] {
+      #expect(try run(words) == words, "\(words)")
+    }
+  }
+
+  @Test func aPlainClientFollowsTheFoldersEnvThenWhatAnswersThenTheNewest() throws {
+    let files = FileManager.default
+    let root = files.temporaryDirectory.appending(path: "c p \(UUID().uuidString.prefix(8))")
+    defer { try? files.removeItem(at: root) }
+    let clients = try [("9.7.4", 17997), ("8.4.13", 17998)].map { version, port in
+      let directory = root.appending(path: "programs/mysql-\(version)")
+      try files.createDirectory(
+        at: directory.appending(path: "bin"), withIntermediateDirectories: true)
+      for tool in ["mysql", "mysqldump", "mysqladmin"] {
+        let file = directory.appending(path: "bin/\(tool)")
+        try "#!/bin/sh\necho \"\(version) $MYSQL_TCP_PORT $*\"\n"
+          .write(to: file, atomically: true, encoding: .utf8)
+        try files.setAttributes([.posixPermissions: 0o755], ofItemAtPath: file.path)
+      }
+      return ClientTarget(
+        kind: .mysql,
+        program: InstalledProgram(name: "mysql", version: version, directory: directory),
+        port: port)
+    }
+    let locations = Locations(root: root)
+    let written = try Launchers.write(in: locations, clients: clients)
+    #expect(
+      Set(["mysql", "mysql9.7", "mysql8.4", "mysqldump", "mysqldump8.4"]).isSubset(of: written))
+    let folder = Launchers.folder(in: locations)
+    let site = root.appending(path: "Sites/a site/app/Http")
+    try files.createDirectory(at: site, withIntermediateDirectories: true)
+    let env = root.appending(path: "Sites/a site/.env")
+    let asked = { (tool: String, arguments: [String], place: URL) in
+      try Tool.run(folder.appending(path: tool).path, arguments, in: place)
+    }
+    let ours = "--host=127.0.0.1 --port=17998 --user=root"
+    try "APP_NAME=a\n#DB_PORT=17997\nDB_PORT=17998\n".write(
+      to: env, atomically: true, encoding: .utf8)
+    #expect(try asked("mysql", ["-e", "a b"], site) == "8.4.13  \(ours) -e a b\n")
+    #expect(try asked("mysqldump", ["shop"], site) == "8.4.13  \(ours) shop\n")
+    try "DATABASE_URL=\"mysql://root@127.0.0.1:17998/shop\"\n"
+      .write(to: env, atomically: true, encoding: .utf8)
+    #expect(try asked("mysql", [], site) == "8.4.13  \(ours)\n")
+    try "DB_PORT=179980\n".write(to: env, atomically: true, encoding: .utf8)
+    #expect(try asked("mysql", [], site).hasPrefix("9.7.4 "))
+    #expect(try asked("mysql", [], root).hasPrefix("9.7.4 "))
+    let listener = Process()
+    listener.executableURL = URL(filePath: "/usr/bin/nc")
+    listener.arguments = ["-lk", "127.0.0.1", "17998"]
+    try listener.run()
+    defer { listener.terminate() }
+    var answered = ""
+    for _ in 0..<50 where !answered.hasPrefix("8.4.13 ") {
+      usleep(100_000)
+      answered = try asked("mysql", [], root)
+    }
+    #expect(answered.hasPrefix("8.4.13 "), "the newest that answers")
+    let file = "--defaults-extra-file=\(root.path)/own file.cnf"
+    #expect(try asked("mysqldump8.4", [file, "shop"], root) == "8.4.13 17998 \(file) shop\n")
+    #expect(
+      try asked("mysql8.4", ["--no-defaults", "-e", "x"], root)
+        == "8.4.13  --no-defaults \(ours) -e x\n")
+    #expect(
+      try asked("mysql8.4", ["--login-path=live"], root) == "8.4.13 17998 --login-path=live\n")
   }
 
   @Test func checksTheSetup() async throws {

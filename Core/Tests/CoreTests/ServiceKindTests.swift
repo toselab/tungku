@@ -51,7 +51,81 @@ let builtPrograms = ProcessInfo.processInfo.environment["DEV_DATA_ROOT"].map {
     #expect(installed.map(ServiceKind.mysql.instance) == ["mysql-9.7", "mysql-8.4", "mysql-8.0"])
     let command = ServiceKind.mysql.command(installed[1], port: 16390, in: locations)
     #expect(command.workingDirectory == root.appending(path: "services/mysql-8.4/data"))
-    #expect(command.arguments.contains("--disable-log-bin"))
+    #expect(try command.argumentsNow().contains("--disable-log-bin"))
+  }
+
+  @Test(arguments: [
+    ("rust", true), ("uv", true), ("pgweb", true), ("laravel", true), ("memcached", true),
+    ("nginx", true), ("elixir", true), ("go", false), ("php", false), ("mysql", false),
+    ("mariadb", false), ("python", false), ("ruby", false), ("node", true), ("postgresql", true),
+  ])
+  func aBumpOfAProgramWithOneLineIsAnUpdate(_ id: String, isUpdate: Bool) throws {
+    let kinds = ServiceKind.all + ServiceKind.tools + [.nginx, .php, .node]
+    let kind = try #require(
+      (kinds + ServiceKind.runtimes.map(\.kind)).first { $0.id == id })
+    let entries = ["1.100.1", "1.101.0"].map {
+      CatalogEntry(
+        name: id, version: $0, build: 1, size: 0, minimumMacOS: "26.0", architecture: "arm64",
+        licence: "MIT")
+    }
+    #expect(
+      kind.newestOfEachLine(entries).map(\.version)
+        == (isUpdate ? ["1.101.0"] : ["1.101.0", "1.100.1"]))
+    #expect(kind.isSameLine("1.100.1", "1.101.0") == isUpdate)
+    defer { try? FileManager.default.removeItem(at: root) }
+    for entry in entries { try makeProgram(entry.id) }
+    #expect(kind.installed(in: Locations(root: root)).count == (isUpdate ? 1 : 2))
+  }
+
+  @Test func anInstancesSettingsFollowItsProgramToANewName() throws {
+    defer { try? FileManager.default.removeItem(at: root) }
+    let files = FileManager.default
+    let name = "core-tests-\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: name))
+    defer { defaults.removePersistentDomain(forName: name) }
+    let locations = Locations(root: root)
+    try files.createDirectory(
+      at: locations.service("memcached-1.6"), withIntermediateDirectories: true)
+    for (key, value) in ["memcached-1_6Port": 16790, "memcached-1_6_memory": 2] {
+      defaults.set(value, forKey: key)
+    }
+    defaults.set(16791, forKey: "memcached-1_5Port")
+    defaults.set(16792, forKey: "valkey-9Port")
+    let program = InstalledProgram(name: "memcached", version: "1.7.0", directory: root)
+    ServiceKind.memcached.takeOverEarlierSettings(for: program, in: locations, defaults: defaults)
+    #expect(files.fileExists(atPath: locations.service("memcached-1.7").path))
+    #expect(!files.fileExists(atPath: locations.service("memcached-1.6").path))
+    #expect(defaults.integer(forKey: "memcached-1_7Port") == 16790)
+    #expect(defaults.integer(forKey: "memcached-1_7_memory") == 2)
+    #expect(defaults.object(forKey: "memcached-1_6Port") == nil)
+    #expect(defaults.object(forKey: "memcached-1_5Port") == nil)
+    ServiceKind.valkey.takeOverEarlierSettings(for: program, in: locations, defaults: defaults)
+    #expect(defaults.integer(forKey: "valkey-9Port") == 16792)
+    #expect(ServiceKind.memcached.port(of: program, in: defaults) == 16790)
+  }
+
+  @Test(arguments: ["mysql_upgrade_info", "mariadb_upgrade_info", nil])
+  func aCutOffSetupOfMariaDBNeverInstallsOverData(_ mark: String?) throws {
+    defer { try? FileManager.default.removeItem(at: root) }
+    let files = FileManager.default
+    let program = root.appending(path: "programs/mariadb-10.11.20")
+    let install = program.appending(path: "scripts/mariadb-install-db")
+    try files.createDirectory(
+      at: install.deletingLastPathComponent(), withIntermediateDirectories: true)
+    try "#!/bin/sh\ntouch \"$0-ran\"\n".write(to: install, atomically: true, encoding: .utf8)
+    try files.setAttributes([.posixPermissions: 0o755], ofItemAtPath: install.path)
+    let command = ServiceKind.mariadb.command(
+      InstalledProgram(name: "mariadb", version: "10.11.20", directory: program), port: 16999,
+      in: Locations(root: root))
+    let setup = try #require(command.setup)
+    let data = try #require(command.workingDirectory)
+    try files.createDirectory(at: data, withIntermediateDirectories: true)
+    if let mark {
+      try Data("10.11.20-MariaDB".utf8).write(to: data.appending(path: mark))
+    }
+    _ = try Tool.run(setup.executable.path, setup.arguments)
+    #expect(files.fileExists(atPath: install.path + "-ran") == (mark == nil))
+    #expect(files.fileExists(atPath: setup.marker.path))
   }
 
   @Test func listensOnThisMacOnly() {
@@ -204,26 +278,64 @@ let builtPrograms = ProcessInfo.processInfo.environment["DEV_DATA_ROOT"].map {
     let tool = program.directory.appending(path: "bin/\(id == "postgresql" ? "psql" : id)").path
     let extra = kind.options.flatMap { $0.choices.last?.arguments ?? [] }
     #expect(kind.options.isEmpty == extra.isEmpty)
+    #expect(
+      (try? kind.command(program, port: port, in: Locations(root: root)).argumentsNow())?.first
+        == (id == "postgresql" ? "-D" : "--no-defaults"))
+    let own = kind.extraSettings(of: program, in: Locations(root: root))
+    if let own {
+      try? FileManager.default.createDirectory(
+        at: own.deletingLastPathComponent(), withIntermediateDirectories: true)
+      try? "[mysqld]\nmax_connections = 77\nport = 1\nbind-address = 0.0.0.0\n"
+        .write(to: own, atomically: true, encoding: .utf8)
+    }
     let command = kind.command(program, port: port, in: Locations(root: root), extra: extra)
     let service = ServiceProcess(command)
     do {
       try await service.start()
       try await waitUntilRunning(service)
+      if let own {
+        #expect(try command.argumentsNow().first == "--defaults-file=\(own.path)")
+        let read = try Tool.run(tool, client("SELECT @@max_connections, @@bind_address"))
+        #expect(read.contains("77") && read.contains("127.0.0.1,::1"), "\(id): \(read)")
+      }
       if id == "mariadb" {
         #expect(try Tool.run(tool, client("SHOW STATUS LIKE 'Ssl_cipher'")).contains("TLS"))
-        let key = command.arguments.first { $0.hasPrefix("--ssl-key=") }?.dropFirst(10) ?? ""
+        let key =
+          try command.argumentsNow().first { $0.hasPrefix("--ssl-key=") }?.dropFirst(10) ?? ""
         let rights = try FileManager.default.attributesOfItem(atPath: String(key))
         #expect(rights[.posixPermissions] as? Int == 0o600)
         _ = try Tool.run(tool, client("INSTALL SONAME 'auth_ed25519'"))
         _ = try Tool.run(
           tool, client("CREATE USER signer@'%' IDENTIFIED VIA ed25519 USING PASSWORD('pass')"))
         let launcher = try #require(
-          Launchers.tools(of: ClientTarget(kind: kind, program: program, port: port)).first)
+          Launchers.tools(
+            of: ClientTarget(kind: kind, program: program, port: port),
+            in: Locations(root: root)
+          ).first)
         let answer = try Tool.run(
           "/bin/sh",
           ["-c", launcher.1, "sh", "--user=signer", "--password=pass", "-N", "-e", "SELECT 41 + 1"]
         )
         #expect(answer.contains("42"))
+      }
+      if id != "postgresql" {
+        for host in ["localhost", "127.0.0.1"] {
+          _ = try Tool.run(tool, client("CREATE USER filed@'\(host)' IDENTIFIED BY 'pass'"))
+        }
+        let launcher = try #require(
+          Launchers.tools(
+            of: ClientTarget(kind: kind, program: program, port: port),
+            in: Locations(root: root)
+          ).first)
+        for host in ["", "host=127.0.0.1\n"] {
+          let file = root.appending(path: "own \(host.count).cnf")
+          try "[client]\nuser=filed\npassword=pass\n\(host)"
+            .write(to: file, atomically: true, encoding: .utf8)
+          let answer = try Tool.run(
+            "/bin/sh",
+            ["-c", launcher.1, "sh", "--defaults-file=\(file.path)", "-N", "-e", "SELECT USER()"])
+          #expect(answer.contains("filed@"), "\(id) with \(host.isEmpty ? "no host" : host)")
+        }
       }
       _ = try Tool.run(tool, client("CREATE DATABASE shop"))
       try await service.start()
@@ -244,6 +356,27 @@ let builtPrograms = ProcessInfo.processInfo.environment["DEV_DATA_ROOT"].map {
     }
     await service.stop(killAfter: .seconds(30))
     #expect(await service.state == .stopped)
+  }
+
+  @Test(.enabled(if: builtPrograms?.installed("postgresql") != nil))
+  func postgreSQLIsReadyOnlyWhenItTakesQueries() async throws {
+    let program = try #require(builtPrograms?.installed("postgresql"))
+    let command = ServiceKind.postgresql.command(
+      program, port: 17997, in: Locations(root: root))
+    let silent = socket(AF_INET, SOCK_STREAM, 0)
+    defer { close(silent) }
+    var address = sockaddr_in()
+    address.sin_family = sa_family_t(AF_INET)
+    address.sin_port = in_port_t(17997).bigEndian
+    address.sin_addr.s_addr = inet_addr("127.0.0.1")
+    let bound = withUnsafePointer(to: &address) {
+      $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {
+        bind(silent, $0, socklen_t(MemoryLayout<sockaddr_in>.size))
+      }
+    }
+    try #require(bound == 0 && listen(silent, 8) == 0)
+    #expect(somethingListens(on: 17997))
+    #expect(await command.isReady?() == false)
   }
 
   func waitUntilRunning(_ service: ServiceProcess) async throws {

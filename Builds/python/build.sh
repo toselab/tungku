@@ -3,7 +3,9 @@ RELEASE=20261215
 case ${1:-3.15} in
 3.15) VERSION=3.15.3 SHA256=84b278fa787bc1df60ca98b94e717170ac663718e63e0babaa5777d152578646 ;;
 3.14) VERSION=3.14.11 SHA256=31560ea435133f1f81691492e56a84471e618ce242a835eb87e24c79c57c993c ;;
-*) echo "usage: build.sh [3.15|3.14]"; exit 2 ;;
+3.13) VERSION=3.13.18 SHA256=d48c41b0e03bb060c3a87e18b00e4b1947671fb0286fa6c9066e1637f40c82c8 ;;
+3.12) VERSION=3.12.16 SHA256=608715a9847420a9928bdf8d2fb8138b85fdd688880a5f957c25513160597255 ;;
+*) echo "usage: build.sh [3.15|3.14|3.13|3.12]"; exit 2 ;;
 esac
 LINE=${VERSION%.*}
 FILE=cpython-$VERSION+$RELEASE-aarch64-apple-darwin-install_only_stripped.tar.gz
@@ -35,6 +37,7 @@ mkdir -p "$stage/LICENSES"
 cp "$stage/lib/python$LINE/LICENSE.txt" "$stage/LICENSES/python"
 for pin in $LIBRARY_LICENCES; do
   library=${pin%:*}
+  [ "$library" != zstd ] || ls "$stage/lib/python$LINE/lib-dynload" | grep -q '^_zstd' || continue
   text=$(fetch "$LICENCE_URL/LICENSE.$library.txt" "python-build-standalone-$RELEASE-LICENSE.$library.txt" "${pin#*:}")
   cp "$text" "$stage/LICENSES/$library"
 done
@@ -42,8 +45,8 @@ cat >"$stage/lib/python$LINE/EXTERNALLY-MANAGED" <<'TEXT'
 [externally-managed]
 Error=This Python is replaced at every update, so packages are not installed into it. Make a virtual environment in your project: python3 -m venv .venv, then .venv/bin/pip install <package>. Or use uv.
 TEXT
-sed -i '' -E 's|/[^" ]*/tools/llvm/bin/llvm-ar|ar|' "$stage/lib/python$LINE/_sysconfigdata__darwin_darwin.py" \
-  "$stage/lib/python$LINE/_sysconfig_vars__darwin_darwin.json" "$stage/lib/python$LINE/config-$LINE-darwin/Makefile"
+sed -i '' -E 's|/[^" ]*/tools/llvm/bin/llvm-ar|ar|' "$stage/lib/python$LINE"/_sysconfig*__darwin_darwin.* \
+  "$stage/lib/python$LINE/config-$LINE-darwin/Makefile"
 bad=$(for command in "$stage"/bin/*; do sed -n '1{/^#!/p;q;}' "$command"; done | grep -v -x '#!/bin/sh' || true)
 [ -z "$bad" ] || { echo "FAIL a command in bin starts with $bad"; exit 1; }
 if grep -r -q -F "$WORK" "$stage"; then echo "FAIL the build folder's path is in the archive"; exit 1; fi

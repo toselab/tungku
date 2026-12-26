@@ -17,17 +17,25 @@ struct SetupChecks: View {
   let model: AppModel
   var showsFailedOnly = false
 
+  private func canAllow(_ check: SetupCheck) -> Bool {
+    check.title == Notices.checkTitle && model.noticePermission == .notAsked
+  }
+
+  private func canTrust(_ check: SetupCheck) -> Bool {
+    !check.passed && check.title == Setup.certificateTitle
+  }
+
   var body: some View {
     Section {
       ForEach(model.setupChecks.filter { !showsFailedOnly || $0.needsAttention }) { check in
         LabeledContent {
           Text(check.state)
-          if check.title == Notices.checkTitle, model.noticePermission == .notAsked {
+          if canAllow(check) {
             Button("Allow…") {
               Task { await model.allowNotices() }
             }
           }
-          if !check.passed, check.title == Setup.certificateTitle {
+          if canTrust(check) {
             Button("Trust…") {
               Task {
                 await model.trustCertificate()
@@ -47,7 +55,14 @@ struct SetupChecks: View {
             .foregroundStyle(
               check.passed ? Color.green : check.isOptional ? Color.secondary : Color.orange)
           }
-          Text(check.detail).textSelection(.enabled)
+          Text(
+            canTrust(check)
+              ? localized("Takes one Touch ID or password prompt.")
+              : canAllow(check)
+                ? localized("To hear of a server that stopped while the window is closed.")
+                : check.detail
+          )
+          .textSelection(.enabled)
         }
       }
       if showsFailedOnly {

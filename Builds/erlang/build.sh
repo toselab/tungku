@@ -1,7 +1,7 @@
 #!/bin/sh
-VERSION=29.2
+VERSION=29.2.1
 URL=https://github.com/erlef/otp_builds/releases/download/OTP-$VERSION/otp-aarch64-apple-darwin.tar.gz
-SHA256=f9fce77979a54aac1e0a8a7b95c1fa4c2d2e54b4151901dec811b5998384efbb
+SHA256=2b72de90a233f581f3abd9da0d2e3688b4adcbd43933a49cf6c129b8c7212c9e
 LICENCE_URL=https://raw.githubusercontent.com/erlang/otp/OTP-$VERSION/LICENSE.txt
 LICENCE_SHA256=809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0
 OTHER_LICENCES_URL=https://raw.githubusercontent.com/erlang/otp/OTP-$VERSION/LICENSES
@@ -30,7 +30,6 @@ WXWIDGETS_TEXTS="docs/licence.txt:wxwidgets docs/lgpl.txt:wxwidgets-lgpl src/zli
 src/png/LICENSE:wxwidgets-libpng src/jpeg/README:wxwidgets-jpeg src/tiff/COPYRIGHT:wxwidgets-libtiff
 src/expat/expat/COPYING:wxwidgets-expat 3rdparty/nanosvg/LICENSE.txt:wxwidgets-nanosvg
 src/stc/scintilla/License.txt:wxwidgets-scintilla"
-BUILD=4
 MAKER_FOLDER=/tmp/otp-aarch64-apple-darwin
 
 . "$(dirname "$0")/../common.sh"

@@ -6,12 +6,14 @@ public struct SetupCheck: Sendable, Identifiable, Equatable {
   public let detail: String
   public let passed: Bool
   public var isOptional = false
+  public var isAdvice = false
 
   public init(
-    title: String, state: String, detail: String, passed: Bool, isOptional: Bool = false
+    title: String, state: String, detail: String, passed: Bool, isOptional: Bool = false,
+    isAdvice: Bool = false
   ) {
     (self.title, self.state, self.detail) = (title, state, detail)
-    (self.passed, self.isOptional) = (passed, isOptional)
+    (self.passed, self.isOptional, self.isAdvice) = (passed, isOptional, isAdvice)
   }
 
   public var id: String { title }
@@ -35,7 +37,7 @@ public enum Setup {
             """
             \(appName) runs from its disk image or from Downloads, where it cannot update \
             itself. Quit it, drag it to the Applications folder and open it there.
-            """), passed: false)
+            """), passed: false, isAdvice: true)
       ] : []
     let ownsPorts = isAlive(pidIn: WebServer.pidFile(in: locations))
     let taken = [httpPort, httpsPort].filter { !ownsPorts && somethingListens(on: $0) }

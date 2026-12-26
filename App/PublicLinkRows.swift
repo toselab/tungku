@@ -53,8 +53,7 @@ struct PublicLinkRows: View {
             HStack {
               Link(address.absoluteString, destination: address)
               Button("Copy") {
-                NSPasteboard.general.clearContents()
-                NSPasteboard.general.setString(address.absoluteString, forType: .string)
+                copyText(address.absoluteString)
               }
               .help("Copy the public address")
             }

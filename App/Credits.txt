@@ -3,6 +3,7 @@
 {app} is free and stays free.
 
 The programs {app} installs are their makers' work under their makers' licences: each installed program carries its licence in its LICENSES folder. The files {app} writes into your projects and beside the tools it runs are yours to use as you like.
+PHP's image support is based in part on the work of the FreeType Team ([freetype.org](https://freetype.org)) and of the Independent JPEG Group.
 
 MARKS
 

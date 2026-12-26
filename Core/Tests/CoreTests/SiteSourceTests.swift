@@ -34,6 +34,26 @@ import Testing
     }
   }
 
+  @Test func composerRunsOnTheLineThatIsAskedFor() throws {
+    let files = FileManager.default
+    defer { try? files.removeItem(at: root) }
+    try files.createDirectory(at: root, withIntermediateDirectories: true)
+    for name in ["composer", "composer8.4"] {
+      let program = root.appending(path: name)
+      try "#!/bin/sh\necho \(name) \"$@\" >> '\(root.path)/said'\n"
+        .write(to: program, atomically: true, encoding: .utf8)
+      try files.setAttributes([.posixPermissions: 0o755], ofItemAtPath: program.path)
+    }
+    for (name, version, php) in [("a", "12", "8.4"), ("b", nil, "8.5"), ("c", nil, nil)] {
+      try? SiteSource.create(
+        .laravel, version: version, php: php, in: root.appending(path: name), launchers: root)
+    }
+    let said = try String(contentsOf: root.appending(path: "said"), encoding: .utf8)
+      .split(separator: "\n")
+    #expect(said.map { $0.prefix { $0 != " " } } == ["composer8.4", "composer", "composer"])
+    #expect(said.first?.hasSuffix(" 12.*") == true)
+  }
+
   @Test func clonesAGitAddressAndRefusesAnOption() throws {
     defer { try? FileManager.default.removeItem(at: root) }
     let origin = root.appending(path: "origin repo")

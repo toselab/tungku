@@ -6,7 +6,7 @@ on:
         description: "A folder of Builds/ and its arguments, for example: valkey, or: php 8.5"
         required: true
       needs:
-        description: "Files of the release programs the recipe needs, for example for adminer: php-8.5.14-arm64.tar.gz"
+        description: "Files of the release programs the recipe needs, for example for adminer: php-8.5.14-b6-arm64.tar.gz"
         required: false
 permissions:
   contents: write
@@ -70,11 +70,28 @@ jobs:
             gh release create programs --latest=false --title "Programs" \
               --notes "The programs the app installs, each beside the source archives it was built from."
           have=$(gh release view programs --json assets --jq '.assets[].name')
+          sums=$(gh release view programs --json assets --jq '.assets[] | "\(.name) \(.digest)"')
           set --
           for file in .work/builds/dl/*; do
             printf '%s\n' "$have" | grep -qxF "${file##*/}" || set -- "$@" "$file"
           done
-          gh release upload programs --clobber .work/builds/out/"${RECIPE%% *}"-* "$@"
+          mkdir .work/builds/hosted
+          for entry in .work/builds/out/"${RECIPE%% *}"-*.json; do
+            file=$(sed -n 's|^ *"file": "\(.*\)",$|\1|p' "$entry")
+            build=$(sed -n 's|^ *"build": \([0-9]*\),$|\1|p' "$entry")
+            hosted=${file%-arm64.tar.gz}-b$build-arm64.tar.gz
+            sum=$(shasum -a 256 ".work/builds/out/$file" | cut -d' ' -f1)
+            if grep -q '"parts"' "$entry"; then
+              hosted=$file
+            elif printf '%s\n' "$sums" | grep -F "$hosted " | grep -qvF "$sum"; then
+              echo "$hosted is in the release with other bytes: raise BUILD in the recipe"
+              exit 1
+            fi
+            cp ".work/builds/out/$file" ".work/builds/hosted/$hosted"
+            sed "s|\"file\": \"$file\"|\"file\": \"$hosted\"|" "$entry" \
+              >".work/builds/hosted/${entry##*/}"
+          done
+          gh release upload programs --clobber .work/builds/hosted/* "$@"
       - name: Show the suites' logs, without the tests that passed or were skipped
         if: always()
         run: |

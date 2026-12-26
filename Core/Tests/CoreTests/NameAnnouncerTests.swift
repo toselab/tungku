@@ -43,6 +43,18 @@ import Testing
     #expect(await announcer.names.isEmpty)
   }
 
+  @Test func aSharedNameHasNoAddressWithAZone() async throws {
+    let network = try #require(LocalNetwork.address())
+    let name = "core-test-\(UUID().uuidString.prefix(8).lowercased()).local"
+    let announcer = NameAnnouncer()
+    try await announcer.announce(name, at: network)
+    for _ in 0..<60 where addresses(of: name).count < 2 {
+      try await Task.sleep(for: .milliseconds(50))
+    }
+    #expect(addresses(of: name) == [network.map(String.init).joined(separator: "."), "::1"])
+    await announcer.withdraw(name)
+  }
+
   func addresses(of name: String) -> Set<String> {
     var hints = addrinfo()
     hints.ai_socktype = SOCK_STREAM

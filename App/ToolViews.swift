@@ -58,11 +58,15 @@ struct WebToolView: View {
 
   var body: some View {
     Page(title: kind.name, summary: kind.summary, tile: Tile(kind)) {
+      UpdateSection(model: model, kind: kind, version: program.version)
       if let tool = model.webTool(kind), model.webService != nil {
         Section {
           LabeledContent("Address") {
-            Text(model.address(of: tool)?.absoluteString ?? tool.address)
-              .monospaced().textSelection(.enabled)
+            if let address = model.address(of: tool) {
+              Link(address.absoluteString, destination: address).monospaced()
+                .help("Open in the browser")
+              CopyButton(text: address.absoluteString)
+            }
           }
           LabeledContent("Reachable from", value: localized("This Mac only"))
           LabeledContent(
@@ -118,10 +122,7 @@ struct WebToolView: View {
       }
     } trailing: {
       Section("Version") {
-        LabeledContent("Version") {
-          Text(program.version)
-          UpdateButton(model: model, kind: kind, version: program.version)
-        }
+        LabeledContent("Version", value: program.version)
         if let line = model.webTool(kind)?.php { LabeledContent("Runs on", value: "PHP \(line)") }
       }
       RemoveVersionSection(model: model, kind: kind, version: program.version)

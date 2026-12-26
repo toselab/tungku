@@ -6,6 +6,10 @@ struct Trouble: Identifiable, Equatable {
   let title: String
   let text: String
   let shown: Selection?
+  var level = Level.fault
+
+  // note: a fault is broken, or stopped and should run; an advice works and deserves a look.
+  enum Level { case fault, advice }
 }
 
 // note: what Home, the menu bar menu and its icon say alike. A site whose only trouble is a
@@ -23,23 +27,39 @@ extension AppModel {
         shown: .site(site.name))
     }
     let ofChecks = setupChecks.filter(\.needsAttention).map {
-      Trouble(id: "check \($0.id)", title: $0.title, text: $0.state, shown: nil)
+      Trouble(
+        id: "check \($0.id)", title: $0.title, text: $0.state, shown: nil,
+        level: $0.isAdvice ? .advice : .fault)
     }
-    return ofServices + ofSites + ofChecks
+    let ofDebug = openToOthers.filter {
+      Connections.values(inEnvOf: $0.folder)["APP_DEBUG"]?.lowercased() == "true"
+    }.map {
+      Trouble(
+        id: "debug \($0.name)", title: $0.label,
+        text: localized("Open to others with APP_DEBUG=true: its error pages show code and values"),
+        shown: .site($0.name), level: .advice)
+    }
+    return ofServices + ofSites + ofDebug + ofChecks
   }
 
-  // note: the menu bar's drawing is lit while any service runs and carries a badge while
-  // anything needs attention; the item's name says both for a screen reader.
+  var faults: [Trouble] { troubles.filter { $0.level == .fault } }
+  var advices: [Trouble] { troubles.filter { $0.level == .advice } }
+
+  // note: the menu bar's drawing is lit while any service runs and carries a badge only for a
+  // fault; the item's name says both for a screen reader.
   var menuBarImage: String {
-    "menu-bar" + (running.isEmpty ? "-idle" : "") + (troubles.isEmpty ? "" : "-attention")
+    "menu-bar" + (running.isEmpty ? "-idle" : "") + (faults.isEmpty ? "" : "-attention")
   }
 
   var menuBarTitle: String {
-    let count = troubles.count
+    let count = faults.count
     return [
       appName, running.isEmpty ? localized("nothing is running") : nil,
       count == 0
-        ? nil : count == 1 ? localized("1 needs attention") : localized("\(count) need attention"),
+        ? nil
+        : count == 1
+          ? localized("1 thing needs attention")
+          : localized("\(count) things need attention"),
     ].compactMap { $0 }.joined(separator: ", ")
   }
 

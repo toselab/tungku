@@ -61,6 +61,7 @@ public struct Site: Codable, Equatable, Identifiable, Sendable {
   public var usesNot: [String]?
   public var startsAtOpen: Bool?
   public var sleeps: Bool?
+  public var setAside: [String]?
 
   public init(
     name: String, folder: URL, extraNames: [String] = [], webRoot: String? = nil,
@@ -70,7 +71,7 @@ public struct Site: Codable, Equatable, Identifiable, Sendable {
     self.name = name
     self.folder = folder
     self.extraNames = extraNames
-    self.webRoot = webRoot
+    self.webRoot = webRoot?.isEmpty == true ? nil : webRoot
     self.php = php
   }
 
@@ -81,6 +82,14 @@ public struct Site: Codable, Equatable, Identifiable, Sendable {
   public var id: String { name }
   public var address: String { "\(name).local" }
   public var label: String { title ?? name }
+  public mutating func setServerPort(_ port: Int?) {
+    if let proxy, environment?["PORT"] == "\(proxy)" {
+      environment?["PORT"] = port.map(String.init)
+      if environment?.isEmpty == true { environment = nil }
+    }
+    proxy = port
+  }
+
   public var names: [String] { [address] + extraNames }
   public var isShared: Bool { shared == true }
   public var usesNginx: Bool { server == "nginx" && proxy == nil }
@@ -156,6 +165,15 @@ public struct Site: Codable, Equatable, Identifiable, Sendable {
       return webRoot == nil
         ? localized("The site's folder does not exist.")
         : localized("The public folder does not exist in the site's folder.")
+    }
+    if let webRoot {
+      let root = folder.appending(path: webRoot)
+      let parts = { (place: URL) in URL(filePath: Launchers.physical(place)).pathComponents }
+      if FileManager.default.fileExists(atPath: root.path),
+        !parts(root).starts(with: parts(folder))
+      {
+        return localized("The public folder is a folder inside the site's folder.")
+      }
     }
     if documentRoot.path.contains(where: \.isNewline) {
       return localized("The folder's name has a line break in it.")

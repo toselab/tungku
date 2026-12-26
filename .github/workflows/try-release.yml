@@ -52,7 +52,7 @@ jobs:
         if: failure()
         run: |
           name=$(sed -n 's/^APP_NAME = //p' Config/Product.xcconfig)
-          cd "$HOME/Library/Application Support/$name/log" || exit 0
+          cd "$HOME/Library/Logs/$name" || exit 0
           for log in *.log; do
             echo "::group::$log"
             tail -40 "$log"

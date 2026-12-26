@@ -282,18 +282,19 @@ public enum SiteSource {
   public typealias NewDatabase = (name: String, user: String, port: Int)
 
   public static func create(
-    _ template: SiteTemplate, version: String? = nil, in folder: URL, launchers: URL,
-    postgreSQL: NewDatabase? = nil
+    _ template: SiteTemplate, version: String? = nil, php: String? = nil, in folder: URL,
+    launchers: URL, postgreSQL: NewDatabase? = nil
   ) throws {
     try checkIsNew(folder)
     try removingOnFailure(folder) {
       try make(
-        template, version: version, in: folder, launchers: launchers, postgreSQL: postgreSQL)
+        template, version: version, php: php, in: folder, launchers: launchers,
+        postgreSQL: postgreSQL)
     }
   }
 
   private static func make(
-    _ template: SiteTemplate, version: String?, in folder: URL, launchers: URL,
+    _ template: SiteTemplate, version: String?, php: String?, in folder: URL, launchers: URL,
     postgreSQL: NewDatabase?
   ) throws {
     let files = FileManager.default
@@ -318,8 +319,10 @@ public enum SiteSource {
     switch template {
     case .laravel, .symfony:
       guard let package = template.package else { return }
+      let ofLine = launchers.appending(path: "composer\(php ?? "")").path
       try Tool.run(
-        launchers.appending(path: "composer").path,
+        files.isExecutableFile(atPath: ofLine)
+          ? ofLine : launchers.appending(path: "composer").path,
         [
           "create-project", "--no-interaction", "--no-progress", "--prefer-dist", package,
           folder.path,
@@ -557,9 +560,7 @@ public enum SiteSource {
       let quoted = value.replacing("\\", with: "\\\\").replacing("'", with: "\\'")
       text.replace(line, with: "define( '\(key)', '\(quoted)' );", maxReplacements: 1)
     }
-    let files = FileManager.default
-    try? files.removeItem(at: folder.appending(path: copy))
-    try files.copyItem(at: config, to: folder.appending(path: copy))
+    _ = try Connections.keep(config, named: copy)
     try text.write(to: config, atomically: true, encoding: .utf8)
   }
 

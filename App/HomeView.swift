@@ -11,7 +11,7 @@ struct HomeView: View {
   @State private var filter = ""
   @State private var lastAsked: [String: Date] = [:]
   @State private var errors: [LogLine] = []
-  @State private var updates: [String] = []
+  @State private var updates: [ProgramUpdate] = []
   @State private var lastBackup: Date?
 
   private var tools: [ToolRow] { model.toolRows.filter(\.isInstalled) }
@@ -20,19 +20,21 @@ struct HomeView: View {
   private var servers: [ServiceModel] {
     model.servers.filter { $0.isRunning || $0.isChanging || $0.needsAttention }
   }
-  private var attention: Int { model.troubles.count }
+  private var attention: Int { model.faults.count }
 
   var body: some View {
     let ordered = model.byNeed(model.sites, asked: lastAsked)
     let states = ordered.map(\.1)
     let sites = shown(ordered)
-    let troubles = model.troubles.filter { $0.shown != nil }
+    let faults = model.faults.filter { $0.shown != nil }
+    let advices = model.advices.filter { $0.shown != nil }
     Page(
       title: appName,
       summary: attention == 0
         ? localized("Nothing needs attention")
         : attention == 1
-          ? localized("1 needs attention") : localized("\(attention) need attention"),
+          ? localized("1 thing needs attention")
+          : localized("\(attention) things need attention"),
       status: open.isEmpty
         ? nil
         : open.count == 1
@@ -42,10 +44,13 @@ struct HomeView: View {
     ) {
       Section {
         HStack(spacing: 0) {
-          count(states.filter { $0.level == .running }.count, of: states.count, "sites running")
+          count(
+            states.filter { $0.level == .running }.count, of: states.count,
+            states.count == 1 ? "site running" : "sites running")
           Divider()
           count(
-            model.servers.filter(\.isRunning).count, of: model.servers.count, "servers running")
+            model.servers.filter(\.isRunning).count, of: model.servers.count,
+            model.servers.count == 1 ? "server running" : "servers running")
         }
       }
       Section {
@@ -56,14 +61,9 @@ struct HomeView: View {
           Text("How to add a site of each kind, and how to use \(appName).")
         }
       }
-      if !troubles.isEmpty {
-        Section("Needs Attention") {
-          ForEach(troubles) { trouble in
-            attention(trouble.title, trouble.text, trouble.shown ?? .home)
-          }
-        }
-      }
+      if !faults.isEmpty { Section("Needs Attention") { rows(of: faults) } }
       SetupChecks(model: model, showsFailedOnly: true)
+      if !advices.isEmpty { Section("Worth a Look") { rows(of: advices) } }
       if !open.isEmpty {
         Section {
           ForEach(open, id: \.name) { site in
@@ -182,10 +182,17 @@ struct HomeView: View {
       Section {
         LabeledContent {
           if !updates.isEmpty {
+            Menu("Show") {
+              ForEach(updates) { update in
+                Button(update.title) { model.selection = update.shown }
+              }
+            }
+            .fixedSize()
+            .help("Show the page of a program with an update")
             Button("Update All") {
               Task {
                 await model.installUpdates()
-                updates = model.availableUpdates
+                updates = model.updates
               }
             }
             .disabled(!model.installing.isEmpty)
@@ -193,7 +200,9 @@ struct HomeView: View {
         } label: {
           Text("Updates")
           Text(
-            updates.isEmpty ? localized("No newer version in the list.") : updates.formatted())
+            updates.isEmpty
+              ? localized("No newer version in the list.")
+              : updates.map(\.title).formatted())
         }
         LabeledContent {
           Button("Settings…") { show(.general) }
@@ -266,7 +275,7 @@ struct HomeView: View {
       LogsView.merged(sources, count: 3, least: .error, since: .now - 86400).lines
     }.value
     if found != errors { errors = found }
-    let newer = model.availableUpdates
+    let newer = model.updates
     if newer != updates { updates = newer }
     let newest = await model.newestBackup()
     if newest != lastBackup { lastBackup = newest }
@@ -325,6 +334,10 @@ struct HomeView: View {
     } label: {
       Text(text).foregroundStyle(.secondary)
     }
+  }
+
+  private func rows(of troubles: [Trouble]) -> some View {
+    ForEach(troubles) { attention($0.title, $0.text, $0.shown ?? .home) }
   }
 
   private func attention(_ title: String, _ detail: String, _ shown: Selection) -> some View {

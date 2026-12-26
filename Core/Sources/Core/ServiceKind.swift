@@ -41,6 +41,9 @@ public struct ServiceKind: Identifiable, Equatable, Sendable {
   public var user: String?
   public var keys: [ServiceKey] = []
   let titleVersionParts: Int
+  // note: the maker keeps one line only, so a newer version is always an update of the
+  // installed one, whatever its number.
+  public var hasOneLine = false
   let executable: String
   var stopSignal = SIGTERM
   var environment: [String: String] = [:]
@@ -61,6 +64,10 @@ public struct ServiceKind: Identifiable, Equatable, Sendable {
     version.split(separator: ".").prefix(titleVersionParts).joined(separator: ".")
   }
 
+  public func isSameLine(_ first: String, _ second: String) -> Bool {
+    hasOneLine || line(ofVersion: first) == line(ofVersion: second)
+  }
+
   public func title(_ program: InstalledProgram) -> String { "\(name) \(line(of: program))" }
 
   public func instance(_ program: InstalledProgram) -> String { "\(id)-\(line(of: program))" }
@@ -68,7 +75,7 @@ public struct ServiceKind: Identifiable, Equatable, Sendable {
   public func newestOfEachLine(_ entries: [CatalogEntry]) -> [CatalogEntry] {
     var newest: [String: CatalogEntry] = [:]
     for entry in entries where entry.name == id {
-      let line = line(ofVersion: entry.version)
+      let line = hasOneLine ? "" : line(ofVersion: entry.version)
       if let known = newest[line],
         known.version.compare(entry.version, options: .numeric) != .orderedAscending
       {
@@ -83,8 +90,46 @@ public struct ServiceKind: Identifiable, Equatable, Sendable {
 
   public func installed(in locations: Locations) -> [InstalledProgram] {
     Dictionary(
-      locations.allInstalled(id).map { (line(of: $0), $0) }, uniquingKeysWith: { $1 }
+      locations.allInstalled(id).map { (hasOneLine ? "" : line(of: $0), $0) },
+      uniquingKeysWith: { $1 }
     ).values.sorted { $0.version.compare($1.version, options: .numeric) == .orderedDescending }
+  }
+
+  // note: a server's folder, its log and its settings are named after its line, so they move
+  // when a program with one line gets another number. What the new name has already stays.
+  static func move(
+    _ old: String, to new: String, in locations: Locations, defaults: UserDefaults
+  ) {
+    let files = FileManager.default
+    try? files.moveItem(at: locations.service(old), to: locations.service(new))
+    try? files.moveItem(
+      at: locations.logs.appending(path: "\(old).log"),
+      to: locations.logs.appending(path: "\(new).log"))
+    let (before, now) = (old.replacing(".", with: "_"), new.replacing(".", with: "_"))
+    for (name, value) in defaults.dictionaryRepresentation()
+    where name.hasPrefix(before) && name.dropFirst(before.count).first?.isNumber == false {
+      let key = now + name.dropFirst(before.count)
+      if defaults.object(forKey: key) == nil { defaults.set(value, forKey: key) }
+      defaults.removeObject(forKey: name)
+    }
+  }
+
+  public func takeOverEarlierSettings(
+    for program: InstalledProgram, in locations: Locations, defaults: UserDefaults
+  ) {
+    guard hasOneLine else { return }
+    let folders = try? FileManager.default.contentsOfDirectory(
+      atPath: locations.root.appending(path: "services").path)
+    let names = (folders ?? []) + defaults.dictionaryRepresentation().keys
+    let earlier = names.filter { $0.hasPrefix("\(id)-") }.map { name in
+      let line = name.dropFirst(id.count + 1).prefix { $0.isNumber || "._".contains($0) }
+      return "\(id)-" + line.split { "._".contains($0) }.joined(separator: ".")
+    }
+    for name in Set(earlier).subtracting([instance(program)])
+      .sorted(by: { $0.compare($1, options: .numeric) == .orderedDescending })
+    {
+      Self.move(name, to: instance(program), in: locations, defaults: defaults)
+    }
   }
 
   public var lowestPort: Int { self == .apache ? 1 : 1024 }
@@ -95,8 +140,11 @@ public struct ServiceKind: Identifiable, Equatable, Sendable {
 
   public func port(of program: InstalledProgram, in defaults: UserDefaults) -> Int {
     ServiceKind.port(
-      named: "\(instance(program).replacing(".", with: "_"))Port", in: defaults,
-      default: port(in: defaults))
+      named: Self.portKey(of: instance(program)), in: defaults, default: port(in: defaults))
+  }
+
+  public static func portKey(of instance: String) -> String {
+    "\(instance.replacing(".", with: "_"))Port"
   }
 
   public static func port(named key: String, in defaults: UserDefaults, default port: Int) -> Int {
@@ -175,6 +223,21 @@ public struct ServiceKind: Identifiable, Equatable, Sendable {
           choices: [
             (localized("On"), []), (localized("Off"), ["--sql-mode=NO_ENGINE_SUBSTITUTION"]),
           ]),
+        ServiceOption(
+          id: "memoryForData", title: localized("Memory for data"),
+          detail: localized(
+            """
+            How much of the tables and indexes the server keeps in memory; a big database is \
+            faster with more.
+            """
+          ),
+          choices: [(localized("Default"), [])]
+            + megabytes("--innodb-buffer-pool-size=", [512, 1024, 2048, 4096])),
+        ServiceOption(
+          id: "timeZone", title: localized("Time zone"),
+          detail: localized(
+            "The zone of NOW() and of the times a query shows; a live server is often on UTC."),
+          choices: [(localized("System"), []), ("UTC", ["--default-time-zone=+00:00"])]),
       ]
     case .postgresql:
       return [
@@ -230,6 +293,39 @@ public struct ServiceKind: Identifiable, Equatable, Sendable {
     }
   }
 
+  // note: the server's arguments win over its file, so a choice is left out when the person's
+  // own file names the same variable. The file is read again at each start.
+  public func ownValue(
+    of option: ServiceOption, for program: InstalledProgram, in locations: Locations
+  ) -> String? {
+    guard let argument = option.choices.flatMap(\.arguments).first else { return nil }
+    return ownValue(ofArgument: argument, for: program, in: locations)
+  }
+
+  private func ownValue(
+    ofArgument argument: String, for program: InstalledProgram, in locations: Locations
+  ) -> String? {
+    guard let file = extraSettings(of: program, in: locations),
+      let text = try? String(contentsOf: file, encoding: .utf8)
+    else { return nil }
+    let named = { (line: Substring) in
+      line.prefix { $0 != "=" }.trimmingCharacters(in: .whitespaces).lowercased()
+        .replacing("-", with: "_").trimmingCharacters(in: ["_"]).replacing(/^loose_/, with: "")
+    }
+    let names = ["server", "mysqld"] + (self == .mariadb ? ["mariadb", "mariadbd"] : [])
+    let groups = names + names.map { "\($0)-\(line(of: program))" }
+    var (isOfServer, value) = (false, String?.none)
+    for line in text.split(whereSeparator: \.isNewline) {
+      if let section = line.firstMatch(of: /^\s*\[([^\]]+)\]/) {
+        isOfServer = groups.contains(String(section.1))
+      } else if isOfServer, named(line) == named(argument[...]) {
+        value = line.prefix { $0 != "#" }.drop { $0 != "=" }.dropFirst()
+          .trimmingCharacters(in: .whitespaces)
+      }
+    }
+    return value
+  }
+
   public func command(
     _ program: InstalledProgram, port: Int, in locations: Locations, extra: [String] = []
   ) -> ServiceCommand {
@@ -261,6 +357,19 @@ public struct ServiceKind: Identifiable, Equatable, Sendable {
         return answer?.statusCode == 200
       }
     }
+    if self == .postgresql {
+      let asks = program.directory.appending(path: "bin/pg_isready").path
+      command.isReady = {
+        (try? Tool.run(asks, ["-q", "-h", "127.0.0.1", "-p", "\(port)", "-t", "2"])) != nil
+      }
+    }
+    if extraSettings(of: program, in: locations) != nil {
+      command.arguments = []
+      command.startArguments = {
+        arguments(paths)
+          + extra.filter { ownValue(ofArgument: $0, for: program, in: locations) == nil }
+      }
+    }
     if self == .meilisearch {
       command.startArguments = {
         try Meilisearch.upgradeArguments(data: paths.data, version: program.version)
@@ -283,7 +392,7 @@ extension ServiceKind {
 
   public static let memcached = ServiceKind(
     id: "memcached", name: "Memcached", category: .cache, defaultPort: 11211, urlScheme: nil,
-    titleVersionParts: 2, executable: "bin/memcached"
+    titleVersionParts: 2, hasOneLine: true, executable: "bin/memcached"
   ) { ["-l", "127.0.0.1,::1", "-p", "\($0.port)", "-U", "0"] }
 
   public static let postgresql = ServiceKind(
@@ -326,7 +435,7 @@ extension ServiceKind {
   // note: nginx answers on one port of this Mac only; Apache passes its sites' requests on.
   public static let nginx = ServiceKind(
     id: "nginx", name: "nginx", category: .webServer, defaultPort: 8480, urlScheme: nil,
-    titleVersionParts: 2, executable: "sbin/nginx"
+    titleVersionParts: 2, hasOneLine: true, executable: "sbin/nginx"
   ) { _ in [] }
 
   // note: MariaDB's default is 3307 so that it runs beside MySQL; a port setting per service
@@ -334,13 +443,14 @@ extension ServiceKind {
   // deletes the other's temporary tables from a shared one. The first-start script breaks on a
   // temporary path with a space, so it gets a fresh folder from mktemp. The server is given a
   // key and a certificate of its own: without them it makes a 4096-bit key at every start, which
-  // takes its encryption library up to seven seconds.
+  // takes its encryption library up to seven seconds. Data that is there is known by the file
+  // the first start's script ends with, which 10.11 still names after MySQL.
   public static let mariadb = ServiceKind(
     id: "mariadb", name: "MariaDB", category: .database, defaultPort: 3307, urlScheme: "mysql",
     user: "root", titleVersionParts: 2, executable: "bin/mariadbd",
     arguments: {
       [
-        "--no-defaults", "--basedir=\($0.program.path)", "--datadir=\($0.data.path)",
+        ownSettings($0), "--basedir=\($0.program.path)", "--datadir=\($0.data.path)",
         "--port=\($0.port)", "--bind-address=127.0.0.1,::1",
         "--socket=\($0.run.appending(path: "mariadb-\($0.port).sock").path)",
         "--tmpdir=\($0.temp.path)",
@@ -354,7 +464,8 @@ extension ServiceKind {
         executable: URL(filePath: "/bin/sh"),
         arguments: [
           "-c",
-          "cd \"$1\" || exit 1; if [ ! -e \"$2/mariadb_upgrade_info\" ]; then "
+          "cd \"$1\" || exit 1; if [ ! -e \"$2/mariadb_upgrade_info\" ] "
+            + "&& [ ! -e \"$2/mysql_upgrade_info\" ]; then "
             + "work=$(/usr/bin/mktemp -d) || exit 1; "
             + "TMPDIR=\"$work\" scripts/mariadb-install-db --no-defaults --basedir=. "
             + "--datadir=\"$2\" --auth-root-authentication-method=normal --skip-test-db; "
@@ -463,7 +574,7 @@ extension ServiceKind {
   // page with that session, so each browser tab has its own server and database.
   public static let pgweb = ServiceKind(
     id: "pgweb", name: "pgweb", category: .tool, defaultPort: 8081, urlScheme: nil,
-    titleVersionParts: 2, executable: "bin/pgweb"
+    titleVersionParts: 2, hasOneLine: true, executable: "bin/pgweb"
   ) {
     [
       "--sessions", "--skip-open", "--no-ssh", "--bind", "127.0.0.1", "--listen", "\($0.port)",
@@ -492,26 +603,29 @@ extension ServiceKind {
     titleVersionParts: 1, executable: "bin/node"
   ) { _ in [] }
 
-  static func runtime(_ id: String, _ name: String, parts: Int, _ program: String) -> ServiceKind {
+  static func runtime(
+    _ id: String, _ name: String, parts: Int, hasOneLine: Bool = false, _ program: String
+  ) -> ServiceKind {
     ServiceKind(
       id: id, name: name, category: .language, defaultPort: 0, urlScheme: nil,
-      titleVersionParts: parts, executable: program
+      titleVersionParts: parts, hasOneLine: hasOneLine, executable: program
     ) { _ in [] }
   }
 
   public static let go = runtime("go", "Go", parts: 2, "bin/go")
-  public static let rust = runtime("rust", "Rust", parts: 2, "bin/cargo")
+  public static let rust = runtime("rust", "Rust", parts: 2, hasOneLine: true, "bin/cargo")
   public static let bun = runtime("bun", "Bun", parts: 1, "bin/bun")
   public static let deno = runtime("deno", "Deno", parts: 1, "bin/deno")
   public static let pnpm = runtime("pnpm", "pnpm", parts: 1, "bin/pnpm")
-  public static let uv = runtime("uv", "uv", parts: 2, "bin/uv")
+  public static let uv = runtime("uv", "uv", parts: 2, hasOneLine: true, "bin/uv")
   public static let java = runtime("java", "Java", parts: 1, "bin/java")
   public static let dotnet = runtime("dotnet", ".NET", parts: 1, "dotnet")
   public static let python = runtime("python", "Python", parts: 2, "bin/python3")
   public static let ruby = runtime("ruby", "Ruby", parts: 2, "bin/ruby")
   public static let erlang = runtime("erlang", "Erlang", parts: 1, "bin/erl")
-  public static let elixir = runtime("elixir", "Elixir", parts: 2, "bin/elixir")
-  public static let laravel = runtime("laravel", "Laravel CLI", parts: 2, "bin/laravel")
+  public static let elixir = runtime("elixir", "Elixir", parts: 2, hasOneLine: true, "bin/elixir")
+  public static let laravel = runtime(
+    "laravel", "Laravel CLI", parts: 2, hasOneLine: true, "bin/laravel")
 
   // note: the languages that come as one folder of programs; each gives Terminal its commands
   // and, where the program asks for it, a variable that names its own folder. Usage reports
@@ -550,14 +664,17 @@ extension ServiceKind {
   ) { _ in [] }
 
   // note: phpCacheAdmin reads these as its settings; its own files go to the data folder, and
-  // its notice about a missing sign-in is off because only this Mac reaches the page.
+  // its notice about a missing sign-in is off because only this Mac reaches the page. It
+  // answers at its own names only, as its maker recommends for a page without a sign-in.
   public static func cacheAdminSettings(
-    _ servers: [(kind: ServiceKind, title: String, port: Int)], in locations: Locations
+    _ servers: [(kind: ServiceKind, title: String, port: Int)], names: [String],
+    in locations: Locations
   ) -> [String: String] {
     let folder = locations.service("phpcacheadmin").appending(path: "tmp")
     try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
     var settings = [
       "PCA_AUTHWARNING": "false", "PCA_TMPDIR": folder.path,
+      "PCA_ALLOWEDHOSTS": "[\(names.map { "\"\($0)\"" }.joined(separator: ","))]",
       "PCA_METRICSDIR": folder.appending(path: "metrics").path,
       "PCA_TWIGCACHE": folder.appending(path: "twig").path,
     ]
@@ -571,9 +688,25 @@ extension ServiceKind {
     return settings
   }
 
+  // note: a MySQL or MariaDB server reads the person's own file, when there is one, as its
+  // only settings file; the arguments after it win, so the port, the folders and "this Mac
+  // only" stay the app's. The file is beside the data folder, never in it.
+  public func extraSettings(of program: InstalledProgram, in locations: Locations) -> URL? {
+    guard self == .mysql || self == .mariadb else { return nil }
+    return locations.service(instance(program)).appending(path: Self.ownSettingsName)
+  }
+
+  public static let ownSettingsName = "my-extra.cnf"
+
+  private static func ownSettings(_ paths: Paths) -> String {
+    let file = paths.data.deletingLastPathComponent().appending(path: ownSettingsName)
+    return FileManager.default.fileExists(atPath: file.path)
+      ? "--defaults-file=\(file.path)" : "--no-defaults"
+  }
+
   private static func mysqlArguments(_ paths: Paths) -> [String] {
     [
-      "--no-defaults", "--basedir=\(paths.program.path)", "--datadir=\(paths.data.path)",
+      ownSettings(paths), "--basedir=\(paths.program.path)", "--datadir=\(paths.data.path)",
       "--port=\(paths.port)", "--bind-address=127.0.0.1,::1",
       "--socket=\(paths.run.appending(path: "mysql-\(paths.port).sock").path)",
       "--tmpdir=\(paths.temp.path)", "--disable-log-bin",
