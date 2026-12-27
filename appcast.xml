@@ -3,14 +3,14 @@
     <channel>
         <title>Tungku</title>
         <item>
-            <title>1.0</title>
-            <pubDate>Wed, 23 Dec 2026 15:15:52 +0600</pubDate>
+            <title>1.1</title>
+            <pubDate>Sun, 27 Dec 2026 06:39:40 +0600</pubDate>
             <link>https://github.com/toselab/tungku</link>
-            <sparkle:version>1</sparkle:version>
-            <sparkle:shortVersionString>1.0</sparkle:shortVersionString>
+            <sparkle:version>2</sparkle:version>
+            <sparkle:shortVersionString>1.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <enclosure url="https://github.com/toselab/tungku/releases/download/v1.0/Tungku.zip" length="4357484" type="application/octet-stream" sparkle:edSignature="/3NSsdkolXjlztLe0DFiblEgcsVG8ClGFkBOen7amlFpehvnc2wmjDjf70qO5H/7S2FBs+A0ELRCd+Uwt9r+AA=="/>
+            <enclosure url="https://github.com/toselab/tungku/releases/download/v1.1/Tungku.zip" length="5133597" type="application/octet-stream" sparkle:edSignature="yPLmfsQZaA739fuTF7iGs+WzNjKGOYNw/Fg7XYdm/NOrzDIdnRFgJ8cBUo4UYYcx7544q5QTtTtent000QWjAA=="/>
         </item>
     </channel>
 </rss>
