@@ -1,37 +1,37 @@
 [
  {
   "name": "adminer",
-  "version": "6.3.2",
-  "build": 2,
-  "size": 314937,
+  "version": "6.3.3",
+  "build": 1,
+  "size": 316428,
   "minimumMacOS": "26.0",
   "architecture": "arm64",
   "licence": "Apache-2.0",
   "parts": [
    {
-    "url": "https://github.com/toselab/tungku/releases/download/programs/adminer-6.3.2-arm64.tar.gz",
-    "size": 314937,
-    "sha256": "9f6c1a87012309ebefb235f4de11b6c96a34136b8076d533465012254fe1f3af",
+    "url": "https://github.com/toselab/tungku/releases/download/programs/adminer-6.3.3-b1-arm64.tar.gz",
+    "size": 316428,
+    "sha256": "59a8b4c827f8cccd27c687f2a6dacf9ce02934d16a7348d2f3f799ceb36c2a71",
     "strip": 1,
     "only": [
-     "adminer-6.3.2"
+     "adminer-6.3.3"
     ]
    }
   ]
  },
  {
   "name": "bun",
-  "version": "1.4.5",
+  "version": "1.5.0",
   "build": 1,
-  "size": 39842039,
+  "size": 67886453,
   "minimumMacOS": "26.0",
   "architecture": "arm64",
   "licence": "MIT and others, see LICENSES/bun",
   "parts": [
    {
-    "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-darwin-aarch64.zip",
-    "size": 39827261,
-    "sha256": "b5d6bc2e13caf14e57c89661e89efd073ff16165b41bfe43882616410609cd10",
+    "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-darwin-aarch64.zip",
+    "size": 67869248,
+    "sha256": "f194c2c97c18cf3b1e55b5be86bcc6f31d8fb614e196da266986df44027e6e67",
     "strip": 1,
     "into": "bin",
     "only": [
@@ -39,9 +39,9 @@
     ]
    },
    {
-    "url": "https://raw.githubusercontent.com/oven-sh/bun/bun-v1.4.5/LICENSE.md",
-    "size": 14778,
-    "sha256": "362fe32c954ec829240bd7429c53d705eef08c6bfa45ffc2d02005f857cba4dd",
+    "url": "https://raw.githubusercontent.com/oven-sh/bun/bun-v1.5.0/LICENSE.md",
+    "size": 17205,
+    "sha256": "16f24303cf09bbea532339982d76693e126fc8baa86238279419fa86926eb1ff",
     "into": "LICENSES",
     "name": "bun"
    }
@@ -74,24 +74,24 @@
  },
  {
   "name": "deno",
-  "version": "2.9.9",
+  "version": "2.9.10",
   "build": 1,
-  "size": 39731425,
+  "size": 39612201,
   "minimumMacOS": "26.0",
   "architecture": "arm64",
   "licence": "MIT",
   "parts": [
    {
-    "url": "https://github.com/denoland/deno/releases/download/v2.9.9/deno-aarch64-apple-darwin.zip",
-    "size": 39730351,
-    "sha256": "09a92f9c78ae8f6215631156dd5585f038aa81f9e20d185d6f8a7dcfe925e17f",
+    "url": "https://github.com/denoland/deno/releases/download/v2.9.10/deno-aarch64-apple-darwin.zip",
+    "size": 39611127,
+    "sha256": "ca251cc3a3e5372d6e3e45fe897f618b85b810996d23397d5c07c2581e7d0b85",
     "into": "bin",
     "only": [
      "deno"
     ]
    },
    {
-    "url": "https://raw.githubusercontent.com/denoland/deno/v2.9.9/LICENSE.md",
+    "url": "https://raw.githubusercontent.com/denoland/deno/v2.9.10/LICENSE.md",
     "size": 1074,
     "sha256": "f62497fffecc0852960c8d3e6934b9db86d16396e9b604072e923892cae3a588",
     "into": "LICENSES",
@@ -157,20 +157,20 @@
  },
  {
   "name": "erlang",
-  "version": "29.2",
-  "build": 4,
-  "size": 72957452,
+  "version": "29.2.1",
+  "build": 1,
+  "size": 72988847,
   "minimumMacOS": "26.0",
   "architecture": "arm64",
   "licence": "Apache-2.0",
   "parts": [
    {
-    "url": "https://github.com/toselab/tungku/releases/download/programs/erlang-29.2-arm64.tar.gz",
-    "size": 72957452,
-    "sha256": "489319ccc181bc7aa506a5f916213ec4f8b6b9fc321884d034d595c6cfabd971",
+    "url": "https://github.com/toselab/tungku/releases/download/programs/erlang-29.2.1-b1-arm64.tar.gz",
+    "size": 72988847,
+    "sha256": "d82cd085bb33a32db17b0e6243b682dec18443e238537b7540d854051044ea72",
     "strip": 1,
     "only": [
-     "erlang-29.2"
+     "erlang-29.2.1"
     ]
    }
   ]
@@ -208,16 +208,16 @@
  {
   "name": "httpd",
   "version": "2.4.72",
-  "build": 1,
-  "size": 9429585,
+  "build": 2,
+  "size": 9426991,
   "minimumMacOS": "26.0",
   "architecture": "arm64",
   "licence": "Apache-2.0",
   "parts": [
    {
-    "url": "https://github.com/toselab/tungku/releases/download/programs/httpd-2.4.72-arm64.tar.gz",
-    "size": 9429585,
-    "sha256": "9524eba9831422d3c5ad736120e64ee6b0b46d0ad14f02ccb3a69335a656822e",
+    "url": "https://github.com/toselab/tungku/releases/download/programs/httpd-2.4.72-b2-arm64.tar.gz",
+    "size": 9426991,
+    "sha256": "68d7d23d293319df599f10b04a428ee9bb85e1c56cb2fe72691691722d521b31",
     "strip": 1,
     "only": [
      "httpd-2.4.72"
@@ -323,17 +323,57 @@
  },
  {
   "name": "mariadb",
-  "version": "11.8.10",
-  "build": 2,
-  "size": 27934855,
+  "version": "10.11.20",
+  "build": 1,
+  "size": 26506779,
   "minimumMacOS": "26.0",
   "architecture": "arm64",
   "licence": "GPL-2.0-only",
   "parts": [
    {
-    "url": "https://github.com/toselab/tungku/releases/download/programs/mariadb-11.8.10-arm64.tar.gz",
-    "size": 27934855,
-    "sha256": "65a61264cb2cfe947c7998d72172da3cead750c6513fbd467997c96bd1d6d37f",
+    "url": "https://github.com/toselab/tungku/releases/download/programs/mariadb-10.11.20-b1-arm64.tar.gz",
+    "size": 26506779,
+    "sha256": "2fa14939bd2268dba2a019a3128ad11562a0a44247a3e835043fde69650d2b33",
+    "strip": 1,
+    "only": [
+     "mariadb-10.11.20"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "mariadb",
+  "version": "11.4.14",
+  "build": 1,
+  "size": 26420354,
+  "minimumMacOS": "26.0",
+  "architecture": "arm64",
+  "licence": "GPL-2.0-only",
+  "parts": [
+   {
+    "url": "https://github.com/toselab/tungku/releases/download/programs/mariadb-11.4.14-b1-arm64.tar.gz",
+    "size": 26420354,
+    "sha256": "8adacdf08905229eda46dbb2542591b716b3c9e75ad028fbc45079369ca5e1b4",
+    "strip": 1,
+    "only": [
+     "mariadb-11.4.14"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "mariadb",
+  "version": "11.8.10",
+  "build": 3,
+  "size": 27948417,
+  "minimumMacOS": "26.0",
+  "architecture": "arm64",
+  "licence": "GPL-2.0-only",
+  "parts": [
+   {
+    "url": "https://github.com/toselab/tungku/releases/download/programs/mariadb-11.8.10-b3-arm64.tar.gz",
+    "size": 27948417,
+    "sha256": "031eedacb69723af36ebbcb10725a7031de3d18dcca83fe32cb968934aef8c61",
     "strip": 1,
     "only": [
      "mariadb-11.8.10"
@@ -393,6 +433,134 @@
     ]
    }
   ]
+ },
+ {
+  "name": "mongodb",
+  "version": "7.0.50",
+  "build": 1,
+  "size": 226474549,
+  "minimumMacOS": "26.0",
+  "architecture": "arm64",
+  "licence": "SSPL-1.0 (mongod), Apache-2.0 (mongosh, mongodump, mongorestore)",
+  "parts": [
+   {
+    "url": "https://fastdl.mongodb.org/osx/mongodb-macos-arm64-7.0.50.tgz",
+    "size": 73871693,
+    "sha256": "1f1b71e1d8b288de8d854ca38f7a176d1d024dfb1fffe2015e11857232599097",
+    "strip": 1,
+    "only": [
+     "mongodb-macos-aarch64-7.0.50/bin/mongod",
+     "mongodb-macos-aarch64-7.0.50/LICENSE-Community.txt",
+     "mongodb-macos-aarch64-7.0.50/MPL-2",
+     "mongodb-macos-aarch64-7.0.50/THIRD-PARTY-NOTICES"
+    ]
+   },
+   {
+    "url": "https://github.com/mongodb-js/mongosh/releases/download/v2.14.4/mongosh-2.14.4-darwin-arm64.zip",
+    "size": 71794725,
+    "sha256": "6da40b1799e4879eecfe32f430ec6e8076c1397860ccb6c7c636d0cf4da4b59e",
+    "strip": 1,
+    "only": [
+     "mongosh-2.14.4-darwin-arm64/bin/mongosh",
+     "mongosh-2.14.4-darwin-arm64/LICENSE-mongosh",
+     "mongosh-2.14.4-darwin-arm64/THIRD_PARTY_NOTICES"
+    ]
+   },
+   {
+    "url": "https://fastdl.mongodb.org/tools/db/mongodb-database-tools-macos-arm64-100.20.1.zip",
+    "size": 80808131,
+    "sha256": "2d49b4bd58477ce7ffbad2c4d1a686f2befa3ce27e8c7cf8fcd2869d8f73063a",
+    "strip": 1,
+    "only": [
+     "mongodb-database-tools-macos-arm64-100.20.1/bin/mongodump",
+     "mongodb-database-tools-macos-arm64-100.20.1/bin/mongorestore"
+    ]
+   },
+   {
+    "url": "https://fastdl.mongodb.org/tools/db/mongodb-database-tools-macos-arm64-100.20.1.zip",
+    "size": 80808131,
+    "sha256": "2d49b4bd58477ce7ffbad2c4d1a686f2befa3ce27e8c7cf8fcd2869d8f73063a",
+    "strip": 1,
+    "into": "LICENSES",
+    "only": [
+     "mongodb-database-tools-macos-arm64-100.20.1/LICENSE.md",
+     "mongodb-database-tools-macos-arm64-100.20.1/THIRD-PARTY-NOTICES"
+    ]
+   }
+  ],
+  "moves": {
+   "LICENSE-Community.txt": "LICENSES/mongodb",
+   "MPL-2": "LICENSES/mongodb-MPL-2",
+   "THIRD-PARTY-NOTICES": "LICENSES/mongodb-THIRD-PARTY-NOTICES",
+   "LICENSE-mongosh": "LICENSES/mongosh",
+   "THIRD_PARTY_NOTICES": "LICENSES/mongosh-THIRD_PARTY_NOTICES",
+   "LICENSES/LICENSE.md": "LICENSES/mongodb-database-tools",
+   "LICENSES/THIRD-PARTY-NOTICES": "LICENSES/mongodb-database-tools-THIRD-PARTY-NOTICES"
+  }
+ },
+ {
+  "name": "mongodb",
+  "version": "8.0.40",
+  "build": 1,
+  "size": 234521581,
+  "minimumMacOS": "26.0",
+  "architecture": "arm64",
+  "licence": "SSPL-1.0 (mongod), Apache-2.0 (mongosh, mongodump, mongorestore)",
+  "parts": [
+   {
+    "url": "https://fastdl.mongodb.org/osx/mongodb-macos-arm64-8.0.40.tgz",
+    "size": 81918725,
+    "sha256": "fce61aed3543cbd0cf1578130742b2df21d384bc7ceae3a310f2109c716bf015",
+    "strip": 1,
+    "only": [
+     "mongodb-macos-aarch64--8.0.40/bin/mongod",
+     "mongodb-macos-aarch64--8.0.40/LICENSE-Community.txt",
+     "mongodb-macos-aarch64--8.0.40/MPL-2",
+     "mongodb-macos-aarch64--8.0.40/THIRD-PARTY-NOTICES"
+    ]
+   },
+   {
+    "url": "https://github.com/mongodb-js/mongosh/releases/download/v2.14.4/mongosh-2.14.4-darwin-arm64.zip",
+    "size": 71794725,
+    "sha256": "6da40b1799e4879eecfe32f430ec6e8076c1397860ccb6c7c636d0cf4da4b59e",
+    "strip": 1,
+    "only": [
+     "mongosh-2.14.4-darwin-arm64/bin/mongosh",
+     "mongosh-2.14.4-darwin-arm64/LICENSE-mongosh",
+     "mongosh-2.14.4-darwin-arm64/THIRD_PARTY_NOTICES"
+    ]
+   },
+   {
+    "url": "https://fastdl.mongodb.org/tools/db/mongodb-database-tools-macos-arm64-100.20.1.zip",
+    "size": 80808131,
+    "sha256": "2d49b4bd58477ce7ffbad2c4d1a686f2befa3ce27e8c7cf8fcd2869d8f73063a",
+    "strip": 1,
+    "only": [
+     "mongodb-database-tools-macos-arm64-100.20.1/bin/mongodump",
+     "mongodb-database-tools-macos-arm64-100.20.1/bin/mongorestore"
+    ]
+   },
+   {
+    "url": "https://fastdl.mongodb.org/tools/db/mongodb-database-tools-macos-arm64-100.20.1.zip",
+    "size": 80808131,
+    "sha256": "2d49b4bd58477ce7ffbad2c4d1a686f2befa3ce27e8c7cf8fcd2869d8f73063a",
+    "strip": 1,
+    "into": "LICENSES",
+    "only": [
+     "mongodb-database-tools-macos-arm64-100.20.1/LICENSE.md",
+     "mongodb-database-tools-macos-arm64-100.20.1/THIRD-PARTY-NOTICES"
+    ]
+   }
+  ],
+  "moves": {
+   "LICENSE-Community.txt": "LICENSES/mongodb",
+   "MPL-2": "LICENSES/mongodb-MPL-2",
+   "THIRD-PARTY-NOTICES": "LICENSES/mongodb-THIRD-PARTY-NOTICES",
+   "LICENSE-mongosh": "LICENSES/mongosh",
+   "THIRD_PARTY_NOTICES": "LICENSES/mongosh-THIRD_PARTY_NOTICES",
+   "LICENSES/LICENSE.md": "LICENSES/mongodb-database-tools",
+   "LICENSES/THIRD-PARTY-NOTICES": "LICENSES/mongodb-database-tools-THIRD-PARTY-NOTICES"
+  }
  },
  {
   "name": "mongodb",
@@ -621,16 +789,16 @@
  {
   "name": "nginx",
   "version": "1.30.9",
-  "build": 1,
-  "size": 3079814,
+  "build": 2,
+  "size": 3076455,
   "minimumMacOS": "26.0",
   "architecture": "arm64",
   "licence": "BSD-2-Clause",
   "parts": [
    {
-    "url": "https://github.com/toselab/tungku/releases/download/programs/nginx-1.30.9-arm64.tar.gz",
-    "size": 3079814,
-    "sha256": "f442ac41743e71ae2c521e64312a4f18de581627dfcc3df57d134985d46831dd",
+    "url": "https://github.com/toselab/tungku/releases/download/programs/nginx-1.30.9-b2-arm64.tar.gz",
+    "size": 3076455,
+    "sha256": "3b6020ff05935c6d55e483ccf9ae5bb29b1f82ce744aca26f4b8c36d0b91c851",
     "strip": 1,
     "only": [
      "nginx-1.30.9"
@@ -640,27 +808,87 @@
  },
  {
   "name": "node",
-  "version": "26.15.0",
+  "version": "22.24.0",
   "build": 1,
-  "size": 30716096,
+  "size": 25954324,
   "minimumMacOS": "26.0",
   "architecture": "arm64",
   "licence": "MIT and others, see LICENSES/node",
   "parts": [
    {
-    "url": "https://nodejs.org/dist/v26.15.0/node-v26.15.0-darwin-arm64.tar.xz",
-    "size": 30716096,
-    "sha256": "301ba5407ac685098145d542eebcba79937595064d4b65a57a94321821c2cf1f",
+    "url": "https://nodejs.org/dist/v22.24.0/node-v22.24.0-darwin-arm64.tar.xz",
+    "size": 25954324,
+    "sha256": "f9ae3f7a1f6b2824904a30a5c9bb0b9cd9ef0d8fbc1f1c9545adaa5bc8f071b8",
     "strip": 1
    },
    {
-    "url": "https://nodejs.org/dist/v26.15.0/node-v26.15.0-darwin-arm64.tar.xz",
-    "size": 30716096,
-    "sha256": "301ba5407ac685098145d542eebcba79937595064d4b65a57a94321821c2cf1f",
+    "url": "https://nodejs.org/dist/v22.24.0/node-v22.24.0-darwin-arm64.tar.xz",
+    "size": 25954324,
+    "sha256": "f9ae3f7a1f6b2824904a30a5c9bb0b9cd9ef0d8fbc1f1c9545adaa5bc8f071b8",
     "strip": 1,
     "into": "LICENSES",
     "only": [
-     "node-v26.15.0-darwin-arm64/LICENSE"
+     "node-v22.24.0-darwin-arm64/LICENSE"
+    ]
+   }
+  ],
+  "moves": {
+   "LICENSES/LICENSE": "LICENSES/node"
+  }
+ },
+ {
+  "name": "node",
+  "version": "24.24.0",
+  "build": 1,
+  "size": 27558640,
+  "minimumMacOS": "26.0",
+  "architecture": "arm64",
+  "licence": "MIT and others, see LICENSES/node",
+  "parts": [
+   {
+    "url": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-darwin-arm64.tar.xz",
+    "size": 27558640,
+    "sha256": "b44dda7ea8b483f634fc68905757ce3f75f20a52467d748a12dfc364eb605960",
+    "strip": 1
+   },
+   {
+    "url": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-darwin-arm64.tar.xz",
+    "size": 27558640,
+    "sha256": "b44dda7ea8b483f634fc68905757ce3f75f20a52467d748a12dfc364eb605960",
+    "strip": 1,
+    "into": "LICENSES",
+    "only": [
+     "node-v24.24.0-darwin-arm64/LICENSE"
+    ]
+   }
+  ],
+  "moves": {
+   "LICENSES/LICENSE": "LICENSES/node"
+  }
+ },
+ {
+  "name": "node",
+  "version": "26.15.1",
+  "build": 1,
+  "size": 30760312,
+  "minimumMacOS": "26.0",
+  "architecture": "arm64",
+  "licence": "MIT and others, see LICENSES/node",
+  "parts": [
+   {
+    "url": "https://nodejs.org/dist/v26.15.1/node-v26.15.1-darwin-arm64.tar.xz",
+    "size": 30760312,
+    "sha256": "6c0bb15defe2f5ce840456c1fbb47a9e53a5783ae6a6da0014b73bb81f0d2d20",
+    "strip": 1
+   },
+   {
+    "url": "https://nodejs.org/dist/v26.15.1/node-v26.15.1-darwin-arm64.tar.xz",
+    "size": 30760312,
+    "sha256": "6c0bb15defe2f5ce840456c1fbb47a9e53a5783ae6a6da0014b73bb81f0d2d20",
+    "strip": 1,
+    "into": "LICENSES",
+    "only": [
+     "node-v26.15.1-darwin-arm64/LICENSE"
     ]
    }
   ],
@@ -701,8 +929,8 @@
  {
   "name": "php",
   "version": "7.4.33",
-  "build": 4,
-  "size": 42118260,
+  "build": 6,
+  "size": 49352657,
   "minimumMacOS": "26.0",
   "architecture": "arm64",
   "licence": "PHP-3.01",
@@ -710,15 +938,29 @@
   "extensions": {
    "xdebug": "3.1.6",
    "imagick": "3.8.1",
-   "apcu": "5.1.28",
-   "redis": "6.3.0",
-   "memcached": "3.4.0"
+   "apcu": "5.2.0",
+   "redis": "6.4.0",
+   "memcached": "3.4.0",
+   "pcov": "1.0.12",
+   "igbinary": "3.2.16",
+   "msgpack": "3.0.1",
+   "ast": "1.1.4",
+   "excimer": "1.2.8",
+   "xhprof": "2.3.10",
+   "yaml": "2.3.0",
+   "zstd": "0.19.1",
+   "mailparse": "3.2.3",
+   "ds": "1.6.0",
+   "timezonedb": "2026.6",
+   "mongodb": "1.20.1",
+   "swoole": "4.8.13",
+   "protobuf": "3.24.4"
   },
   "parts": [
    {
-    "url": "https://github.com/toselab/tungku/releases/download/programs/php-7.4.33-arm64.tar.gz",
-    "size": 42118260,
-    "sha256": "2a296bd753e0363396e7659c2af2d69720eb77f3fde9ec25ce38c8f32d534e77",
+    "url": "https://github.com/toselab/tungku/releases/download/programs/php-7.4.33-b6-arm64.tar.gz",
+    "size": 49352657,
+    "sha256": "d19102ba1ce10ebac89fa7433b44394a0974042d5ef161b60d687dc0769ae8e0",
     "strip": 1,
     "only": [
      "php-7.4.33"
@@ -728,9 +970,52 @@
  },
  {
   "name": "php",
+  "version": "8.2.37",
+  "build": 6,
+  "size": 61637735,
+  "minimumMacOS": "26.0",
+  "architecture": "arm64",
+  "licence": "PHP-3.01",
+  "extensionApi": "no-debug-non-zts-20220829",
+  "extensions": {
+   "xdebug": "3.5.3",
+   "imagick": "3.8.1",
+   "apcu": "5.2.0",
+   "redis": "6.4.0",
+   "memcached": "3.4.0",
+   "pcov": "1.0.12",
+   "igbinary": "3.2.16",
+   "msgpack": "3.0.1",
+   "ast": "1.1.4",
+   "excimer": "1.2.8",
+   "xhprof": "2.3.10",
+   "yaml": "2.3.0",
+   "zstd": "0.19.1",
+   "mailparse": "3.2.3",
+   "ds": "2.0.0",
+   "timezonedb": "2026.6",
+   "mongodb": "2.6.0",
+   "swoole": "6.3.2",
+   "opentelemetry": "1.5.0",
+   "protobuf": "5.37.1"
+  },
+  "parts": [
+   {
+    "url": "https://github.com/toselab/tungku/releases/download/programs/php-8.2.37-b6-arm64.tar.gz",
+    "size": 61637735,
+    "sha256": "bb6d25734938c3242a2d831cc2ce915e7fcfae0bb8cb4ac9bef9588a83c0731a",
+    "strip": 1,
+    "only": [
+     "php-8.2.37"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "php",
   "version": "8.3.38",
-  "build": 4,
-  "size": 46375759,
+  "build": 6,
+  "size": 61863532,
   "minimumMacOS": "26.0",
   "architecture": "arm64",
   "licence": "PHP-3.01",
@@ -738,15 +1023,30 @@
   "extensions": {
    "xdebug": "3.5.3",
    "imagick": "3.8.1",
-   "apcu": "5.1.28",
-   "redis": "6.3.0",
-   "memcached": "3.4.0"
+   "apcu": "5.2.0",
+   "redis": "6.4.0",
+   "memcached": "3.4.0",
+   "pcov": "1.0.12",
+   "igbinary": "3.2.16",
+   "msgpack": "3.0.1",
+   "ast": "1.1.4",
+   "excimer": "1.2.8",
+   "xhprof": "2.3.10",
+   "yaml": "2.3.0",
+   "zstd": "0.19.1",
+   "mailparse": "3.2.3",
+   "ds": "2.0.0",
+   "timezonedb": "2026.6",
+   "mongodb": "2.6.0",
+   "swoole": "6.3.2",
+   "opentelemetry": "1.5.0",
+   "protobuf": "5.37.1"
   },
   "parts": [
    {
-    "url": "https://github.com/toselab/tungku/releases/download/programs/php-8.3.38-arm64.tar.gz",
-    "size": 46375759,
-    "sha256": "68e04eadf9e849e5b0f2b7641ce007663b25261a0ed65f53b04aede91d0d0cd4",
+    "url": "https://github.com/toselab/tungku/releases/download/programs/php-8.3.38-b6-arm64.tar.gz",
+    "size": 61863532,
+    "sha256": "09ee502fa04535fdb24e60ffa2449c5c3a5d696baed44093074cfe13810712c4",
     "strip": 1,
     "only": [
      "php-8.3.38"
@@ -757,8 +1057,8 @@
  {
   "name": "php",
   "version": "8.4.29",
-  "build": 4,
-  "size": 47779925,
+  "build": 6,
+  "size": 63284467,
   "minimumMacOS": "26.0",
   "architecture": "arm64",
   "licence": "PHP-3.01",
@@ -766,15 +1066,30 @@
   "extensions": {
    "xdebug": "3.5.3",
    "imagick": "3.8.1",
-   "apcu": "5.1.28",
-   "redis": "6.3.0",
-   "memcached": "3.4.0"
+   "apcu": "5.2.0",
+   "redis": "6.4.0",
+   "memcached": "3.4.0",
+   "pcov": "1.0.12",
+   "igbinary": "3.2.16",
+   "msgpack": "3.0.1",
+   "ast": "1.1.4",
+   "excimer": "1.2.8",
+   "xhprof": "2.3.10",
+   "yaml": "2.3.0",
+   "zstd": "0.19.1",
+   "mailparse": "3.2.3",
+   "ds": "2.0.0",
+   "timezonedb": "2026.6",
+   "mongodb": "2.6.0",
+   "swoole": "6.3.2",
+   "opentelemetry": "1.5.0",
+   "protobuf": "5.37.1"
   },
   "parts": [
    {
-    "url": "https://github.com/toselab/tungku/releases/download/programs/php-8.4.29-arm64.tar.gz",
-    "size": 47779925,
-    "sha256": "2cd3c115f8cbf42d8fa9176d741615a88109f5698a8bd937b6f152114127eb6e",
+    "url": "https://github.com/toselab/tungku/releases/download/programs/php-8.4.29-b6-arm64.tar.gz",
+    "size": 63284467,
+    "sha256": "c16ad54f81768f0b83c521b974da2ee6188e14920f26e9646ba87b95e0ca0d63",
     "strip": 1,
     "only": [
      "php-8.4.29"
@@ -785,8 +1100,8 @@
  {
   "name": "php",
   "version": "8.5.14",
-  "build": 4,
-  "size": 49209725,
+  "build": 6,
+  "size": 64692256,
   "minimumMacOS": "26.0",
   "architecture": "arm64",
   "licence": "PHP-3.01",
@@ -794,15 +1109,29 @@
   "extensions": {
    "xdebug": "3.5.3",
    "imagick": "3.8.1",
-   "apcu": "5.1.28",
-   "redis": "6.3.0",
-   "memcached": "3.4.0"
+   "apcu": "5.2.0",
+   "redis": "6.4.0",
+   "memcached": "3.4.0",
+   "pcov": "1.0.12",
+   "msgpack": "3.0.1",
+   "ast": "1.1.4",
+   "excimer": "1.2.8",
+   "xhprof": "2.3.10",
+   "yaml": "2.3.0",
+   "zstd": "0.19.1",
+   "mailparse": "3.2.3",
+   "ds": "2.0.0",
+   "timezonedb": "2026.6",
+   "mongodb": "2.6.0",
+   "swoole": "6.3.2",
+   "opentelemetry": "1.5.0",
+   "protobuf": "5.37.1"
   },
   "parts": [
    {
-    "url": "https://github.com/toselab/tungku/releases/download/programs/php-8.5.14-arm64.tar.gz",
-    "size": 49209725,
-    "sha256": "fe95ead8305df5636ac628c61e6f6f7f8ca18041413db9c0ddff8aced91586e7",
+    "url": "https://github.com/toselab/tungku/releases/download/programs/php-8.5.14-b6-arm64.tar.gz",
+    "size": 64692256,
+    "sha256": "22823e4a4080d7d4d718ffa8f6839f1c25da5691d154a77a6e20487860b0f759",
     "strip": 1,
     "only": [
      "php-8.5.14"
@@ -813,21 +1142,31 @@
  {
   "name": "php",
   "version": "8.6.1",
-  "build": 4,
-  "size": 47836344,
+  "build": 6,
+  "size": 59063576,
   "minimumMacOS": "26.0",
   "architecture": "arm64",
   "licence": "BSD-3-Clause",
   "extensionApi": "no-debug-non-zts-20261112",
   "extensions": {
    "xdebug": "3.6.0alpha1",
-   "redis": "6.4.0RC3"
+   "apcu": "5.2.0",
+   "redis": "6.4.0",
+   "ast": "1.1.4",
+   "excimer": "1.2.8",
+   "xhprof": "2.3.10",
+   "zstd": "0.19.1",
+   "mailparse": "3.2.3",
+   "timezonedb": "2026.6",
+   "mongodb": "2.6.0",
+   "opentelemetry": "1.5.0",
+   "protobuf": "5.38.0RC1"
   },
   "parts": [
    {
-    "url": "https://github.com/toselab/tungku/releases/download/programs/php-8.6.1-arm64.tar.gz",
-    "size": 47836344,
-    "sha256": "dce847bc419d36d37beecb8016263c2c6d45446aaf00d263bc4b461a22a7daba",
+    "url": "https://github.com/toselab/tungku/releases/download/programs/php-8.6.1-b6-arm64.tar.gz",
+    "size": 59063576,
+    "sha256": "df587ba1b323d7e5b74687b525a179a6bc11773165dc361ec97263f3feb62a89",
     "strip": 1,
     "only": [
      "php-8.6.1"
@@ -837,27 +1176,27 @@
  },
  {
   "name": "phpcacheadmin",
-  "version": "2.7.3",
+  "version": "2.8.0",
   "build": 1,
-  "size": 845154,
+  "size": 938026,
   "minimumMacOS": "26.0",
   "architecture": "arm64",
   "licence": "MIT",
   "parts": [
    {
-    "url": "https://github.com/RobiNN1/phpCacheAdmin/archive/refs/tags/2.7.3.tar.gz",
-    "size": 845154,
-    "sha256": "33f0a8e201923f8508233a1a47f4afe42b75c1b4d507c3aa7ab2e13fd087bde2",
+    "url": "https://github.com/RobiNN1/phpCacheAdmin/archive/refs/tags/2.8.0.tar.gz",
+    "size": 938026,
+    "sha256": "e541c001dc70b89a9ad839f158e4e4eee4ff038a3c21f418dbba45c6f2d974f4",
     "strip": 1
    },
    {
-    "url": "https://github.com/RobiNN1/phpCacheAdmin/archive/refs/tags/2.7.3.tar.gz",
-    "size": 845154,
-    "sha256": "33f0a8e201923f8508233a1a47f4afe42b75c1b4d507c3aa7ab2e13fd087bde2",
+    "url": "https://github.com/RobiNN1/phpCacheAdmin/archive/refs/tags/2.8.0.tar.gz",
+    "size": 938026,
+    "sha256": "e541c001dc70b89a9ad839f158e4e4eee4ff038a3c21f418dbba45c6f2d974f4",
     "strip": 1,
     "into": "LICENSES",
     "only": [
-     "phpCacheAdmin-2.7.3/LICENSE"
+     "phpCacheAdmin-2.8.0/LICENSE"
     ]
    }
   ],
@@ -908,21 +1247,21 @@
  },
  {
   "name": "pnpm",
-  "version": "12.29.0",
+  "version": "12.31.0",
   "build": 1,
-  "size": 24701196,
+  "size": 26371940,
   "minimumMacOS": "26.0",
   "architecture": "arm64",
   "licence": "MIT",
   "parts": [
    {
-    "url": "https://github.com/pnpm/pnpm/releases/download/v12.29.0/pnpm-darwin-arm64.tar.gz",
-    "size": 24700026,
-    "sha256": "4718bb2908ac21ceab16abc4d9d075d9ef4c4998982e95b334846f9386381a52",
+    "url": "https://github.com/pnpm/pnpm/releases/download/v12.31.0/pnpm-darwin-arm64.tar.gz",
+    "size": 26370770,
+    "sha256": "c8163d4856716a7bd40c0048901d6203e139da62bc113339182fdfdeed9270f9",
     "into": "bin"
    },
    {
-    "url": "https://raw.githubusercontent.com/pnpm/pnpm/v12.29.0/LICENSE",
+    "url": "https://raw.githubusercontent.com/pnpm/pnpm/v12.31.0/LICENSE",
     "size": 1170,
     "sha256": "4b8e2a57502758b2d034ece9cabf19dd098c5609003ed8dbdafd085274f25bd9",
     "into": "LICENSES",
@@ -932,20 +1271,120 @@
  },
  {
   "name": "postgresql",
-  "version": "19.0",
+  "version": "16.16",
   "build": 1,
-  "size": 40500132,
+  "size": 38995854,
   "minimumMacOS": "26.0",
   "architecture": "arm64",
   "licence": "PostgreSQL",
   "parts": [
    {
-    "url": "https://github.com/toselab/tungku/releases/download/programs/postgresql-19.0-arm64.tar.gz",
-    "size": 40500132,
-    "sha256": "d90512b8bbe0bd2fb863bb379e613e2cb42655ed2082abc2211f350b2050e912",
+    "url": "https://github.com/toselab/tungku/releases/download/programs/postgresql-16.16-b1-arm64.tar.gz",
+    "size": 38995854,
+    "sha256": "7380b94b407f8a4080e05f73b10b92642435aec57e8817cb0c9d688a55a78070",
+    "strip": 1,
+    "only": [
+     "postgresql-16.16"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "postgresql",
+  "version": "17.12",
+  "build": 1,
+  "size": 39356746,
+  "minimumMacOS": "26.0",
+  "architecture": "arm64",
+  "licence": "PostgreSQL",
+  "parts": [
+   {
+    "url": "https://github.com/toselab/tungku/releases/download/programs/postgresql-17.12-b1-arm64.tar.gz",
+    "size": 39356746,
+    "sha256": "a4bc2503a62ec28879f3eebe844b72c04694471317579e4350026e666255b0b9",
+    "strip": 1,
+    "only": [
+     "postgresql-17.12"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "postgresql",
+  "version": "18.7",
+  "build": 1,
+  "size": 40204743,
+  "minimumMacOS": "26.0",
+  "architecture": "arm64",
+  "licence": "PostgreSQL",
+  "parts": [
+   {
+    "url": "https://github.com/toselab/tungku/releases/download/programs/postgresql-18.7-b1-arm64.tar.gz",
+    "size": 40204743,
+    "sha256": "70768ba7c1443aa92489eefb95f5da805934704ae7fafb4acb54ba07ecdf00fc",
+    "strip": 1,
+    "only": [
+     "postgresql-18.7"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "postgresql",
+  "version": "19.0",
+  "build": 2,
+  "size": 40678466,
+  "minimumMacOS": "26.0",
+  "architecture": "arm64",
+  "licence": "PostgreSQL",
+  "parts": [
+   {
+    "url": "https://github.com/toselab/tungku/releases/download/programs/postgresql-19.0-b2-arm64.tar.gz",
+    "size": 40678466,
+    "sha256": "5943b30f45b22c731fc62625d315fa3b9113df7e398da9131c70b724ed3baf1b",
     "strip": 1,
     "only": [
      "postgresql-19.0"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "python",
+  "version": "3.12.16",
+  "build": 2,
+  "size": 22327975,
+  "minimumMacOS": "26.0",
+  "architecture": "arm64",
+  "licence": "PSF-2.0",
+  "parts": [
+   {
+    "url": "https://github.com/toselab/tungku/releases/download/programs/python-3.12.16-b2-arm64.tar.gz",
+    "size": 22327975,
+    "sha256": "bbfd5a6d3b899a8061c036f9a6b5094dc71c247a156b8c9e4558ec0b29fd3349",
+    "strip": 1,
+    "only": [
+     "python-3.12.16"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "python",
+  "version": "3.13.18",
+  "build": 2,
+  "size": 22576550,
+  "minimumMacOS": "26.0",
+  "architecture": "arm64",
+  "licence": "PSF-2.0",
+  "parts": [
+   {
+    "url": "https://github.com/toselab/tungku/releases/download/programs/python-3.13.18-b2-arm64.tar.gz",
+    "size": 22576550,
+    "sha256": "5e9effd0051a015de59dbf556459f2c9da7c30d7e21cf6761ede3ef878bce49b",
+    "strip": 1,
+    "only": [
+     "python-3.13.18"
     ]
    }
   ]
@@ -1052,64 +1491,64 @@
  },
  {
   "name": "rust",
-  "version": "1.100.1",
-  "build": 3,
-  "size": 156751084,
+  "version": "1.101.0",
+  "build": 1,
+  "size": 158420948,
   "minimumMacOS": "26.0",
   "architecture": "arm64",
   "licence": "MIT or Apache-2.0, see LICENSES",
   "parts": [
    {
-    "url": "https://static.rust-lang.org/dist/2026-11-27/rust-1.100.1-aarch64-apple-darwin.tar.xz",
-    "size": 156751084,
-    "sha256": "d3ef86b9c27587497485824d8d485146c6759041c6f343e81f962213b3ea6752",
+    "url": "https://static.rust-lang.org/dist/2026-12-24/rust-1.101.0-aarch64-apple-darwin.tar.xz",
+    "size": 158420948,
+    "sha256": "c0fdffa51b000e7f7a4bb80d3d230a83cf2da4d7161793093d379fe8c1ec2a9e",
     "strip": 2,
     "without": [
      "*/manifest.in",
      "*/self-contained"
     ],
     "only": [
-     "rust-1.100.1-aarch64-apple-darwin/rustc",
-     "rust-1.100.1-aarch64-apple-darwin/cargo",
-     "rust-1.100.1-aarch64-apple-darwin/rust-std-aarch64-apple-darwin",
-     "rust-1.100.1-aarch64-apple-darwin/rustfmt-preview",
-     "rust-1.100.1-aarch64-apple-darwin/clippy-preview"
+     "rust-1.101.0-aarch64-apple-darwin/rustc",
+     "rust-1.101.0-aarch64-apple-darwin/cargo",
+     "rust-1.101.0-aarch64-apple-darwin/rust-std-aarch64-apple-darwin",
+     "rust-1.101.0-aarch64-apple-darwin/rustfmt-preview",
+     "rust-1.101.0-aarch64-apple-darwin/clippy-preview"
     ]
    },
    {
-    "url": "https://static.rust-lang.org/dist/2026-11-27/rust-1.100.1-aarch64-apple-darwin.tar.xz",
-    "size": 156751084,
-    "sha256": "d3ef86b9c27587497485824d8d485146c6759041c6f343e81f962213b3ea6752",
+    "url": "https://static.rust-lang.org/dist/2026-12-24/rust-1.101.0-aarch64-apple-darwin.tar.xz",
+    "size": 158420948,
+    "sha256": "c0fdffa51b000e7f7a4bb80d3d230a83cf2da4d7161793093d379fe8c1ec2a9e",
     "strip": 1,
     "into": "LICENSES",
     "only": [
-     "rust-1.100.1-aarch64-apple-darwin/COPYRIGHT",
-     "rust-1.100.1-aarch64-apple-darwin/LICENSE-MIT",
-     "rust-1.100.1-aarch64-apple-darwin/LICENSE-APACHE"
+     "rust-1.101.0-aarch64-apple-darwin/COPYRIGHT",
+     "rust-1.101.0-aarch64-apple-darwin/LICENSE-MIT",
+     "rust-1.101.0-aarch64-apple-darwin/LICENSE-APACHE"
     ]
    }
   ]
  },
  {
   "name": "rustfs",
-  "version": "1.0.7",
+  "version": "1.1.0",
   "build": 1,
-  "size": 100498622,
+  "size": 215773137,
   "minimumMacOS": "26.0",
   "architecture": "arm64",
   "licence": "Apache-2.0",
   "parts": [
    {
-    "url": "https://github.com/rustfs/rustfs/releases/download/1.0.7/rustfs-macos-aarch64-v1.0.7.zip",
-    "size": 100487074,
-    "sha256": "4b8c7cf06c9b1c640bf48efdb92f0ab6857cac2836f591f3642c81d2d2f0813f",
+    "url": "https://github.com/rustfs/rustfs/releases/download/1.1.0/rustfs-macos-aarch64-v1.1.0.zip",
+    "size": 215761589,
+    "sha256": "952482d9a68feab924efd9e42ca6c7eecca3235c53f424a1b97a12c63662efb4",
     "into": "bin",
     "only": [
      "rustfs"
     ]
    },
    {
-    "url": "https://raw.githubusercontent.com/rustfs/rustfs/1.0.7/LICENSE",
+    "url": "https://raw.githubusercontent.com/rustfs/rustfs/1.1.0/LICENSE",
     "size": 11548,
     "sha256": "8ef87773cd6df917c9cf75bdb3075d92b78ad4cdf8e51d6c98030292442524d8",
     "into": "LICENSES",
@@ -1146,17 +1585,17 @@
  },
  {
   "name": "uv",
-  "version": "0.13.15",
+  "version": "0.14.0",
   "build": 1,
-  "size": 14990212,
+  "size": 14773913,
   "minimumMacOS": "26.0",
   "architecture": "arm64",
   "licence": "MIT or Apache-2.0, see LICENSES",
   "parts": [
    {
-    "url": "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-aarch64-apple-darwin.tar.gz",
-    "size": 14977747,
-    "sha256": "fd5de59c5e2bb987ee79ecfc4176973a0ad0befa8a8833e2dbf09a17678a6c21",
+    "url": "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-aarch64-apple-darwin.tar.gz",
+    "size": 14761448,
+    "sha256": "9f29a3f22aff771cb5695eb5e3f77e359177e6d09ea0278b0aa3928ec6b63fb1",
     "strip": 1,
     "into": "bin",
     "only": [
@@ -1165,14 +1604,14 @@
     ]
    },
    {
-    "url": "https://raw.githubusercontent.com/astral-sh/uv/0.13.15/LICENSE-MIT",
+    "url": "https://raw.githubusercontent.com/astral-sh/uv/0.14.0/LICENSE-MIT",
     "size": 1108,
     "sha256": "1cc45f0d9906624c92d834f7890c75f1f6fc6e5216743a8a26cb089dd0ca72b3",
     "into": "LICENSES",
     "name": "uv-MIT"
    },
    {
-    "url": "https://raw.githubusercontent.com/astral-sh/uv/0.13.15/LICENSE-APACHE",
+    "url": "https://raw.githubusercontent.com/astral-sh/uv/0.14.0/LICENSE-APACHE",
     "size": 11357,
     "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
     "into": "LICENSES",
